@@ -1,5 +1,5 @@
-// Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera and Cruce.
-// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi) and cruce/rules.js (Cruce). Edit those, not the built copy.
+// Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera, Cruce and Dominoes.
+// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce) and dominoes/rules.js (Dominoes). Edit those, not the built copy.
 import {DurableObject} from 'cloudflare:workers';
 
 const WAIT=4000;            // quick match: the longest anyone waits for other players
@@ -625,12 +625,148 @@ function chooseBid(S,level){
 }
 return{use:f=>{shuffleDeck=f},NAMES:['Ana','Radu','Ilinca','Mihai'],newGame,nextHand,bid,play,collect,chooseBid,chooseCard};
 })();
+/* ---------- Dominoes ---------- */
+const DOMI=(()=>{
+/* Dominoes with a double-six set: rules, computer player and the layout of the line on the table.
+   A tile is a number 0-27, TILE[t] = [low half, high half]. The line runs from its left end to its right end;
+   every piece in it is {t,l,r}: the tile, its half towards the left end and its half towards the right end. */
+const TILE=[];for(let a=0;a<7;a++)for(let b=a;b<7;b++)TILE.push([a,b]);
+const pips=t=>TILE[t][0]+TILE[t][1],isDouble=t=>TILE[t][0]===TILE[t][1],count=h=>h.reduce((s,t)=>s+pips(t),0),has=(t,v)=>TILE[t][0]===v||TILE[t][1]===v;
+const mixTiles=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let shuffleTiles=mixTiles; // the game server puts a stronger shuffle here
+const sortTiles=h=>h.sort((a,b)=>a-b);
+
+// mode 'draw': who cannot play draws. mode 'block': who cannot play passes
+function newGame(o){return deal({n:2,mode:o.mode==='block'?'block':'draw',target:o.target||100,score:[0,0],hand:0,next:-1})}
+function deal(S){
+  const d=shuffleTiles([...TILE.keys()]);
+  S.hands=[sortTiles(d.splice(0,7)),sortTiles(d.splice(0,7))];S.stock=d;S.hand++;
+  // the first round is opened by the highest double, or by the heaviest tile when nobody has a double; later the last winner opens
+  const best=h=>Math.max(...h.map(t=>(isDouble(t)?100:0)+pips(t)+TILE[t][1]/10));
+  Object.assign(S,{phase:'play',turn:S.next>=0?S.next:best(S.hands[0])>best(S.hands[1])?0:1,won:-1,line:[],left:0,moves:0,passes:0,voids:[[],[]],last:null,result:null});
+  S.opened=S.turn;return S;
+}
+const nextHand=deal;
+const ends=S=>S.line.length?[S.line[0].l,S.line[S.line.length-1].r]:null;
+// where a tile can go: 0 = left end, 1 = right end. The first tile has one place
+function places(S,t){const e=ends(S);return!e?[1]:[0,1].filter(i=>has(t,e[i]))}
+const canPlay=(S,p=S.turn)=>S.hands[p].some(t=>places(S,t).length);
+const canDraw=S=>S.phase==='play'&&S.mode==='draw'&&S.stock.length>0&&!canPlay(S);
+const canPass=S=>S.phase==='play'&&!canPlay(S)&&!canDraw(S);
+function lay(S,t,end){
+  const e=ends(S),[a,b]=TILE[t];
+  if(!e)S.line.push({t,l:a,r:b});
+  else if(end)S.line.push({t,l:e[1],r:a===e[1]?b:a});
+  else{S.line.unshift({t,l:a===e[0]?b:a,r:e[0]});S.left++}
+}
+function play(S,t,end){
+  const p=S.turn,h=S.hands[p],i=h.indexOf(t);
+  if(S.phase!=='play'||i<0||!places(S,t).includes(end))return false;
+  h.splice(i,1);lay(S,t,end);S.passes=0;S.moves++;S.last={p,k:'tile',t,end};
+  if(!h.length)finish(S,p,false);else S.turn=1-p;
+  return true;
+}
+const noteVoid=(S,p)=>{const e=ends(S);if(e)S.voids[p]=[...new Set([...S.voids[p],...e])]};
+// draws until a tile fits. The turn goes on, unless the pile runs out first: then it is a pass
+function draw(S){
+  if(!canDraw(S))return false;
+  const p=S.turn;let n=0,fits=false;
+  while(S.stock.length&&!fits){const t=S.stock.pop();S.hands[p].push(t);n++;fits=places(S,t).length>0}
+  // the others know what was missing before, and that the last tile drawn fits
+  noteVoid(S,p);if(fits)S.voids[p]=[];
+  sortTiles(S.hands[p]);S.moves++;S.last={p,k:'draw',n,out:!fits};
+  if(fits)S.passes=0;else gone(S,p);
+  return true;
+}
+function pass(S){
+  if(!canPass(S))return false;
+  const p=S.turn;noteVoid(S,p);S.moves++;S.last={p,k:'pass'};gone(S,p);return true;
+}
+function gone(S,p){S.passes++;if(S.passes>1)finish(S,-1,true);else S.turn=1-p}
+// the winner gets the pips left in the other hand. On a blocked table the lower hand wins; with equal hands nobody scores
+function finish(S,w,blocked){
+  const left=S.hands.map(count);if(blocked)w=left[0]===left[1]?-1:left[0]<left[1]?0:1;
+  const got=[0,0];if(w>=0)got[w]=left[1-w];
+  S.phase='over';got.forEach((g,i)=>S.score[i]+=g);S.next=w>=0?w:1-S.opened;
+  S.result={by:w,got,left,blocked,shown:S.hands.map(h=>[...h]),win:w>=0&&S.score[w]>=S.target?w:-1};
+}
+
+/* ---------- computer player: it only uses what a person at the table could know ---------- */
+const movesOf=S=>S.hands[S.turn].flatMap(t=>{const q=places(S,t),e=ends(S);return(q.length===2&&e[0]===e[1]&&isDouble(t)?[0]:q).map(end=>({t,end}))});
+function after(S,m){const e=ends(S),[a,b]=TILE[m.t];if(!e)return[a,b];const v=e[m.end],x=a===v?b:a;return m.end?[e[0],x]:[x,e[1]]}
+// counts pips, gets rid of doubles early, keeps different numbers, and closes ends the other player could not follow
+function worth(S,m,skill){
+  const p=S.turn,rest=S.hands[p].filter(t=>t!==m.t),e=after(S,m);
+  let v=pips(m.t)*.55+(isDouble(m.t)?2.2+pips(m.t)*.12:0);
+  if(!rest.length)return 1e3;
+  const own=rest.filter(t=>has(t,e[0])||has(t,e[1])).length;v+=Math.min(own,4)*1.1;if(!own)v-=3.5;
+  v+=new Set(rest.flatMap(t=>TILE[t])).size*.35;
+  if(skill){
+    const miss=S.voids[1-p];v+=(miss.includes(e[0])?3:0)+(miss.includes(e[1])?3:0);
+    const out=x=>S.line.filter(q=>has(q.t,x)).length+rest.filter(t=>has(t,x)).length+(has(m.t,x)?1:0);v+=((out(e[0])-3)+(out(e[1])-3))*.45;
+  }
+  return v;
+}
+const pickBest=(L,f)=>{let b=L[0],v=-1e9;for(const m of L){const x=f(m);if(x>v){v=x;b=m}}return b};
+const copyS=S=>({...S,hands:S.hands.map(h=>[...h]),stock:[...S.stock],line:S.line.map(x=>({...x})),voids:S.voids.map(v=>[...v]),score:[0,0]});
+function step(S,f){if(canPlay(S)){const m=f(S);play(S,m.t,m.end)}else draw(S)||pass(S)}
+// a hidden hand that fits everything seen so far; gives up on the known gaps when that is impossible
+function imagine(S){
+  const me=S.turn,U=copyS(S),seen=new Set([...S.hands[me],...S.line.map(x=>x.t)]),rest=mixTiles([...TILE.keys()].filter(t=>!seen.has(t))),k=S.hands[1-me].length,no=S.voids[1-me];
+  const ok=rest.filter(t=>!no.some(v=>has(t,v))),bad=rest.filter(t=>no.some(v=>has(t,v)));
+  const pool=[...ok,...bad];U.hands[1-me]=pool.slice(0,k);U.stock=mixTiles(pool.slice(k));return U;
+}
+function choose(S,level){
+  const L=movesOf(S);if(!L.length)return null;if(L.length===1)return L[0];
+  if(level==='easy')return Math.random()<.55?L[Math.random()*L.length|0]:pickBest(L,m=>pips(m.t));
+  if(level!=='hard'||!S.line.length)return pickBest(L,m=>worth(S,m,level==='hard')+Math.random()*(level==='hard'?.2:1.2));
+  const me=S.turn,sum=L.map(m=>worth(S,m,true)*.25),quick=U=>pickBest(movesOf(U),m=>worth(U,m,false)+Math.random()*1.5);
+  for(let n=0;n<48;n++){
+    const W=imagine(S);
+    L.forEach((m,i)=>{const U=copyS(W);play(U,m.t,m.end);for(let k=0;U.phase==='play'&&k<80;k++)step(U,quick);if(U.result)sum[i]+=(U.result.got[me]-U.result.got[1-me]+(U.result.by===me?6:U.result.by<0?0:-6))/8});
+  }
+  return pickBest(L.map((m,i)=>({...m,v:sum[i]})),m=>m.v);
+}
+function autoMove(S,level){const m=choose(S,level);if(m)return play(S,m.t,m.end);return draw(S)||pass(S)}
+
+/* ---------- the line on the table ---------- */
+/* Units: half a tile is 1 x 1. The first tile lies in the middle. The right arm turns down at the edge and comes back
+   on the next row, the left arm does the same upwards, so tiles never move when the line grows.
+   Gives [{t,x,y,a}] with the middle of every piece and its angle: 0 = left half to the left, 90 = left half on top */
+function snake(line,left,wide){
+  const out=Array(line.length),L=Math.max(3.5,wide/2),first=line[left];if(!first)return out;
+  const one=isDouble(first.t);out[left]={t:first.t,x:0,y:0,a:one?90:0};
+  for(const s of[1,-1]){ // s = 1: right arm, downwards. s = -1: the same picture turned by half
+    let x=one?.5:1,y=0,d=1,turned=false;
+    for(let i=left+s;i>=0&&i<line.length;i+=s){
+      const dbl=isDouble(line[i].t)&&!turned,len=dbl?1:2,room=L-d*x;let px,py,a;
+      if(room>=len+1){px=x+d*len/2;py=y;a=dbl?90:d>0?0:180;x+=d*len;turned=false}
+      else{px=x+d*.5;py=y+.5;a=90;x+=d;y+=2;d=-d;turned=true}
+      out[i]={t:line[i].t,x:s*px,y:s*py,a};
+    }
+  }
+  // the angle is that of the half nearer to the first tile; in the left arm that is the right half, which the half turn puts right
+  return out;
+}
+// the largest tiles with which the line, and one more tile at each end, stays on the table
+function fit(line,left,W,H,max,min){
+  const more=[...line];if(line.length){more.push({t:1});more.unshift({t:1})}
+  for(let u=max;;u-=2){
+    const P=snake(more,line.length?left+1:0,W/u),b={x0:0,x1:0,y0:0,y1:0};
+    for(const p of P){const w=p.a%180?.5:1,h=p.a%180?1:.5;b.x0=Math.min(b.x0,p.x-w);b.x1=Math.max(b.x1,p.x+w);b.y0=Math.min(b.y0,p.y-h);b.y1=Math.max(b.y1,p.y+h)}
+    if(u<=min||(b.x1-b.x0)*u<=W&&(b.y1-b.y0)*u<=H)return{u,wide:W/u,cx:(b.x0+b.x1)/2,cy:(b.y0+b.y1)/2,ok:(b.x1-b.x0)*u<=W+.01&&(b.y1-b.y0)*u<=H+.01};
+  }
+}
+return{use:f=>{shuffleTiles=f},NAMES:['Mira','Otto'],newGame,nextHand,play,draw,pass,autoMove};
+})();
 const HOLD=1900;            // Cruce: how long a finished trick stays on the table
 shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-REMI.use(shuffle);CRUCE.use(shuffle);
+REMI.use(shuffle);CRUCE.use(shuffle);DOMI.use(shuffle);
 
 const okKey=k=>typeof k==='string'&&/^[a-z0-9]{16,40}$/.test(k);
-const okGame=g=>g==='remi'||g==='cruce'?g:'classic';
+const okGame=g=>['remi','cruce','dominoes'].includes(g)?g:'classic';
+const okMode=m=>m==='block'?m:'draw';
+const own=g=>g==='cruce'||g==='dominoes'; // games with fixed seats, where free seats belong to the computer
 const okTimer=t=>[30,45,60].includes(t)?t:45;
 const okDiff=d=>['easy','normal','hard'].includes(d)?d:'normal';
 const cleanName=n=>String(n??'').replace(/[^\p{L}\p{N} .'_-]/gu,'').replace(/\s+/g,' ').trim().slice(0,16);
@@ -638,7 +774,7 @@ const okTiles=a=>Array.isArray(a)&&a.length<=106&&a.every(x=>Number.isInteger(x)
 const isAuto=p=>p.bot||p.away;
 const person=(key,name='')=>({key,name,bot:false,score:0,rack:[],melded:false});
 function addBot(players,game){
-  const name=(game==='cruce'?CRUCE.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
+  const name=(game==='cruce'?CRUCE.NAMES:game==='dominoes'?DOMI.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
   return{key:null,name,bot:true,score:0,rack:[],melded:false};
 }
 const newRoom=o=>({lobby:true,round:0,turnId:0,table:[],pool:[],cur:0,over:null,recent:[],log:[],timer:45,diff:'normal',emptyAt:Date.now(),...o});
@@ -696,8 +832,9 @@ export class Room extends DurableObject{
     if(this.st)return false;
     const players=(o.keys||[]).map(k=>person(k));
     while(o.quick&&players.length<o.seats)players.push(addBot(players,o.game));
-    if(okGame(o.game)==='cruce')while(players.length<(o.seats||4))players.push(addBot(players,'cruce')); // free seats belong to the computer
-    this.st=newRoom({game:okGame(o.game),seats:o.seats||4,target:o.quick?6:11,players,quick:!!o.quick,startBy:o.quick?Date.now()+5000:0});
+    const game=okGame(o.game),seats=game==='dominoes'?2:o.seats||4;
+    if(own(game))while(players.length<seats)players.push(addBot(players,game));
+    this.st=newRoom({game,seats,target:game==='dominoes'?100:o.quick?6:11,mode:okMode(o.mode),players,quick:!!o.quick,startBy:o.quick?Date.now()+5000:0});
     await this.save();return true;
   }
   async fetch(){
@@ -710,7 +847,7 @@ export class Room extends DurableObject{
   send(ws,o){try{ws.send(JSON.stringify(o))}catch(e){}}
   view(seat,here){ // what one player may see: never the pool or anyone else's tiles
     const st=this.st;
-    if(st.game==='cruce')return this.cardView(seat,here);
+    if(own(st.game))return this.cardView(seat,here);
     const remi=st.game==='remi';
     return{t:'st',you:seat,now:Date.now(),quick:st.quick,s:{
       ...(remi?{row:st.row||[],phase:st.phase,take:null,up:st.up??null,atu:!!st.atu}:{}),
@@ -720,14 +857,16 @@ export class Room extends DurableObject{
       players:st.players.map((p,i)=>({uid:'p'+i,name:p.name,bot:p.bot,score:p.score,melded:p.melded,away:!!p.away,strikes:p.strikes||0,awayCount:p.awayCount||0,...(remi?{bonus:!!p.bonus,laid:p.laid||0}:{}),
         off:!p.bot&&!here.has(p.key),rack:i===seat?p.rack:p.rack.length}))}};
   }
-  cardView(seat,here){ // Cruce: only your own cards, and only the number of all others
-    const st=this.st,c=st.cr;
-    return{t:'st',you:seat,now:Date.now(),quick:st.quick,s:{lobby:st.lobby,turnId:st.turnId,turnStart:st.turnStart,timer:st.timer,diff:st.diff,seats:st.seats,target:st.target,beat:!!st.beat,
+  cardView(seat,here){ // Cruce and Dominoes: only your own cards or tiles, and only the number of all others
+    const st=this.st,c=st.cr,key=st.game==='dominoes'?'dm':'cr';
+    return{t:'st',you:seat,now:Date.now(),quick:st.quick,s:{lobby:st.lobby,turnId:st.turnId,turnStart:st.turnStart,timer:st.timer,diff:st.diff,seats:st.seats,target:st.target,beat:!!st.beat,mode:st.mode,
       host:st.players.findIndex(p=>!p.bot),players:st.players.map(p=>({name:p.name,bot:p.bot,away:!!p.away,off:!p.bot&&!here.has(p.key)})),
-      cr:c?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
+      [key]:c?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
   }
   cardStep(){const st=this.st,c=st.cr;st.turnId++;st.turnStart=Date.now();st.cur=c.turn;st.over=c.phase==='over';st.holdAt=c.won>=0||c.phase==='passed'?Date.now()+HOLD:0}
-  cardMove(p,level){const c=this.st.cr;if(c.phase==='bid')CRUCE.bid(c,level?CRUCE.chooseBid(c,level):0);else CRUCE.play(c,CRUCE.chooseCard(c,level||'normal'))}
+  cardMove(p,level){const c=this.st.cr;
+    if(this.st.game==='dominoes'){const i=c.turn;DOMI.autoMove(c,level||'normal');if(!level&&c.phase==='play'&&c.turn===i)DOMI.autoMove(c,'normal');return} // out of time: draw and play in one go
+    if(c.phase==='bid')CRUCE.bid(c,level?CRUCE.chooseBid(c,level):0);else CRUCE.play(c,CRUCE.chooseCard(c,level||'normal'))}
   cardAlarm(now){
     const st=this.st,c=st.cr,p=st.players[st.cur];
     if(st.holdAt){
@@ -742,9 +881,10 @@ export class Room extends DurableObject{
   }
   async cardDeal(){
     const st=this.st,here=this.present(),c=st.cr;
-    if(st.lobby)st.players.forEach((p,i)=>{if(!p.bot&&!here.has(p.key)&&!st.quick)st.players[i]=addBot(st.players,'cruce')});
+    if(st.lobby)st.players.forEach((p,i)=>{if(!p.bot&&!here.has(p.key)&&!st.quick)st.players[i]=addBot(st.players,st.game)});
     if(!st.players.some(p=>!p.bot))return this.close();
-    if(!c||c.result&&c.result.win>=0)st.cr=CRUCE.newGame({n:st.seats,target:st.target,beat:st.beat});else CRUCE.nextHand(c);
+    if(st.game==='dominoes'){if(!c||c.result&&c.result.win>=0)st.cr=DOMI.newGame({mode:st.mode,target:st.target});else DOMI.nextHand(c)}
+    else if(!c||c.result&&c.result.win>=0)st.cr=CRUCE.newGame({n:st.seats,target:st.target,beat:st.beat});else CRUCE.nextHand(c);
     st.lobby=false;st.players.forEach(p=>{p.strikes=0;p.away=!p.bot&&!here.has(p.key)});
     this.cardStep();return this.save();
   }
@@ -756,7 +896,7 @@ export class Room extends DurableObject{
     let due=0;
     if(st.quick&&st.lobby)due=st.startBy;
     else if(!anyone)due=st.emptyAt+EMPTY;
-    else if(st.game==='cruce'&&st.holdAt)due=st.holdAt;
+    else if(own(st.game)&&st.holdAt)due=st.holdAt;
     else if(!st.lobby&&!st.over)due=isAuto(st.players[st.cur])?Date.now()+900+Math.random()*600:st.turnStart+st.timer*1000+GRACE;
     await this.ctx.storage.put('st',st);
     if(due)await this.ctx.storage.setAlarm(Math.max(due,Date.now()+50));else await this.ctx.storage.deleteAlarm();
@@ -770,7 +910,7 @@ export class Room extends DurableObject{
     this.st=null;await this.ctx.storage.deleteAlarm();await this.ctx.storage.deleteAll();
   }
   async deal(){ // before the first round, people who are not here are replaced; later the computer plays for them until they return
-    if(this.st.game==='cruce')return this.cardDeal();
+    if(own(this.st.game))return this.cardDeal();
     const st=this.st,here=this.present();
     st.players=st.players.filter(p=>p.bot||here.has(p.key)||st.quick||st.round);
     if(!st.round)st.players.forEach((p,i)=>{if(!p.bot&&!here.has(p.key)){st.players[i]={...addBot(st.players,st.game),score:p.score}}});
@@ -785,7 +925,7 @@ export class Room extends DurableObject{
     if(st.quick&&st.lobby)return this.deal();
     if(!st.players.some(p=>!p.bot&&here.has(p.key))){if(st.emptyAt&&now-st.emptyAt>=EMPTY-1000)return this.close();return this.save()}
     if(st.lobby||st.over)return;
-    if(st.game==='cruce')return this.cardAlarm(now);
+    if(own(st.game))return this.cardAlarm(now);
     const i=st.cur,p=st.players[i];
     if(isAuto(p)){st.game==='remi'?REMI.botTurn(st):botStep(st);return this.save()}
     if(now<st.turnStart+st.timer*1000+GRACE-200)return this.save();
@@ -806,9 +946,14 @@ export class Room extends DurableObject{
     const key=this.keyOf(ws),i=key?st.players.findIndex(p=>p.key===key):-1;if(i<0)return;
     const p=st.players[i],host=i===st.players.findIndex(p=>!p.bot),mine=!st.lobby&&!st.over&&st.cur===i&&m.turnId===st.turnId&&!p.away;
     if(m.t==='leave')return this.leave(ws,i);
-    if(st.game==='cruce'){
-      const c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
-      if(m.t==='bid'||m.t==='card'){
+    if(own(st.game)){
+      const dom=st.game==='dominoes',c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
+      if(dom&&(m.t==='tile'||m.t==='draw'||m.t==='pass')){
+        if(!mine)return no('late');
+        if(m.t==='tile'?!Number.isInteger(m.c)||!DOMI.play(c,m.c,m.end):m.t==='draw'?!DOMI.draw(c):!DOMI.pass(c))return no('bad');
+        p.strikes=0;this.cardStep();return this.save();
+      }
+      if(!dom&&(m.t==='bid'||m.t==='card')){
         if(!mine||st.holdAt)return no('late');
         if(m.t==='bid'?!Number.isInteger(m.b)||!CRUCE.bid(c,m.b):!Number.isInteger(m.c)||!CRUCE.play(c,m.c))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
@@ -819,7 +964,8 @@ export class Room extends DurableObject{
       if(m.t==='name'){p.name=cleanName(m.name);return this.save()}
       if(!host)return;
       if(m.t==='opt'){
-        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if([6,11,21].includes(m.target))st.target=m.target;if(m.beat!=null)st.beat=!!m.beat;
+        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if((dom?[50,100,150]:[6,11,21]).includes(m.target))st.target=m.target;if(dom){if(m.mode!=null)st.mode=okMode(m.mode);return this.save()}
+        if(m.beat!=null)st.beat=!!m.beat;
         const folk=st.players.filter(p=>!p.bot);
         if((m.seats===2||m.seats===4)&&m.seats!==st.seats&&folk.length<=m.seats){
           st.seats=m.seats;if(m.seats===2)st.players=folk;else if(folk.length===2)st.players=[folk[0],addBot(folk,'cruce'),folk[1]];
@@ -827,7 +973,7 @@ export class Room extends DurableObject{
         }
         return this.save();
       }
-      if(m.t==='swap'&&st.seats===4){st.players.splice(1,0,st.players.pop());return this.save()} // the other three move one seat on
+      if(m.t==='swap'&&!dom&&st.seats===4){st.players.splice(1,0,st.players.pop());return this.save()} // the other three move one seat on
       if(m.t==='start')return this.deal();
       return;
     }
@@ -872,7 +1018,7 @@ export class Room extends DurableObject{
     if(okGame(m.game)!==okGame(st.game)){this.send(ws,{t:'other',game:okGame(st.game)});return ws.close(4004,'other game')}
     if(!st.players.some(p=>p.key===m.key)){
       if(st.quick||!st.lobby){this.send(ws,{t:'gone',why:'That game has already started.'});return ws.close(4004,'started')}
-      if(st.game==='cruce'){ // the first one sits down, the next one opposite, as a partner
+      if(own(st.game)){ // the first one sits down, the next one opposite; in Cruce that is a partner
         const at=(st.players.every(p=>p.bot)?[0]:[2,1,3,0]).find(x=>st.players[x]&&st.players[x].bot);
         if(at==null){this.send(ws,{t:'gone',why:'That room is full.'});return ws.close(4004,'full')}
         st.players[at]=person(m.key,cleanName(m.name));
@@ -888,10 +1034,10 @@ export class Room extends DurableObject{
     const st=this.st,who=st.players[i].name||'Player '+(i+1);
     ws.serializeAttachment({});try{ws.close(4000,'bye')}catch(e){}
     const was=st.players[i].name;
-    if(st.lobby&&!st.quick&&st.game!=='cruce')st.players.splice(i,1);
+    if(st.lobby&&!st.quick&&!own(st.game))st.players.splice(i,1);
     else{const b=addBot(st.players,st.game);Object.assign(st.players[i],{key:null,bot:true,away:false,name:b.name})}
     if(!st.players.some(p=>!p.bot))return this.close();
-    if(st.game==='cruce')return this.save({all:st.lobby?'':{left:was,seat:i,as:st.players[i].name}});
+    if(own(st.game))return this.save({all:st.lobby?'':{left:was,seat:i,as:st.players[i].name}});
     return this.save({all:st.lobby?'':`${who} left, so the computer takes over as ${st.players[i].name}.`});
   }
   async webSocketClose(ws){this.rate.delete(ws);const k=this.keyOf(ws);ws.serializeAttachment({});try{ws.close()}catch(e){}if(k&&this.st)await this.save()}
@@ -901,8 +1047,8 @@ export class Room extends DurableObject{
 /* ---------- quick match: groups people who press the button within a few seconds of each other ---------- */
 export class Lobby extends DurableObject{
   queues={};
-  async find(key,seats,game){
-    const id=okGame(game)+seats,q=this.queues[id]||(this.queues[id]={wait:[],timer:0,seats,game:okGame(game)});
+  async find(key,seats,game,mode){
+    const id=okGame(game)+seats+(okGame(game)==='dominoes'?okMode(mode):''),q=this.queues[id]||(this.queues[id]={wait:[],timer:0,seats,game:okGame(game),mode:okMode(mode)});
     const twin=q.wait.findIndex(w=>w.key===key);if(twin>=0)q.wait.splice(twin,1)[0].done(null);
     return new Promise(done=>{
       q.wait.push({key,done});
@@ -911,9 +1057,9 @@ export class Lobby extends DurableObject{
     });
   }
   async seat(id){
-    const q=this.queues[id],{seats,game}=q,group=q.wait.splice(0,seats);clearTimeout(q.timer);
+    const q=this.queues[id],{seats,game,mode}=q,group=q.wait.splice(0,seats);clearTimeout(q.timer);
     if(group.length<2)return group.forEach(w=>w.done(null)); // nobody else: the player's own page starts a computer game
-    let code=null;try{code=await openRoom(this.env,{quick:true,game,seats,keys:group.map(w=>w.key)})}catch(e){}
+    let code=null;try{code=await openRoom(this.env,{quick:true,game,mode,seats,keys:group.map(w=>w.key)})}catch(e){}
     group.forEach(w=>w.done(code));
   }
 }
@@ -934,12 +1080,12 @@ export default{
     if(!from||new URL(from).host!==url.host)return say({error:'not allowed'},403);
     const room=url.pathname.match(/^\/api\/room\/([A-Z]{4})$/);
     if(room&&req.headers.get('upgrade')==='websocket')return env.ROOMS.get(env.ROOMS.idFromName(room[1])).fetch(req);
-    if(req.method==='POST'&&url.pathname==='/api/room'){let b={};try{b=await req.json()}catch(e){}return say({code:await openRoom(env,{game:okGame(b&&b.game)})})}
+    if(req.method==='POST'&&url.pathname==='/api/room'){let b={};try{b=await req.json()}catch(e){}return say({code:await openRoom(env,{game:okGame(b&&b.game),mode:b&&b.mode})})}
     if(req.method==='POST'&&url.pathname==='/api/match'){
       let b={};try{b=await req.json()}catch(e){}
-      if(!okKey(b.key)||![2,3,4].includes(b.seats)||okGame(b.game)==='cruce'&&b.seats===3)return say({error:'bad request'},400);
+      if(!okKey(b.key)||![2,3,4].includes(b.seats)||okGame(b.game)==='cruce'&&b.seats===3||okGame(b.game)==='dominoes'&&b.seats!==2)return say({error:'bad request'},400);
       return say({code:await env.LOBBY.get(env.LOBBY.idFromName('main'))
-        .find(b.key,b.seats,b.game)});
+        .find(b.key,b.seats,b.game,b.mode)});
     }
     return say({error:'not found'},404);
   }

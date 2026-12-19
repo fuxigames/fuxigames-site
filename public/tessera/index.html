@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tessera: free tile rummy games and a daily puzzle</title>
-<meta name="description" content="Three free games with numbered marble tiles: two kinds of tile rummy, with other people or the computer, and a new tile puzzle every day.">
+<title>Tessera: free tile rummy with large tiles, and a daily puzzle</title>
+<meta name="description" content="Three free games with large, high-contrast tiles: two kinds of tile rummy, with other people or the computer, and a new puzzle every day. No account needed.">
 <link rel="canonical" href="https://fuxi.games/tessera/">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fuxi Games">
 <meta property="og:title" content="Tessera tile games">
-<meta property="og:description" content="Three free games with numbered marble tiles: two kinds of tile rummy, with other people or the computer, and a new tile puzzle every day.">
+<meta property="og:description" content="Three free games with large, high-contrast tiles: two kinds of tile rummy, with other people or the computer, and a new puzzle every day. No account needed.">
 <meta property="og:url" content="https://fuxi.games/tessera/">
 <meta property="og:image" content="https://fuxi.games/share/tessera.jpg">
 <meta property="og:image:width" content="1200">
@@ -71,7 +71,7 @@ h1+p{font-size:21px;margin:8px 0 28px}
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'3cf24e48',es:'202cadde',fr:'f81a6a9d',id:'3ce25152',it:'d7032498',ro:'d3baeaf8',zh:'20e37658'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'778bffce',es:'b87d767d',fr:'3cc33276',id:'78c82c33',it:'7428fae1',ro:'fb3f128c',zh:'60dec00a'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');

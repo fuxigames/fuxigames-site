@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tessera Daily: a free tile puzzle every day</title>
-<meta name="description" content="A free daily logic puzzle with numbered tiles. Rearrange the table so every tile fits. A new puzzle every day.">
+<title>Tessera Daily: a free, easy-to-see tile puzzle every day</title>
+<meta name="description" content="A free daily logic puzzle with large, easy-to-see number tiles. Rearrange the table so that every tile fits. No account needed.">
 <link rel="canonical" href="https://fuxi.games/tessera/daily/">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fuxi Games">
 <meta property="og:title" content="Tessera Daily">
-<meta property="og:description" content="A free daily logic puzzle with numbered tiles. Rearrange the table so every tile fits. A new puzzle every day.">
+<meta property="og:description" content="A free daily logic puzzle with large, easy-to-see number tiles. Rearrange the table so that every tile fits. No account needed.">
 <meta property="og:url" content="https://fuxi.games/tessera/daily/">
 <meta property="og:image" content="https://fuxi.games/share/daily.jpg">
 <meta property="og:image:width" content="1200">
@@ -83,6 +83,7 @@ textarea{width:100%;height:92px;margin-top:10px;font:16px Outfit,sans-serif;back
 .home{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;background:#efe0c8;color:#2a0f18;font-weight:600;font-size:16px;text-decoration:none}.home:focus-visible{outline:3px solid #6b3818;outline-offset:2px}
 .foot a{color:#6b3818}@media(max-width:640px){.wide{display:none}}
 .fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
 </style>
 </head>
 <body>
@@ -99,7 +100,7 @@ textarea{width:100%;height:92px;margin-top:10px;font:16px Outfit,sans-serif;back
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'3cf24e48',es:'202cadde',fr:'f81a6a9d',id:'3ce25152',it:'d7032498',ro:'d3baeaf8',zh:'20e37658'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'778bffce',es:'b87d767d',fr:'3cc33276',id:'78c82c33',it:'7428fae1',ro:'fb3f128c',zh:'60dec00a'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -478,7 +479,7 @@ function result(){
   open(`<h2>Solved!</h2><div class="stars" role="img" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<n?'on':''}">${STAR}</svg>`).join('')}</div>
 <div class="nums">${nums([[mmss(G.ms),'time'],[G.hints,G.hints===1?'hint':'hints'],[streakNow(),streakNow()===1?'day in a row':'days in a row']])}</div>
 ${G.daily?`<p>The next daily puzzle opens in ${m>59?(m/60|0)+' h ':''}${m%60} min.</p>`:''}
-<div class="row"><button type="button" class="primary" data-act="copy">Copy result</button>${G.daily?`<button type="button" data-act="practice" data-k="${G.level}">Play another</button>`:`<button type="button" data-act="practice" data-k="${G.level}">Next practice</button>`}<button type="button" data-act="close">See the table</button><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div><div id="out"></div>`);
+<div class="row"><button type="button" class="primary" data-act="copy">Copy result</button>${G.daily?`<button type="button" data-act="practice" data-k="${G.level}">Play another</button>`:`<button type="button" data-act="practice" data-k="${G.level}">Next practice</button>`}<button type="button" data-act="close">See the table</button><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div><p class="foot also"><span>You might also like</span> <a href="/tessera/classic/">Tessera Classic</a> <a href="/dominoes/">Dominoes</a></p><div id="out"></div>`);
 }
 $('modal').addEventListener('click',e=>{
   if(e.target===$('modal'))return shut();

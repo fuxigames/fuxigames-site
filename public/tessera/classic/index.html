@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tessera Classic: free online tile rummy</title>
-<meta name="description" content="Play Tessera, a free tile rummy game with friends, other players or the computer, with large, easy-to-read tiles.">
+<title>Tessera Classic: free online tile rummy with large tiles</title>
+<meta name="description" content="Play tile rummy online for free, with large, high-contrast tiles that are easy to see. Play friends, other players or the computer. No account needed.">
 <link rel="canonical" href="https://fuxi.games/tessera/classic/">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fuxi Games">
 <meta property="og:title" content="Tessera Classic">
-<meta property="og:description" content="Play Tessera, a free tile rummy game with friends, other players or the computer, with large, easy-to-read tiles.">
+<meta property="og:description" content="Play tile rummy online for free, with large, high-contrast tiles that are easy to see. Play friends, other players or the computer. No account needed.">
 <meta property="og:url" content="https://fuxi.games/tessera/classic/">
 <meta property="og:image" content="https://fuxi.games/share/classic.jpg">
 <meta property="og:image:width" content="1200">
@@ -128,6 +128,7 @@ html.xl .pl b{font-size:16px}html.xl .pl small{font-size:14px}
 @media(max-width:1180px){.wide{display:none}}@media(max-width:600px){.pl .av{display:none}.pl{padding-inline-start:12px}#ctrls button:not(.primary):not(#drawBtn):not(#discBtn){padding:0 9px;font-size:15px}}
 @media(max-width:1400px){.wide{display:none}}@media(max-width:600px){#sizeBtn,#soundBtn{display:none}}
 .fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
 </style>
 </head>
 <body>
@@ -164,7 +165,7 @@ html.xl .pl b{font-size:16px}html.xl .pl small{font-size:14px}
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'3cf24e48',es:'202cadde',fr:'f81a6a9d',id:'3ce25152',it:'d7032498',ro:'d3baeaf8',zh:'20e37658'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'778bffce',es:'b87d767d',fr:'3cc33276',id:'78c82c33',it:'7428fae1',ro:'fb3f128c',zh:'60dec00a'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -812,7 +813,7 @@ function connect(){
     let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;applyRemote(m)}
     else if(m.t==='live'){if(S&&!S.over&&m.turnId===S.turnId&&S.cur!==ME){ui.live=m.table;marble(0,1,.5);render()}}
-    else if(m.t==='other'){dropRoom();location.href=(m.game==='cruce'?'/cruce/':'/tessera/'+m.game+'/')+'?room='+code} // the code belongs to another game
+    else if(m.t==='other'){dropRoom();location.href=(m.game==='cruce'||m.game==='dominoes'?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+code} // the code belongs to another game
     else if(m.t==='gone'){const why=m.why||'That room no longer exists.',asked=!!S||!ON.auto;dropRoom();ui.view=asked?'online':'start';ON.err=asked?why:'';render()}
   };
   w.onclose=e=>{
@@ -1059,7 +1060,7 @@ ${ME>=0&&ui.lastDelta&&ui.lastDelta.id===S.over.id?`<p class="rd">Your rating: <
 <p>${S.over.blocked?'The pool ran out and nobody could play, so the lowest rack wins.':`${w===ME?'You':esc(pname(w))} emptied the rack in round ${S.round}.`}</p>
 <table><thead><tr><th>Player</th><th class="n">Left in rack</th><th class="n">Round</th><th class="n">Total</th></tr></thead><tbody>
 ${order.map(i=>`<tr><td>${esc(pname(i))}</td><td class="n">${vals[i]}</td><td class="n ${deltas[i]>=0?'pos':'neg'}">${deltas[i]>0?'+':''}${deltas[i]}</td><td class="n"><b>${S.players[i].score}</b></td></tr>`).join('')}
-</tbody></table><div class="row">${ME>=0?'<button type="button" class="primary" data-act="next">Next round</button>':''}<button type="button" data-act="${online()?'leave':'menu'}">${online()?'Leave game':'New game'}</button><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div>`;
+</tbody></table><div class="row">${ME>=0?'<button type="button" class="primary" data-act="next">Next round</button>':''}<button type="button" data-act="${online()?'leave':'menu'}">${online()?'Leave game':'New game'}</button><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div><p class="foot also"><span>You might also like</span> <a href="/dominoes/">Dominoes</a> <a href="/tessera/daily/">Tessera Daily</a></p>`;
   }
   if(!h){m.hidden=true;c.dataset.v='';return}
   m.hidden=false;
