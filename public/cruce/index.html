@@ -294,7 +294,7 @@ const ART={
     `<path d="M12 1.500c5.800 4.600 9.200 8 9.200 11.900 0 2.900-2.100 4.800-4.600 4.800-1.500 0-2.700-.6-3.600-1.700.2 2.300 1 4.300 2.300 6H8.700c1.300-1.700 2.100-3.700 2.300-6-.9 1.100-2.100 1.700-3.600 1.700-2.500 0-4.600-1.900-4.600-4.800C2.800 9.500 6.200 6.100 12 1.500z" fill="#1c1c24"/>`,
     `<g fill="#1e7034"><circle cx="12" cy="6.500" r="4.800"/><circle cx="6.500" cy="13.500" r="4.800"/><circle cx="17.500" cy="13.500" r="4.800"/><path d="M10.500 10h3c0 5 .6 9 2.600 12.500H7.900C9.900 19 10.500 15 10.500 10z"/></g>`]};
 const pip=(f,s,x,y,w,flip)=>`<svg x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}" viewBox="0 0 24 24">${flip?`<g transform="rotate(180 12 12)">${ART[f][s]}</g>`:ART[f][s]}</svg>`;
-// three figures, drawn with the colour of their suit
+// three figures, drawn with the color of their suit
 const SKIN='#f2c9a1',INK='#2b1a14';
 const face=(cx,cy)=>`<circle cx="${cx-5}" cy="${cy}" r="1.700" fill="${INK}"/><circle cx="${cx+5}" cy="${cy}" r="1.700" fill="${INK}"/>`;
 const FIG=[
@@ -343,7 +343,7 @@ const COL=[RED,'#b36b00','#1e7034','#74401a'];
 const P=(d,f='none',x='')=>`<path d="${d}" fill="${f}" ${x}/>`,E=(x,y,a,b,f,q='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${q}/>`;
 const L=(d,c,w=2)=>P(d,'none',`stroke="${c}" stroke-width="${w}" stroke-linecap="round"`),N='stroke="none"';
 const at=(x,y,s,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${s}</g>`;
-// suit symbols in the old colours
+// suit symbols in the old colors
 const SUIT=[
   P(HEART,RED,'stroke="#7d0a1a" stroke-width="1.200"')+L('M6.500 6.200c-1.500.6-2.100 1.700-2 3.200','#ff9aa5',1.500),
   P('M9.500 3.400a2.500 2.500 0 0 1 5 0',"none",`stroke="${K}" stroke-width="1.500"`)+E(12,13,9.300,9.300,G,`stroke="${K}" stroke-width="1.200"`)+P('M2.900 11.500c6 2.200 12.200 2.200 18.200 0v3.200c-6 2.200-12.200 2.200-18.200 0z',RED,`stroke="${K}" stroke-width=".9"`)+P('M4.200 17.700c5 1.800 10.600 1.800 15.600 0-1.600 2.800-4.500 4.600-7.800 4.600s-6.200-1.800-7.800-4.600z',GRN,`stroke="${K}" stroke-width=".9"`)+E(12,19.300,1.300,1.300,K)+L('M6.500 7.500c1-1 2-1.500 3-1.700','#fff3c4',1.300),
@@ -420,7 +420,7 @@ function card(c){
 }
 return{card,suit:s=>SUIT[s]};
 })();
-// the same suits and ranks as the simple deck, with the old coloured symbols
+// the same suits and ranks as the simple deck, with the old colored symbols
 SUITS.hung=SUITS.trad;RANKS.hung=RANKS.trad;ART.hung=[0,1,2,3].map(HU.suit);
 
 </script>

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tessera Remi: free online remi with large tiles</title>
-<meta name="description" content="Play remi with tiles online for free. Large tiles and clear colours, against friends or the computer. Draw, lay down, discard. No account needed.">
+<meta name="description" content="Play remi with tiles online for free. Large tiles and clear colors, against friends or the computer. Draw, lay down, discard. No account needed.">
 <link rel="canonical" href="https://fuxi.games/tessera/remi/">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fuxi Games">
 <meta property="og:title" content="Tessera Remi: free online remi with large tiles">
-<meta property="og:description" content="Play remi with tiles online for free. Large tiles and clear colours, against friends or the computer. Draw, lay down, discard. No account needed.">
+<meta property="og:description" content="Play remi with tiles online for free. Large tiles and clear colors, against friends or the computer. Draw, lay down, discard. No account needed.">
 <meta property="og:url" content="https://fuxi.games/tessera/remi/">
 <meta property="og:image" content="https://fuxi.games/share/remi.jpg">
 <meta property="og:image:width" content="1200">
@@ -194,7 +194,7 @@ h1 small{font-size:inherit;font-weight:500;opacity:.9}
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'66fd07a1',es:'56ab6e5a',fr:'ddeca10d',id:'4406a102',it:'71eb7f99',ro:'02480088',zh:'d20de286'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'e007439e',es:'f9edb69e',fr:'5ac6196b',id:'84b0b8e1',it:'9a9b46e3',ro:'54f35a1b',zh:'a2c3f74d'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -288,7 +288,7 @@ let shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i
 const FIRST=45,OUT=50,NEVER=100,BONUS=50;
 // points in the final count, for tiles laid down and for tiles left over
 const worth=i=>isJ(i)?50:T(i).n===1?25:T(i).n<10?5:10;
-// points towards the first play: p is the place in a run, 1 to 14 (14 = a 1 after the 13)
+// points toward the first play: p is the place in a run, 1 to 14 (14 = a 1 after the 13)
 const runWorth=p=>p<10?5:10,groupWorth=n=>n===1?25:n<10?5:10;
 
 /* ---------- sets ---------- */
@@ -376,7 +376,7 @@ function problem(st){
   if(st.take!=null&&!on.has(st.take))return`Play the ${tileName(st.take)} you took before you discard, or press Undo.`;
   if(!p.melded){const f=firstPlay(st);
     if(f.sets&&f.value<FIRST)return`Your first play needs at least ${FIRST} points. You have ${f.value}. Add more, or press Undo.`;
-    if(f.sets&&!f.run)return'Your first play needs at least one run, such as 5 6 7 in one colour. Add one, or press Undo.'}
+    if(f.sets&&!f.run)return'Your first play needs at least one run, such as 5 6 7 in one color. Add one, or press Undo.'}
   if(!p.rack.length)return'You need one tile left to discard. Press Undo and keep one.';
   return null;
 }
@@ -581,7 +581,7 @@ function hit(kind,at,p,v){
 }
 const marble=(at=0,p=1,v=1)=>hit('stone',at,p,.34*v);
 const wood=(at=0,p=1,v=1)=>hit('wood',at,p,.6*v);
-// n tiles set down one after another; each lands on wood, and clicks if it touches a neighbour
+// n tiles set down one after another; each lands on wood, and clicks if it touches a neighbor
 function setDown(n=1,touch=false,v=1){
   for(let i=0;i<Math.min(n,7);i++){
     const at=i*.1+(i?Math.random()*.025:0);
@@ -868,7 +868,7 @@ async function quickMatch(){
   const late=setTimeout(()=>stop.abort(),7000); // never leave anyone waiting, even when the connection is poor
   try{code=(await post('/api/match',{key:myKey(),seats,game:GAME},stop.signal)).code}catch(e){}
   clearTimeout(late);
-  if(findStop!==stop)return; // cancelled, or started again
+  if(findStop!==stop)return; // canceled, or started again
   findStop=null;
   if(code)return enterRoom(code);
   const bots=ui.cfg.bots;ui.cfg.bots=seats-1;newLocalGame();ui.cfg.bots=bots;
@@ -1209,8 +1209,8 @@ const DEMO=[[5,1],[6,1],[7,1],null,[12,0],[13,0],[1,0]];
 const demoHTML=()=>DEMO.map(d=>d?tileHTML(TILES.findIndex(t=>t.n===d[0]&&t.c===d[1])):'<span class="gap"></span>').join('');
 const RULES=`<details><summary>How to play</summary><ul>
 <li><b>Your turn</b>: draw a tile, lay down sets if you like, then discard one tile. That ends your turn.</li>
-<li><b>Run</b>: 3 or more numbers in a row in one colour. A 1 can come before 2 or after 13.</li>
-<li><b>Group</b>: 3 or 4 tiles with the same number, each a different colour.</li>
+<li><b>Run</b>: 3 or more numbers in a row in one color. A 1 can come before 2 or after 13.</li>
+<li><b>Group</b>: 3 or 4 tiles with the same number, each a different color.</li>
 <li><b>First play</b>: at least ${FIRST} points in one turn, with at least one run. Tiles 2 to 9 count 5 and tiles 10 to 13 count 10. A 1 counts 25 in a group, 5 before a 2, and 10 after a 13.</li>
 <li>From your next turn you can also add tiles to any set on the table. Sets are never broken up or rearranged.</li>
 <li>Lay tiles anywhere on the table while you think. Drag the bar above a set to move the whole set. On your rack, drag the tiles into any order you like, even while the others play.</li>

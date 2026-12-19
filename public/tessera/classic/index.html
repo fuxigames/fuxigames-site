@@ -175,7 +175,7 @@ header,#info,#ctrls,#timer,.card{zoom:var(--z,1)}.card{max-height:calc((100dvh -
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'66fd07a1',es:'56ab6e5a',fr:'ddeca10d',id:'4406a102',it:'71eb7f99',ro:'02480088',zh:'d20de286'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'e007439e',es:'f9edb69e',fr:'5ac6196b',id:'84b0b8e1',it:'9a9b46e3',ro:'54f35a1b',zh:'a2c3f74d'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -451,7 +451,7 @@ function hit(kind,at,p,v){
 }
 const marble=(at=0,p=1,v=1)=>hit('stone',at,p,.34*v);
 const wood=(at=0,p=1,v=1)=>hit('wood',at,p,.6*v);
-// n tiles set down one after another; each lands on wood, and clicks if it touches a neighbour
+// n tiles set down one after another; each lands on wood, and clicks if it touches a neighbor
 function setDown(n=1,touch=false,v=1){
   for(let i=0;i<Math.min(n,7);i++){
     const at=i*.1+(i?Math.random()*.025:0);
@@ -795,7 +795,7 @@ async function quickMatch(){
   const late=setTimeout(()=>stop.abort(),7000); // never leave anyone waiting, even when the connection is poor
   try{code=(await post('/api/match',{key:myKey(),seats,game:GAME},stop.signal)).code}catch(e){}
   clearTimeout(late);
-  if(findStop!==stop)return; // cancelled, or started again
+  if(findStop!==stop)return; // canceled, or started again
   findStop=null;
   if(code)return enterRoom(code);
   const bots=ui.cfg.bots;ui.cfg.bots=seats-1;newLocalGame();ui.cfg.bots=bots;
@@ -1136,9 +1136,9 @@ function render(){
 const DEMO=[[6,0],[6,1],[6,3],null,[9,2],[10,2],[11,2],[0,-1]];
 function demoHTML(){return DEMO.map(d=>{if(!d)return'<span class="gap"></span>';const id=TILES.findIndex(t=>t.n===d[0]&&t.c===d[1]);return tileHTML(id)}).join('')}
 const RULES=`<details><summary>How to play</summary><ul>
-<li>106 tiles: numbers 1 to 13 in four colours, two of each, plus two stars that stand in for any tile.</li>
-<li><b>Group</b>: 3 or 4 tiles of the same number, each a different colour.</li>
-<li><b>Run</b>: 3 or more consecutive numbers in one colour. 13 does not wrap round to 1.</li>
+<li>106 tiles: numbers 1 to 13 in four colors, two of each, plus two stars that stand in for any tile.</li>
+<li><b>Group</b>: 3 or 4 tiles of the same number, each a different color.</li>
+<li><b>Run</b>: 3 or more consecutive numbers in one color. 13 does not wrap round to 1.</li>
 <li>Your first play must be sets from your own rack worth at least 30 points in total.</li>
 <li>After that you may rearrange anything on the table, as long as every set is valid when you press Done and you have added at least one tile from your rack.</li>
 <li>If you cannot or do not want to play, draw a tile.</li>
@@ -1301,7 +1301,7 @@ async function cgUser(){
 #about a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
 </style>
-<section id="about" translate="no"><div lang="en"><h2>About Tessera Classic and quick rules</h2><p>Tessera Classic is a free tile rummy for two to four players, with large tiles that are easy to tell apart. Play the computer, friends or other people online.</p><p>Make runs of three or more numbers in one colour, or groups of the same number in different colours. Your first play needs 30 points. After that you may rearrange every set on the table. If you cannot play, draw a tile. The first empty rack wins the round.</p><p><a href="/guides/tessera-classic-rules/">Full rules</a><a href="/guides/tessera-classic-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre Tessera Classic și regulile pe scurt</h2><p>Tessera Classic este un remi gratuit cu piese pentru doi până la patru jucători, cu piese mari, ușor de deosebit. Joci cu calculatorul, cu prietenii sau cu alți oameni online.</p><p>Faci suite de cel puțin trei numere la rând, de aceeași culoare, sau grupuri cu același număr în culori diferite. Prima etalare are nevoie de 30 de puncte. Apoi poți rearanja toată masa. Dacă nu poți juca, tragi o piesă. Primul rămas fără piese câștigă runda.</p><p><a href="/ro/ghiduri/tessera-classic-reguli/">Toate regulile</a><a href="/ro/ghiduri/tessera-classic-strategie/">Sfaturi de strategie</a></p></div></section>
+<section id="about" translate="no"><div lang="en"><h2>About Tessera Classic and quick rules</h2><p>Tessera Classic is a free tile rummy for two to four players, with large tiles that are easy to tell apart. Play the computer, friends or other people online.</p><p>Make runs of three or more numbers in one color, or groups of the same number in different colors. Your first play needs 30 points. After that you may rearrange every set on the table. If you cannot play, draw a tile. The first empty rack wins the round.</p><p><a href="/guides/tessera-classic-rules/">Full rules</a><a href="/guides/tessera-classic-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre Tessera Classic și regulile pe scurt</h2><p>Tessera Classic este un remi gratuit cu piese pentru doi până la patru jucători, cu piese mari, ușor de deosebit. Joci cu calculatorul, cu prietenii sau cu alți oameni online.</p><p>Faci suite de cel puțin trei numere la rând, de aceeași culoare, sau grupuri cu același număr în culori diferite. Prima etalare are nevoie de 30 de puncte. Apoi poți rearanja toată masa. Dacă nu poți juca, tragi o piesă. Primul rămas fără piese câștigă runda.</p><p><a href="/ro/ghiduri/tessera-classic-reguli/">Toate regulile</a><a href="/ro/ghiduri/tessera-classic-strategie/">Sfaturi de strategie</a></p></div></section>
 <script>{const a=document.getElementById('about'),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-act=go]');a.hidden=!m;if(m&&a.parentNode!==c)c.append(a)};f();new MutationObserver(f).observe(c,{childList:true})}</script>
 </body>
 </html>

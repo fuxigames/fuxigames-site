@@ -235,7 +235,7 @@ let shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i
 const FIRST=45,OUT=50,NEVER=100,BONUS=50;
 // points in the final count, for tiles laid down and for tiles left over
 const worth=i=>isJ(i)?50:T(i).n===1?25:T(i).n<10?5:10;
-// points towards the first play: p is the place in a run, 1 to 14 (14 = a 1 after the 13)
+// points toward the first play: p is the place in a run, 1 to 14 (14 = a 1 after the 13)
 const runWorth=p=>p<10?5:10,groupWorth=n=>n===1?25:n<10?5:10;
 
 /* ---------- sets ---------- */
@@ -323,7 +323,7 @@ function problem(st){
   if(st.take!=null&&!on.has(st.take))return`Play the ${tileName(st.take)} you took before you discard, or press Undo.`;
   if(!p.melded){const f=firstPlay(st);
     if(f.sets&&f.value<FIRST)return`Your first play needs at least ${FIRST} points. You have ${f.value}. Add more, or press Undo.`;
-    if(f.sets&&!f.run)return'Your first play needs at least one run, such as 5 6 7 in one colour. Add one, or press Undo.'}
+    if(f.sets&&!f.run)return'Your first play needs at least one run, such as 5 6 7 in one color. Add one, or press Undo.'}
   if(!p.rack.length)return'You need one tile left to discard. Press Undo and keep one.';
   return null;
 }
@@ -631,7 +631,7 @@ return{use:f=>{shuffleDeck=f},NAMES:['Ana','Radu','Ilinca','Mihai'],newGame,next
 const DOMI=(()=>{
 /* Dominoes with a double-six set: rules, computer player and the layout of the line on the table.
    A tile is a number 0-27, TILE[t] = [low half, high half]. The line runs from its left end to its right end;
-   every piece in it is {t,l,r}: the tile, its half towards the left end and its half towards the right end. */
+   every piece in it is {t,l,r}: the tile, its half toward the left end and its half toward the right end. */
 const TILE=[];for(let a=0;a<7;a++)for(let b=a;b<7;b++)TILE.push([a,b]);
 const pips=t=>TILE[t][0]+TILE[t][1],isDouble=t=>TILE[t][0]===TILE[t][1],count=h=>h.reduce((s,t)=>s+pips(t),0),has=(t,v)=>TILE[t][0]===v||TILE[t][1]===v;
 const mixTiles=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};

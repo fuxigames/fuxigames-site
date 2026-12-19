@@ -106,7 +106,7 @@ input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;pa
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'66fd07a1',es:'56ab6e5a',fr:'ddeca10d',id:'4406a102',it:'71eb7f99',ro:'02480088',zh:'d20de286'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'e007439e',es:'f9edb69e',fr:'5ac6196b',id:'84b0b8e1',it:'9a9b46e3',ro:'54f35a1b',zh:'a2c3f74d'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -187,7 +187,7 @@ addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pages
 <script>
 /* Dominoes with a double-six set: rules, computer player and the layout of the line on the table.
    A tile is a number 0-27, TILE[t] = [low half, high half]. The line runs from its left end to its right end;
-   every piece in it is {t,l,r}: the tile, its half towards the left end and its half towards the right end. */
+   every piece in it is {t,l,r}: the tile, its half toward the left end and its half toward the right end. */
 const TILE=[];for(let a=0;a<7;a++)for(let b=a;b<7;b++)TILE.push([a,b]);
 const pips=t=>TILE[t][0]+TILE[t][1],isDouble=t=>TILE[t][0]===TILE[t][1],count=h=>h.reduce((s,t)=>s+pips(t),0),has=(t,v)=>TILE[t][0]===v||TILE[t][1]===v;
 const mixTiles=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -317,7 +317,7 @@ function fit(line,left,W,H,max,min){
 }
 </script>
 <script>
-/* Draws a domino as SVG, upright, 100 x 200. The pips are as large as six of them allow; every number has its own colour if wanted. */
+/* Draws a domino as SVG, upright, 100 x 200. The pips are as large as six of them allow; every number has its own color if wanted. */
 const PIP=['','#c4122f','#0b7a3b','#1b56c9','#a85400','#7a2fa8','#262626'],SPOT={1:[4],2:[2,6],3:[2,4,6],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const half=(n,y,col)=>(SPOT[n]||[]).map(i=>`<circle cx="${22+i%3*28}" cy="${y+22+(i/3|0)*28}" r="12.200" fill="${col?PIP[n]:'#1d1a17'}"/>`).join('');
 // the edge at the bottom is a shadow in CSS, so that it stays at the bottom when a tile lies on its side
@@ -580,7 +580,7 @@ const VIEWS={
 <div class="lbl">Points to win</div>${seg('target',GOALS)}
 <div class="row">${btn('new',act?'New game':'Start game',act?'alt':'go')}</div>
 ${canOnline?`<h3>Play other people</h3><p>Find a game in seconds, or invite a friend.</p><div class="row">${btn('online','Play online','go')}</div>`:''}`)+`
-<h3>Settings</h3><div class="lbl">Dots on the tiles</div>${seg('col',[[true,'Coloured'],[false,'Black']])}
+<h3>Settings</h3><div class="lbl">Dots on the tiles</div>${seg('col',[[true,'Colored'],[false,'Black']])}
 <div class="mini">${[[1,2],[3,4],[5,6]].map(([a,b])=>dominoSVG(a,b,cfg.col)).join('')}</div>
 <div class="lbl">Placing a tile</div>${seg('taps',[[2,'Select it first'],[1,'One tap']])}
 <div class="lbl">Sound</div>${seg('mute',[[false,'On'],[true,'Off']])}
