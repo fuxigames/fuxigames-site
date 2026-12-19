@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Classic Tessera Rummy</title>
+<title>Tessera Classic</title>
 <meta name="description" content="Play Tessera, a free tile rummy game with friends, other players or the computer, with large, easy-to-read tiles.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
@@ -659,6 +659,7 @@ function tickTimer(){
 }
 
 /* ---------- online play (the Fuxi Games server runs the game and keeps everyone's tiles private) ---------- */
+const GAME='classic',SAVE='tessera',ROOMKEY='tessera-room';
 let ws=null,wsTry=0,wsBeat=0,wsSeen=0,findStop=null;
 function myKey(){
   let k=store.get('tessera-key');
@@ -678,7 +679,7 @@ async function quickMatch(){
   ui.view='search';ui.findAt=Date.now();ON.err='';renderModal();
   let code=null;
   const late=setTimeout(()=>stop.abort(),7000); // never leave anyone waiting, even when the connection is poor
-  try{code=(await post('/api/match',{key:myKey(),seats},stop.signal)).code}catch(e){}
+  try{code=(await post('/api/match',{key:myKey(),seats,game:GAME},stop.signal)).code}catch(e){}
   clearTimeout(late);
   if(findStop!==stop)return; // cancelled, or started again
   findStop=null;
@@ -689,7 +690,7 @@ async function quickMatch(){
 function stopFinding(){const s=findStop;findStop=null;if(s)s.abort();ui.view='online';renderModal()}
 async function createRoom(){
   ON.err='';ui.busy=true;renderModal();let code=null;
-  try{code=(await post('/api/room')).code}catch(e){}
+  try{code=(await post('/api/room',{game:GAME})).code}catch(e){}
   ui.busy=false;
   if(code)return enterRoom(code);
   ON.err='Could not create a room. Check your connection and try again.';renderModal();
@@ -702,17 +703,18 @@ function joinRoom(){
 function enterRoom(code){
   hangUp();
   ON.code=code;ON.err='';ON.quick=false;S=null;ME=-1;ui.view=null;ui.busy=false;ui.msg='';ui.drawn=null;ui.live=null;wsTry=0;
-  store.set('tessera-room',code);render();connect();
+  store.set(ROOMKEY,code);render();connect();
 }
 function connect(){
   const code=ON.code;if(!code)return;
   const w=ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/api/room/'+code);
-  w.onopen=()=>{wsSeen=Date.now();w.send(JSON.stringify({t:'hi',key:myKey(),name:ui.cfg.nick||''}))};
+  w.onopen=()=>{wsSeen=Date.now();w.send(JSON.stringify({t:'hi',key:myKey(),name:ui.cfg.nick||'',game:GAME}))};
   w.onmessage=e=>{
     if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;
     let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;applyRemote(m)}
     else if(m.t==='live'){if(S&&!S.over&&m.turnId===S.turnId&&S.cur!==ME){ui.live=m.table;marble(0,1,.5);render()}}
+    else if(m.t==='other'){dropRoom();location.href='/tessera/'+m.game+'/?room='+code} // the code belongs to the other Tessera game
     else if(m.t==='gone'){const why=m.why||'That room no longer exists.',asked=!!S||!ON.auto;dropRoom();ui.view=asked?'online':'start';ON.err=asked?why:'';render()}
   };
   w.onclose=e=>{
@@ -727,10 +729,10 @@ function connect(){
 }
 function hangUp(){clearInterval(wsBeat);const w=ws;ws=null;if(w)try{w.close()}catch(e){}}
 function dropRoom(){
-  hangUp();ON.code=null;ON.err='';S=null;ME=0;ui.busy=false;ui.live=null;ui.drawn=null;ui.msg='';store.set('tessera-room','');
+  hangUp();ON.code=null;ON.err='';S=null;ME=0;ui.busy=false;ui.live=null;ui.drawn=null;ui.msg='';store.set(ROOMKEY,'');
   loadSaved();
 }
-function loadSaved(){try{const x=JSON.parse(store.get('tessera')),s=x&&x.S;if(s&&s.players&&s.start&&!s.over&&!s.lobby&&s.turnId){S=s;ME=0}}catch(e){}}
+function loadSaved(){try{const x=JSON.parse(store.get(SAVE)),s=x&&x.S;if(s&&s.players&&s.start&&!s.over&&!s.lobby&&s.turnId){S=s;ME=0}}catch(e){}}
 const midRound=()=>online()&&S&&!S.lobby&&!S.over&&ME>=0;
 function leaveRoom(quiet){
   if(midRound()){PROF.pts=Math.max(0,PROF.pts-AWAY_COST);PROF.aways++;saveProfile()} // leaving the others in the middle of a round costs points
@@ -768,7 +770,7 @@ function initOnline(){
   ON.ok=ON.ready=true;
   const q=new URLSearchParams(location.search).get('room');
   if(q!=null)history.replaceState(null,'',location.pathname);
-  const invited=/^[A-Za-z]{4}$/.test(q||''),code=invited?q.toUpperCase():store.get('tessera-room');
+  const invited=/^[A-Za-z]{4}$/.test(q||''),code=invited?q.toUpperCase():store.get(ROOMKEY);
   if(code){ON.auto=!invited;const a=ON.auto;enterRoom(code);ON.auto=a}
 }
 // a phone that was locked or a laptop that slept reconnects at once

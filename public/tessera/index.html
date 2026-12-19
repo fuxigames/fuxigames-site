@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tessera tile games</title>
-<meta name="description" content="Two free games with numbered marble tiles: classic tile rummy with other people or the computer, and a new tile puzzle every day.">
+<meta name="description" content="Three free games with numbered marble tiles: two kinds of tile rummy, with other people or the computer, and a new tile puzzle every day.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
@@ -33,7 +33,7 @@ header,footer{background:rgba(35,14,3,.82)}
 main{padding-top:clamp(28px,6vh,60px);padding-bottom:48px}
 h1{font-size:clamp(46px,7vw,76px);font-weight:800}h1,h1+p{text-shadow:0 2px 6px rgba(0,0,0,.6)}
 h1+p{font-size:21px;margin:8px 0 28px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:24px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px}
 .game{--tw:clamp(46px,5vw,58px);background:#fff8ec;color:#2a0f18;grid-template-rows:auto 1fr}
 .game .art{align-content:center;min-height:218px;padding:22px 12px 28px;background:linear-gradient(rgba(40,16,4,.35),rgba(40,16,4,.35)),var(--wood) -300px -60px/1800px 400px,linear-gradient(#6b3a1a,#552c12)}
 .txt{display:grid;gap:10px;align-content:start;padding:24px}.txt h2{font-size:30px;font-weight:800}.txt .btn{margin-top:8px;background:#6b3818;color:#fff8ec}
@@ -46,7 +46,8 @@ h1+p{font-size:21px;margin:8px 0 28px}
 <main>
 <h1>Tessera</h1><p>Choose a game.</p>
 <div class="two">
-<a class="game" href="/tessera/classic/"><span class="art" aria-hidden="true"><span><span class="t c0" style="--c:#d22f45;--o:170;rotate:0deg"><b>10</b><i></i></span><span class="t c0" style="--c:#d22f45;--o:7;rotate:0deg"><b>11</b><i></i></span><span class="t c0" style="--c:#d22f45;--o:44;rotate:0deg"><b>12</b><i></i></span><span class="t c0" style="--c:#d22f45;--o:81;rotate:0deg"><b>13</b><i></i></span></span><span><span class="t c1" style="--c:#1d5bd6;--o:29;rotate:0deg"><b>4</b><i></i></span><span class="t c1" style="--c:#1d5bd6;--o:66;rotate:0deg"><b>5</b><i></i></span><span class="t c1" style="--c:#1d5bd6;--o:103;rotate:0deg"><b>6</b><i></i></span><span class="t" style="--o:0;rotate:0deg"><svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.9 7.4.7-5.6 5 1.7 7.3L12 17.9l-6.5 3.8 1.7-7.3-5.6-5 7.4-.7z" fill="#d22f45"/></svg></span></span></span><span class="txt"><h2>Classic Tessera Rummy</h2><p>Play other people online, invite friends, or take on the computer. Empty your rack first to win.</p><span class="now" id="classic"></span><span class="btn">Play a round</span></span></a>
+<a class="game" href="/tessera/classic/"><span class="art" aria-hidden="true"><span><span class="t c0" style="--c:#d22f45;--o:170;rotate:0deg"><b>10</b><i></i></span><span class="t c0" style="--c:#d22f45;--o:7;rotate:0deg"><b>11</b><i></i></span><span class="t c0" style="--c:#d22f45;--o:44;rotate:0deg"><b>12</b><i></i></span><span class="t c0" style="--c:#d22f45;--o:81;rotate:0deg"><b>13</b><i></i></span></span><span><span class="t c1" style="--c:#1d5bd6;--o:29;rotate:0deg"><b>4</b><i></i></span><span class="t c1" style="--c:#1d5bd6;--o:66;rotate:0deg"><b>5</b><i></i></span><span class="t c1" style="--c:#1d5bd6;--o:103;rotate:0deg"><b>6</b><i></i></span><span class="t" style="--o:0;rotate:0deg"><svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.9 7.4.7-5.6 5 1.7 7.3L12 17.9l-6.5 3.8 1.7-7.3-5.6-5 7.4-.7z" fill="#d22f45"/></svg></span></span></span><span class="txt"><h2>Tessera Classic</h2><p>Tile rummy where you can rearrange the whole table. Play online, with friends, or against the computer.</p><span class="now" id="classic"></span><span class="btn">Play a round</span></span></a>
+<a class="game" href="/tessera/remi/"><span class="art" aria-hidden="true"><span><span class="t c1" style="--c:#1d5bd6;--o:88;rotate:0deg"><b>11</b><i></i></span><span class="t c1" style="--c:#1d5bd6;--o:125;rotate:0deg"><b>12</b><i></i></span><span class="t c1" style="--c:#1d5bd6;--o:162;rotate:0deg"><b>13</b><i></i></span><span class="t c1" style="--c:#1d5bd6;--o:118;rotate:0deg"><b>1</b><i></i></span></span><span><span class="t c0" style="--c:#d22f45;--o:96;rotate:0deg"><b>8</b><i></i></span><span class="t c2" style="--c:#b86e00;--o:58;rotate:0deg"><b>8</b><i></i></span><span class="t c3" style="--c:#0d8080;--o:139;rotate:0deg"><b>8</b><i></i></span></span></span><span class="txt"><h2>Tessera Remi</h2><p>Draw, lay down, discard. Sets stay where they are. Play online, with friends, or against the computer.</p><span class="now" id="remi"></span><span class="btn">Play a round</span></span></a>
 <a class="game" href="/tessera/daily/"><span class="art" aria-hidden="true"><span><span class="t c0" style="--c:#d22f45;--o:22;rotate:0deg"><b>6</b><i></i></span><span class="t c0" style="--c:#d22f45;--o:59;rotate:0deg"><b>7</b><i></i></span><span class="t c0" style="--c:#d22f45;--o:96;rotate:0deg"><b>8</b><i></i></span></span><span><span class="t c2" style="--c:#b86e00;--o:73;rotate:0deg"><b>3</b><i></i></span><span class="t c2" style="--c:#b86e00;--o:110;rotate:0deg"><b>4</b><i></i></span><span class="t c2" style="--c:#b86e00;--o:147;rotate:0deg"><b>5</b><i></i></span><span class="t c2" style="--c:#b86e00;--o:184;rotate:0deg"><b>6</b><i></i></span></span></span><span class="txt"><h2>Tessera Daily</h2><p>One puzzle a day. Rearrange the table so that every tile on your rack fits.</p><span class="now" id="daily"></span><span class="btn">Solve today’s puzzle</span></span></a>
 </div>
 </main>
@@ -56,8 +57,9 @@ h1+p{font-size:21px;margin:8px 0 28px}
 const show=()=>{
   const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}},d=new Date();
   const day=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,19))/864e5);
-  const c=read('tessera'),p=read('tessera-daily'),days=n=>n+(n===1?' day':' days')+' in a row';
-  document.getElementById('classic').textContent=c.S&&!c.S.over?'You have a game in progress.':'';
+  const going=(id,k)=>{const c=read(k);document.getElementById(id).textContent=c.S&&!c.S.over?'You have a game in progress.':''};
+  going('classic','tessera');going('remi','tessera-remi');
+  const p=read('tessera-daily'),days=n=>n+(n===1?' day':' days')+' in a row';
   document.getElementById('daily').textContent=p.last===day?`Solved today. ${days(p.streak)}.`:p.last===day-1&&p.streak?`${days(p.streak)} so far.`:'';
 };
 show();addEventListener('pageshow',show);
