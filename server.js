@@ -1,5 +1,5 @@
 // Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera, Cruce and Dominoes.
-// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce) and dominoes/rules.js (Dominoes). Edit those, not the built copy.
+// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce), dominoes/rules.js (Dominoes) and backgammon/rules.js (Backgammon). Edit those, not the built copy.
 import {DurableObject} from 'cloudflare:workers';
 
 const WAIT=4000;            // quick match: the longest anyone waits for other players
@@ -759,14 +759,207 @@ function fit(line,left,W,H,max,min){
 }
 return{use:f=>{shuffleTiles=f},NAMES:['Mira','Otto'],newGame,nextHand,play,draw,pass,autoMove};
 })();
-const HOLD=1900;            // Cruce: how long a finished trick stays on the table
+/* ---------- Backgammon ---------- */
+const BACK=(()=>{
+/* Backgammon: rules, doubling cube and computer player.
+   S.b[p][i] is the number of checkers player p has on point i, counted from that player's own side:
+   25 = on the bar, 24 to 1 = the points on the way home, 0 = borne off. Point i of one player is point 25-i of the other. */
+let die=()=>1+(Math.random()*6|0); // the game server puts a stronger one here
+const startBoard=()=>{const a=Array(26).fill(0);a[24]=2;a[13]=5;a[8]=3;a[6]=5;return[a,[...a]]};
+const copyB=b=>[b[0].slice(),b[1].slice()],pipCount=a=>a.reduce((s,n,i)=>s+n*i,0);
+
+// target 1 = a single game without the cube; 3 or 5 = a match with the cube
+function newGame(o){return deal({n:2,target:[3,5].includes(o.target)?o.target:1,score:[0,0],hand:0,moves:0,crawford:false,crawfordDone:false})}
+function deal(S){
+  // Crawford rule: the first game after somebody is one point short of the match is played without doubling
+  S.crawford=S.target>1&&!S.crawfordDone&&S.score.includes(S.target-1);if(S.crawford)S.crawfordDone=true;
+  const open=[];do open.push([die(),die()]);while(open[open.length-1][0]===open[open.length-1][1]);
+  const d=open[open.length-1],t=d[0]>d[1]?0:1;
+  Object.assign(S,{b:startBoard(),phase:'move',turn:t,open,dice:[d[t],d[1-t]],by:t,left:[d[t],d[1-t]],hist:[],start:null,cube:{v:1,own:-1},last:null,result:null});
+  S.hand++;S.start=copyB(S.b);return S;
+}
+const nextHand=deal;
+// whose decision it is: an offered double is answered by the other player
+const actor=S=>S.phase==='offer'?1-S.turn:S.turn;
+
+/* ---------- moving ---------- */
+// one checker of player p from a point with one die
+function fits(b,p,from,d){
+  const me=b[p];if(!me[from]||me[25]&&from!==25)return false;
+  const to=from-d;if(to>0)return b[1-p][25-to]<2;
+  for(let i=7;i<26;i++)if(me[i])return false; // bearing off needs all checkers at home
+  if(to<0)for(let i=from+1;i<7;i++)if(me[i])return false; // a higher roll than needed: only from the rearmost point
+  return true;
+}
+function put(b,p,from,d){const to=Math.max(0,from-d),o=b[1-p];b[p][from]--;b[p][to]++;if(to&&o[25-to]===1){o[25-to]=0;o[25]++;return true}return false}
+const others=(dice,d)=>{const r=dice.slice();r.splice(r.indexOf(d),1);return r};
+// how many of these dice can be used
+function most(b,p,dice){
+  let best=0;const seen=new Set();
+  (function go(b,dice,n){
+    if(n>best)best=n;if(!dice.length||best===n+dice.length)return;
+    const k=b[p].join()+'|'+dice.length+dice[0];if(seen.has(k))return;seen.add(k);
+    for(const d of new Set(dice))for(let i=25;i>0;i--)if(best<n+dice.length&&fits(b,p,i,d)){const c=copyB(b);put(c,p,i,d);go(c,others(dice,d),n+1)}
+  })(b,dice,0);
+  return best;
+}
+// the single steps that are allowed now: as many dice as possible must be used, and the higher one if only one can be
+function stepsOf(b,p,dice){
+  const all=[];for(const d of new Set(dice))for(let i=25;i>0;i--)if(fits(b,p,i,d))all.push({from:i,d});
+  if(dice.length<2||!all.length)return all;
+  const len=all.map(m=>{const c=copyB(b);put(c,p,m.from,m.d);return 1+most(c,p,others(dice,m.d))}),top=Math.max(...len);
+  let ok=all.filter((m,i)=>len[i]===top);
+  if(top===1&&dice[0]!==dice[1]){const hi=Math.max(...dice),h=ok.filter(m=>m.d===hi);if(h.length)ok=h}
+  return ok;
+}
+const steps=S=>S.phase==='move'&&S.left.length&&S.b[S.turn][0]<15?stepsOf(S.b,S.turn,S.left):[];
+function roll(S){
+  if(S.phase!=='roll')return false;const a=die(),b=die();
+  Object.assign(S,{dice:[a,b],by:S.turn,left:a===b?[a,a,a,a]:[a,b],hist:[],start:copyB(S.b),phase:'move',last:{p:S.turn,k:'roll'}});S.moves++;return true;
+}
+function step(S,from,d){
+  if(!steps(S).some(m=>m.from===from&&m.d===d))return false;
+  const hit=put(S.b,S.turn,from,d);S.left=others(S.left,d);S.hist.push({from,d,hit});return true;
+}
+function undo(S){
+  if(S.phase!=='move'||!S.hist.length)return false;
+  const h=S.hist.slice(0,-1);S.b=copyB(S.start);S.left=S.dice[0]===S.dice[1]?Array(4).fill(S.dice[0]):[...S.dice];S.hist=[];
+  for(const m of h){put(S.b,S.turn,m.from,m.d);S.left=others(S.left,m.d);S.hist.push(m)}
+  return true;
+}
+// ends the turn; only when no more dice can be used
+function commit(S){
+  if(S.phase!=='move'||steps(S).length)return false;
+  const p=S.turn;S.last={p,k:'move',m:S.hist};S.hist=[];S.start=null;S.left=[];S.moves++;
+  if(S.b[p][0]===15)finish(S,p,kindOf(S.b,p));else{S.turn=1-p;S.phase='roll'}
+  return true;
+}
+// a whole turn as sent by the page of an online player; nothing changes when a part of it is not allowed
+function playTurn(S,list){
+  if(S.phase!=='move'||!Array.isArray(list)||list.length>4)return false;
+  const b=copyB(S.b),left=[...S.left],hist=[...S.hist];
+  for(const m of list)if(!m||!step(S,m.from,m.d)){Object.assign(S,{b,left,hist});return false}
+  if(commit(S))return true;Object.assign(S,{b,left,hist});return false;
+}
+// 1 = single, 2 = gammon: the loser has borne off nothing, 3 = backgammon: and still has a checker on the bar or in the winner's home
+function kindOf(b,w){const l=b[1-w];if(l[0])return 1;for(let i=19;i<26;i++)if(l[i])return 3;return 2}
+function finish(S,w,kind,drop=false){
+  const pts=drop?S.cube.v:kind*S.cube.v;S.score[w]+=S.target>1?pts:1;S.phase='over';
+  S.result={by:w,kind,drop,cube:S.cube.v,pts,win:S.score[w]>=S.target?w:-1};
+}
+
+/* ---------- the doubling cube ---------- */
+const canDouble=S=>S.target>1&&S.phase==='roll'&&!S.crawford&&(S.cube.own<0||S.cube.own===S.turn)&&S.score[S.turn]+S.cube.v<S.target;
+function offer(S){if(!canDouble(S))return false;S.phase='offer';S.last={p:S.turn,k:'offer'};S.moves++;return true}
+function answer(S,yes){
+  if(S.phase!=='offer')return false;const p=1-S.turn;S.last={p,k:yes?'take':'drop'};S.moves++;
+  if(yes){S.cube={v:S.cube.v*2,own:p};S.phase='roll'}else finish(S,S.turn,1,true);
+  return true;
+}
+
+/* ---------- computer player ---------- */
+const PV=[0,.02,.08,.16,.26,.3,.2,.2,.1,.05,.04,.03,.03,.05,.04,.05,.07,.09,.2,.16,.3,.26,.12,.06,.03];
+const ROLLS=[];for(let a=1;a<7;a++)for(let b=a;b<7;b++)ROLLS.push([a,b,a===b?1:2]);
+// can player o, rolling x and y, hit a checker that lies on o's point t? "shut" are the points o cannot land on
+function hits(op,shut,t,x,y){
+  const bar=op[25];
+  if(bar>1)return 25-x===t||25-y===t;
+  if(bar===1){
+    if(25-x===t&&1||25-y===t&&1)return true;
+    if(x===y)return !shut[25-x]&&[1,2,3].some(n=>(op[t+n*x]>0&&t+n*x<25||t+n*x===25-x)&&clear(shut,t,x,n));
+    return !shut[25-x]&&(t+y<25&&op[t+y]>0||t+y===25-x)||!shut[25-y]&&(t+x<25&&op[t+x]>0||t+x===25-y);
+  }
+  if(x===y){for(let n=1;n<5&&t+n*x<25;n++){if(op[t+n*x])return true;if(shut[t+n*x])return false}return false}
+  return t+x<25&&op[t+x]>0||t+y<25&&op[t+y]>0||t+x+y<25&&op[t+x+y]>0&&(!shut[t+x]||!shut[t+y]);
+}
+const clear=(shut,t,x,n)=>{for(let k=1;k<n;k++)if(shut[t+k*x])return false;return true};
+const homePoints=a=>{let n=0;for(let i=1;i<7;i++)if(a[i]>1)n++;return n};
+// what player "me" may lose to the next roll of "op"
+function danger(me,op){
+  const blots=[];for(let i=1;i<25;i++)if(me[i]===1)blots.push(i);if(!blots.length)return 0;
+  const shut=Array(26).fill(false);for(let i=1;i<25;i++)if(me[i]>1)shut[25-i]=true;
+  const base=.16+.13*homePoints(op);let sum=0;
+  for(const[x,y,w]of ROLLS){let worst=0;for(const i of blots){const loss=base+(25-i)*.026;if(loss>worst&&hits(op,shut,25-i,x,y))worst=loss}sum+=w*worst}
+  return sum/36;
+}
+function shape(me,op){
+  let v=0,back=0,opBack=0;for(let i=25;i>0;i--)if(op[i]){opBack=i;break}
+  for(let i=1;i<25;i++){const n=me[i];if(n>1){v+=PV[i];if(n>3)v-=(n-3)*(i===6||i===13?.035:.06)}if(i>18&&n)back+=n}
+  // walls in front of the other player's last checker
+  let wall=0;for(let i=1;i<20;i++){if(25-opBack>=i)continue;let n=0;for(let k=0;k<6;k++)if(me[i+k]>1&&i+k<25)n++;if(n>wall)wall=n}
+  v+=[0,0,.04,.12,.28,.6,1.25][wall]-back*.07;
+  const h=homePoints(me);v+=op[25]*(.12+.1*h+(h===6?.8:h===5?.3:0));
+  return v;
+}
+// roughly the log-odds that p wins, when the other player is about to roll
+function value(b,p){
+  const me=b[p],op=b[1-p];if(me[0]===15)return 9+kindOf(b,p);if(op[0]===15)return-9-kindOf(b,1-p);
+  let x=25,y=25;while(x&&!me[x])x--;while(y&&!op[y])y--;const a=pipCount(me),c=pipCount(op);
+  if(x+y<=25){const waste=(q,n)=>n+(15-q[0])*1.6+q[1]*1.1+q[2]*.4+(q[4]?0:.6)+(q[5]?0:.4)+(q[6]?0:.3),A=waste(me,a),C=waste(op,c);return 1.12*(C-A-4)/Math.sqrt(Math.max(9,(A+C)/2))-(x>6&&!me[0]&&A>C+40?.5:0)}
+  return .019*(c-a-4)+shape(me,op)-shape(op,me)-danger(me,op)+.3*danger(op,me);
+}
+// how likely it is that "me", if losing, loses double or triple: turns needed against turns left
+function lag(me,op){
+  if(me[0])return 0;let need=0,out=0;for(let i=7;i<26;i++){need+=me[i]*(i-6);if(i>18)out+=me[i]*(i-18)}
+  const left=Math.max((15-op[0])/2.15,pipCount(op)/8.17)+.5,f=t=>1/(1+Math.exp(-(t-left)*1.1));
+  return f(need/8.17+1)+(out?.8*f(out/8.17+.5):0);
+}
+const sure=v=>1/(1+Math.exp(-v));
+// what a position is worth in points, gammons included
+function worth(b,p){
+  if(b[p][0]===15)return kindOf(b,p);if(b[1-p][0]===15)return-kindOf(b,1-p);
+  const w=sure(value(b,p));return w*(1+lag(b[1-p],b[p]))-(1-w)*(1+lag(b[p],b[1-p]));
+}
+// every different way to play the dice: [{m:[steps],b:board}]
+function plays(b,p,dice){
+  let best=0;const out=new Map(),seen=new Set();
+  (function go(b,dice,m){
+    const k=b[p].join()+'|'+b[1-p].join()+'|'+dice.join();if(seen.has(k))return;seen.add(k);let any=false;
+    if(b[p][0]<15)for(const d of new Set(dice))for(let i=25;i>0;i--)if(fits(b,p,i,d)){any=true;const c=copyB(b);put(c,p,i,d);go(c,others(dice,d),[...m,{from:i,d}])}
+    if(!any&&m.length>=best){if(m.length>best){best=m.length;out.clear()}out.set(b[p].join()+'|'+b[1-p].join()+(m.length===1?m[0].d:''),{m,b})}
+  })(b,dice,[]);
+  let L=[...out.values()];
+  if(best===1&&dice.length===2&&dice[0]!==dice[1]){const hi=Math.max(...dice),h=L.filter(x=>x.m[0].d===hi);if(h.length)L=h}
+  return best?L:[];
+}
+const full=(x,y)=>x===y?[x,x,x,x]:[x,y];
+function choosePlay(S,level){
+  const p=S.turn,L=plays(S.b,p,S.left);if(L.length<2)return L.length?L[0].m:[];
+  const noise=level==='easy'?.55:level==='hard'?0:.05;
+  for(const q of L)q.v=worth(q.b,p)+(Math.random()-.5)*2*noise;
+  L.sort((a,b)=>b.v-a.v);if(level!=='hard')return L[0].m;
+  // the best few are looked at again, with every roll the other player could get
+  const top=L.slice(0,7).filter(q=>q.v>L[0].v-.35);
+  if(top.length>1)for(const q of top){let s=0;for(const[x,y,w]of ROLLS){let r=-99;const A=q.b[p][0]===15?[]:plays(q.b,1-p,full(x,y));for(const z of A){const v=worth(z.b,1-p);if(v>r)r=v}s-=w*(A.length?r:worth(q.b,1-p))}q.w=s/36}
+  return top.reduce((a,q)=>q.w>a.w?q:a).m;
+}
+// the chance that p, about to roll, wins. Checked against thousands of games of the computer against itself
+const chance=(b,p)=>1-sure(value(b,1-p));
+const wantsDouble=(S,level)=>{if(!canDouble(S)||level==='easy')return false;const c=chance(S.b,S.turn);return c>(level==='hard'?.7:.74)&&c<.93};
+const wantsTake=(S,level)=>chance(S.b,S.turn)<(level==='easy'?.86:.77);
+// one action of the computer, also used when somebody's time runs out
+function botAct(S,level){
+  if(S.phase==='offer')return answer(S,wantsTake(S,level||'normal'));
+  if(S.phase==='roll')return level&&wantsDouble(S,level)?offer(S):roll(S);
+  if(S.phase!=='move')return false;
+  for(const m of choosePlay(S,level||'normal'))step(S,m.from,m.d);
+  return commit(S);
+}
+return{use:f=>{die=f},NAMES:['Mira','Otto'],newGame,nextHand,roll,offer,answer,playTurn,commit,botAct,steps,actor};
+})();
+const HOLD=1900;            // how long a finished trick (Cruce) or a roll that cannot be played (Backgammon) stays on the table
 shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 REMI.use(shuffle);CRUCE.use(shuffle);DOMI.use(shuffle);
+// fair dice: numbers that would make some sides more likely are thrown away
+BACK.use(()=>{for(;;){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<252)return 1+x%6}});
 
 const okKey=k=>typeof k==='string'&&/^[a-z0-9]{16,40}$/.test(k);
-const okGame=g=>['remi','cruce','dominoes'].includes(g)?g:'classic';
+const okGame=g=>['remi','cruce','dominoes','backgammon'].includes(g)?g:'classic';
 const okMode=m=>m==='block'?m:'draw';
-const own=g=>g==='cruce'||g==='dominoes'; // games with fixed seats, where free seats belong to the computer
+// Dominoes: the version; Backgammon: the points a match goes to
+const kindFor=(g,m)=>g==='backgammon'?([3,5].includes(m)?m:1):okMode(m);
+const pair=g=>g==='dominoes'||g==='backgammon'; // always two players
+const own=g=>g==='cruce'||pair(g); // games with fixed seats, where free seats belong to the computer
 const okTimer=t=>[30,45,60].includes(t)?t:45;
 const okDiff=d=>['easy','normal','hard'].includes(d)?d:'normal';
 const cleanName=n=>String(n??'').replace(/[^\p{L}\p{N} .'_-]/gu,'').replace(/\s+/g,' ').trim().slice(0,16);
@@ -774,7 +967,7 @@ const okTiles=a=>Array.isArray(a)&&a.length<=106&&a.every(x=>Number.isInteger(x)
 const isAuto=p=>p.bot||p.away;
 const person=(key,name='')=>({key,name,bot:false,score:0,rack:[],melded:false});
 function addBot(players,game){
-  const name=(game==='cruce'?CRUCE.NAMES:game==='dominoes'?DOMI.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
+  const name=(game==='cruce'?CRUCE.NAMES:game==='dominoes'?DOMI.NAMES:game==='backgammon'?BACK.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
   return{key:null,name,bot:true,score:0,rack:[],melded:false};
 }
 const newRoom=o=>({lobby:true,round:0,turnId:0,table:[],pool:[],cur:0,over:null,recent:[],log:[],timer:45,diff:'normal',emptyAt:Date.now(),...o});
@@ -832,9 +1025,9 @@ export class Room extends DurableObject{
     if(this.st)return false;
     const players=(o.keys||[]).map(k=>person(k));
     while(o.quick&&players.length<o.seats)players.push(addBot(players,o.game));
-    const game=okGame(o.game),seats=game==='dominoes'?2:o.seats||4;
+    const game=okGame(o.game),seats=pair(game)?2:o.seats||4,mode=kindFor(game,o.mode);
     if(own(game))while(players.length<seats)players.push(addBot(players,game));
-    this.st=newRoom({game,seats,target:game==='dominoes'?100:o.quick?6:11,mode:okMode(o.mode),players,quick:!!o.quick,startBy:o.quick?Date.now()+5000:0});
+    this.st=newRoom({game,seats,target:game==='backgammon'?mode:game==='dominoes'?100:o.quick?6:11,mode,players,quick:!!o.quick,startBy:o.quick?Date.now()+5000:0});
     await this.save();return true;
   }
   async fetch(){
@@ -857,21 +1050,22 @@ export class Room extends DurableObject{
       players:st.players.map((p,i)=>({uid:'p'+i,name:p.name,bot:p.bot,score:p.score,melded:p.melded,away:!!p.away,strikes:p.strikes||0,awayCount:p.awayCount||0,...(remi?{bonus:!!p.bonus,laid:p.laid||0}:{}),
         off:!p.bot&&!here.has(p.key),rack:i===seat?p.rack:p.rack.length}))}};
   }
-  cardView(seat,here){ // Cruce and Dominoes: only your own cards or tiles, and only the number of all others
-    const st=this.st,c=st.cr,key=st.game==='dominoes'?'dm':'cr';
+  cardView(seat,here){ // only your own cards or tiles, and only the number of all others. Backgammon hides nothing
+    const st=this.st,c=st.cr,key=st.game==='dominoes'?'dm':st.game==='backgammon'?'bg':'cr';
     return{t:'st',you:seat,now:Date.now(),quick:st.quick,s:{lobby:st.lobby,turnId:st.turnId,turnStart:st.turnStart,timer:st.timer,diff:st.diff,seats:st.seats,target:st.target,beat:!!st.beat,mode:st.mode,
       host:st.players.findIndex(p=>!p.bot),players:st.players.map(p=>({name:p.name,bot:p.bot,away:!!p.away,off:!p.bot&&!here.has(p.key)})),
-      [key]:c?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
+      [key]:c?key==='bg'?c:{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
   }
-  cardStep(){const st=this.st,c=st.cr;st.turnId++;st.turnStart=Date.now();st.cur=c.turn;st.over=c.phase==='over';st.holdAt=c.won>=0||c.phase==='passed'?Date.now()+HOLD:0}
+  cardStep(){const st=this.st,c=st.cr;st.turnId++;st.turnStart=Date.now();const bg=st.game==='backgammon';st.cur=bg?BACK.actor(c):c.turn;st.over=c.phase==='over';st.holdAt=(bg?c.phase==='move'&&!BACK.steps(c).length:c.won>=0||c.phase==='passed')?Date.now()+HOLD:0}
   cardMove(p,level){const c=this.st.cr;
+    if(this.st.game==='backgammon'){const i=BACK.actor(c);BACK.botAct(c,level);if(!level&&c.phase==='move'&&c.turn===i)BACK.botAct(c,'');return} // out of time: roll and move in one go
     if(this.st.game==='dominoes'){const i=c.turn;DOMI.autoMove(c,level||'normal');if(!level&&c.phase==='play'&&c.turn===i)DOMI.autoMove(c,'normal');return} // out of time: draw and play in one go
     if(c.phase==='bid')CRUCE.bid(c,level?CRUCE.chooseBid(c,level):0);else CRUCE.play(c,CRUCE.chooseCard(c,level||'normal'))}
   cardAlarm(now){
     const st=this.st,c=st.cr,p=st.players[st.cur];
     if(st.holdAt){
       if(now<st.holdAt-100)return this.save();
-      c.phase==='passed'?CRUCE.nextHand(c):CRUCE.collect(c);this.cardStep();return this.save();
+      st.game==='backgammon'?BACK.commit(c):c.phase==='passed'?CRUCE.nextHand(c):CRUCE.collect(c);this.cardStep();return this.save();
     }
     if(isAuto(p)){this.cardMove(p,st.diff);this.cardStep();return this.save()}
     if(now<st.turnStart+st.timer*1000+GRACE-200)return this.save();
@@ -883,7 +1077,8 @@ export class Room extends DurableObject{
     const st=this.st,here=this.present(),c=st.cr;
     if(st.lobby)st.players.forEach((p,i)=>{if(!p.bot&&!here.has(p.key)&&!st.quick)st.players[i]=addBot(st.players,st.game)});
     if(!st.players.some(p=>!p.bot))return this.close();
-    if(st.game==='dominoes'){if(!c||c.result&&c.result.win>=0)st.cr=DOMI.newGame({mode:st.mode,target:st.target});else DOMI.nextHand(c)}
+    if(st.game==='backgammon'){if(!c||c.result&&c.result.win>=0)st.cr=BACK.newGame({target:st.target});else BACK.nextHand(c)}
+    else if(st.game==='dominoes'){if(!c||c.result&&c.result.win>=0)st.cr=DOMI.newGame({mode:st.mode,target:st.target});else DOMI.nextHand(c)}
     else if(!c||c.result&&c.result.win>=0)st.cr=CRUCE.newGame({n:st.seats,target:st.target,beat:st.beat});else CRUCE.nextHand(c);
     st.lobby=false;st.players.forEach(p=>{p.strikes=0;p.away=!p.bot&&!here.has(p.key)});
     this.cardStep();return this.save();
@@ -947,13 +1142,18 @@ export class Room extends DurableObject{
     const p=st.players[i],host=i===st.players.findIndex(p=>!p.bot),mine=!st.lobby&&!st.over&&st.cur===i&&m.turnId===st.turnId&&!p.away;
     if(m.t==='leave')return this.leave(ws,i);
     if(own(st.game)){
-      const dom=st.game==='dominoes',c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
+      const dom=st.game==='dominoes',bg=st.game==='backgammon',c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
       if(dom&&(m.t==='tile'||m.t==='draw'||m.t==='pass')){
         if(!mine)return no('late');
         if(m.t==='tile'?!Number.isInteger(m.c)||!DOMI.play(c,m.c,m.end):m.t==='draw'?!DOMI.draw(c):!DOMI.pass(c))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
       }
-      if(!dom&&(m.t==='bid'||m.t==='card')){
+      if(bg&&['roll','double','take','drop','move'].includes(m.t)){
+        if(!mine||st.holdAt)return no('late');
+        if(!(m.t==='roll'?BACK.roll(c):m.t==='double'?BACK.offer(c):m.t==='move'?BACK.playTurn(c,m.m):BACK.answer(c,m.t==='take')))return no('bad');
+        p.strikes=0;this.cardStep();return this.save();
+      }
+      if(!dom&&!bg&&(m.t==='bid'||m.t==='card')){
         if(!mine||st.holdAt)return no('late');
         if(m.t==='bid'?!Number.isInteger(m.b)||!CRUCE.bid(c,m.b):!Number.isInteger(m.c)||!CRUCE.play(c,m.c))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
@@ -964,7 +1164,7 @@ export class Room extends DurableObject{
       if(m.t==='name'){p.name=cleanName(m.name);return this.save()}
       if(!host)return;
       if(m.t==='opt'){
-        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if((dom?[50,100,150]:[6,11,21]).includes(m.target))st.target=m.target;if(dom){if(m.mode!=null)st.mode=okMode(m.mode);return this.save()}
+        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if((bg?[1,3,5]:dom?[50,100,150]:[6,11,21]).includes(m.target))st.target=m.target;if(bg)return this.save();if(dom){if(m.mode!=null)st.mode=okMode(m.mode);return this.save()}
         if(m.beat!=null)st.beat=!!m.beat;
         const folk=st.players.filter(p=>!p.bot);
         if((m.seats===2||m.seats===4)&&m.seats!==st.seats&&folk.length<=m.seats){
@@ -973,7 +1173,7 @@ export class Room extends DurableObject{
         }
         return this.save();
       }
-      if(m.t==='swap'&&!dom&&st.seats===4){st.players.splice(1,0,st.players.pop());return this.save()} // the other three move one seat on
+      if(m.t==='swap'&&!dom&&!bg&&st.seats===4){st.players.splice(1,0,st.players.pop());return this.save()} // the other three move one seat on
       if(m.t==='start')return this.deal();
       return;
     }
@@ -1048,7 +1248,7 @@ export class Room extends DurableObject{
 export class Lobby extends DurableObject{
   queues={};
   async find(key,seats,game,mode){
-    const id=okGame(game)+seats+(okGame(game)==='dominoes'?okMode(mode):''),q=this.queues[id]||(this.queues[id]={wait:[],timer:0,seats,game:okGame(game),mode:okMode(mode)});
+    const id=okGame(game)+seats+(pair(okGame(game))?kindFor(game,mode):''),q=this.queues[id]||(this.queues[id]={wait:[],timer:0,seats,game:okGame(game),mode:kindFor(game,mode)});
     const twin=q.wait.findIndex(w=>w.key===key);if(twin>=0)q.wait.splice(twin,1)[0].done(null);
     return new Promise(done=>{
       q.wait.push({key,done});
@@ -1083,7 +1283,7 @@ export default{
     if(req.method==='POST'&&url.pathname==='/api/room'){let b={};try{b=await req.json()}catch(e){}return say({code:await openRoom(env,{game:okGame(b&&b.game),mode:b&&b.mode})})}
     if(req.method==='POST'&&url.pathname==='/api/match'){
       let b={};try{b=await req.json()}catch(e){}
-      if(!okKey(b.key)||![2,3,4].includes(b.seats)||okGame(b.game)==='cruce'&&b.seats===3||okGame(b.game)==='dominoes'&&b.seats!==2)return say({error:'bad request'},400);
+      if(!okKey(b.key)||![2,3,4].includes(b.seats)||okGame(b.game)==='cruce'&&b.seats===3||pair(okGame(b.game))&&b.seats!==2)return say({error:'bad request'},400);
       return say({code:await env.LOBBY.get(env.LOBBY.idFromName('main'))
         .find(b.key,b.seats,b.game,b.mode)});
     }

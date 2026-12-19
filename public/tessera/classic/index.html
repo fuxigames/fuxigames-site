@@ -165,7 +165,7 @@ html.xl .pl b{font-size:16px}html.xl .pl small{font-size:14px}
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'778bffce',es:'b87d767d',fr:'3cc33276',id:'78c82c33',it:'7428fae1',ro:'fb3f128c',zh:'60dec00a'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'59caa130',es:'88fa116d',fr:'f956a650',id:'3b4b7fb6',it:'aff7908a',ro:'0e03c95d',zh:'b2d379c2'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -813,7 +813,7 @@ function connect(){
     let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;applyRemote(m)}
     else if(m.t==='live'){if(S&&!S.over&&m.turnId===S.turnId&&S.cur!==ME){ui.live=m.table;marble(0,1,.5);render()}}
-    else if(m.t==='other'){dropRoom();location.href=(m.game==='cruce'||m.game==='dominoes'?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+code} // the code belongs to another game
+    else if(m.t==='other'){dropRoom();location.href=(['cruce','dominoes','backgammon'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+code} // the code belongs to another game
     else if(m.t==='gone'){const why=m.why||'That room no longer exists.',asked=!!S||!ON.auto;dropRoom();ui.view=asked?'online':'start';ON.err=asked?why:'';render()}
   };
   w.onclose=e=>{

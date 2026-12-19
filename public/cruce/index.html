@@ -545,7 +545,7 @@ function connect(){
   w.onmessage=e=>{
     if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;n.seen=true;take(m)}
-    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(m.game==='cruce'||m.game==='dominoes'?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
+    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
     else if(m.t==='gone'){const q=n.quiet&&!n.seen;dropRoom();netErr=q?'':/started/.test(m.why)?t.started:/full/.test(m.why)?t.full:t.gone;showView(q?'menu':'online')}
   };
   w.onclose=e=>{

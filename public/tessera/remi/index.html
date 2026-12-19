@@ -184,7 +184,7 @@ h1 small{font-size:inherit;font-weight:500;opacity:.9}
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'778bffce',es:'b87d767d',fr:'3cc33276',id:'78c82c33',it:'7428fae1',ro:'fb3f128c',zh:'60dec00a'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'59caa130',es:'88fa116d',fr:'f956a650',id:'3b4b7fb6',it:'aff7908a',ro:'0e03c95d',zh:'b2d379c2'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -889,7 +889,7 @@ function connect(){
     let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;applyRemote(m)}
     else if(m.t==='live'){if(S&&!S.over&&m.turnId===S.turnId&&S.cur!==ME){ui.live=m.table;marble(0,1,.5);render()}}
-    else if(m.t==='other'){dropRoom();location.href=(m.game==='cruce'||m.game==='dominoes'?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+code} // the code belongs to another game
+    else if(m.t==='other'){dropRoom();location.href=(['cruce','dominoes','backgammon'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+code} // the code belongs to another game
     else if(m.t==='gone'){const why=m.why||'That room no longer exists.',asked=!!S||!ON.auto;dropRoom();ui.view=asked?'online':'start';ON.err=asked?why:'';render()}
   };
   w.onclose=e=>{
@@ -1141,7 +1141,7 @@ ${ME>=0&&ui.lastDelta&&ui.lastDelta.id===S.over.id?`<p class="rd">Your rating: <
 <p>${out?`${w===ME?'You':esc(pname(w))} went out${all?' in a single turn':''}.`:'The pile is empty, so the best score wins.'}</p>
 <table class="five"><thead><tr><th>Player</th><th class="n">Laid</th><th class="n">Left</th>${extra?'<th class="n">Bonus</th>':''}<th class="n">Round</th><th class="n">Total</th></tr></thead><tbody>
 ${order.map(i=>{const r=rows[i];return`<tr><td>${esc(pname(i))}</td>${r.never?`<td class="n" colspan="2">no first play</td>`:`<td class="n">${r.laid}</td><td class="n">${sg(-r.left)}</td>`}${extra?`<td class="n">${r.out+r.bonus?sg(r.out+r.bonus):''}</td>`:''}<td class="n ${r.total>=0?'pos':'neg'}">${sg(r.total)}</td><td class="n"><b>${S.players[i].score}</b></td></tr>`}).join('')}
-</tbody></table><div class="row"><button type="button" class="primary" data-act="next">Next round</button><button type="button" data-act="${online()?'leave':'menu'}">${online()?'Leave game':'New game'}</button><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div><p class="foot also"><span>You might also like</span> <a href="/dominoes/">Dominoes</a> <a href="/cruce/">Cruce</a></p>`;
+</tbody></table><div class="row"><button type="button" class="primary" data-act="next">Next round</button><button type="button" data-act="${online()?'leave':'menu'}">${online()?'Leave game':'New game'}</button><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div><p class="foot also"><span>You might also like</span> <a href="/backgammon/">Backgammon</a> <a href="/cruce/">Cruce</a></p>`;
   }
   if(!h){m.hidden=true;c.dataset.v='';return}
   m.hidden=false;

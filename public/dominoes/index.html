@@ -101,7 +101,7 @@ input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;pa
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'778bffce',es:'b87d767d',fr:'3cc33276',id:'78c82c33',it:'7428fae1',ro:'fb3f128c',zh:'60dec00a'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'59caa130',es:'88fa116d',fr:'f956a650',id:'3b4b7fb6',it:'aff7908a',ro:'0e03c95d',zh:'b2d379c2'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -353,7 +353,7 @@ function connect(){
   w.onmessage=e=>{
     if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;n.seen=true;take(m)}
-    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(m.game==='cruce'?'/cruce/':'/tessera/'+m.game+'/')+'?room='+c}
+    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
     else if(m.t==='gone'){const q=n.quiet&&!n.seen;dropRoom();netErr=q?'':m.why||'That room no longer exists.';showView(q?'menu':'online')}
   };
   w.onclose=e=>{
@@ -614,7 +614,7 @@ ${N.hostMe?`${modes(N.mode,'o')}<div class="lbl">Turn timer</div>${seg('timer',[
     return `<h2>${r.win>=0?(own?'You won the game!':esc(`${nm[1]} wins the game`)):w<0?'Nobody wins this round':own?'You won the round':esc(`${nm[1]} wins the round`)}</h2><p>${esc(why)}</p>
 <table><tr><th>Player</th><th>Dots left</th><th>Round</th><th>Total</th></tr>${[0,1].map(i=>`<tr><td${i?' translate="no"':''}>${esc(i?FX.say(nm[i]):nm[i])}</td><td>${r.left[i]}</td><td>${r.got[i]?'+'+r.got[i]:0}</td><td>${S.score[i]}</td></tr>`).join('')}</table>
 ${[0,1].filter(i=>r.shown[i].length).map(i=>`<div class="lbl">${i?esc(`Tiles left with ${nm[1]}`):'Your tiles left'}</div><div class="mini">${r.shown[i].map(svg).join('')}</div>`).join('')}
-<div class="row">${r.win<0?btn('next','Next round','go'):btn(N?'next':'new','New game','go')}${N?btn('leave','Leave game'):btn('menu','Menu')}${btn('look','See the table')}${homeBtn()}</div>${r.win>=0&&canOnline?`<p class="foot also"><span>You might also like</span> <a href="/tessera/classic/">Tessera Classic</a> <a href="/cruce/">Cruce</a></p>`:''}`;
+<div class="row">${r.win<0?btn('next','Next round','go'):btn(N?'next':'new','New game','go')}${N?btn('leave','Leave game'):btn('menu','Menu')}${btn('look','See the table')}${homeBtn()}</div>${r.win>=0&&canOnline?`<p class="foot also"><span>You might also like</span> <a href="/backgammon/">Backgammon</a> <a href="/cruce/">Cruce</a></p>`:''}`;
   }
 };
 let from='';
