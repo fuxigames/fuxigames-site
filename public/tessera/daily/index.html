@@ -99,7 +99,7 @@ textarea{width:100%;height:92px;margin-top:10px;font:16px Outfit,sans-serif;back
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'e69cad3b',es:'d1e1e517',fr:'f083ae99',id:'b78acdef',it:'b793e284',ro:'c730aea2',zh:'806ac271'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'3cf24e48',es:'202cadde',fr:'f81a6a9d',id:'3ce25152',it:'d7032498',ro:'d3baeaf8',zh:'20e37658'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
