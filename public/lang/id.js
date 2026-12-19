@@ -390,7 +390,7 @@ text:{
 "{#} day in a row so far.":"Sejauh ini 1 hari berturut-turut.",
 "{#} days in a row so far.":"Sejauh ini $1 hari berturut-turut.",
 "Fuxi Games: free card and tile games with large pieces":"Fuxi Games: permainan kartu dan ubin gratis",
-"Tessera: free tile rummy with large tiles, and a daily puzzle":"Tessera: remi ubin gratis dan teka-teki harian",
+"Tessera: free tile rummy with large tiles and daily puzzle":"Tessera: remi ubin gratis dan teka-teki harian",
 "Tessera Classic: free online tile rummy with large tiles":"Tessera Classic: remi ubin online gratis",
 "Tessera Remi: free online remi with large tiles":"Tessera Remi: remi ubin online gratis",
 "Tessera Daily: a free, easy-to-see tile puzzle every day":"Tessera Daily: teka-teki ubin gratis setiap hari",

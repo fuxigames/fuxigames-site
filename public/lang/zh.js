@@ -390,7 +390,7 @@ text:{
 "{#} day in a row so far.":"目前已连续1天。",
 "{#} days in a row so far.":"目前已连续$1天。",
 "Fuxi Games: free card and tile games with large pieces":"Fuxi Games：免费纸牌和牌块游戏",
-"Tessera: free tile rummy with large tiles, and a daily puzzle":"Tessera：免费牌块拉米和每日谜题",
+"Tessera: free tile rummy with large tiles and daily puzzle":"Tessera：免费牌块拉米和每日谜题",
 "Tessera Classic: free online tile rummy with large tiles":"Tessera Classic：免费在线牌块拉米",
 "Tessera Remi: free online remi with large tiles":"Tessera Remi：免费在线牌块拉米",
 "Tessera Daily: a free, easy-to-see tile puzzle every day":"Tessera Daily：每天一道免费牌块谜题",

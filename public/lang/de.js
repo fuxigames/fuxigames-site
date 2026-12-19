@@ -390,7 +390,7 @@ text:{
 "{#} day in a row so far.":"Bisher 1 Tag in Folge.",
 "{#} days in a row so far.":"Bisher «$1|1 Tag|# Tage» in Folge.",
 "Fuxi Games: free card and tile games with large pieces":"Fuxi Games: kostenlose Spiele mit Karten und Steinen",
-"Tessera: free tile rummy with large tiles, and a daily puzzle":"Tessera: kostenloses Rommé mit Steinen und ein Tagesrätsel",
+"Tessera: free tile rummy with large tiles and daily puzzle":"Tessera: kostenloses Rommé mit Steinen und ein Tagesrätsel",
 "Tessera Classic: free online tile rummy with large tiles":"Tessera Classic: Rommé mit Steinen, kostenlos online",
 "Tessera Remi: free online remi with large tiles":"Tessera Remi: Remi mit Steinen, kostenlos online",
 "Tessera Daily: a free, easy-to-see tile puzzle every day":"Tessera Daily: jeden Tag ein kostenloses Rätsel",

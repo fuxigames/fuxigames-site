@@ -402,7 +402,7 @@ text:{
 "{#} day in a row so far.":"1 giorno di fila finora.",
 "{#} days in a row so far.":"«$1|1 giorno|# giorni» di fila finora.",
 "Fuxi Games: free card and tile games with large pieces":"Fuxi Games: giochi gratis di carte e di tessere",
-"Tessera: free tile rummy with large tiles, and a daily puzzle":"Tessera: ramino gratis con le tessere e un rompicapo al giorno",
+"Tessera: free tile rummy with large tiles and daily puzzle":"Tessera: ramino gratis con le tessere e un rompicapo al giorno",
 "Tessera Classic: free online tile rummy with large tiles":"Tessera Classic: ramino con le tessere, gratis online",
 "Tessera Remi: free online remi with large tiles":"Tessera Remi: remi con le tessere, gratis online",
 "Tessera Daily: a free, easy-to-see tile puzzle every day":"Tessera Daily: un rompicapo gratis ogni giorno",

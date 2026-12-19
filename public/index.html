@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="/fuxi.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fuxi Games">
-<meta property="og:title" content="Fuxi Games">
+<meta property="og:title" content="Fuxi Games: free card and tile games with large pieces">
 <meta property="og:description" content="Free card and tile games with large pieces and high-contrast colours that are easy to see. Play in your browser. Nothing to install and no account needed.">
 <meta property="og:url" content="https://fuxi.games/">
 <meta property="og:image" content="https://fuxi.games/share/home.jpg">
@@ -81,7 +81,7 @@ h1{font-size:clamp(29px,3.6vw,44px);font-weight:800}.intro p{font-size:19px;marg
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'9979e258',es:'19d1a7a4',fr:'2226c072',id:'6cffa810',it:'ba8b5291',ro:'02480088',zh:'ab013da9'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'66fd07a1',es:'56ab6e5a',fr:'ddeca10d',id:'4406a102',it:'71eb7f99',ro:'02480088',zh:'d20de286'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
