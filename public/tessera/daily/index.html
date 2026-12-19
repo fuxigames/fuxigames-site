@@ -67,11 +67,12 @@ button.primary{background:var(--acc);color:#2a0a14}
 textarea{width:100%;height:92px;margin-top:10px;font:16px Outfit,sans-serif;background:#fff;color:#2a0f18;border:1px solid #b99d75;border-radius:8px;padding:8px}
 @media(max-height:700px){.bar{min-height:30px;margin-top:6px}#board{padding-block:8px}}
 @media(prefers-reduced-motion:no-preference){.t{transition:transform .12s}}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.home svg{width:22px;height:22px;margin-right:7px;flex:none}.top .home{flex:none;white-space:nowrap}.house{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff6e8}.house svg{width:26px;height:26px}.house:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .home{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;background:#efe0c8;color:#2a0f18;font-weight:600;font-size:16px;text-decoration:none}.home:focus-visible{outline:3px solid #6b3818;outline-offset:2px}
 </style>
 </head>
 <body>
-<header><div><h1>Tessera Daily</h1><p id="sub"></p></div><button id="menu" type="button">Menu</button></header>
+<header><a class="house" id="house" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><div><h1>Tessera Daily</h1><p id="sub"></p></div><button id="menu" type="button">Menu</button></header>
 <main id="board"><div id="sets"></div></main>
 <section id="dock" aria-label="Your rack and controls">
   <p id="msg" role="status"></p>
@@ -355,7 +356,7 @@ const mmss=ms=>{const s=Math.round(ms/1000);return`${s/60|0}:${String(s%60).padS
 const demo=a=>`<div class="demo">${a.map(t=>t<0?'<span></span>':`<div class="t c${t/13|0}" style="--c:${COL[t/13|0]};--o:${t*37%200}"><b>${t%13+1}</b><i></i></div>`).join('')}</div>`;
 const open=h=>{clock();$('card').innerHTML=h;$('modal').hidden=false;$('card').scrollTop=0;$('card').focus()};
 const shut=()=>{$('modal').hidden=true;tick=Date.now();db.seen=true;save()};
-function help(){open(`<h2>Place every tile</h2>
+function help(){open(`<div class="top"><h2>Place every tile</h2><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div>
 <p>Fit all the tiles from your rack onto the table. You can move anything on the table, as long as every set is right at the end.</p>
 <h3>Run: 3 or more in a row, one colour</h3>${demo([17,18,19,20])}
 <h3>Group: one number, different colours</h3>${demo([6,19,32])}
@@ -364,7 +365,7 @@ function help(){open(`<h2>Place every tile</h2>
 function nextPractice(l){const a=DATA.practice[l];let i=a.findIndex((_,i)=>!db.prog[`p${l}-${i}`]?.done);if(i<0){i=Math.random()*a.length|0;delete db.prog[`p${l}-${i}`]}return`p${l}-${i}`}
 function menu(){
   const t=today(),past=[1,2,3,4,5,6].map(k=>t-k).filter(n=>n>=0),name=n=>dateOf(n).toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'});
-  open(`<h2>Tessera Daily</h2><p>A new puzzle every day, the same one for everybody. Mondays are gentle, Sundays are tough.</p>
+  open(`<div class="top"><h2>Tessera Daily</h2><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div><p>A new puzzle every day, the same one for everybody. Mondays are gentle, Sundays are tough.</p>
 <div class="row"><button type="button" class="primary" data-act="load" data-k="d${t}">Today’s puzzle</button><button type="button" data-act="help">How to play</button></div>
 <h3>Practice</h3><div class="row">${[1,2,3,4].map(l=>`<button type="button" data-act="practice" data-k="${l}">${LV[l]}</button>`).join('')}</div>
 ${past.length?`<h3>Earlier days</h3><div class="row">${past.map(n=>`<button type="button" data-act="load" data-k="d${n}">${name(n)}${db.prog['d'+n]?.done?', solved':''}</button>`).join('')}</div>`:''}
@@ -380,7 +381,7 @@ function result(){
   open(`<h2>Solved!</h2><div class="stars" role="img" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<n?'on':''}">${STAR}</svg>`).join('')}</div>
 <div class="nums">${nums([[mmss(G.ms),'time'],[G.hints,G.hints===1?'hint':'hints'],[streakNow(),streakNow()===1?'day in a row':'days in a row']])}</div>
 ${G.daily?`<p>The next daily puzzle opens in ${m>59?(m/60|0)+' h ':''}${m%60} min.</p>`:''}
-<div class="row"><button type="button" class="primary" data-act="copy">Copy result</button>${G.daily?`<button type="button" data-act="practice" data-k="${G.level}">Play another</button>`:`<button type="button" data-act="practice" data-k="${G.level}">Next practice</button>`}<button type="button" data-act="close">See the table</button><a class="home" href="/">Home</a></div><div id="out"></div>`);
+<div class="row"><button type="button" class="primary" data-act="copy">Copy result</button>${G.daily?`<button type="button" data-act="practice" data-k="${G.level}">Play another</button>`:`<button type="button" data-act="practice" data-k="${G.level}">Next practice</button>`}<button type="button" data-act="close">See the table</button><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div><div id="out"></div>`);
 }
 $('modal').addEventListener('click',e=>{
   if(e.target===$('modal'))return shut();

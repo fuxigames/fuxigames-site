@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Classic Tessera Rummy</title>
-<meta name="description" content="Play Tessera, a free tile rummy game with friends, other players or the computer, with large, easy-to-read tiles. Plus a new daily tile puzzle.">
+<meta name="description" content="Play Tessera, a free tile rummy game with friends, other players or the computer, with large, easy-to-read tiles.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:dark;--font:"Avenir Next","Segoe UI Variable Display","Segoe UI",Nunito,Roboto,system-ui,sans-serif;--marble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='turbulence' baseFrequency='.009 .024' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .47 0 0 0 0 .42 -4 0 0 0 .9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");--wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .11' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .1 0 0 0 0 .03 1.8 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");--felt:#6e2240;--felt2:#3d0d20;--ink:#fff6e8;--acc:#ffc94a;--tw:clamp(30px,6.4vw,46px);--th:calc(var(--tw)*1.36)}
@@ -107,7 +107,9 @@ html.xl .pl b{font-size:16px}html.xl .pl small{font-size:14px}
 .card .who li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ead9bf;min-height:44px}
 @media(max-width:600px){h1{font-size:22px}.pl{padding-inline-end:8px}.pl small{font-size:12px}#board{padding:10px}button{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.daily{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0;padding:14px;border-radius:12px;background:#f1dfc2}.daily p{flex:1 1 200px;margin:0}.daily a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:10px;background:#6b3818;color:#fff8ec;font-weight:800;text-decoration:none}.daily a:focus-visible{outline:3px solid #1d5bd6;outline-offset:2px}.foot a{color:#6b3818}
+.foot a{color:#6b3818}
+.card .top{margin-bottom:12px}@media(max-width:600px){#house{order:-3}header h1{order:-2}#menuBtn{order:-1}}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.home svg{width:22px;height:22px;margin-right:7px;flex:none}.top .home{flex:none;white-space:nowrap}.house{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff6e8}.house svg{width:26px;height:26px}.house:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .home{display:inline-flex;align-items:center;min-height:50px;padding:0 12px;border-radius:10px;background:#efe0c8;color:#2a0f18;font-weight:600;font-size:17px;text-decoration:none}.home:focus-visible{outline:3px solid #6b3818;outline-offset:2px}
 .find{height:12px;margin:10px 0 14px;border-radius:6px;background:#e6d3b3;overflow:hidden}.find i{display:block;height:100%;width:100%;background:#6b3818;transform-origin:left;animation:find 4s linear forwards}@keyframes find{from{transform:scaleX(0)}}
 #nickIn{width:100%;max-width:280px;letter-spacing:normal;text-transform:none}
@@ -116,7 +118,7 @@ html.xl .pl b{font-size:16px}html.xl .pl small{font-size:14px}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="jg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d22f45"/><stop offset=".35" stop-color="#e08a00"/><stop offset=".65" stop-color="#0d8c8c"/><stop offset="1" stop-color="#1d5bd6"/></linearGradient></defs></svg>
 <header>
-  <h1>Tess<span>e</span>ra</h1>
+  <a class="house" id="house" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><h1>Tess<span>e</span>ra</h1>
   <div id="players"></div>
   <span id="pool"></span>
   <button id="sizeBtn" type="button">Tiles: Large</button>
@@ -906,9 +908,9 @@ function renderModal(){
   const err=ON.err?`<p class="neg">${esc(ON.err)}</p>`:'';
   let h='';
   if(ui.view==='start'){
-    h=`<p class="foot"><a href="/tessera/">&lsaquo; Tessera games</a></p><h2>Tessera</h2><div class="demo">${demoHTML()}</div>
+    h=`<div class="top"><h2>Tessera</h2><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div><div class="demo">${demoHTML()}</div>
 <p>A tile rummy. Lay down runs and groups, rework the table, and empty your rack first.</p>
-${online()?`<h3>Online game</h3><p>${midRound()?`The round is still going. Leaving now costs ${AWAY_COST} rating points, and the computer plays on for you.`:'You are still connected to the others.'}</p>
+${online()?`<h3>Online game</h3><p>${midRound()?`The round is still going. Leaving now costs ${AWAY_COST} rating points, and the computer plays on for you. If you only go Home, you can come back while the round lasts, but your turns keep running.`:'You are still connected to the others.'}</p>
 <div class="row"><button type="button" class="primary" data-act="resume">Back to the game</button><button type="button" data-act="leave">Leave the game</button></div>`:`<h3>Play other people</h3>
 <p>Find a game in seconds, or invite friends.</p><div class="row"><button type="button" class="primary" data-act="online">Play online</button></div>
 <h3>Play the computer</h3>
@@ -916,13 +918,12 @@ ${online()?`<h3>Online game</h3><p>${midRound()?`The round is still going. Leavi
 <div class="lbl">Computer skill</div>${seg('diff',[['easy','Easy'],['normal','Normal'],['hard','Hard']],ui.cfg.diff)}
 <div class="lbl">Turn timer</div>${seg('timer',[[0,'Off'],...TIMERS],ui.cfg.timer)}
 <div class="row"><button type="button" class="primary" data-act="go">Deal new game</button>${S&&!S.over&&!online()?'<button type="button" data-act="resume">Resume game</button>':''}</div>`}
-<div class="daily"><p><b>Tessera Daily</b><br>One tile puzzle a day. Make every tile fit.</p><a href="/tessera/daily/">Daily puzzle</a></div>
 <h3>Your rank</h3>${recordHTML()}
 <h3>Settings</h3>
 <div class="lbl">Tile size</div>${seg('size',SIZES.map((s,i)=>[i,s]),ui.size)}
 ${RULES}<p class="foot"><a href="/tessera/">Tessera games</a> &nbsp; <a href="/">Fuxi Games</a> &nbsp; <a href="/privacy/">Privacy</a></p>`;
   }else if(ui.view==='online'){
-    h=`<h2>Play online</h2>${err}
+    h=`<div class="top"><h2>Play online</h2><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div>${err}
 <h3>Quick match</h3><p>We look for other players for 4 seconds. If nobody is free, the computer takes the empty seats.</p>
 <div class="lbl">Players</div>${seg('seats',[[2,'2'],[3,'3'],[4,'4']],ui.cfg.seats||2)}
 <div class="row"><button type="button" class="primary" data-act="quick" ${ui.busy?'disabled':''}>Find a game</button></div>
@@ -957,7 +958,7 @@ ${ME>=0&&ui.lastDelta&&ui.lastDelta.id===S.over.id?`<p class="rd">Your rating: <
 <p>${S.over.blocked?'The pool ran out and nobody could play, so the lowest rack wins.':`${w===ME?'You':esc(pname(w))} emptied the rack in round ${S.round}.`}</p>
 <table><thead><tr><th>Player</th><th class="n">Left in rack</th><th class="n">Round</th><th class="n">Total</th></tr></thead><tbody>
 ${order.map(i=>`<tr><td>${esc(pname(i))}</td><td class="n">${vals[i]}</td><td class="n ${deltas[i]>=0?'pos':'neg'}">${deltas[i]>0?'+':''}${deltas[i]}</td><td class="n"><b>${S.players[i].score}</b></td></tr>`).join('')}
-</tbody></table><div class="row">${ME>=0?'<button type="button" class="primary" data-act="next">Next round</button>':''}<button type="button" data-act="${online()?'leave':'menu'}">${online()?'Leave game':'New game'}</button><a class="home" href="/">Home</a></div>`;
+</tbody></table><div class="row">${ME>=0?'<button type="button" class="primary" data-act="next">Next round</button>':''}<button type="button" data-act="${online()?'leave':'menu'}">${online()?'Leave game':'New game'}</button><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div>`;
   }
   if(!h){m.hidden=true;c.dataset.v='';return}
   m.hidden=false;
@@ -1008,6 +1009,7 @@ $('card').addEventListener('click',e=>{
   }
   else if(a==='menu'){ui.view='start';render()}
 });
+$('house').onclick=e=>{if(midRound()){e.preventDefault();$('menuBtn').click()}};
 $('menuBtn').onclick=()=>{ui.view='start';ON.err='';render()};
 $('soundBtn').onclick=()=>setMute(!muted);setMute(muted);
 $('sizeBtn').onclick=()=>{ui.size=(ui.size+1)%3;applySize();render()};
