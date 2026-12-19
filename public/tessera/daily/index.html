@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tessera Daily</title>
+<meta name="description" content="A free daily logic puzzle with numbered tiles. Rearrange the table so every tile fits. A new puzzle every day.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--marble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='turbulence' baseFrequency='.009 .024' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .47 0 0 0 0 .42 -4 0 0 0 .9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");--wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .11' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .1 0 0 0 0 .03 1.8 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");--ink:#fff6e8;--acc:#ffc94a;--tw:clamp(42px,11.2vw,62px);--th:calc(var(--tw)*1.36)}
+html.xl{--tw:clamp(52px,13.6vw,80px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;color:var(--ink);font:17px/1.45 Outfit,system-ui,sans-serif;-webkit-user-select:none;user-select:none;background:repeating-linear-gradient(to bottom,transparent 0 126px,rgba(45,20,6,.6) 126px 128px,rgba(255,225,180,.18) 128px 129px,transparent 129px 130px),var(--wood) 0 0/1800px 400px,radial-gradient(ellipse at 50% 30%,#bd8650,#8a5a31 85%) #8a5a31}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(35,14,3,.78)}
+header div{margin-inline-end:auto}
+h1{margin:0;font-size:26px;font-weight:800;line-height:1.05}
+#sub{margin:2px 0 0;font-size:15px;line-height:1.25}
+button{font:600 17px Outfit,system-ui,sans-serif;min-height:48px;padding:0 16px;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.primary{background:var(--acc);color:#2a0a14}
+#board{overflow:auto;padding:14px 10px}
+#sets{min-height:100%;max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-content:center}
+.set{padding:5px;border-radius:12px;background:rgba(50,22,6,.34);min-width:112px;display:flex;flex-direction:column}
+.tiles{display:flex;gap:3px;justify-content:center}
+.bar{min-height:34px;padding:0 8px;margin-top:8px;width:100%;border-radius:8px;background:none;font-size:14px;line-height:1.1;color:#ffeed2;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.bar:disabled{opacity:1}
+.bad{outline:2px dashed #ffd0b8}
+.go .bar:not(:disabled),#new.go{background:var(--acc);color:#2a0a14;text-shadow:none;font-weight:800}
+.drop{outline:4px solid var(--acc)!important}
+#new{align-self:center;min-height:60px;min-width:132px;border:2px dashed rgba(255,240,215,.7);background:rgba(50,22,6,.3)}
+.t{all:unset;box-sizing:border-box;width:var(--tw);height:var(--th);flex:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--tw)*.06);border-radius:calc(var(--tw)*.14);color:var(--c);cursor:grab;touch-action:none;font-family:Outfit,system-ui,sans-serif;outline:3px solid transparent;outline-offset:1px;background:var(--marble) calc(var(--o)*-1px) calc(var(--o)*-2px)/220px 220px,radial-gradient(130% 90% at 28% 18%,#fffdf6,#f4eddd 55%,#ddd2bd);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(110,95,75,.28),0 calc(var(--tw)*.07) 0 #cfc5b2,0 calc(var(--tw)*.07 + 1px) 0 #9d927e,0 5px 9px rgba(0,0,0,.45)}
+.t b{font-weight:800;font-size:calc(var(--tw)*.58);line-height:1;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(0,0,0,.28)}
+.t i{width:calc(var(--tw)*.2);height:calc(var(--tw)*.2);background:var(--c)}
+.c0 i{border-radius:50%}.c2 i{clip-path:polygon(50% 0,100% 100%,0 100%)}.c3 i{transform:rotate(45deg) scale(.82)}
+.t.mine::after{content:'';position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#6b3818}
+.t:focus-visible{outline-color:#fff}
+.t.hint{outline-color:#d9b8ff;box-shadow:0 0 0 5px #7a3fc0,0 5px 9px rgba(0,0,0,.45)}
+.t.sel{transform:translateY(-6px);outline-color:var(--acc);box-shadow:0 0 0 5px #8a5200,0 9px 12px rgba(0,0,0,.5)}
+.t.lift{opacity:.25}
+#ghost{position:fixed;left:0;top:0;z-index:50;display:flex;gap:3px;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+#dock{padding:8px 12px max(10px,env(safe-area-inset-bottom));border-top:5px solid #c48a52;background:var(--wood) 0 0/1800px 400px,linear-gradient(#a8693b,#7a4522 60%,#68391b)}
+#dock>*{max-width:980px;margin-inline:auto}
+#msg{margin-block:0 8px;min-height:25px;text-align:center;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#rack{display:flex;flex-direction:column;border-radius:10px;padding:8px;box-shadow:inset 0 4px 8px rgba(0,0,0,.6),0 1px 0 rgba(255,220,170,.25);background:var(--wood) -300px -60px/1800px 400px,linear-gradient(#6b3a1a,#552c12)}
+#rack .tiles{min-height:var(--th);flex-wrap:wrap;gap:8px 5px}
+#ctl{display:flex;gap:8px;margin-top:8px}
+#ctl button{flex:1;padding:0 6px}
+#modal{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:14px;background:rgba(25,10,4,.66)}
+#modal[hidden]{display:none}
+#card{width:min(480px,100%);max-height:calc(100dvh - 28px);overflow:auto;padding:22px;border-radius:18px;background:#fff8ec;color:#2a0f18;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#card h2{margin:0 0 8px;font-size:32px;line-height:1.05}
+#card h3{margin:18px 0 6px;font-size:19px}
+#card p{margin:0 0 12px}
+#card button:not(.t){background:#efe0c8;color:#2a0f18}
+#card button.primary{background:#6b3818;color:#fff}
+#card button:focus-visible{outline-color:#6b3818}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.demo{--tw:40px;display:flex;flex-wrap:wrap;gap:3px;margin:0 0 14px;pointer-events:none}
+.demo span{width:12px}
+.stars{display:flex;gap:6px;margin:4px 0 10px}
+.stars svg{width:56px;fill:#e3d2b6}.stars .on{fill:#e08a00}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.nums div{font-size:14px;line-height:1.2}.nums b{display:block;font-size:28px;font-weight:800}
+textarea{width:100%;height:92px;margin-top:10px;font:16px Outfit,sans-serif;background:#fff;color:#2a0f18;border:1px solid #b99d75;border-radius:8px;padding:8px}
+@media(max-height:700px){.bar{min-height:30px;margin-top:6px}#board{padding-block:8px}}
+@media(prefers-reduced-motion:no-preference){.t{transition:transform .12s}}
+.home{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;background:#efe0c8;color:#2a0f18;font-weight:600;font-size:16px;text-decoration:none}.home:focus-visible{outline:3px solid #6b3818;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div><h1>Tessera Daily</h1><p id="sub"></p></div><button id="menu" type="button">Menu</button></header>
+<main id="board"><div id="sets"></div></main>
+<section id="dock" aria-label="Your rack and controls">
+  <p id="msg" role="status"></p>
+  <div id="rack"></div>
+  <div id="ctl"><button id="undo" type="button">Undo</button><button id="restart" type="button">Start over</button><button id="hint" type="button">Hint</button></div>
+</section>
+<div id="modal" hidden><div id="card" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<script>
+{
+/* ---------- puzzles: 1 digit level, table sets, then the rack after "/". Letter = colour*13 + number ---------- */
+const FIRST=[2026,11,19]; // day of puzzle 1 (month is 0-based)
+const DATA={"daily":["3FGH TUV JKLM stuv QRS MZm def/STcfi","4ghi TUV ANa stuvw abc HIJ/HUWntu","1xyz hijk JWw FSf klm/Xwx","1fghi opq BCDEF Pcp LYy/blno","2IViv Zmz HUhu RSTUV LYly/Ilvy","2Viv PQRST abc ghi HUu STU/IIVt","3NOPQR Wjw UVW GTt BCDE RSTU/HJPQhr","3efg def BOb DQd uvw OPQ Ccp qrs GTt/APRcg","4Uhu hij Eer Tgt STU DQd FSs Jjw/ERVWiq","1Wjw TUV KXk hij Xkx GTg/JWvw","1efg BCDE ghi TUV klm/GST","2efg Tgt JWjw PQRS HUh/JOQw","2KLM qrs QRS Obo Pcp PQR IJK/adjkl","3EFG KXx CDE TUVW ijkl vwxy HIJ/DVYhz","3ANan uvw Pcp efgh vwx QRSTU/CCHpx","4opq IViv JWw Lly HUu HUh Kkx KXk/IJXYjl","1IJKLM QRS Xkx ijk/HJK","1rstu Eer stuv QRST Nan/RUdq","2ghij CDEF PQRS opqr defgh/DQnp","2RSTU efgh IVi cde KLM QRS/ETfi","3Sfs Eer PQR Hhu ijk Hhu GTgt jkl/IUeimr","3jkl ANn ANn KXk hij uvwx EFGH/ahlxy","4stuvw KLM ghi Sfs Eer KXx FGHI/GIfuvxy","1HUh IVv FSfs cde CPp/ghu","1JKL Eer HUu DQq/hhu","2Wjw defg Lly UVW MZz vwx/Yefz","2ijkl Bbo vwxy DEFGH/Ldlq","3ijkl wxy Eer FSfs pqrst/Gdfqz","3cde GTg abc FSf MZmz PQR CDE FGH/DEPhp","4ghij FSfs Viv RST EFGHI/EGUVWh","1rst pqr DEF WXY ijklm/ERoq","1Aan pqrs tuvw Hhu/Nrt","2Aan QRST tuvw Nan Ffs BCD/AEGP","2Bbo CDEF def ERr qrs Pcp Ddq/Qceo","3OPQ FSf GTg Eer ghi ERe tuv/DNQRh","3Sfs GTg OPQR vwxy hij rstuv HIJK/FIRiq","4IJK DQd tuv Ffs fgh pqr ERe/PSeguw","1ghi GTt bcdef XYZ STUVW ERr/Veg","1ghijk BCD HIJ ghij/AGt","2KXk HIJ UVW hijkl wxy/FGLWl","2TUV BCD CPc UVW DQdq/BSWXp","3HIJK ERer def Bbo Ccp nopq/Dbcdr","3def ghi CDEF TUV HUh/DEIRSq","4GTg ERe DQq nopq abcd HIJ FSf Wjw/EFGQop","1JKL LYly HIJ WXYZ fghi/Kgh","1Tgt qrs STU VWX OPQR/GPQY","2Eer LYy efgh Hhu Xkx nopq/KWZl","2JKLM GTt abc WXY Tgt CPcp/GZdj","3TUVWX fghi DEFG BCD Yly rstu/BCILgv","3vwx IJK Qdq FSfs ijkl/FLWYfs","4DQq IViv GTt Nan HUh Uhu GTt IVv Wjw/FHdgku","1PQRS JKLM LYly FSs/JKMT","1RST UVWX LYy stu pqrst/TYg","2LYl Uhu uvwxy Aan jklm/Hkmvw","2JWj jkl ABC Lly Kkx/IXmw","3tuv IVi tuvwx EFG BCD STUV CDE/RTgis","3Viv STU tuvw Ffs defg Xkx Wjw/VWijku","4tuvw WXYZ FSs KLM Pcp DQq VWX Eer EFGH/GRUbds","1DEFG Yly jklm JWw/FHI","1Hhu EFG ABC BCDE/DUUh","2PQRS BOb def abcd JWw/Ocos","2DEFG defg vwxyz Bbo Viv/HQVdi","3IJK ijk LYl Mmz RSTU VWX/JKMWjv","3ABC nop abcde RST defg BCDE MZm/NPcfz","4GHI Viv DEF Jjw STUVW defgh/IUcgiu","1Hhu OPQR QRS VWXY/UUu","1klm Ddq KXx wxyz FSfs/QQq","2tuvwx qrstu Ccp EFG efg/Ddor","2CPcp RSTU UVW IVv JKLM Wjw Obo/BJXu","3VWXYZ DQq stuv GTg abcd xyz/Mlmtuw","3ERe Hhu wxyz qrs HUh cdefg/DIJQft","4Ffs Viv bcd BObo Wjw Xkx MZm Aan/Yacdtu","1vwx Obo fgh tuvw MZmz/FSiu","1opqr BObo STUVW stuvw/Rux","2ERr xyz HUh stu WXY abcd/Qeqq","2FSfs qrst DEFGH VWX TUVW/EGQYd","3opqr vwxyz uvw HIJ ghij ijkl/KUVnxy","3HIJK hij efg jklm wxyz/IJMhik","4CPc Wjw Viv Kkx ABC LYy tuv WXY TUV/MSUXZs","1opq JWj Xkx Pcp JWjw/KKXw","1PQR JKL BOo BCDE Yly/LOer","2DQq jkl cde Eer Ccp Tgt/EPdim","2IJK ijkl FSf VWX TUVW FGH RST/Ujkx","3ghij DQq Rer stu ABCD Qdq FSfs vwx/OPfhi","3Lly FSfs Tgt ERe bcd Ggt DQq/CPQdqr","4pqr defg defg CDE BCD JWw rst RST/GPhjst","1stuv VWXY Rer DQq DQd/IVd","1ERer HUhu JWj DQd/Qqq","2KXk STUVW BCD GTt uvwxy PQR/AUYx","2Pcp IVv HUhu Yly RSTU WXY/CQVh","3ANa GTt JKL pqrs IVi cde QRS/CHcuv","3VWX CDE BOo nop EFG qrs tuv FGH/AANYbr","4CPc bcdef opq stuv BCD fghi/DEFQhj","1Aan def ERer JKLM/ENcr","1def Pcp ANn TUVW uvw/Uchx","2Aan QRSTU qrst CDEF cdefg/Dequ","2TUVW JKL Ddq Xkx opq/Qjly","3UVW BOo wxy wxy JKL klm/MWZbj","3abc CPp efg ERer hijkl DQd DEF/BOcdq","4HUh ijk KXx ghij QRST WXYZ/SUVVWYu","1hijkl uvw wxyz FGH stu Rer/HIU","1DEF Ggt def KXk LYy FSf/suv","2OPQR Yly Qdq DEF GTt fgh/DGLq","2IViv FGHI cde Qdq/JKLV","3Qdq abcde NOPQ Tgt JWw ERr Sfs/GRTej","3uvw UVW CPc STU ERe/Iehjrr","4HUh FSs IJK Pcp opqrs Tgt IVi/HJKfjq","1HUhu LYl rst UVWX Hhu/TVY","1QRSTU JWw GHI BOb JWj/Sjw","2Iiv Ffs Eer TUVW DQdq stuv/CFSfg","2Hhu ANan STU defgh/NUfn","3fghi rst HUh TUV uvw BCD tuv/AHRSe","3tuvw FGHI KXx ERe GTg FSf CDE abcde/HIQdk","4qrs Pcp Nan OPQ Lly Sfs BCD defgh/AFNRTe","1WXY FGHI Wjw IJK/DEG","1PQR Hhu ghijk DEF JWj/Ciw","2STUV nop NOPQ ABCDE/BCFdq","2Viv GHIJK DQdq CPp UVW/CEXgt","3TUVW nopq EFGH stuv ijkl/Vgmrt","3HUu VWXY def BCD ABCD vwxy RST/LVchu","4opqr GTt HUhu Nan GTt Viv FSs uvwx/AHIIXk","1RST pqr OPQ vwxy MZz/Bmoo","1cde Rer IVv jklm WXY/Ebr","2Ddq ghi Kkx IJKL UVWX/HTXjx","2Ddq fghij Eer wxy FGHIJ/Ckstv","3RST nopqr EFG ANan defgh MZz/QUaces","3bcd NOP BOo uvw efg CPcp/Jefjnw","4Yly BOo cdef Ggt HUu pqrs Hhu/Ieoqsv","1Uhu GHIJK GTg Xkx/ktx","1EFGH ABCD uvw DQq/BCEd","2uvw FSs JKL wxyz Kkx MZm/MWXz","2JKL ijk FSs Hhu GHI/FUjl","3Rer WXY Sfs defg HUh stu GTt/EFRZu","3Rer DQd MZm opq Ggt Ffs IJKL/EGOPT","4BOo CPcp fgh TUV Qdq uvwx/ANUefhn","1CDE PQR vwx LYy/FPp","1DQd TUVW JWjw ABC OPQR/Jjq","2Yly Uhu OPQR EFG FSf Ggt/HLQs","2FSf hij EFGH efg OPQR jklm/NQTks","3BOo LYly Obo Hhu GTg UVW/FTUkmt","3qrs Yly HUh CPp DEF Zmz efg VWX/GLMWc","4STU FSf stu ERr MZmz GHI GTg opqrs/DUVemvz","1opq qrstu DQd fgh Uhu CPp/Heis","1Yly qrstu IVv ERe/LQd","2Aan Jjw GTgt pqrst STU VWX/FGNf","2Iiv UVW DEFGH CPp QRSTU/GOPQV","3Hhu rstu Mmz IJK ANn/GUUhkx","3BCDE CDEFG pqr Ggt ANa nop/bcoxyz","4rst Hhu DQd jkl ERe ERe pqr Iiv Sfs/CFGLPy","1nop BOb jklm UVWXY opqr/Lqy","1KLM WXY HUu CPp pqrst/Zqr","2OPQ ijkl stuvw XYZ Wjw/FWYfy","2CDEF OPQ cdef OPQR Tgt ERe/DFGbg","3Iiv DQq FSs ERr CPcp STU/HRThpu","3PQR FSfs BOb ANan FGHI IViv/EGHeo","4ANn cde PQR ghi ABC CDE UVWX/DTVWYp","1cde OPQ QRST JWw/RUdq","1efg GTt RSTUV hij/UWX","2HIJ IJK hij Mmz VWXYZ/GLZkm","2STU Rer MZmz LYl Qdq bcdef/DQcqs","3XYZ hijk Wjw DQdq FSfs HIJK GHI/EGJXg","3RST defg GHIJK opqr Ffs/EEFHet","4Eer xyz IVv UVW hij HUu rst GTt/Rdfgsw","1cde CPc efghi DEF VWX/VYpv","1BCD ANa tuvwx bcd Rer/nvw","2ERr HIJ uvwx GTt Yly/FIKg","2ERr DEFG Uhu def pqrst/Hgos","3EFG tuv efg Hhu ERer XYZ FSs DQd/CDUch","3Tgt VWXY qrs WXYZ fghij uvw/Jpstv","4CDE FGH cde VWXYZ abc CDEF ANn tuv/PWXhuw","1WXY BOb fghi FGH JWj/VZv","1klm LYl ANa efghi JKLM/Idg","2PQR qrst Ccp defg FGHIJ FSf/OPru","2efg IJKL opq wxyz ERer/JRWhr","3GTt FSfs HUh stu QRS ERe Ddq HUu/EVvvw","3IVi cde CDEF GTt pqr Iiv/DEGQv","4qrst Yly GTgt FSf pqr HUu JWjw Aan/LQVddes","1NOPQR ghijk BCD Hhu/PQfl","1stuv fghi FGH UVW/Xrt","2GHI rstuv Viv PQRS TUV/EFRi","2KXkx Kkx Viv JWj pqrs GHI Uhu/HXlw","3Bbo DEF QRST Jjw UVW cde/JPSWb","3JKL Rer WXY Lly wxy/STUZkl","4Lly Rer Tgt Ffs Uhu ABCD CDE pqrs KXk/BHQSdv","1ijklm bcd Nan GHIJ/Ahk","1vwx CPp JWjw FSf Uhu/Jcj","2FGH RSTUV Sfs EFG KXk/ETegx","2PQR bcd Ddq nop CPcp ANa/BCab","3jkl jkl Uhu Viv bcde VWXY Zmz/LWXYt","3ghijk xyz HUh nop VWXY rst/LMUZq","4Hhu Iiv NOP abcd Jjw DQd tuv KXx/AGkkns","1CDE BOb ghij GHIJK WXYZ/FIo","1HIJ Xkx PQRS vwx KLM/CJp","2def DQq opq FGH stuv/Icdfg","2QRST PQR Ccp GTgt FSs GHI/JKOPt","3JWj LYy STUV ijklm NOPQR/KQhil","3ERr def xyz DEFG BCD def/HPQQgh","4JWw KXk FGH ERr Hhu Xkx efg IVv JWw/Ghijjy","1Ggt ERer Uhu FSs uvwx/Hfwy","1JWjw HUhu Ggt HIJK/FGI","2pqrs Jjw GTgt hij/Ddqru","2FSfs stuv tuv ERe bcd NOPQ/GHTU","3Sfs CPp DQd tuv tuvw KLM Rer/BCPcg","3IJK KLM RSTUV def Eer JWj Viv Xkx/UWYgw","4LYly IVi FSs tuv fgh ERr GHIJ/BQRbos","1UVWX PQR bcde opqr DQd/ceq","1HUh Nan Sfs IViv/AUW","2Kkx Sfs TUV WXY cdef/FKUXk","2cdef IVv DQd wxyz CPp/Eciq","3DEFGH qrs stu efgh TUVW IJKLM/CKgpr","3STU VWX hij JKL Nan efgh vwxy/gjlwx","4VWX MZmz qrs opq QRST GHIJK hijk/PUgpvw","1RSTUV fghi tuv DEF FGH/QTs","1BOb CPc PQR BOo GHIJK/FHo","2GTgt VWXYZ pqr klm Mmz/FHijv","2BCDEF DEF HIJ KXk Viv Jjw/IWlx","3Sfs LYl ghijk tuvw Rer ANan/Tdfluy","3IViv MZm KXkx Ddq opq EFG efg/DQcrw","4GHIJ Pcp abcde ghi tuvw Mmz UVW/TTVWZZm","1STUVW jklm Ggt Pcp/UVX","1OPQR Lly QRST LYy STU/NYdq","2STUVW CDEF wxyz KXk/Bswxy","2ijkl IViv Bbo FGHI pqrs/Sffs","3ERr OPQRS bcd BCD FSfs/Fabefs","3CPp UVW Eer wxy NOPQ Ffs uvw GTt/Dcguv","4HUh WXY VWXY Pcp JKL IVi KLM FSfs/gjlnop","1efg ghi pqr jkl UVWXY/Ljl","1ghij uvwx Bbo VWX/Kkk","2OPQ fgh def KLM qrst BOb/DFis","2DEF HUh VWX BCD efg stu stu/Uirv","3FSfs nop DQd RSTU DQq IJK ERr/LPght","3LYl ERe HUu DQd GTg FSfs JWw/FSTUj","4Lly FSs DEFG KXkx opq JWjw LYl/KMVfvyz","1pqrs HIJKL Obo Ggt Ccp/PUh","1HUh CPp HIJK RST ERer/QScu","2ABCD DEFGH Ffs Wjw GTgt/BCEHS","2JWw Ggt ANn RST TUV/Eijrv","3QRS HUh ABCD GTg defg uvwx Eer/IJfpq","3FGH uvwxy JWj jkl ERe Viv TUV/Shrwz","4Jjw ANa FSfs hij xyz HUhu Iiv/Hdegwx","1Qdq NOPQR stuv/DStu","1Aan Mmz DQd DEFGH/QZqq","2BOo bcd WXYZ ABCDE/CVXb","2JKL uvw QRST Yly Sfs efgh/HLMx","3nopq CPc Ddq QRS rst Ffs Iiv/EVVefi","3RSTU efgh QRS stu pqrs MZmz/EFHrvw","4KXkx qrstu ijk defg DEF Obo Iiv/HJKSfhh","1VWX Lly bcd FSfs/SYas","1Aan vwx pqrst tuv/Pcw","2MZm ANn klm hijk/HMUZj","2rst Sfs Aan VWXY ABC uvw/DJNWi","3GTg IVi cdef pqr HUhu Tgt/GShitv","3VWX bcde ijk nop Jjw FSfs/KTUvw","4fgh HIJ ijk rst ijk JWw KXx DEFG/GVXegtx","1Ccp DEF BOb rst CPp/oqq","1GTgt JWjw Pcp ABCDE/CDF","2Jjw KXk JWj ABCD MZmz WXYZ/LYlm","2ijk BOo QRS defg ghi RSTU CPp/Ahnq","3IVi CDE UVWX DEF GTg HUhu/BGWXh","3rst Viv Xkx Wjw bcd BOb/KUuxy","4JKL vwxyz Bbo Sfs EFGHI MZmz Rer/FIMOQi","1Ccp bcd NOPQ rst FSfs/PRT","1fghi CPcp WXY cdef BOo/SVs","2Ccp Sfs Nan DQdq abcd qrst/FPer","2OPQRS Bbo Jjw DQd ANa/ACDq","3NOPQR TUVWX GHI FSf rst/EGQRTg","3DEF ghi Yly FGH Iiv VWX/GJLSTU","4Zmz ijk IVv Uhu Yly KXx stuvw/LVWiqry","1ghij Kkx FSs Ggt WXYZ/Jfw","1IVv tuvwx FSf JKL/IYl","2KXx GTg BObo FSs/BFHbt","2Ccp BCDE def GTgt IJKL/OYbl","3ERr Ggt Ffs TUVWX Rer/EFGes","3BObo tuv Xkx KXk DEFG bcde/BKTow","4Rer MZm ABCD GTgt cdefg abc xyz/EGZdwz","1GTgt VWX fghi def/UWY","1hij GHI uvw ABCDE vwx/Ctu","2ANan CPcp HIJK VWX Kkx/NXkn","2Obo defgh stuvw Sfs/JUju","3PQR BCD qrst hij bcd TUV/OSTWq","3pqrs nopq BOo GHIJ efg/KSbdft","4FSs qrst GTg KLM IViv xyz HUhu UVW/Tjqrtu","1pqrs Bbo LYy Jjw/CDO","1Xkx Tgt ijkl RSTU qrs/Ghi","2NOPQR GHI CDEFG ANa nop/AFqr","2Ffs QRST ijkl Ddq ABCDE/CGQS","3Pcp Rer Eer GHIJ fghi/CEIKgj","3Mmz efg HUh Wjw ERe EFG Zmz Viv/TZdux","4STU nopq rst Ddq WXY DEFGH defgh/EQRZfg","1GHIJK pqr jkl defg/ILi","1GHIJ tuv Xkx KXk hij/KWYw","2OPQRS RSTU klm qrstu Uhu/PQfhs","2def FSs QRSTU stuv vwxyz BOb/Fcow","3nop Sfs BCD ghij qrstu Nan/AFahv","3TUV IJK QRSTU DQq uvwx ijk/DWXqvx","4DEF wxy QRS qrstu efgh LYl/iqrtvyz","1RST MZz ghi wxyz/QTjt","1GTgt JWjw HIJ ANa MZmz/FObo","2Eer Ddq TUVW RSTUV stuv/SWcdf","2DEF fgh FSs IJKL ABC/Sinop","3vwx ERe Sfs VWX Tgt Uhu Lly Kkx LYl/eruvy","3NOPQ Pcp abc ABC QRST Bbo/CRSnp","4NOPQ OPQR klm FGHIJ Iiv Hhu GTg/Rhijktt","1JWj wxy VWX Ddq bcdef/Qcev","1vwx DQq Lly CDEF TUVWX/Bkux","2BCD DEFGH QRS uvwx hijkl Sfs/EFPu","2rstu Aan UVW EFGHI/GHNst","3cde BObo QRS IJK HUu Hhu GTt/FGPbv","3Kkx HUhu Eer RSTU Viv NOP IVv/Qcdwx","4Viv Ddq pqr bcde Tgt Sfs OPQ rstuv/IQRchio","1RST EFG Rer HUh GHI DQd/Efg","1JWw KXk cdef IViv vwx/WXu","2IVi JKL ERr OPQ DQdq pqrst/DFIS","2QRSTU IJK jkl DQq Eer/Rdims","3HUh Iiv FSs RST stu JWj klm/Hfgjuw","3ijklm stu HUhu GHI IVi vwx/Uhjrvy","4DEFG GHIJK BCDE fgh tuvw/BCSUgt","1ANan hij DQq nopqr BObo/ANg","1fgh ANn UVW efgh/Ueu","2ijk ERr BCD efg fgh EFG/FSelt","2opqrs DEF fgh RST Tgt ERe/BCQS","3Ffs Aan CDE GHI GHI ANn BOo ghi PQR/Njptu","3tuv bcd BOo CPcp FSf ANan/Baben","4Uhu Viv DQd CDE TUVW Pcp GTt Jjw FSf/EReegw","1Tgt pqr TUV Bbo KXx/OWn","1OPQ GTgt pqrs PQR xyz/Suw","2DEF ANan GHI IJK Lly/AVYin","2hij WXYZ ERr UVWX klm uvw BObo/VYtu","3WXY Kkx Jjw IVv abc JKL OPQR/LUWuy","3nopqr ANn GTgt Kkx STU qrs/GVaapt","4MZz defg Ddq Ccp STU Pcp ERe/BTVbfor","1NOPQ GTg MZmz ERer UVW/RTr","1nop EFG JKL wxy KXk/Ily","2uvwxy LYly BCDE GTg/Ltvw","2hijkl EFGH uvw WXY abc/Ughix","3VWX efgh BObo DQd Uhu FGH CPc/INnpq","3PQRST ANa ijk Obo UVW BOb/BIVcln","4GTt ghi FGHI ijk KXx QRS DEF HIJK/Veffgq","1QRSTU FGHI Uhu xyz/Huw","1OPQ Lly vwxyz jklm EFGH/Ywxz","2Wjw HIJ Xkx EFG ERe efghi/GHkl","2opq fgh JWj Sfs klm IVi/FGHUn","3Tgt HUhu NOPQR PQR Jjw efghi/FGIOjr","3IJKL rst fghij stuv HUu DQd/Siqqv","4stu KXkx vwx FGHI LYy XYZ hijk efg/JJWWfs","1pqrs ijk def Rer/Ffl","1IVi Ffs HIJKL tuvwx/FGJ","2DEFG defg vwx opqr WXY FSs TUV/EHWZu","2hij CPc Eer ABCDE klm pqr/ejko","3MZm efg FGHI DQd ghijk ERe/GHSUfu","3ANn BObo BCDE cdefg hijk OPQ/Rdegp","4TUV BObo Qdq FSf STUV GHI ERe/DRdgir","1wxyz ABC qrs JWw/pxy","1efghi qrs JWw LYl tuv/Rjrw","2Kkx IJKL Hhu FSfs fghij RSTUV/UXks","2FGH bcdef TUVW tuvw HIJ Pcp/FGIj","3LYl wxy ghijk DEF GTg GHI Viv/CDEFhy","3MZz OPQR fghij GTt FSf BObo/BSghm","4Ffs Ggt qrstu jklm Hhu Ddq efg Iiv/hjklrw","1FSfs MZm Aan Zmz JWjw/GHM","1Qdq JWjw DQd HUhu ABCD/Jqw","2HUhu stuv RST FGH UVW Jjw/JTVj","2BOb opq rst wxyz Uhu GHI JKL/JMbo","3VWXY BOb Uhu HIJKL qrst/LMotvy","3ANan pqr VWX PQR IVi cdefg klm/Dehjv","4DQdq wxy xyz IVv CPp FGHIJ JWj/CEHKUw"],"practice":{"1":["RSTU CDE ERr BCD abcd/Fbce","ghi jkl vwxyz GTgt/mxy","FSf opq Tgt BOb bcde/BOrs","Mmz abcde Tgt KXx/cfgk","JKL opq LYl VWX stu Iiv/Znvy","VWXY JKLM Tgt efg/XZd","QRSTU DQd stuv Lly EFG/DRSq","efg pqr VWX ANn/KUdk","vwx ghijk Qdq JKLM GTg/fhty","stuv Uhu STU abcde FSs/bcf","bcd IVv JWjw EFG/BOei","IJK EFGH BCD def cdef/Obc","RST IViv efgh QRS/ITV","XYZ QRST HUh WXY NOPQ/JZw","FSs IJK hij TUV qrs LYl/Rfy"],"2":["nop Tgt Kkx QRS IJKL/GJTXg","Qdq RST CDE CDE Rer STU/ABQef","CDEFG opqrs RST bcde/Ofgt","CPcp ghi tuvwx Viv/CIpwy","Viv RST efg Uhu LYl Xkx Viv Obo/BKwx","tuvw Tgt jklm LYl KXx QRS/JPky","UVWXY CDE FSs CPp GTt/RSTr","FSf qrs IVv nop Zmz klm/FKksx","rst ghijk OPQR KXk stuv/euvw","tuvw WXY CPp bcd BOo bcd/DVnoq","defg Tgt ABC ERer DQq Sfs Ddq/QRhru","QRS uvwxy hij defg UVW opqr efg/JTnvw","JWjw JKL LYl Nan Yly Xkx/Wjkw","Viv abcd HIJK Rer Pcp/CEILq","HUu hij wxy IJK Tgt Bbo uvw/Vtvz"],"3":["klm WXY KLM LYy abc ERr/XZZlx","GHIJ uvw def ghi LYl pqr uvw/FHVjst","FGHIJ STU fgh Obo wxy/GHWjtw","Sfs Ggt HUhu CPc BCDE GTg/FTVrtv","rst Ddq QRS GHI Ffs BOb CPp/STacr","VWXYZ ijklm BCD GTgt OPQR/AMQSq","FSf JWw CDE PQRST cde Hhu DEFG/GRTcj","hijk Hhu HUu DEF Kkx ERer IVv GTt/CUWgw","Ccp ghi FSf Aan qrs LYl/PQdeq","TUV HIJKL Wjw GTg Kkx tuv/FIJWXw","CPcp VWXY Jjw Iiv DEF qrs/JKWZjp","BOb OPQ opqr KXk STU CPcp Ggt/DNRst","OPQRS tuv ijk JWw TUV Bbo TUV/RXvwx","WXY qrst fgh Iiv FSs wxy/VZrtu","UVW uvw qrs OPQ NOPQ hijkl/HNUdt"],"4":["DQq Hhu ERe cdefg CDE FGHI STUVW/GPRUrr","DEF FGHI stuv hij IJKL ERr vwx/GPQUkl","vwxyz GHI jkl tuv Nan HIJKL/FWXiwxy","JWjw rst DEFG vwxyz MZz/CEWjmm","fghi GHIJ Uhu JWjw NOPQ/ARTVnst","STU WXY UVW vwxyz Ggt CDE cde PQRS/TVjpqw","Pcp DQq FSf ERer Kkx tuvw Zmz/MPQRbds","Qdq jkl CPp GTg FSs ERer Ggt Viv OPQR/ISTfip","ERr GTg stuv JWw HIJ hijkl Kkx BCD/Sijmuw","RST Ggt IViv KXkx Mmz TUV/IXZefk","hij UVWX STU Kkx tuv opq rst ERe/Tggilrw","Jjw Wjw DQd MZmz ERe FSf rst GTg DQq/JRSUWhq","tuvw Pcp IVi Qdq CDE JKLM rst/CFGPWsv","JWw QRST ERe DQd ijk KXkx HUh defg/ILcfjl","IVv Kkx WXY HUu FSs qrs GTt LYl/DEJKWX"]}};
+const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const COL=['#d22f45','#1d5bd6','#b86e00','#0d8080'],CN=['red','blue','amber','teal'];
+const LV=['','Gentle','Steady','Tricky','Tough'];
+const $=id=>document.getElementById(id);
+
+/* ---------- solver, used for hints ---------- */
+const COMB=[[0,1,2],[0,1,3],[0,2,3],[1,2,3],[0,1,2,3]];
+const isGroup=s=>s[0]%13===s[1]%13;
+const count=ts=>{const c=new Uint8Array(52);ts.forEach(t=>c[t]++);return c};
+function partition(c){
+  const dead=new Set(),go=()=>{
+    let n=-1,k=-1;for(let x=0;x<13&&k<0;x++)for(let q=0;q<4;q++)if(c[q*13+x]){n=x;k=q;break}
+    if(k<0)return[];
+    const key=String.fromCharCode(...c);if(dead.has(key))return null;
+    const opts=[];
+    for(let L=3;L<=5&&n+L<=13;L++){const r=Array.from({length:L},(_,j)=>k*13+n+j);if(r.every(t=>c[t]))opts.push(r);else break}
+    for(const g of COMB)if(g.includes(k)&&g.every(q=>c[q*13+n]))opts.push(g.map(q=>q*13+n));
+    for(const o of opts){o.forEach(t=>c[t]--);const r=go();o.forEach(t=>c[t]++);if(r)return[o,...r]}
+    dead.add(key);return null};
+  return go();
+}
+function solveKeeping(kept,c){
+  const dead=new Set(),go=i=>{
+    if(i===kept.length)return partition(c);
+    const key=i+String.fromCharCode(...c);if(dead.has(key))return null;
+    const s=kept[i],ext=[[]];
+    if(isGroup(s)){if(s.length===3)for(let k=0;k<4;k++){const t=k*13+s[0]%13;if(!s.includes(t)&&c[t])ext.push([t])}}
+    else{const lo=s[0],hi=s[s.length-1],L=[[]],H=[[]];
+      for(let j=1;j<=2&&lo%13-j>=0&&c[lo-j];j++)L.push([...L[j-1],lo-j]);
+      for(let j=1;j<=2&&hi%13+j<=12&&c[hi+j];j++)H.push([...H[j-1],hi+j]);
+      for(const a of L)for(const b of H)if(a.length+b.length)ext.push([...a,...b])}
+    for(const e of ext){e.forEach(t=>c[t]--);const r=go(i+1);e.forEach(t=>c[t]++);if(r)return[[...s,...e].sort((a,b)=>a-b),...r]}
+    dead.add(key);return null};
+  return go(0);
+}
+function solve(table,rack){
+  for(let b=0;b<=table.length;b++){
+    const pick=(from,br)=>{
+      if(br.length===b){const sol=solveKeeping(table.filter((_,i)=>!br.includes(i)),count([...rack,...br.flatMap(i=>table[i])]));return sol&&{br,sol}}
+      for(let i=from;i<table.length;i++){const r=pick(i+1,[...br,i]);if(r)return r}return null};
+    const r=pick(0,[]);if(r)return r}
+}
+
+/* ---------- sound ---------- */
+let AC=null,NB=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AC=new C()}catch(e){return}}if(AC.state==='suspended')AC.resume().catch(()=>{})}
+addEventListener('pointerdown',ac,true);addEventListener('keydown',ac,true);
+const live=()=>AC&&!db.mute&&AC.state==='running';
+function tone(f,dur,o={}){
+  if(!live())return;const t=AC.currentTime+(o.at||0),os=AC.createOscillator(),g=AC.createGain();
+  os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.slide)os.frequency.exponentialRampToValueAtTime(f*o.slide,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.vol||.15,t+(o.atk||.006));g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  os.connect(g).connect(AC.destination);os.start(t);os.stop(t+dur+.03);
+}
+// short filtered noise burst
+function noise(at,type,freq,dur,vol,q=.8){
+  if(!live())return;
+  if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.2|0,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const t=AC.currentTime+at,src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+  src.buffer=NB;f.type=type;f.frequency.value=freq;f.Q.value=q;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  src.connect(f).connect(g).connect(AC.destination);src.start(t,Math.random()*.1);src.stop(t+dur+.02);
+}
+// Natural tile sounds, worked out once as short recordings: each object rings at its own set of fading pitches.
+// 'wood' = a marble tile set down on a plank, 'stone' = two marble tiles touching
+const HITS={
+  wood:{len:.3,tap:.7,tapFade:.004,bright:.4,
+    ring:[[168,.05,.75],[327,.036,.8],[512,.026,.85],[748,.019,.75],[1130,.013,.6],[1640,.009,.4],[2900,.006,.28],[4700,.004,.16]],
+    again:()=>[[.022+Math.random()*.012,.42],[.062+Math.random()*.014,.14]]},
+  stone:{len:.14,tap:.35,tapFade:.0012,bright:1,
+    ring:[[1180,.010,.3],[2360,.015,.65],[3490,.012,1],[4880,.008,.7],[6640,.005,.45],[8850,.003,.25]],
+    again:()=>[[.010+Math.random()*.007,.36]]}
+};
+const bufs={};
+function hitBuffer(kind){
+  const h=HITS[kind],sr=AC.sampleRate,b=AC.createBuffer(1,h.len*sr|0,sr),d=b.getChannelData(0);
+  for(const[at,k]of[[0,1],...h.again()]){
+    const from=at*sr|0,ring=h.ring.map(([f,fade,v])=>[2*Math.PI*f*(.985+Math.random()*.03),fade,v*(.8+Math.random()*.4)]);
+    let soft=0;
+    for(let i=from;i<d.length;i++){
+      const t=(i-from)/sr,n=Math.random()*2-1;soft+=(n-soft)*h.bright;
+      let x=soft*h.tap*Math.exp(-t/h.tapFade);
+      for(const[w,fade,v]of ring)x+=Math.sin(w*t)*v*Math.exp(-t/fade);
+      d[i]+=x*k*(1-Math.exp(-t/.0003));
+    }
+  }
+  let top=0;for(const x of d)top=Math.max(top,Math.abs(x));
+  const end=sr*.02|0;for(let i=0;i<d.length;i++)d[i]*=Math.min(1,(d.length-i)/end)/top;
+  return b;
+}
+function hit(kind,at,p,v){
+  if(!live())return;
+  const set=bufs[kind]||(bufs[kind]=[0,1,2,3].map(()=>hitBuffer(kind)));
+  const s=AC.createBufferSource(),g=AC.createGain();
+  s.buffer=set[Math.random()*4|0];s.playbackRate.value=p*(.96+Math.random()*.08);g.gain.value=v;
+  s.connect(g).connect(AC.destination);s.start(AC.currentTime+at);
+}
+const marble=(at=0,p=1,v=1)=>hit('stone',at,p,.34*v);
+const wood=(at=0,p=1,v=1)=>hit('wood',at,p,.6*v);
+// n tiles set down one after another; each lands on wood, and clicks if it touches a neighbour
+function setDown(n=1,touch=false,v=1){
+  for(let i=0;i<Math.min(n,7);i++){
+    const at=i*.1+(i?Math.random()*.025:0);
+    wood(at,1,(i?.6:1)*v);if(i||touch)marble(at+.045,1,.8*v);
+  }
+}
+const SFX={pick:()=>marble(0,1.1,.35),place:(n,touch)=>setDown(n,touch),back:()=>setDown(1,true,.75),hint:()=>tone(988,.25,{vol:.06}),
+  fit:(n,touch)=>{setDown(n,touch);tone(784,.25,{vol:.05,at:.1+Math.min(n,7)*.09})},
+  win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.4,{type:'triangle',vol:.12,at:.1+i*.12}))};
+
+/* ---------- saved progress ---------- */
+let db={prog:{},streak:0,best:0,last:-1,solved:0,size:0,mute:false,seen:false};
+const save=()=>{try{localStorage.setItem('tessera-daily',JSON.stringify(db))}catch(e){}};
+// whole days between two calendar dates, whatever the time zone or clock changes
+const today=()=>{const d=new Date();return Math.max(0,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(...FIRST))/864e5))};
+const dateOf=n=>new Date(FIRST[0],FIRST[1],FIRST[2]+n);
+const streakNow=()=>db.last>=today()-1?db.streak:0;
+
+/* ---------- game ---------- */
+let G=null,sel=new Set(),hint=new Set(),hist=[],note='',tick=0;
+const type=id=>G.types[id],mine=id=>id>=G.fixed;
+function load(key){
+  const daily=key[0]==='d',raw=daily?DATA.daily[+key.slice(1)%DATA.daily.length]:key[1]+DATA.practice[key[1]][+key.slice(3)];
+  const [a,b]=raw.slice(1).split('/'),table=a.split(' ').map(s=>[...s].map(x=>CH.indexOf(x))),rack=[...b].map(x=>CH.indexOf(x));
+  let n=0;const sets=table.map(s=>s.map(()=>n++)),fixed=n;
+  G={key,daily,level:+raw[0],table,rack0:rack,types:[...table.flat(),...rack],fixed,start:{sets,rack:rack.map(()=>n++)},hints:0,ms:0,done:false};
+  Object.assign(G,structuredClone(G.start));
+  const p=db.prog[key];
+  if(p){
+    G.hints=p.hints|0;G.ms=+p.ms||0;G.done=!!p.done;
+    if(Array.isArray(p.sets)&&Array.isArray(p.rack)){
+      const ids=[...p.sets.flat(),...p.rack].sort((x,y)=>x-y);
+      if(ids.length===n&&ids.every((x,i)=>x===i)){G.sets=p.sets;G.rack=p.rack}
+    }
+  }
+  sel.clear();hint.clear();hist=[];note='';tick=Date.now();db.cur=key;$('modal').hidden=true;render();
+}
+function clock(){const t=Date.now();if(G&&!G.done&&!document.hidden&&$('modal').hidden)G.ms+=Math.min(t-tick,60000);tick=t}
+function keep(){clock();db.prog[G.key]={hints:G.hints,ms:G.ms,done:G.done,sets:G.sets,rack:G.rack};save()}
+const order=s=>{const g=s.length>1&&new Set(s.map(i=>type(i)%13)).size===1;return s.sort((a,b)=>g?type(a)-type(b):type(a)%13-type(b)%13||type(a)-type(b))};
+// what a set is, or what it still needs
+function judge(s){
+  const n=s.map(i=>type(i)%13),c=s.map(i=>type(i)/13|0),one=new Set(c).size===1;
+  if(s.length>1){
+    const g=new Set(n).size===1&&new Set(c).size===s.length,r=one&&n.every((x,i)=>!i||x===n[i-1]+1);
+    if(g||r)return s.length>2?{ok:true,text:g?'Group':'Run'}:{text:'Add 1 more'};
+    return{text:one&&new Set(n).size===n.length?'Gap in the run':'Doesn’t match'};
+  }
+  return{text:'Add 2 more'};
+}
+const tile=(id,x='')=>`<button type="button" class="t c${type(id)/13|0} ${mine(id)?'mine':''} ${sel.has(id)?'sel':''} ${hint.has(id)?'hint':''} ${x}" data-id="${id}" aria-pressed="${sel.has(id)}" aria-label="${CN[type(id)/13|0]} ${type(id)%13+1}" style="--c:${COL[type(id)/13|0]};--o:${id*37%200}"><b>${type(id)%13+1}</b><i></i></button>`;
+function render(move){
+  const old={},foc=document.activeElement?.dataset?.id;
+  if(move)document.querySelectorAll('#sets .t,#rack .t').forEach(e=>old[e.dataset.id]=e.getBoundingClientRect());
+  const pick=sel.size>0,all=s=>[...sel].every(i=>s.includes(i));
+  $('sets').innerHTML=G.sets.map((s,i)=>{const j=judge(s),go=pick&&!all(s);
+    return`<div class="set ${j.ok?'':'bad'} ${go?'go':''}" data-set="${i}"><div class="tiles">${s.map(id=>tile(id)).join('')}</div><button type="button" class="bar" data-to="${i}" ${go?'':'disabled'}>${go?'Move here':j.text}</button></div>`}).join('')
+    +(G.done?'':`<button type="button" id="new" data-to="new" class="${pick?'go':''}" ${pick?'':'disabled'}>New set</button>`);
+  const back=pick&&[...sel].every(mine)&&!all(G.rack);
+  $('rack').className=back?'go':'';
+  $('rack').innerHTML=`<div class="tiles">${G.rack.map(id=>tile(id)).join('')}</div>${back?'<button type="button" class="bar" data-to="rack">Put back on the rack</button>':''}`;
+  const bad=G.sets.filter(s=>!judge(s).ok).length,r=G.rack.length;
+  $('msg').textContent=G.done?'Solved. Well done!':note||(pick?`${sel.size} selected. Tap where ${sel.size>1?'they go':'it goes'}.`:
+    !r?`${bad} ${bad>1?'sets still need':'set still needs'} fixing.`:`${r} ${r>1?'tiles':'tile'} left to place${bad?`, ${bad} ${bad>1?'sets':'set'} to fix`:''}.`);
+  $('undo').disabled=!hist.length||G.done;$('restart').disabled=!hist.length&&!db.prog[G.key]?.sets||G.done;
+  $('hint').textContent=G.done?'Result':'Hint';
+  const d=dateOf(+G.key.slice(1));
+  $('sub').textContent=(G.daily?d.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'}):'Practice')+', '+LV[G.level].toLowerCase();
+  document.documentElement.classList.toggle('xl',!!db.size);
+  if(foc)document.querySelector(`#sets [data-id="${foc}"],#rack [data-id="${foc}"]`)?.focus({preventScroll:true});
+  if(move&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('#sets .t,#rack .t').forEach(e=>{
+    const a=old[e.dataset.id],b=e.getBoundingClientRect();if(!a)return;const x=a.left-b.left,y=a.top-b.top;
+    if(Math.abs(x)+Math.abs(y)>2)e.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:190,easing:'ease-out'})});
+}
+const snap=()=>structuredClone({sets:G.sets,rack:G.rack});
+function moveTo(ids,to){
+  ids=[...ids];if(!ids.length||G.done)return;
+  const target=to==='rack'?G.rack:to==='new'?null:G.sets[to];
+  if(to!=='new'&&!target||target&&ids.every(i=>target.includes(i))||to==='rack'&&!ids.every(mine)){sel.clear();render();return}
+  hist.push(snap());
+  const off=s=>s.filter(i=>!ids.includes(i));
+  let sets=G.sets.map((s,i)=>i===+to&&to!=='new'&&to!=='rack'?[...off(s),...ids]:off(s));
+  G.rack=off(G.rack);if(to==='rack')G.rack=[...G.rack,...ids].sort((a,b)=>a-b);
+  if(to==='new')sets.push(ids);
+  G.sets=sets.filter(s=>s.length).map(order);
+  sel.clear();hint.clear();note='';
+  const now=G.sets.find(s=>s.includes(ids[0]));
+  to==='rack'?SFX.back():now&&judge(now).ok?SFX.fit(ids.length,now.length>ids.length):SFX.place(ids.length,now&&now.length>ids.length);
+  if(!G.rack.length&&G.sets.every(s=>judge(s).ok))win();
+  keep();render(true);
+}
+function win(){
+  clock();G.done=true;db.solved++;
+  if(G.daily){const n=+G.key.slice(1);if(n===today()&&db.last!==n){db.streak=db.last===n-1?db.streak+1:1;db.last=n;db.best=Math.max(db.best,db.streak)}}
+  setTimeout(()=>{SFX.win();if(G.done)result()},700);
+}
+function giveHint(){
+  if(G.done)return result();
+  if(hint.size&&note.startsWith('The'))return; // already showing one: don't count it twice
+  G.sol??=solve(G.table,G.rack0);
+  sel.clear();hint.clear();G.hints++;
+  const sig=s=>s.map(x=>x).sort((a,b)=>a-b).join(),onTable=G.sets.map(s=>sig(s.map(type)));
+  const todo=G.sol.sol.filter(s=>{const i=onTable.indexOf(sig(s));if(i<0)return true;onTable[i]=null;return false});
+  if(G.hints===1&&JSON.stringify(G.sets)===JSON.stringify(G.start.sets)){
+    G.sol.br.forEach(i=>G.start.sets[i].forEach(id=>hint.add(id)));
+    note=`Break up the ${G.sol.br.length>1?G.sol.br.length+' sets':'set'} in purple.`;
+  }else if(todo.length){
+    // show the unfinished set that needs the fewest moves
+    // never take tiles from sets that are already finished
+    const open=G.sets.filter((_,i)=>onTable[i]!==null);
+    const choose=s=>{const best=open.reduce((m,q)=>{const k=s.filter(t=>q.some(i=>type(i)===t)).length;return k>m.k?{k,q}:m},{k:0,q:[]}),used=new Set();
+      const ids=s.map(t=>{const pool=[...best.q,...G.rack,...open.flat()];const id=pool.find(i=>type(i)===t&&!used.has(i));used.add(id);return id});return{ids,cost:s.length-best.k}};
+    const c=todo.map(choose).sort((a,b)=>a.cost-b.cost)[0];c.ids.forEach(i=>hint.add(i));
+    note='The purple tiles belong together.';
+  }
+  SFX.hint();keep();render();
+  document.querySelector('#sets .hint')?.scrollIntoView({block:'nearest'});
+}
+
+/* ---------- input: tap tiles then a place, or drag ---------- */
+let drag=null,skip=false;
+document.addEventListener('click',e=>{
+  if(skip){skip=false;return}
+  const t=e.target.closest('#sets .t,#rack .t'),b=e.target.closest('[data-to]');
+  if(t&&!G.done){const id=+t.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);hint.clear();note='';SFX.pick();render()}
+  else if(b)moveTo(sel,b.dataset.to);
+});
+const under=(x,y)=>{const e=document.elementFromPoint(x,y);if(e?.closest('#new'))return['new',e.closest('#new')];const s=e?.closest('.set');if(s)return[s.dataset.set,s];if(e?.closest('#dock'))return['rack',$('rack')];return e?.closest('#board')?['new',$('new')]:[null,null]};
+document.addEventListener('pointerdown',e=>{
+  skip=false;const t=e.target.closest('#sets .t,#rack .t');
+  if(!t||G.done||e.button||drag)return;
+  drag={id:+t.dataset.id,x:e.clientX,y:e.clientY,p:e.pointerId};
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.p)return;
+  if(!drag.on){
+    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+    drag.on=true;drag.ids=sel.has(drag.id)?[...sel]:[drag.id];
+    const g=document.createElement('div');g.id='ghost';g.innerHTML=drag.ids.map(i=>tile(i)).join('');document.body.append(g);drag.g=g;
+    drag.ids.forEach(i=>document.querySelector(`#sets [data-id="${i}"],#rack [data-id="${i}"]`)?.classList.add('lift'));SFX.pick();
+  }
+  drag.g.style.transform=`translate(${e.clientX-drag.g.offsetWidth/2}px,${e.clientY-drag.g.offsetHeight*.7}px)`;
+  const B=$('board'),r=B.getBoundingClientRect();if(e.clientY<r.top+36)B.scrollTop-=9;else if(e.clientY>r.bottom-36&&e.clientY<r.bottom)B.scrollTop+=9;
+  document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'));
+  const[to,el]=under(e.clientX,e.clientY);if(el&&!(to==='rack'&&!drag.ids.every(mine)))el.classList.add('drop');
+});
+const endDrag=(e,ok)=>{
+  if(!drag||e.pointerId!==drag.p)return;const d=drag;drag=null;if(!d.on)return;
+  d.g.remove();skip=true;setTimeout(()=>skip=false,60);
+  const[to]=ok?under(e.clientX,e.clientY):[null];
+  if(to===null){sel.clear();render()}else moveTo(d.ids,to);
+};
+document.addEventListener('pointerup',e=>endDrag(e,true));
+document.addEventListener('pointercancel',e=>endDrag(e,false));
+const undo=()=>{if(!hist.length||G.done)return;Object.assign(G,hist.pop());sel.clear();hint.clear();note='';SFX.back();keep();render(true)};
+$('undo').onclick=undo;
+$('restart').onclick=()=>{hist.push(snap());Object.assign(G,structuredClone(G.start));sel.clear();hint.clear();note='Back to the start. Undo brings your work back.';SFX.back();keep();render(true)};
+$('hint').onclick=giveHint;
+$('menu').onclick=()=>menu();
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!$('modal').hidden)shut();else{sel.clear();render()}}
+  else if((e.metaKey||e.ctrlKey)&&e.key==='z'&&$('modal').hidden){e.preventDefault();undo()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(G)keep()}else{tick=Date.now();if(G.daily&&G.done&&+G.key.slice(1)!==today())load('d'+today())}});
+
+/* ---------- panels ---------- */
+const STAR='<path d="M12 1.8l3 6.9 7.4.7-5.6 5 1.7 7.3L12 17.9l-6.5 3.8 1.7-7.3-5.6-5 7.4-.7z"/>';
+const mmss=ms=>{const s=Math.round(ms/1000);return`${s/60|0}:${String(s%60).padStart(2,'0')}`};
+const demo=a=>`<div class="demo">${a.map(t=>t<0?'<span></span>':`<div class="t c${t/13|0}" style="--c:${COL[t/13|0]};--o:${t*37%200}"><b>${t%13+1}</b><i></i></div>`).join('')}</div>`;
+const open=h=>{clock();$('card').innerHTML=h;$('modal').hidden=false;$('card').scrollTop=0;$('card').focus()};
+const shut=()=>{$('modal').hidden=true;tick=Date.now();db.seen=true;save()};
+function help(){open(`<h2>Place every tile</h2>
+<p>Fit all the tiles from your rack onto the table. You can move anything on the table, as long as every set is right at the end.</p>
+<h3>Run: 3 or more in a row, one colour</h3>${demo([17,18,19,20])}
+<h3>Group: one number, different colours</h3>${demo([6,19,32])}
+<p>Tap one or more tiles, then tap where they go. Or drag them. Tiles with a brown dot came from your rack.</p>
+<button type="button" class="primary" data-act="close">Play</button>`)}
+function nextPractice(l){const a=DATA.practice[l];let i=a.findIndex((_,i)=>!db.prog[`p${l}-${i}`]?.done);if(i<0){i=Math.random()*a.length|0;delete db.prog[`p${l}-${i}`]}return`p${l}-${i}`}
+function menu(){
+  const t=today(),past=[1,2,3,4,5,6].map(k=>t-k).filter(n=>n>=0),name=n=>dateOf(n).toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'});
+  open(`<h2>Tessera Daily</h2><p>A new puzzle every day, the same one for everybody. Mondays are gentle, Sundays are tough.</p>
+<div class="row"><button type="button" class="primary" data-act="load" data-k="d${t}">Today’s puzzle</button><button type="button" data-act="help">How to play</button></div>
+<h3>Practice</h3><div class="row">${[1,2,3,4].map(l=>`<button type="button" data-act="practice" data-k="${l}">${LV[l]}</button>`).join('')}</div>
+${past.length?`<h3>Earlier days</h3><div class="row">${past.map(n=>`<button type="button" data-act="load" data-k="d${n}">${name(n)}${db.prog['d'+n]?.done?', solved':''}</button>`).join('')}</div>`:''}
+<h3>Settings</h3><div class="row"><button type="button" data-act="size">Tiles: ${db.size?'extra large':'large'}</button><button type="button" data-act="mute">Sound: ${db.mute?'off':'on'}</button></div>
+<h3>Your record</h3><div class="nums">${nums([[db.solved,'puzzles solved'],[streakNow(),'days in a row'],[db.best,'best streak']])}</div>
+<button type="button" data-act="close">Back to the puzzle</button><p style="margin:16px 0 0"><a href="/tessera/" style="color:#6b3818">Tessera games</a> &nbsp; <a href="/" style="color:#6b3818">Fuxi Games</a> &nbsp; <a href="/privacy/" style="color:#6b3818">Privacy</a></p>`);
+}
+const nums=a=>a.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
+const starsFor=()=>Math.max(1,3-G.hints);
+const shareText=()=>`Tessera Daily ${G.daily?'#'+(+G.key.slice(1)+1):'practice'} (${LV[G.level]})\n${'★'.repeat(starsFor())}${'☆'.repeat(3-starsFor())} ${G.hints?G.hints+(G.hints>1?' hints':' hint'):'no hints'}, ${mmss(G.ms)}${G.daily&&streakNow()?`\nStreak: ${streakNow()} ${streakNow()>1?'days':'day'}`:''}\n${location.origin+location.pathname}`;
+function result(){
+  const now=new Date(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),m=Math.ceil((mid-now)/6e4),n=starsFor();
+  open(`<h2>Solved!</h2><div class="stars" role="img" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<n?'on':''}">${STAR}</svg>`).join('')}</div>
+<div class="nums">${nums([[mmss(G.ms),'time'],[G.hints,G.hints===1?'hint':'hints'],[streakNow(),streakNow()===1?'day in a row':'days in a row']])}</div>
+${G.daily?`<p>The next daily puzzle opens in ${m>59?(m/60|0)+' h ':''}${m%60} min.</p>`:''}
+<div class="row"><button type="button" class="primary" data-act="copy">Copy result</button>${G.daily?`<button type="button" data-act="practice" data-k="${G.level}">Play another</button>`:`<button type="button" data-act="practice" data-k="${G.level}">Next practice</button>`}<button type="button" data-act="close">See the table</button><a class="home" href="/">Home</a></div><div id="out"></div>`);
+}
+$('modal').addEventListener('click',e=>{
+  if(e.target===$('modal'))return shut();
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,k=b.dataset.k;
+  if(a==='close')shut();
+  else if(a==='load')load(k);
+  else if(a==='practice')load(nextPractice(k));
+  else if(a==='help')help();
+  else if(a==='size'){db.size=db.size?0:1;save();render();menu()}
+  else if(a==='mute'){db.mute=!db.mute;save();menu()}
+  else if(a==='copy')Promise.resolve().then(()=>navigator.clipboard.writeText(shareText())).then(()=>b.textContent='Copied',()=>{$('out').innerHTML='<textarea id="share" readonly aria-label="Your result"></textarea>';$('share').value=shareText();$('share').select()});
+});
+
+/* ---------- start ---------- */
+function start(d){
+  let s=d&&d.db;if(!s)try{s=JSON.parse(localStorage.getItem('tessera-daily'))}catch(e){}
+  if(s&&typeof s==='object')db={...db,...s,prog:s.prog||{}};
+  load(d&&d.key||'d'+today());if(!db.seen)help();
+}
+start();
+}
+</script>
+</body>
+</html>
