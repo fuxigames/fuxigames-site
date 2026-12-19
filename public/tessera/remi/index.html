@@ -17,6 +17,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Tessera Remi, with numbered marble tiles">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Tessera Remi", "url": "https://fuxi.games/tessera/remi/", "description": "Play remi with tiles online for free. Large tiles and clear colors, against friends or the computer. Draw, lay down, discard. No account needed.", "image": "https://fuxi.games/share/remi.jpg", "inLanguage": ["en", "de", "es", "fr", "id", "it", "ro", "zh"], "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "GameApplication", "playMode": ["https://schema.org/SinglePlayer", "https://schema.org/MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Fuxi Games", "url": "https://fuxi.games/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuxi Games", "item": "https://fuxi.games/"}, {"@type": "ListItem", "position": 2, "name": "Tessera", "item": "https://fuxi.games/tessera/"}, {"@type": "ListItem", "position": 3, "name": "Tessera Remi", "item": "https://fuxi.games/tessera/remi/"}]}</script>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
 @media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
@@ -156,6 +158,7 @@ h1 small{font-size:inherit;font-weight:500;opacity:.9}
 @media(max-width:600px){#board{padding:8px 10px}#info{min-height:0}header{padding:8px 12px;gap:6px 10px}#mid{padding:6px 10px 8px;gap:10px}#ctrls{gap:6px}#ctrls .sp{display:none}#drawBtn,#discBtn,#skipBtn{flex:1 0 50%;font-size:19px}}
 .fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
 .also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
+#backBtn small{display:block;font-size:14px;font-weight:600;line-height:1.15}#backBtn{line-height:1.15;flex-wrap:wrap;align-content:center}
 </style>
 </head>
 <body>
@@ -184,7 +187,7 @@ h1 small{font-size:inherit;font-weight:500;opacity:.9}
     <button id="drawBtn" type="button" class="primary">Draw</button>
     <button id="discBtn" type="button" class="primary">Discard</button>
     <button id="skipBtn" type="button" class="primary" hidden>Don’t wait</button>
-    <button id="backBtn" type="button" class="primary back" hidden>I'm back</button>
+    <button id="backBtn" type="button" class="primary back" hidden>I'm back<small>Take over from the computer</small></button>
   </div>
 </section>
 <div id="modal" class="modal" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
@@ -194,7 +197,7 @@ h1 small{font-size:inherit;font-weight:500;opacity:.9}
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'e007439e',es:'f9edb69e',fr:'5ac6196b',id:'84b0b8e1',it:'9a9b46e3',ro:'54f35a1b',zh:'a2c3f74d'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'8d97e922',es:'0bc2ce13',fr:'662d8253',id:'09673d16',it:'e586388e',ro:'64e064ee',zh:'7afd008e'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -901,7 +904,7 @@ function connect(){
     let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;applyRemote(m)}
     else if(m.t==='live'){if(S&&!S.over&&m.turnId===S.turnId&&S.cur!==ME){ui.live=m.table;marble(0,1,.5);render()}}
-    else if(m.t==='other'){dropRoom();location.href=(['cruce','dominoes','backgammon'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+code} // the code belongs to another game
+    else if(m.t==='other'){dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+code} // the code belongs to another game
     else if(m.t==='gone'){const why=m.why||'That room no longer exists.',asked=!!S||!ON.auto;dropRoom();ui.view=asked?'online':'start';ON.err=asked?why:'';render()}
   };
   w.onclose=e=>{
@@ -1285,7 +1288,7 @@ ${ME>=0&&ui.lastDelta&&ui.lastDelta.id===S.over.id?`<p class="rd">Your rating: <
 <p>${out?`${w===ME?'You':esc(pname(w))} went out${all?' in a single turn':''}.`:'The pile is empty, so the best score wins.'}</p>
 <table class="five"><thead><tr><th>Player</th><th class="n">Laid</th><th class="n">Left</th>${extra?'<th class="n">Bonus</th>':''}<th class="n">Round</th><th class="n">Total</th></tr></thead><tbody>
 ${order.map(i=>{const r=rows[i];return`<tr><td>${esc(pname(i))}</td>${r.never?`<td class="n" colspan="2">no first play</td>`:`<td class="n">${r.laid}</td><td class="n">${sg(-r.left)}</td>`}${extra?`<td class="n">${r.out+r.bonus?sg(r.out+r.bonus):''}</td>`:''}<td class="n ${r.total>=0?'pos':'neg'}">${sg(r.total)}</td><td class="n"><b>${S.players[i].score}</b></td></tr>`}).join('')}
-</tbody></table><div class="row"><button type="button" class="primary" data-act="next">Next round</button><button type="button" data-act="${online()?'leave':'menu'}">${online()?'Leave game':'New game'}</button><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div><p class="foot also"><span>You might also like</span> <a href="/backgammon/">Backgammon</a> <a href="/cruce/">Cruce</a></p>`;
+</tbody></table><div class="row"><button type="button" class="primary" data-act="next">Next round</button><button type="button" data-act="${online()?'leave':'menu'}">${online()?'Leave game':'New game'}</button><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div><p class="foot also"><span>You might also like</span> <a href="/backgammon/">Backgammon</a> <a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a></p>`;
   }
   if(!h){m.hidden=true;c.dataset.v='';return}
   m.hidden=false;
@@ -1349,11 +1352,13 @@ initOnline();
 </script>
 <script>addEventListener('fxlang',()=>render())</script>
 <style>
-#about{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p{margin:0 0 10px}
-#about a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
+#about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
+#more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
 </style>
-<section id="about" translate="no"><div lang="en"><h2>About Tessera Remi and quick rules</h2><p>Tessera Remi is remi played with large, clear tiles, free in your browser. Play the computer, friends or other people online.</p><p>On each turn you draw a tile, lay down runs and groups if you can, and discard one tile. Your first sets need 45 points together and must include a run. Sets on the table stay as they are, but you can add tiles to them. Whoever runs out of tiles first ends the round.</p><p><a href="/guides/remi-rules/">Full rules</a><a href="/guides/remi-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre Tessera Remi și regulile pe scurt</h2><p>Tessera Remi este remi pe tablă cu piese mari și clare, gratuit în browser. Joci cu calculatorul, cu prietenii sau cu alți oameni online.</p><p>La fiecare rând tragi o piesă, etalezi suite și grupuri dacă poți și arunci o piesă. Prima etalare are nevoie de 45 de puncte și de cel puțin o suită. Formațiile de pe masă rămân cum sunt, dar poți adăuga piese la ele. Cine rămâne primul fără piese încheie runda.</p><p><a href="/ro/ghiduri/remi-reguli/">Toate regulile</a><a href="/ro/ghiduri/remi-strategie/">Sfaturi de strategie</a></p></div></section>
-<script>{const a=document.getElementById('about'),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-act=go]');a.hidden=!m;if(m&&a.parentNode!==c)c.append(a)};f();new MutationObserver(f).observe(c,{childList:true})}</script>
+<section id="about" translate="no"><div lang="en"><h2>About Tessera Remi and quick rules</h2><p>Tessera Remi is remi played with large, clear tiles, free in your browser. Play the computer, friends or other people online.</p><p>The rules are close to classic rummy with cards. On each turn you draw a tile, lay down runs and groups if you can, and discard one tile. Your first sets need 45 points together and must include a run. Sets on the table stay as they are, but you can add tiles to them. Whoever runs out of tiles first ends the round.</p><p><a href="/guides/remi-rules/">Full rules</a><a href="/guides/remi-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre Tessera Remi și regulile pe scurt</h2><p>Tessera Remi este remi pe tablă cu piese mari și clare, gratuit în browser. Joci cu calculatorul, cu prietenii sau cu alți oameni online.</p><p>Regulile seamănă cu cele de la remi cu cărți. La fiecare rând tragi o piesă, etalezi suite și grupuri dacă poți și arunci o piesă. Prima etalare are nevoie de 45 de puncte și de cel puțin o suită. Formațiile de pe masă rămân cum sunt, dar poți adăuga piese la ele. Cine rămâne primul fără piese încheie runda.</p><p><a href="/ro/ghiduri/remi-reguli/">Toate regulile</a><a href="/ro/ghiduri/remi-strategie/">Sfaturi de strategie</a></p></div></section>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <a href="/tessera/">Tessera</a> <span aria-hidden="true">›</span> <span aria-current="page">Tessera Remi</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/#games">All games</a></p></nav>
+<script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-act=go]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
 </body>
 </html>

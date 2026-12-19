@@ -5,8 +5,12 @@
   <url><loc>https://fuxi.games/tessera/classic/</loc></url>
   <url><loc>https://fuxi.games/tessera/remi/</loc></url>
   <url><loc>https://fuxi.games/cruce/</loc></url>
+  <url><loc>https://fuxi.games/ro/cruce/</loc></url>
   <url><loc>https://fuxi.games/dominoes/</loc></url>
   <url><loc>https://fuxi.games/backgammon/</loc></url>
+  <url><loc>https://fuxi.games/hearts/</loc></url>
+  <url><loc>https://fuxi.games/cribbage/</loc></url>
+  <url><loc>https://fuxi.games/mahjong-solitaire/</loc></url>
   <url><loc>https://fuxi.games/tessera/daily/</loc></url>
   <url><loc>https://fuxi.games/guides/</loc></url>
   <url><loc>https://fuxi.games/ro/ghiduri/</loc></url>
@@ -32,8 +36,20 @@
   <url><loc>https://fuxi.games/ro/ghiduri/table-reguli/</loc></url>
   <url><loc>https://fuxi.games/guides/backgammon-strategy/</loc></url>
   <url><loc>https://fuxi.games/ro/ghiduri/table-strategie/</loc></url>
+  <url><loc>https://fuxi.games/guides/hearts-rules/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/hearts-reguli/</loc></url>
+  <url><loc>https://fuxi.games/guides/hearts-strategy/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/hearts-strategie/</loc></url>
+  <url><loc>https://fuxi.games/guides/mahjong-solitaire-rules/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/mahjong-solitaire-reguli/</loc></url>
+  <url><loc>https://fuxi.games/guides/mahjong-solitaire-strategy/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/mahjong-solitaire-strategie/</loc></url>
   <url><loc>https://fuxi.games/guides/daily-tile-puzzle-tips/</loc></url>
   <url><loc>https://fuxi.games/ro/ghiduri/puzzle-zilnic-sfaturi/</loc></url>
+  <url><loc>https://fuxi.games/guides/cribbage-rules/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/cribbage-reguli/</loc></url>
+  <url><loc>https://fuxi.games/guides/cribbage-strategy/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/cribbage-strategie/</loc></url>
   <url><loc>https://fuxi.games/guides/play-online-with-friends/</loc></url>
   <url><loc>https://fuxi.games/ro/ghiduri/joaca-online-cu-prietenii/</loc></url>
   <url><loc>https://fuxi.games/privacy/</loc></url>

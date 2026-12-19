@@ -17,6 +17,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dominoes, with a line of dominoes">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Dominoes", "url": "https://fuxi.games/dominoes/", "description": "Play dominoes online for free, with large, high-contrast tiles that are easy to see. Draw or Block, against the computer or a friend. No account needed.", "image": "https://fuxi.games/share/dominoes.jpg", "inLanguage": ["en", "de", "es", "fr", "id", "it", "ro", "zh"], "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "GameApplication", "playMode": ["https://schema.org/SinglePlayer", "https://schema.org/MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Fuxi Games", "url": "https://fuxi.games/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuxi Games", "item": "https://fuxi.games/"}, {"@type": "ListItem", "position": 2, "name": "Dominoes", "item": "https://fuxi.games/dominoes/"}]}</script>
 <link rel="icon" href="/dominoes.svg" type="image/svg+xml">
 <style>
 @media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
@@ -91,6 +93,7 @@ input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;pa
 @media(prefers-reduced-motion:reduce){.dm,.dm>svg,#hand button{transition:none}.slot{animation:none}}
 .fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
 .also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
+#backBtn small{display:block;font-size:14px;font-weight:600;line-height:1.15}#backBtn{line-height:1.15;flex-wrap:wrap;align-content:center}
 </style>
 </head>
 <body>
@@ -98,7 +101,7 @@ input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;pa
 <header><a class="house" id="house" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200 2.800 11h2.700v9.300h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><h1>Dominoes</h1><div id="scores"></div><span class="wide"><div class="fxlang"></div></span><button type="button" id="helpBtn" aria-label="How to play" title="How to play"><span translate="no">?</span></button><button type="button" id="menuBtn">Menu</button></header>
 <div id="strip"></div>
 <main id="table"><div id="felt"></div><p class="sr" id="endsInfo"></p><div id="say" hidden></div></main>
-<footer><div id="bar"><p id="msg" role="status" aria-live="polite"></p><span id="clock" hidden></span><button type="button" id="backBtn" class="gold" hidden>I'm back</button><button type="button" id="drawBtn" class="gold" hidden>Draw</button><button type="button" id="passBtn" class="gold" hidden>Pass</button><button type="button" id="hintBtn">Hint</button></div><div id="hand" role="group" aria-label="Your tiles"></div></footer>
+<footer><div id="bar"><p id="msg" role="status" aria-live="polite"></p><span id="clock" hidden></span><button type="button" id="backBtn" class="gold" hidden>I'm back<small>Take over from the computer</small></button><button type="button" id="drawBtn" class="gold" hidden>Draw</button><button type="button" id="passBtn" class="gold" hidden>Pass</button><button type="button" id="hintBtn">Hint</button></div><div id="hand" role="group" aria-label="Your tiles"></div></footer>
 </div>
 <div id="modal" hidden><div id="card" role="dialog" aria-modal="true" aria-label="Dominoes" tabindex="-1"></div></div>
 <script>
@@ -106,7 +109,7 @@ input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;pa
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'e007439e',es:'f9edb69e',fr:'5ac6196b',id:'84b0b8e1',it:'9a9b46e3',ro:'54f35a1b',zh:'a2c3f74d'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'8d97e922',es:'0bc2ce13',fr:'662d8253',id:'09673d16',it:'e586388e',ro:'64e064ee',zh:'7afd008e'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -308,9 +311,10 @@ function snake(line,left,wide){
 }
 // the largest tiles with which the line, and one more tile at each end, stays on the table
 function fit(line,left,W,H,max,min){
-  const more=[...line];if(line.length){more.push({t:1});more.unshift({t:1})}
+  // the next tile can be an ordinary one or a double, which lies across and needs more height
+  const next=line.length?[[1,1],[1,0],[0,1],[0,0]].map(([a,b])=>[{t:a},...line,{t:b}]):[line];
   for(let u=max;;u-=2){
-    const P=snake(more,line.length?left+1:0,W/u),b={x0:0,x1:0,y0:0,y1:0};
+    const P=next.flatMap(q=>snake(q,line.length?left+1:0,W/u)),b={x0:0,x1:0,y0:0,y1:0};
     for(const p of P){const w=p.a%180?.5:1,h=p.a%180?1:.5;b.x0=Math.min(b.x0,p.x-w);b.x1=Math.max(b.x1,p.x+w);b.y0=Math.min(b.y0,p.y-h);b.y1=Math.max(b.y1,p.y+h)}
     if(u<=min||(b.x1-b.x0)*u<=W&&(b.y1-b.y0)*u<=H)return{u,wide:W/u,cx:(b.x0+b.x1)/2,cy:(b.y0+b.y1)/2,ok:(b.x1-b.x0)*u<=W+.01&&(b.y1-b.y0)*u<=H+.01};
   }
@@ -358,7 +362,7 @@ function connect(){
   w.onmessage=e=>{
     if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;n.seen=true;take(m)}
-    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
+    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
     else if(m.t==='gone'){const q=n.quiet&&!n.seen;dropRoom();netErr=q?'':m.why||'That room no longer exists.';showView(q?'menu':'online')}
   };
   w.onclose=e=>{
@@ -479,7 +483,17 @@ function render(){
   const k=S.hands[1].length,st=status(1);
   $('strip').innerHTML=`<div>${bones(k)}<span>${tilesN(k)}${st?`<small>${st}</small>`:''}</span></div>`+(S.mode==='draw'?`<div><span>Boneyard: ${S.stock.length}</span>${S.stock.length?bones(Math.min(3,S.stock.length)):''}</div>`:`<div><span>No drawing</span></div>`);
   const h=$('hand');h.style.setProperty('--h',handSize(Math.max(7,S.hands[0].length))+'px');h.classList.toggle('mine',mine);
-  h.innerHTML=S.hands[0].map(t=>`<button type="button" data-t="${t}" class="${mine&&!places(S,t).length?'no':''}${t===sel?' up':''}${t===tip?' tip':''}" aria-label="${tileName(t)}"${mine&&!places(S,t).length?' aria-disabled="true"':` aria-pressed="${t===sel}"`}>${svg(t)}</button>`).join('');
+  // the tiles stay the same elements: one that is replaced while a finger is on it would lose the tap
+  const old=new Map([...h.children].map(b=>[+b.dataset.t,b]));
+  S.hands[0].forEach((t,i)=>{
+    let b=old.get(t);old.delete(t);const no=mine&&!places(S,t).length,art=svg(t);
+    if(!b){b=document.createElement('button');b.type='button';b.dataset.t=t;b.setAttribute('aria-label',tileName(t))}
+    if(b.art!==art){b.art=art;b.innerHTML=art}
+    b.className=(no?'no':'')+(t===sel?' up':'')+(t===tip?' tip':'');
+    if(no){b.setAttribute('aria-disabled','true');b.removeAttribute('aria-pressed')}else{b.removeAttribute('aria-disabled');b.setAttribute('aria-pressed',t===sel)}
+    if(h.children[i]!==b)h.insertBefore(b,h.children[i]||null);
+  });
+  old.forEach(b=>b.remove());
   $('drawBtn').hidden=!(mine&&canDraw(S));$('passBtn').hidden=!(mine&&canPass(S));$('hintBtn').hidden=!(mine&&canPlay(S));
   $('msg').textContent=N&&N.lost?'Connection lost. Reconnecting…':[note,nowText()].filter(Boolean).join(' ');
   drawTable();
@@ -623,7 +637,7 @@ ${N.hostMe?`${modes(N.mode,'o')}<div class="lbl">Turn timer</div>${seg('timer',[
     return `<h2>${r.win>=0?(own?'You won the game!':esc(`${nm[1]} wins the game`)):w<0?'Nobody wins this round':own?'You won the round':esc(`${nm[1]} wins the round`)}</h2><p>${esc(why)}</p>
 <table><tr><th>Player</th><th>Dots left</th><th>Round</th><th>Total</th></tr>${[0,1].map(i=>`<tr><td${i?' translate="no"':''}>${esc(i?FX.say(nm[i]):nm[i])}</td><td>${r.left[i]}</td><td>${r.got[i]?'+'+r.got[i]:0}</td><td>${S.score[i]}</td></tr>`).join('')}</table>
 ${[0,1].filter(i=>r.shown[i].length).map(i=>`<div class="lbl">${i?esc(`Tiles left with ${nm[1]}`):'Your tiles left'}</div><div class="mini">${r.shown[i].map(svg).join('')}</div>`).join('')}
-<div class="row">${r.win<0?btn('next','Next round','go'):btn(N?'next':'new','New game','go')}${N?btn('leave','Leave game'):btn('menu','Menu')}${btn('look','See the table')}${homeBtn()}</div>${r.win>=0&&canOnline?`<p class="foot also"><span>You might also like</span> <a href="/backgammon/">Backgammon</a> <a href="/cruce/">Cruce</a></p>`:''}`;
+<div class="row">${r.win<0?btn('next','Next round','go'):btn(N?'next':'new','New game','go')}${N?btn('leave','Leave game'):btn('menu','Menu')}${btn('look','See the table')}${homeBtn()}</div>${r.win>=0&&canOnline?`<p class="foot also"><span>You might also like</span> <a href="/backgammon/">Backgammon</a> <a href="/mahjong-solitaire/">Mahjong Solitaire</a></p>`:''}`;
   }
 };
 let from='';
@@ -672,11 +686,13 @@ let sizeT=0;new ResizeObserver(()=>{cancelAnimationFrame(sizeT);sizeT=requestAni
 load();render();if(!initOnline()||!N){if(S&&S.phase==='over')showView('end');else showView('menu')}else if(N.quiet){hide();render()}
 </script>
 <style>
-#about{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p{margin:0 0 10px}
-#about a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
+#about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
+#more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
 </style>
-<section id="about" translate="no"><div lang="en"><h2>About Dominoes and quick rules</h2><p>Play dominoes free in your browser with a double-six set of 28 large, high-contrast tiles. Choose Draw or Block, and play the computer, a friend or other people online.</p><p>Take turns laying a tile that matches one of the open ends of the line. In Draw you take tiles from the boneyard when you cannot play. In Block you pass. The first player with no tiles left wins the round and scores the dots the others still hold.</p><p><a href="/guides/dominoes-rules/">Full rules</a><a href="/guides/dominoes-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre domino și regulile pe scurt</h2><p>Joacă domino gratuit în browser, cu un set de 28 de piese mari și clare. Alegi Draw sau Block și joci cu calculatorul, cu un prieten sau cu alți oameni online.</p><p>Pe rând, puneți câte o piesă care se potrivește la unul dintre capetele șirului. La Draw tragi din grămadă când nu poți muta. La Block spui pas. Primul rămas fără piese câștigă runda și primește punctele rămase la ceilalți.</p><p><a href="/ro/ghiduri/domino-reguli/">Toate regulile</a><a href="/ro/ghiduri/domino-strategie/">Sfaturi de strategie</a></p></div></section>
-<script>{const a=document.getElementById('about'),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=pace]');a.hidden=!m;if(m&&a.parentNode!==c)c.append(a)};f();new MutationObserver(f).observe(c,{childList:true})}</script>
+<section id="about" translate="no"><div lang="en"><h2>About Dominoes and quick rules</h2><p>Play dominoes free in your browser with a double-six set of 28 large, high-contrast tiles. Choose Draw or Block, and play the computer, a friend or other people online.</p><p>Take turns laying a tile that matches one of the open ends of the line. In Draw you take tiles from the boneyard when you cannot play. In Block you pass. The first player with no tiles left wins the round and scores the dots the other still holds. The first to 100 points wins, or choose 50 or 150. There is no spinner: the line always has two ends.</p><p><a href="/guides/dominoes-rules/">Full rules</a><a href="/guides/dominoes-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre domino și regulile pe scurt</h2><p>Joacă domino gratuit în browser, cu un set de 28 de piese mari și clare. Alegi Draw sau Block și joci cu calculatorul, cu un prieten sau cu alți oameni online.</p><p>Pe rând, puneți câte o piesă care se potrivește la unul dintre capetele șirului. La Draw tragi din grămadă când nu poți muta. La Block spui pas. Primul rămas fără piese câștigă runda și primește punctele rămase la celălalt. Câștigă cine ajunge primul la 100 de puncte, sau alegi 50 ori 150. Șirul are mereu doar două capete.</p><p><a href="/ro/ghiduri/domino-reguli/">Toate regulile</a><a href="/ro/ghiduri/domino-strategie/">Sfaturi de strategie</a></p></div></section>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Dominoes</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/#games">All games</a></p></nav>
+<script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=pace]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
 </body>
 </html>

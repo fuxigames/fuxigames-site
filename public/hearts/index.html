@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play Hearts online free: large cards and a calm pace</title>
+<meta name="description" content="Play the card game Hearts free in your browser, with large cards and clear colors. Three computer players or friends, at a calm pace. No account needed.">
+<link rel="canonical" href="https://fuxi.games/hearts/">
+<link rel="apple-touch-icon" href="/hearts.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fuxi Games">
+<meta property="og:title" content="Play Hearts online free: large cards and a calm pace">
+<meta property="og:description" content="Play the card game Hearts free in your browser, with large cards and clear colors. Three computer players or friends, at a calm pace. No account needed.">
+<meta property="og:url" content="https://fuxi.games/hearts/">
+<meta property="og:image" content="https://fuxi.games/share/hearts.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hearts, with playing cards">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Hearts", "url": "https://fuxi.games/hearts/", "description": "Play the card game Hearts free in your browser, with large cards and clear colors. Three computer players or friends, at a calm pace. No account needed.", "image": "https://fuxi.games/share/hearts.jpg", "inLanguage": ["en", "de", "es", "fr", "id", "it", "ro", "zh"], "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "GameApplication", "playMode": ["https://schema.org/SinglePlayer", "https://schema.org/MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Fuxi Games", "url": "https://fuxi.games/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuxi Games", "item": "https://fuxi.games/"}, {"@type": "ListItem", "position": 2, "name": "Hearts", "item": "https://fuxi.games/hearts/"}]}</script>
+<link rel="icon" href="/hearts.svg" type="image/svg+xml">
+<style>
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--cloth:#4b2145;--deep:#2d1029;--cream:#fbf1e4;--gold:#ffc94a;--ink:#2a1024;--act:#7a1f55}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cloth);color:var(--cream);font:18px/1.4 Outfit,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;min-height:48px;padding:0 16px;background:#f0e2c6;color:var(--ink)}
+button:focus-visible,.house:focus-visible,.homeBtn:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#app{height:100dvh;overflow:clip;display:grid;grid-template-rows:auto 1fr auto;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px}
+h1{margin:0;font-size:27px;font-weight:800;line-height:1}
+.house{display:grid;place-items:center;flex:none;width:46px;height:48px;border-radius:10px;background:rgba(255,255,255,.14);color:var(--cream)}.house svg{width:27px}
+#helpBtn{width:48px;padding:0;font-size:24px;background:rgba(255,255,255,.14);color:var(--cream);flex:none}
+header,#bar,#card,#mid{zoom:var(--z,1)}
+h1{margin-right:auto}
+#table{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#6b3263,transparent 72%);border-block:3px solid rgba(0,0,0,.22)}
+/* the four seats and the cards on the table; their places come from layout() */
+.seat{position:absolute;display:grid;justify-items:center;gap:6px;z-index:1}
+.nm{background:var(--deep);border:3px solid transparent;border-radius:14px;padding:.18em .7em .25em;text-align:center;font-size:clamp(17px,2.3dvh,34px);font-weight:700;line-height:1.15;max-width:100%}
+.nm>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nm small{display:block;font-size:max(15px,.75em);font-weight:600}
+.nm>div{display:flex;align-items:center;justify-content:center;gap:.35em}.nm b{font-size:1.25em;font-weight:800;font-variant-numeric:tabular-nums}
+.nm i{font-style:normal;background:#ffe6e6;color:#a30d22;border-radius:99px;padding:0 .5em;font-weight:800;font-variant-numeric:tabular-nums}
+.on>.nm,.nm.on{background:var(--gold);color:var(--ink);border-color:#fff3cf}
+.bk{display:none}.roomy .bk{display:flex}.bk>svg{width:clamp(30px,4dvh,60px);display:block}.bk>svg+svg{margin-left:clamp(-48px,-3.2dvh,-24px)}.roomy .s2{grid-auto-flow:column;align-items:center;gap:12px}
+#felt{position:absolute;inset:0}
+.pc{position:absolute;left:0;top:0;width:var(--tw);margin:calc(var(--tw)*-.7275) 0 0 calc(var(--tw)/-2);transition:translate .3s ease-out,opacity .3s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.pc>svg{display:block;width:100%}.pc.win>svg{border-radius:10%/6.900%;outline:5px solid var(--gold);outline-offset:-1px}
+#mid{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(420px,66%);text-align:center;z-index:2;font-weight:700;font-size:22px;line-height:1.25}
+#mid .arrow{width:84px;display:block;margin:0 auto 6px}#mid p{margin:0}
+#say{position:absolute;left:50%;bottom:8px;translate:-50% 0;background:var(--gold);color:var(--ink);font-weight:800;font-size:clamp(21px,3dvh,42px);line-height:1.2;padding:9px 18px;border-radius:14px;text-align:center;z-index:5;pointer-events:none;width:max-content;max-width:88%}
+footer{padding:8px 8px calc(10px + env(safe-area-inset-bottom));background:var(--deep)}
+#bar{display:flex;align-items:center;gap:10px;min-height:58px;max-width:1000px;margin:0 auto 6px}
+#me{flex:none;max-width:34%}#me .nm{background:rgba(255,255,255,.12);font-size:17px}#me .nm.on{background:var(--gold)}
+#msg{flex:1;margin:0;font-weight:600;line-height:1.25}
+#bar .gold{background:var(--gold);padding:0 22px}#bar .gold:disabled{background:#8d7a86;color:#fff;cursor:default}
+#clock{flex:none;min-width:62px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px}#clock.low{background:var(--gold);color:var(--ink)}
+/* the hand (on a phone held sideways, its lower edge is below the screen): one row, or two where the corners would get too narrow to read and to tap */
+#hand{position:relative;height:var(--hh);margin:0 auto}
+#hand button{position:absolute;left:0;top:0;width:var(--cw);height:calc(var(--cw)*1.455);min-height:0;padding:0;background:none;border-radius:calc(var(--cw)*.1);transition:translate .16s;touch-action:manipulation}
+#hand svg{display:block;width:100%;pointer-events:none}#hand button>svg{filter:drop-shadow(-2px 1px 2px rgba(0,0,0,.4))}
+#hand.mine button.no>svg{filter:brightness(.55) saturate(.6)}
+#hand button.up>svg{border-radius:10%/6.900%;outline:5px solid var(--gold);outline-offset:-2px}
+#hand button.got>svg{border-radius:10%/6.900%;outline:4px solid #7fd6ff;outline-offset:-2px}
+#hand button.tip>svg{border-radius:10%/6.900%;outline:5px solid #b78bff;outline-offset:-2px}
+#hand button:focus-visible{outline:4px solid #fff;outline-offset:-1px;z-index:3}
+#modal{position:fixed;inset:0;background:rgba(30,9,4,.74);display:grid;place-items:center;padding:12px;z-index:10}
+#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(580px,100%);max-height:calc((100dvh - 24px)/var(--z,1));overflow:auto}
+#card:focus{outline:none}
+#card h2{margin:0 0 8px;font-size:32px;line-height:1.1}#card h3{margin:22px 0 4px;font-size:21px}#card p{margin:0 0 10px}#card li{margin:7px 0}#card ul{padding-left:22px;margin:6px 0}
+.lbl{font-weight:700;margin:14px 0 6px}
+.seg,.row{display:flex;flex-wrap:wrap;gap:8px}.row{margin-top:16px}
+.seg button,#card .alt{background:#ecdcbc}.seg button[aria-pressed=true]{background:var(--act);color:#fff}
+.row .go{background:var(--act);color:#fff}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.pick button{display:grid;gap:3px;align-content:start;text-align:left;padding:13px 16px;background:#ecdcbc;font-weight:500;line-height:1.3}.pick b{font-size:20px}.pick button[aria-pressed=true]{background:var(--act);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:18px;margin:12px 0}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #d9c7a2;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}td:last-child{font-weight:800}
+.homeBtn{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;background:#ecdcbc;color:var(--ink);font-weight:700;text-decoration:none}
+.foot a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:#7a2d10}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.top .homeBtn{flex:none}
+.find{height:12px;border-radius:6px;background:#e2cfa8;overflow:hidden;margin:12px 0}.find i{display:block;height:100%;background:var(--act);transform-origin:left;animation:find 4s linear forwards}@keyframes find{from{transform:scaleX(0)}}
+input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;padding:0 14px;border:2px solid #b99a66;border-radius:10px;background:#fff;color:var(--ink)}#codeIn{width:130px;text-transform:uppercase;letter-spacing:4px}input:focus-visible{outline:4px solid #7b3fe4;outline-offset:1px}
+.err{background:#9c1226;color:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pairs div{background:#efe0c0;border-radius:12px;padding:10px 14px}
+.scroll{overflow-x:auto}.me td{background:#f1dfc4}tr.sum td{font-weight:800;border-bottom:0}.hands td:last-child{font-weight:400}.hands .sum td:last-child{font-weight:800}.hands td,.hands th{padding:7px 4px}.hands{table-layout:fixed}.hands th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hands th:first-child{width:3.200em}
+.fam{display:flex;gap:6px;margin:10px 0}.fam>svg{flex:1;width:0;max-width:84px}
+.big{display:grid;gap:10px;margin-top:14px}.big button{min-height:64px;font-size:20px;text-align:left;padding:10px 18px;line-height:1.25}
+@media(max-width:860px){.wide{display:none}}
+@media(max-width:600px){header{padding:8px 10px;gap:7px}h1{font-size:22px}.house{width:42px}#helpBtn{width:42px}#menuBtn,#scoreBtn{padding:0 11px}.nm{font-size:16px;border-radius:12px}#bar{gap:8px}#bar button{padding:0 14px}#bar .gold{padding:0 14px}#bar.pass{flex-wrap:wrap;gap:4px 8px}#bar.pass #msg{flex:1 0 100%;order:-1;text-align:center}#bar.pass #me{margin-right:auto}#card{padding:18px}#mid{font-size:19px}#mid .arrow{width:64px}}
+@media(max-height:560px) and (orientation:landscape){header{padding:3px 12px}button{min-height:44px}.house,#helpBtn{height:44px}footer{padding:3px 8px calc(5px + env(safe-area-inset-bottom))}#bar{min-height:46px;margin-bottom:2px}.nm,#me .nm{font-size:15px;display:flex;align-items:center;gap:8px;padding:2px 10px}.nm small{font-size:15px}#mid{font-size:18px;display:flex;align-items:center;justify-content:center;gap:12px;width:60%}#mid .arrow{width:46px;margin:0}#say{font-size:18px;padding:5px 14px;bottom:4px}}
+@media(prefers-reduced-motion:reduce){.pc,#hand button{transition:none}}
+.fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
+#backBtn small{display:block;font-size:14px;font-weight:600;line-height:1.15}#backBtn{line-height:1.15;flex-wrap:wrap;align-content:center}
+</style>
+</head>
+<body>
+<div id="app">
+<header><a class="house" id="house" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200 2.800 11h2.700v9.300h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><h1>Hearts</h1><span class="wide"><div class="fxlang"></div></span><button type="button" id="helpBtn" aria-label="How to play" title="How to play"><span translate="no">?</span></button><button type="button" id="scoreBtn">Scores</button><button type="button" id="menuBtn">Menu</button></header>
+<main id="table"><div id="seats"></div><div id="mid" hidden></div><div id="felt"></div><div id="say" hidden></div></main>
+<footer><div id="bar"><div id="me"></div><p id="msg" role="status" aria-live="polite"></p><span id="clock" hidden></span><button type="button" id="backBtn" class="gold" hidden>I'm back<small>Take over from the computer</small></button><button type="button" id="passBtn" class="gold" hidden>Pass cards</button><button type="button" id="hintBtn">Hint</button></div><div id="hand" role="group" aria-label="Your cards"></div></footer>
+</div>
+<div id="modal" hidden><div id="card" role="dialog" aria-modal="true" aria-label="Hearts" tabindex="-1"></div></div>
+<script>
+// the chosen language, and its dictionary before anything is drawn
+window.FXT={};
+const FXL={
+names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
+file:l=>'/lang/'+l+'.js?v='+({de:'8d97e922',es:'0bc2ce13',fr:'662d8253',id:'09673d16',it:'e586388e',ro:'64e064ee',zh:'7afd008e'})[l],
+saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
+first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
+if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
+</script>
+<script>
+/* Language choice for the Fuxi Games pages. The pages are written in English; this puts another language over them.
+   FXT holds the dictionaries (lang/ro.js and so on); only the one in use is loaded. boot.js lists the languages. In a dictionary
+     {#} is a number, {t} a tile such as "red 7", {} anything else (a player's name). They come back as $1, $2 …
+     «$1|one|few|many» or «$1|one|many» picks the right form for a number.
+   Cruce has its own texts but remembers the same choice ("fuxi-lang"). */
+(()=>{
+const NAMES=FXL.names,KEY='fuxi-lang';
+let lang=FXL.first();if(lang!=='en'&&!FXT[lang])lang='en'; // the dictionary did not arrive
+const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1},made={},miss=new Set();
+const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+function book(l){
+  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name};
+  for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1])]):b.x.set(k,d.text[k]);
+  return made[l]=b;
+}
+function one(s,b){
+  const r=find(s,b);if(r!==null||!/[^.]\.$/.test(s))return r;
+  const q=find(s.slice(0,-1),b);return q===null?null:q+(lang==='zh'?'。':'.'); // the same message with a full stop
+}
+function find(s,b){
+  if(b.x.has(s))return b.x.get(s);
+  for(const[r,v,kind]of b.p){const m=r.exec(s);if(!m)continue;
+    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:b.name(x));
+    return v.replace(/\$(\d)/g,(_,i)=>a[i-1]).replace(/«(\d+)\|([^»]*)»/g,(_,n,f)=>f.split('|')[many[lang]?many[lang](+n):+n===1?0:1].replace(/#/g,n))}
+  return null;
+}
+// whole text first, then its parts (several messages are often joined in one line)
+function say(s){
+  if(lang==='en')return s;const b=book(lang),t=s.replace(/\s+/g,' ').trim();if(!/[A-Za-z]{2}|^\d+ s$/.test(t))return s;
+  const keep=x=>s.match(/^\s*/)[0]+(lang==='zh'?x.replace(/([。！？：，）]) /g,'$1').replace(/ （/g,'（'):x)+s.match(/\s*$/)[0];let r=one(t,b);if(r!==null)return keep(r);
+  return keep(t.split(/( · )/).map(x=>one(x,b)??sentences(x,b)).join(''));
+}
+const sentences=(x,b)=>x.split(/(?<=[.!?…])( )/).map(y=>{const z=one(y,b);if(z===null&&/[A-Za-z]{2}/.test(y))miss.add(y);return z??y}).join('');
+const done=new WeakMap(),ATTR=['aria-label','title','placeholder'];
+function text(n){
+  const d=done.get(n),src=d&&d.out===n.data?d.src:n.data,p=n.parentElement;if(p&&p.closest('script,style,textarea,[translate=no]'))return;
+  const out=say(src);done.set(n,{src,out});if(out!==n.data)n.data=out;
+}
+function attrs(e){
+  if(e.dataset.ro){const h=e.dataset[lang]||e.dataset.en;if(e.getAttribute('href')!==h)e.setAttribute('href',h)}
+  if(e.closest('[translate=no]'))return;let d=done.get(e);if(!d)done.set(e,d={});
+  for(const a of ATTR){const v=e.getAttribute(a);if(v===null)continue;const src=d[a]&&d[a].out===v?d[a].src:v,out=say(src);d[a]={src,out};if(out!==v)e.setAttribute(a,out)}
+}
+function walk(n){
+  if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;
+  if(n.matches('.fxlang')&&!n.firstChild||n.querySelector('.fxlang:empty'))buttons();
+  attrs(n);const w=document.createTreeWalker(n,5);let x;while(x=w.nextNode())x.nodeType===3?text(x):x.attributes.length&&attrs(x);
+}
+const LABEL={ro:'Limba',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua',id:'Bahasa',zh:'语言'};
+function buttons(){
+  for(const e of document.querySelectorAll('.fxlang')){e.setAttribute('translate','no');
+    if(!e.firstChild)e.innerHTML=`<select data-fxlang>${Object.keys(NAMES).map(k=>`<option lang="${k}" value="${k}">${NAMES[k]}</option>`).join('')}</select>`;
+    e.firstChild.value=lang;e.firstChild.setAttribute('aria-label',lang==='en'?'Language':LABEL[lang]+' / Language')}
+}
+const title=document.title;
+function apply(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.title=lang==='en'?title:one(title,book(lang))||title;buttons();walk(document.body)}
+const load=l=>l==='en'||FXT[l]?Promise.resolve():new Promise((yes,no)=>{const f=document.createElement('script');f.src=FXL.file(l);f.onload=()=>FXT[l]?yes():no();f.onerror=()=>{f.remove();no()};document.head.append(f)});
+let want=lang;
+async function change(l,save){
+  want=l;try{await load(l)}catch(e){if(want===l){want=lang;buttons()}return} // no connection: stay with the language there is
+  if(want!==l)return;lang=l;if(save)try{localStorage.setItem(KEY,l)}catch(e){}
+  apply();dispatchEvent(new Event('fxlang'));
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-fxlang]')){e.stopPropagation();change(e.target.value,true)}},true);
+window.FX={say,miss,get lang(){return lang}};
+apply();
+new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else if(!m.target.closest('[translate=no]'))attrs(m.target)})
+  .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+const follow=()=>{const l=FXL.saved();if(l&&l!==lang)change(l)}; // chosen in another tab, or on a page the player comes back from
+addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+})();
+</script>
+<script>
+/* Hearts: rules and computer players. A card is a number 0-51: suit = c/13|0, rank = c%13.
+   Suits: 0 clubs, 1 diamonds, 2 spades, 3 hearts. Ranks, low to high: two … ten, jack, queen, king, ace. */
+const QUEEN=36,suit=c=>c/13|0,rank=c=>c%13,cost=c=>c===QUEEN?13:suit(c)===3?1:0;
+const mix=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let shuffleDeck=mix; // the game server puts a stronger shuffle here
+const SHOW=[0,1,2,3],sortHand=h=>h.sort((a,b)=>SHOW[suit(a)]-SHOW[suit(b)]||a-b);
+// where the three cards go: left, right, across, and no passing in every fourth hand
+const WAY=[1,3,2,0],wayOf=S=>WAY[(S.hand-1)%4];
+
+const newGame=o=>deal({target:o&&o.target||100,score:[0,0,0,0],hist:[],hand:0});
+function deal(S){
+  const d=shuffleDeck([...Array(52).keys()]);S.hand++;
+  S.hands=[0,1,2,3].map(()=>sortHand(d.splice(0,13)));
+  Object.assign(S,{phase:'pass',turn:0,sent:[null,null,null,null],gave:[null,null,null,null],got:[null,null,null,null],trick:[],won:-1,count:0,broken:false,pts:[0,0,0,0],took:[0,0,0,0],seen:[],voids:[0,1,2,3].map(()=>[0,0,0,0]),last:null,lastBy:-1,result:null});
+  if(!wayOf(S))begin(S);
+  return S;
+}
+function begin(S){S.phase='play';S.turn=S.hands.findIndex(h=>h.includes(0))}
+// everybody chooses three cards at the same time; they change hands when the last player has chosen
+function pass(S,p,cards){
+  if(S.phase!=='pass'||S.sent[p]||!Array.isArray(cards)||cards.length!==3||new Set(cards).size!==3||!cards.every(c=>S.hands[p].includes(c)))return false;
+  S.sent[p]=[...cards];
+  if(S.sent.every(Boolean)){
+    const w=wayOf(S);S.sent.forEach((x,i)=>{S.hands[i]=S.hands[i].filter(c=>!x.includes(c))});
+    S.sent.forEach((x,i)=>{const to=(i+w)%4;S.hands[to].push(...x);S.gave[i]=x;S.got[to]=sortHand([...x])});S.hands.forEach(sortHand);begin(S);
+  }else S.turn=S.sent.indexOf(null);
+  return true;
+}
+const nextHand=S=>deal(S);
+function legal(S,p){
+  const h=S.hands[p];
+  if(!S.trick.length){
+    if(!S.count)return h.filter(c=>c===0); // the two of clubs opens every hand
+    const q=h.filter(c=>suit(c)!==3);return S.broken||!q.length?h:q;
+  }
+  const same=h.filter(c=>suit(c)===suit(S.trick[0].c));if(same.length)return same;
+  if(!S.count){const q=h.filter(c=>!cost(c));if(q.length)return q}
+  return h;
+}
+function best(S){let b=S.trick[0];for(const x of S.trick)if(suit(x.c)===suit(b.c)&&x.c>b.c)b=x;return b}
+function play(S,c){
+  const p=S.turn,h=S.hands[p],i=h.indexOf(c);
+  if(S.phase!=='play'||S.won>=0||i<0||!legal(S,p).includes(c))return false;
+  if(S.trick.length&&suit(c)!==suit(S.trick[0].c))S.voids[p][suit(S.trick[0].c)]=1;
+  h.splice(i,1);S.trick.push({p,c});S.seen.push(c);if(suit(c)===3)S.broken=true;
+  if(S.trick.length===4)S.won=best(S).p;else S.turn=(p+1)%4;
+  return true;
+}
+function collect(S){
+  const w=S.won;if(w<0)return;
+  for(const x of S.trick){S.pts[w]+=cost(x.c);if(x.c===QUEEN)S.took[w]=13}
+  S.last=S.trick;S.lastBy=w;S.trick=[];S.won=-1;S.turn=w;S.count++;
+  if(!S.hands[w].length){if(S.pts[w]===26)S.phase='moon';else if(S.pts.includes(26)){S.phase='moon';S.turn=S.pts.indexOf(26)}else finish(S,[...S.pts],-1)}
+}
+// whoever took all 26 points chooses: 26 more for the others, or 26 less for themselves
+function moon(S,add){
+  if(S.phase!=='moon'||typeof add!=='boolean')return false;
+  finish(S,[0,1,2,3].map(i=>add?(i===S.turn?0:26):i===S.turn?-26:0),S.turn);return true;
+}
+function finish(S,got,by){
+  S.phase='over';got.forEach((g,i)=>S.score[i]+=g);S.hist.push(got);
+  const low=Math.min(...S.score),first=S.score.filter(x=>x===low).length===1;
+  // a shared lowest score means one more hand
+  S.result={got,moon:by,win:Math.max(...S.score)>=S.target&&first?S.score.indexOf(low):-1};
+}
+
+/* ---------- computer players: they only use what a person at the table could know ---------- */
+// somebody else who has taken every point so far, and enough of them to worry about
+function shooter(S,p){const t=S.pts.reduce((a,b)=>a+b,0);if(t<8)return-1;const q=S.pts.indexOf(t);return q===p?-1:q}
+function quick(S){
+  const p=S.turn,L=legal(S,p);if(L.length===1)return L[0];
+  const h=S.hands[p],gone=S.gone||(S.gone=new Set(S.seen)),unseen=s=>{const a=[];for(let c=s*13;c<s*13+13;c++)if(!gone.has(c)&&!h.includes(c))a.push(c);return a};
+  const queenOut=!gone.has(QUEEN)&&!h.includes(QUEEN),all=S.pts[p]>=10&&S.pts[p]===S.pts.reduce((a,b)=>a+b,0),q=shooter(S,p);let b=L[0],top=-1e9;
+  if(all&&S.hands[p].length<9){ // going for all the points: keep winning
+    const x=S.trick.length?best(S).c:-1;
+    for(const c of L){const win=x<0?unseen(suit(c)).every(u=>u<c):suit(c)===suit(x)&&c>x,v=win?100+rank(c):-cost(c)*10-rank(c);if(v>top){top=v;b=c}}
+    if(top>0)return b;top=-1e9;
+  }
+  if(!S.trick.length){
+    const U=[0,1,2,3].map(unseen);
+    for(const c of L){
+      const s=suit(c),u=U[s],under=u.filter(x=>x<c).length,pw=u.length?under/u.length:1,early=s<2&&u.length>=8;
+      let bad=early?1:2.5;if(s===3)bad=5;if(s===2)bad=c===QUEEN?20:queenOut&&c>QUEEN?12:2;
+      if(!u.length)bad+=S.hands[p].length>1?4:0; // nobody else has this suit, so everybody throws points on it
+      let v=-pw*bad-h.filter(x=>suit(x)===s).length*.12;if(early)v+=rank(c)*.12;
+      if(s===2&&queenOut&&c<QUEEN)v+=1.2; // low spades drive out the queen
+      if(q>=0&&s===3)v+=2;
+      if(v>top){top=v;b=c}
+    }
+    return b;
+  }
+  const lead=suit(S.trick[0].c),w=best(S),last=S.trick.length===3,pile=S.trick.reduce((a,x)=>a+cost(x.c),0);
+  if(suit(L[0])===lead){
+    const under=L.filter(c=>c<w.c),over=L.filter(c=>c>w.c);
+    if(q>=0&&pile&&over.length&&(last||w.p===q)&&pile<13&&!(over.length===1&&over[0]===QUEEN))return Math.max(...over.filter(c=>c!==QUEEN)); // a few points now stop the other player from taking them all
+    if(under.length){if(under.includes(QUEEN)&&w.p!==q)return QUEEN;const x=under.filter(c=>c!==QUEEN);return x.length?Math.max(...x):QUEEN}
+    const safe=over.filter(c=>c!==QUEEN);if(!safe.length)return QUEEN;
+    if(last||!S.count)return Math.max(...safe); // the trick is ours anyway
+    const still=unseen(lead).length;
+    if(lead===2&&queenOut)return Math.min(...safe);
+    return lead<2&&still>=7&&!pile?Math.max(...safe):Math.min(...safe);
+  }
+  for(const c of L){ // cannot follow: get rid of something dangerous
+    const s=suit(c),n=h.filter(x=>suit(x)===s).length;
+    let v=rank(c)+(6-n)*.7;if(s===3)v+=6;if(c===QUEEN)v=60;if(s===2&&c>QUEEN&&(queenOut||h.includes(QUEEN)))v=34+rank(c);
+    if(q>=0&&w.p===q&&cost(c))v-=70; // no presents for somebody who wants all the points
+    if(v>top){top=v;b=c}
+  }
+  return b;
+}
+// deal the cards p cannot see at random, respecting what the others have shown and what p passed on
+function imagine(S,p){
+  const known={};if(S.gave[p])for(const c of S.gave[p])if(!S.seen.includes(c))known[c]=(p+wayOf(S))%4;
+  const un=[];for(let c=0;c<52;c++)if(!S.seen.includes(c)&&!S.hands[p].includes(c)&&known[c]==null)un.push(c);
+  for(let go=0;;go++){
+    const h=S.hands.map((x,i)=>i===p?[...x]:[]),need=S.hands.map((x,i)=>i===p?0:x.length);
+    for(const c in known){h[known[c]].push(+c);need[known[c]]--}
+    const can=c=>[0,1,2,3].filter(i=>i!==p&&need[i]>0&&(go>30||!S.voids[i][suit(c)])),open=[0,1,2,3].map(s=>can(s*13).length);let ok=true;
+    for(const c of mix([...un]).sort((a,b)=>open[suit(a)]-open[suit(b)])){
+      const o=can(c);if(!o.length){ok=false;break}
+      let r=Math.random()*o.reduce((a,i)=>a+need[i],0),to=o[0];for(const i of o)if((r-=need[i])<0){to=i;break}
+      h[to].push(c);need[to]--;
+    }
+    if(ok)return{...S,hands:h,gone:null};
+  }
+}
+const copy=T=>({...T,hands:T.hands.map(h=>[...h]),trick:[...T.trick],seen:[...T.seen],pts:[...T.pts],took:[...T.took],voids:T.voids.map(v=>[...v]),score:[0,0,0,0],hist:[],gone:null});
+// play an imagined hand to its end. Good when the others have points, bad when p has them
+function playOut(T,p){
+  T.gone=new Set(T.seen);
+  while(T.phase==='play'){if(T.won>=0)collect(T);else{const c=quick(T);play(T,c);T.gone.add(c)}}
+  const m=T.pts.indexOf(26);return m<0?-T.pts[p]+(26-T.pts[p])/12:m===p?28:-26;
+}
+const DEALS={easy:0,normal:8,hard:36};
+function chooseCard(S,level){
+  const p=S.turn,L=legal(S,p);if(L.length===1)return L[0];
+  const n=DEALS[level]??8;
+  if(!n)return Math.random()<.22?L[Math.random()*L.length|0]:quick({...S,gone:null});
+  const sum=L.map(()=>0),first=quick({...S,gone:null});
+  for(let k=0;k<n;k++){const T=imagine(S,p);L.forEach((c,i)=>{const U=copy(T);play(U,c);sum[i]+=playOut(U,p)})}
+  sum[L.indexOf(first)]+=n*.5; // between equals, the natural card
+  return L[sum.indexOf(Math.max(...sum))];
+}
+// three cards to pass: the dangerous ones, and short suits that can be emptied
+function choosePass(S,p,level){
+  const h=[...S.hands[p]],out=[],n=s=>h.filter(c=>suit(c)===s).length;
+  if(level==='easy')return mix(h.sort((a,b)=>rank(b)-rank(a)).slice(0,6)).slice(0,3);
+  // a hand full of winners is worth keeping together
+  const tops=h.filter(c=>rank(c)>=10).length,hh=h.filter(c=>suit(c)===3),brave=level==='hard'&&tops>=7&&hh.length>=5&&hh.includes(51)&&hh.includes(50);
+  if(brave)return h.sort((a,b)=>rank(a)-rank(b)+(suit(a)===3?8:0)-(suit(b)===3?8:0)).slice(0,3);
+  while(out.length<3){
+    const low=h.filter(c=>suit(c)===2&&c<QUEEN).length;let b=0,top=-1e9;
+    for(const c of h){
+      const s=suit(c),r=rank(c),left=3-out.length;let v;
+      if(s===2)v=c===QUEEN?(low<4?90:-5):c>QUEEN?(low<4&&!h.includes(QUEEN)||low<3?70+r:2):-12-r*.1;
+      else if(s===3)v=r>=8?24+r*2:r>=5?10+r:-4;
+      else v=r*2+(n(s)<=left?20:n(s)<=left+1?6:0)-(r<3?6:0);
+      if(v>top){top=v;b=c}
+    }
+    h.splice(h.indexOf(b),1);out.push(b);
+  }
+  return out;
+}
+// 26 for everyone else, unless that would end the game with somebody else ahead
+function chooseMoon(S){const p=S.turn,o=S.score.filter((_,i)=>i!==p).map(x=>x+26);return Math.max(...o)<S.target||S.score[p]<Math.min(...o)}
+function autoMove(S,level){
+  if(S.phase==='pass')pass(S,S.turn,choosePass(S,S.turn,level));else if(S.phase==='moon')moon(S,chooseMoon(S));else if(S.phase==='play'&&S.won<0)play(S,chooseCard(S,level));
+}
+</script>
+<script>
+/* Playing cards drawn for Fuxi Games, in code. Nothing is taken from an existing deck.
+   Large print: a big number and suit in the corner, which stay visible when the cards overlap. */
+const SUITN=['Clubs','Diamonds','Spades','Hearts'],COL=['#14662c','#0f4fb8','#17171f','#c20f28'];
+const SIGN=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],RANKN=['Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Jack','Queen','King','Ace'];
+const ART=[
+  `<g fill="#14662c"><circle cx="12" cy="6.500" r="4.800"/><circle cx="6.500" cy="13.500" r="4.800"/><circle cx="17.500" cy="13.500" r="4.800"/><path d="M10.500 10h3c0 5 .6 9 2.600 12.500H7.900C9.900 19 10.500 15 10.500 10z"/></g>`,
+  `<path d="M12 1.200L20.500 12 12 22.800 3.500 12z" fill="#0f4fb8"/>`,
+  `<path d="M12 1.500c5.800 4.600 9.200 8 9.200 11.900 0 2.900-2.100 4.800-4.600 4.800-1.500 0-2.700-.6-3.600-1.700.2 2.300 1 4.300 2.300 6H8.700c1.300-1.700 2.100-3.700 2.300-6-.9 1.100-2.100 1.700-3.600 1.700-2.500 0-4.600-1.900-4.600-4.800C2.800 9.500 6.200 6.100 12 1.500z" fill="#17171f"/>`,
+  `<path d="M12 21.500C5.200 16.200 2 12.600 2 8.200 2 5 4.400 2.700 7.300 2.700c2 0 3.700 1.100 4.700 2.800 1-1.700 2.700-2.800 4.700-2.800C19.600 2.700 22 5 22 8.200c0 4.400-3.200 8-10 13.300z" fill="#c20f28"/>`];
+const pip=(s,x,y,w)=>`<svg x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}" viewBox="0 0 24 24">${ART[s]}</svg>`;
+const suitSVG=s=>`<svg class="suit" viewBox="0 0 24 24" aria-hidden="true">${ART[s]}</svg>`;
+// jack, queen and king, drawn in the color of their suit
+const SKIN='#f2c9a1',INK='#2b1a14';
+const face=(cx,cy)=>`<circle cx="${cx-5}" cy="${cy}" r="1.700" fill="${INK}"/><circle cx="${cx+5}" cy="${cy}" r="1.700" fill="${INK}"/>`;
+const FIG=[
+  c=>`<path d="M16 104c0-25 13-36 34-36s34 11 34 36z" fill="${c}"/><path d="M50 69l-13 8 13 14 13-14z" fill="#fff6e2"/><path d="M50 91v13" stroke="#fff6e2" stroke-width="3"/><rect x="44" y="58" width="12" height="14" fill="#dba97c"/>
+   <path d="M31 42c0 16 8 24 19 24s19-8 19-24c0-9-7-14-19-14s-19 5-19 14z" fill="${SKIN}"/><path d="M30 46c-4-18 6-24 20-24s24 6 20 24c-3-7-9-9-20-9s-17 2-20 9z" fill="#8a4b1f"/>
+   <path d="M27 30c4-14 14-19 25-18 12 1 20 8 21 18-14-5-32-5-46 0z" fill="${c}"/><path d="M27 30c14-5 32-5 46 0v5c-14-5-32-5-46 0z" fill="#ffc94a"/><path d="M68 22C80 18 84 8 81 0c-9 3-15 11-13 22z" fill="#fff6e2" stroke="${INK}" stroke-width="1.500"/>${face(50,47)}<path d="M44 56c4 3 8 3 12 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+  c=>`<path d="M24 62c-4-34 4-50 26-50s30 16 26 50c-2 10-8 14-14 14H38c-6 0-12-4-14-14z" fill="#8a4b1f"/><path d="M14 104c0-24 13-33 36-33s36 9 36 33z" fill="${c}"/><path d="M36 73c3 9 8 13 14 13s11-4 14-13z" fill="#dba97c"/><path d="M34 74c4 12 9 17 16 17s12-5 16-17" fill="none" stroke="#ffc94a" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="94" r="4.500" fill="#ffc94a"/><rect x="44" y="60" width="12" height="15" fill="#dba97c"/>
+   <path d="M32 40c0 18 8 28 18 28s18-10 18-28c0-9-7-13-18-13s-18 4-18 13z" fill="${SKIN}"/><path d="M31 44c1-12 9-18 20-19 10 1 17 7 18 19-8-3-14-7-18-13-5 7-12 11-20 13z" fill="#8a4b1f"/><path d="M32 22L28 3l11 8L50-2l11 13 11-8-4 19c-12-4-24-4-36 0z" fill="#ffc94a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>${face(50,48)}<path d="M45 57c3 3 7 3 10 0" fill="none" stroke="#b3202f" stroke-width="3" stroke-linecap="round"/>`,
+  c=>`<path d="M10 104c0-25 15-35 40-35s40 10 40 35z" fill="${c}"/><path d="M26 72c6 10 14 14 24 14s18-4 24-14l8 6c-7 13-18 19-32 19s-25-6-32-19z" fill="#fff6e2"/><path d="M36 85l2 5M50 88v6M64 85l-2 5" stroke="${INK}" stroke-width="2.500" stroke-linecap="round"/>
+   <path d="M30 36h40v12c0 14-8 22-20 22s-20-8-20-22z" fill="${SKIN}"/><path d="M29 42c5 8 11 11 21 11s16-3 21-11c4 24-4 42-21 42S25 66 29 42z" fill="#6e6259"/><path d="M42 61c5 3 11 3 16 0" fill="none" stroke="${SKIN}" stroke-width="3" stroke-linecap="round"/>
+   <path d="M27 34L22 8l14 11L50 2l14 17L78 8l-5 26c-15-4-31-4-46 0z" fill="#ffc94a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="23" r="4" fill="${c}"/>${face(50,44)}`];
+// hearts lie on rose paper; the queen of spades, worth 13, on gold with a gold frame
+let TINT=true; // off for games in which no card is special
+function cardSVG(c){
+  const s=c/13|0,r=c%13,col=COL[s],t=SIGN[r],q=TINT&&c===36;
+  const m=r>8&&r<12?`<g transform="translate(27 59) scale(.83)">${FIG[r-9](col)}</g>`:pip(s,69,104,r===12?76:62);
+  return `<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="${q?'#ffe9a8':TINT&&s===3?'#ffe6e6':'#fffdf7'}" stroke="#2c211b" stroke-width="2"/>${q?'<rect x="5" y="5" width="100" height="150" rx="8" fill="none" stroke="#c98a00" stroke-width="4"/>':''}<text x="${t==='10'?4:9}" y="44" font-size="${t==='10'?45:48}" font-weight="800" fill="${col}" letter-spacing="${t==='10'?-4:0}">${t}</text>${pip(s,24,65,31)}${m}</svg>`;
+}
+const BACK=`<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="#fffdf7" stroke="#2c211b" stroke-width="2"/><rect x="8" y="8" width="94" height="144" rx="6" fill="#8d1a3c"/>${[0,1,2,3,4].map(y=>[0,1,2].map(x=>`<svg x="${17+x*27}" y="${16+y*27}" width="22" height="22" viewBox="0 0 24 24"><path d="M12 21.500C5.200 16.200 2 12.600 2 8.200 2 5 4.400 2.700 7.300 2.700c2 0 3.700 1.100 4.700 2.800 1-1.700 2.700-2.800 4.700-2.800C19.600 2.700 22 5 22 8.200c0 4.400-3.200 8-10 13.300z" fill="${(x+y)%2?'#ffd9a0':'#e2889f'}"/></svg>`).join('')).join('')}</svg>`;
+</script>
+<script>
+/* Online play for Hearts. The server deals, checks every card and only sends a player their own hand.
+   N is the online game, seats turned so that this player is number 0. N is null when playing the computer. */
+let N=null,ws=null,wsTry=0,wsBeat=0,wsSeen=0,finding=null,netErr='',codeIn='';
+const canOnline=location.protocol!=='file:',ROOM='fuxi-hearts-room';
+const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function myKey(){let k=mem.get('tessera-key');if(!/^[a-z0-9]{32}$/.test(k||'')){k=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>'abcdefghijklmnopqrstuvwxyz012345'[b&31]).join('');mem.set('tessera-key',k)}return k}
+const post=(p,b,signal)=>fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{}),signal}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const tell=o=>ws&&ws.readyState===1?(ws.send(JSON.stringify(o)),true):false;
+async function quickMatch(){
+  const stop=new AbortController();if(finding)finding.abort();finding=stop;netErr='';showView('search');
+  let code=null;const late=setTimeout(()=>stop.abort(),7000);
+  try{code=(await post('/api/match',{key:myKey(),seats:4,game:'hearts'},stop.signal)).code}catch(e){}
+  clearTimeout(late);if(finding!==stop)return;finding=null;
+  if(code)return enterRoom(code);
+  cfg.target=50;startLocal();note='Nobody else was free just now, so you are playing the computer.';render();
+}
+function stopFinding(){const f=finding;finding=null;if(f)f.abort();showView('online')}
+async function createRoom(){
+  netErr='';let code=null;try{code=(await post('/api/room',{game:'hearts'})).code}catch(e){}
+  if(code)return enterRoom(code);netErr='Could not create a room. Check your connection and try again.';showView('online');
+}
+function enterRoom(code,quiet){
+  hangUp();if(!N)held={S,counted};
+  N={code,players:[],lobby:true,quiet:!!quiet,seen:false};S=null;clean();netErr='';wsTry=0;run++;mem.set(ROOM,code);
+  quiet?render():showView('room');connect();
+}
+function connect(){
+  const n=N;if(!n)return;const w=ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/api/room/'+n.code);
+  w.onopen=()=>{wsSeen=Date.now();w.send(JSON.stringify({t:'hi',key:myKey(),name:cfg.nick||'',game:'hearts'}))};
+  w.onmessage=e=>{
+    if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
+    if(m.t==='st'){wsTry=0;n.seen=true;take(m)}
+    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
+    else if(m.t==='gone'){const q=n.quiet&&!n.seen;dropRoom();netErr=q?'':m.why||'That room no longer exists.';showView(q?'menu':'online')}
+  };
+  w.onclose=e=>{
+    if(w!==ws||N!==n)return;
+    if(e.code===4001){dropRoom();netErr='This game is now open in another tab.';return showView('online')}
+    n.lost=true;render();if(view==='room'&&!$('modal').hidden)showView('room');
+    setTimeout(()=>{if(w===ws&&N===n)connect()},Math.min(8000,400*2**wsTry++));
+  };
+  clearInterval(wsBeat);wsBeat=setInterval(()=>{if(w===ws&&w.readyState===1){if(Date.now()-wsSeen>40e3)w.close();else w.send('ping')}},15e3);
+}
+function hangUp(){clearInterval(wsBeat);const w=ws;ws=null;if(w)try{w.close()}catch(e){}}
+function dropRoom(){hangUp();N=null;mem.set(ROOM,'');run++;S=held.S;counted=held.counted;clean()}
+function leaveRoom(){tell({t:'leave'});dropRoom();showView('menu')}
+// turns the table so that the player who received this is number 0
+function turned(c,me){
+  const at=i=>i<0?i:(i-me+4)%4,ro=a=>a.map((_,i)=>a[(i+me)%4]),tr=a=>a&&a.map(x=>({...x,p:at(x.p)})),r=c.result;
+  return{...c,hands:ro(c.hands).map(h=>Array.isArray(h)?h:Array(h).fill(-1)),sent:ro(c.sent),gave:ro(c.gave),got:ro(c.got),pts:ro(c.pts),voids:ro(c.voids),score:ro(c.score),took:ro(c.took),hist:c.hist.map(ro),
+    turn:at(c.turn),won:at(c.won),lastBy:at(c.lastBy),trick:tr(c.trick),last:tr(c.last),result:r&&{got:ro(r.got),moon:at(r.moon),win:at(r.win)}};
+}
+function take(m){
+  const d=m.s,old=S,wasLobby=N.lobby,k=d.players.length;
+  Object.assign(N,{...d,ht:null,quick:m.quick,me:m.you,lost:false,skew:Date.now()-m.now,players:d.players.map((_,i)=>({...d.players[(i+m.you)%k],seat:(i+m.you)%k})),hostMe:d.host===m.you});
+  if(N.lobby){S=null;return view==='menu'&&!$('modal').hidden?0:showView('room')}
+  if(!d.ht)return;
+  S=turned(d.ht,m.you);
+  const fresh=wasLobby||!old||old.hand!==S.hand||old.phase==='over'&&S.phase!=='over',moved=fresh||old.seen.length!==S.seen.length||old.count!==S.count||old.phase!==S.phase||old.won!==S.won||old.turn!==S.turn;
+  if(moved||m.no){note='';sel=-1;tip=[]}
+  if(m.no||S.sent[0]||S.phase!=='pass')sent=false;
+  if(fresh){clean();if(S.phase==='play'&&!S.count)note=dealt();if(S.phase!=='over')SFX.deal();counted=S.phase==='over'&&!old;if(!$('modal').hidden&&view!=='menu')hide()}
+  else{
+    if(old.phase==='pass'&&S.phase!=='pass'){SFX.deal();note=tellPass()}
+    if(old.phase==='moon'&&S.phase!=='moon'&&view==='moon'&&!$('modal').hidden)hide();
+    const x=S.trick[S.trick.length-1];if(S.seen.length>old.seen.length&&x)tellCard(x,!old.broken);
+    if(old.trick.length&&!S.trick.length&&S.last){const n=S.last.reduce((a,x)=>a+cost(x.c),0);sweep(S.lastBy);if(S.phase==='play')note=tellTrick(S.lastBy,n)}
+  }
+  if(m.late)note=N.players[0].away?'Time ran out twice, so the computer is playing for you. Press I\'m back to take over again.':'Time ran out, so the computer made this move for you. If it happens twice in a row, the computer plays for you.';
+  if(m.no)note=m.no==='late'?'Your time ran out before the move arrived.':'That move was not possible.';
+  if(m.say)note=`${m.say.left||'Player '+(m.say.seat+1)} left, so the computer takes over as ${m.say.as}.`;
+  if(moved&&myMove())setTimeout(()=>SFX.turn(),250);
+  render();
+  if(S.phase==='moon'&&S.turn===0&&!away()&&(!old||old.phase!=='moon'))setTimeout(()=>{if(N&&S&&S.phase==='moon'&&S.turn===0&&!away())showView('moon')},700);
+  if(S.phase==='over'&&(!old||old.phase!=='over')){const h=S.hand;setTimeout(()=>{if(N&&S&&S.phase==='over'&&S.hand===h&&(view!=='menu'||$('modal').hidden))endHand()},old?900:0)}
+}
+function initOnline(){
+  if(!canOnline)return false;
+  const q=new URLSearchParams(location.search).get('room');if(q!=null)history.replaceState(null,'',location.pathname);
+  const invited=/^[A-Za-z]{4}$/.test(q||''),code=invited?q.toUpperCase():mem.get(ROOM);
+  if(code)enterRoom(code,!invited);return !!code;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&N&&ws&&(ws.readyState>1||Date.now()-wsSeen>40e3)){ws.onclose=null;connect()}});
+// the clock of whoever has to move
+setInterval(()=>{
+  const c=$('clock');if(!N||!S||N.lost||S.phase==='over'||S.won>=0||S.phase==='pass'&&!passing()||S.phase!=='pass'&&(N.players[S.turn].bot||N.players[S.turn].away)){c.hidden=true;return}
+  const s=Math.max(0,Math.ceil(N.timer-(Date.now()-N.skew-N.turnStart)/1000));c.hidden=false;c.textContent=s+' s';c.classList.toggle('low',(S.turn===0||S.phase==='pass')&&s<=10);
+},250);
+
+</script>
+<script>
+const $=i=>document.getElementById(i),SAVE='fuxi-hearts';
+const cfg={level:'normal',pace:'slow',target:100,taps:1,mute:false,wins:0,games:0,nick:''};
+let S=null,held={S:null,counted:false},view='menu',run=0,pick=[],sel=-1,tip=[],note='',counted=false,sent=false;
+const who=i=>N?N.players[i].name||'Player '+(N.players[i].seat+1):['You','Mira','Otto','Nora'][i],NAMES=()=>[0,1,2,3].map(i=>i?who(i):'You');
+const away=()=>!!N&&N.players[0]&&N.players[0].away;
+const free=()=>!!S&&!away()&&!(N&&N.lost);
+const passing=()=>free()&&S.phase==='pass'&&!S.sent[0]&&!sent;
+const myMove=()=>free()&&S.phase==='play'&&S.turn===0&&S.won<0;
+const cname=c=>SIGN[c%13]+'♣♦♠♥'[c/13|0],list=a=>a.map(cname).join(', ');
+const esc=x=>String(x).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+function keep(){const h=N?held:{S,counted};mem.set(SAVE,JSON.stringify({cfg,S:h.S,counted:h.counted}))}
+function load(){try{const d=JSON.parse(mem.get(SAVE));if(d){Object.assign(cfg,d.cfg);S=d.S;counted=!!d.counted}}catch(e){S=null}}
+
+/* ---------- sound: cards on a cloth ---------- */
+let AC=null,NB=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AC=new C()}catch(e){return}}if(AC.state==='suspended')AC.resume().catch(()=>{})}
+for(const e of['pointerdown','keydown'])document.addEventListener(e,ac,true);
+const live=()=>AC&&!cfg.mute&&AC.state==='running';
+function tone(f,d,v,at=0,type='sine'){if(!live())return;const t0=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.002);g.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d+.03)}
+function hiss(type,f,d,v,at=0,q=1){if(!live())return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.4|0,AC.sampleRate);const b=NB.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}
+  const t0=AC.currentTime+at,s=AC.createBufferSource(),w=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;w.type=type;w.frequency.value=f;w.Q.value=q;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+d);s.connect(w).connect(g).connect(AC.destination);s.start(t0,Math.random()*.1);s.stop(t0+d+.02)}
+const SFX={card(v=1){hiss('bandpass',3000+Math.random()*500,.06,.16*v);hiss('lowpass',420,.09,.5*v,.045);tone(118,.07,.12*v,.045)},take(){for(let i=0;i<3;i++)hiss('bandpass',2300,.08,.1,i*.06)},deal(){for(let i=0;i<9;i++)hiss('bandpass',2700+Math.random()*400,.05,.11,i*.085)},
+  heart(){tone(330,.35,.07);tone(262,.45,.06,.14)},queen(){tone(196,.5,.1);tone(147,.6,.09,.16)},win(){[523,659,784].forEach((f,i)=>tone(f,.4,.08,i*.12))},lose(){[392,330].forEach((f,i)=>tone(f,.4,.07,i*.16))},turn(){tone(660,.16,.04)}};
+
+/* ---------- drawing ---------- */
+const pts=n=>n+(n===1?' point':' points');
+function status(i){const q=N&&N.players[i];return !q?'':q.away?'away, computer playing':q.off?'reconnecting':q.bot?'computer':''}
+const plate=i=>`<div class="nm${!i&&turnOf(0)?' on':''}"><span${i?' translate="no"':''}>${esc(i?FX.say(who(i)):'You')}</span><div role="img" aria-label="${`${pts(S.score[i])}, ${S.pts[i]} in this hand`}"><b>${S.score[i]}</b>${S.pts[i]?`<i>+${S.pts[i]}</i>`:''}</div>${i&&status(i)?`<small>${status(i)}</small>`:''}</div>`;
+const turnOf=i=>S.phase==='pass'?!S.sent[i]&&!(i===0&&sent):S.phase!=='over'&&S.won<0&&S.turn===i;
+// places for the seats and the cards, worked out from the room there is
+let spot=[];const Z=()=>+getComputedStyle(document.documentElement).getPropertyValue('--z')||1;
+function layout(){
+  const T=$('table'),W=T.clientWidth,H=T.clientHeight,s=i=>$('seats').querySelector('.s'+i);if(!S||H<40||!s(1))return;
+  const flat=H<250;T.classList.toggle('roomy',W>860&&H>430);
+  const ph=s(2).offsetHeight,top=ph+(flat?6:12),max=Math.min(innerHeight*.2,250);
+  let tw,at;
+  if(flat){tw=Math.min((H-top-6)/1.455,(W-40)/6.4,max);const y=top+(H-top)/2-1;at=[[W/2+tw*.54,y],[W/2-tw*1.62,y],[W/2-tw*.54,y],[W/2+tw*1.62,y]]}
+  else{tw=Math.min((W-16)/3.14,(H-top-8)/2.97,max);const y=top+(H-top)/2,k=tw*.742;at=[[W/2,y+k],[W/2-tw*1.06,y],[W/2,y-k],[W/2+tw*1.06,y]]}
+  spot=at;T.style.setProperty('--tw',tw+'px');
+  s(2).style.left=W/2-s(2).offsetWidth/2+'px';s(2).style.top='4px';
+  const choosing=S.phase==='pass';for(const i of[1,3])s(i).style.maxWidth=flat?'':Math.max(96,W/2-tw*.5-12)+'px';
+  const wide=Math.max(s(1).offsetWidth,s(3).offsetWidth),room=Math.min(at[1][0],W-at[3][0])-tw/2,level=room>=wide+16; // level: the side seats fit next to their cards
+  for(const i of[1,3]){
+    const e=s(i),w=e.offsetWidth,h=e.offsetHeight,x=level&&!choosing?Math.max(8,room-w-Math.max(12,tw*.18)):6,y=level?at[1][1]-h/2:Math.max(4,at[1][1]-tw*.7275-h-6);
+    e.style.left=(i===1?x:W-x-w)+'px';e.style.top=y+'px';
+  }
+  const m=$('mid'),low=s(1).offsetTop+s(1).offsetHeight;m.style.width=Math.min(420,(level?W-2*wide-32:W*.9)/Z())+'px';m.style.top=(level?at[1][1]:low+(H-low)/2)+'px'; // where to pass: between the two players, or below them
+  for(const e of $('felt').children)if(!e.dataset.gone)place(e,+e.dataset.p);
+}
+const place=(e,p)=>{if(spot[p])e.style.translate=`${spot[p][0]}px ${spot[p][1]}px`};
+const off=p=>{const T=$('table'),W=T.clientWidth,H=T.clientHeight;return[[W/2,H+150],[-120,H/2],[W/2,-150],[W+120,H/2]][p]};
+const gone=(e,p)=>{const o=off(p);e.style.translate=`${o[0]}px ${o[1]}px`;e.style.opacity=0};
+// size and places of the cards in the hand. Worked out for 13 cards, so that they keep their size
+function handShape(n){
+  const W=Math.min(innerWidth-16,Math.max(1120,innerWidth*.8)),flat=innerHeight<=560&&innerWidth>innerHeight;
+  let cw=Math.min(flat?innerHeight*.235:innerHeight*.155,(W-12*44)/1,300),rows=1;
+  if(cw<58||(W-cw)/12<cw*.5){const one=W/(1+12*.5);if(one>=82||flat)cw=Math.min(cw<58?one:Math.max(one,58),one);else{rows=2;cw=Math.min(W/(1+6*.62),innerHeight*.135,170)}}
+  const lift=10,step=cw*.86,hh=(rows===2?step:0)+cw*(flat?1.02:1.455)+lift+4,per=rows===2&&n>7?Math.ceil(n/2):n,xy=[];
+  for(let i=0;i<n;i++){const r=rows===2&&n<=7?0:i/per|0,k=r?n-per:Math.min(per,n),g=k>1?Math.min(cw*1.05,(W-cw)/(k-1)):0,y0=rows===2&&n<=7?step/2:0;xy.push([(W-cw-g*(k-1))/2+g*(i-r*per),lift+y0+r*step])}
+  return{cw,hh,W,xy};
+}
+const ARROW={1:'M60 12 22 44l38 32V56h42V32H60z',3:'M44 12l38 32-38 32V56H2V32h42z',2:'M52 4 86 42H64v42H40V42H18z'};
+function render(){
+  $('house').hidden=!canOnline;$('scoreBtn').hidden=!S;
+  for(const i of['backBtn','passBtn','hintBtn'])$(i).hidden=true;
+  if(!S){for(const i of['seats','felt','hand','me'])$(i).innerHTML='';$('mid').hidden=true;$('msg').textContent=N?'Connecting…':'';return}
+  const mine=myMove(),ps=passing(),h=S.hands[0];
+  if(!ps)pick=[];if(!mine)sel=-1;pick=pick.filter(c=>h.includes(c));if(!mine&&!ps)tip=[];
+  $('backBtn').hidden=!(away()&&S.phase!=='over');
+  $('seats').innerHTML=[1,2,3].map(i=>`<div class="seat s${i}${turnOf(i)?' on':''}">${plate(i)}<div class="bk" aria-hidden="true">${BACK.repeat(S.hands[i].length)}</div></div>`).join('');
+  $('me').innerHTML=plate(0);
+  $('hand').style.setProperty('--hh',handShape(13).hh+'px');
+  // cards on the table keep their element, so a new one can slide in
+  const felt=$('felt'),want=S.trick.map(x=>x.c);
+  for(const e of[...felt.children])if(!want.includes(+e.dataset.c)&&!e.dataset.gone)e.remove();
+  layout();
+  S.trick.forEach((x,i)=>{
+    let e=felt.querySelector(`[data-c="${x.c}"]:not([data-gone])`);
+    if(!e){e=document.createElement('div');e.dataset.c=x.c;e.dataset.p=x.p;e.innerHTML=cardSVG(x.c);e.setAttribute('role','img');e.setAttribute('translate','no');gone(e,x.p);e.className='pc';felt.append(e);e.offsetWidth;e.style.opacity=1}
+    e.setAttribute('aria-label',`${NAMES()[x.p]}: ${cname(x.c)}`);e.className='pc'+(S.won===x.p?' win':'');e.style.zIndex=i;place(e,x.p);
+  });
+  const w=wayOf(S),mid=$('mid');mid.hidden=S.phase!=='pass';
+  if(S.phase==='pass')mid.innerHTML=`<svg class="arrow" viewBox="0 0 104 88" aria-hidden="true"><path d="${ARROW[w]}" fill="#ffc94a"/></svg><p>${esc(S.sent[0]||sent?'Waiting for the others to choose…':`Pass 3 cards to ${NAMES()[w]}`)}</p>`;
+  const ok=mine?legal(S,0):h,q=handShape(h.length),H=$('hand');H.style.setProperty('--cw',q.cw+'px');H.style.width=q.W+'px';H.classList.toggle('mine',mine);
+  const fresh=S.phase==='play'&&!S.count&&S.got[0]&&S.hands[0].length===13?S.got[0]:[];
+  // the cards keep their elements too: a tap is not lost when something changes while the finger is down
+  const old=new Map([...H.children].map(e=>[+e.dataset.c,e]));for(const[c,e]of old)if(!h.includes(c))e.remove();
+  h.forEach((c,i)=>{
+    const no=!ok.includes(c),up=pick.includes(c)||c===sel,y=q.xy[i][1]-(up?10:mine&&!no?6:0)+(mine&&no?3:0);let e=old.get(c);
+    if(!e){e=document.createElement('button');e.type='button';e.dataset.c=c;e.setAttribute('aria-label',cname(c));e.innerHTML=cardSVG(c)}
+    if(H.children[i]!==e)H.insertBefore(e,H.children[i]||null);
+    e.className=`${no?'no ':''}${up?'up ':''}${tip.includes(c)?'tip ':''}${fresh.includes(c)?'got':''}`;e.style.translate=`${q.xy[i][0].toFixed(1)}px ${y.toFixed(1)}px`;
+    no?e.setAttribute('aria-disabled','true'):e.removeAttribute('aria-disabled');ps?e.setAttribute('aria-pressed',pick.includes(c)):e.removeAttribute('aria-pressed');
+  });$('bar').classList.toggle('pass',ps);
+  $('passBtn').hidden=!ps;$('passBtn').disabled=pick.length!==3;$('hintBtn').hidden=!(mine||ps);
+  $('msg').textContent=N&&N.lost?'Connection lost. Reconnecting…':[note,nowText()].filter(Boolean).join(' ');
+}
+function nowText(){
+  if(S.phase==='over')return'Hand over.';
+  const nm=NAMES();
+  if(away())return note?'':'The computer is playing for you…';
+  if(S.phase==='pass')return passing()?pick.length===3?'Ready to pass.':pick.length?`${pick.length} of 3 cards chosen.`:'Choose 3 cards to pass on.':'';
+  if(S.phase==='moon')return S.turn?`${nm[S.turn]} shot the moon and is choosing…`:'';
+  if(S.won>=0)return S.won?`${nm[S.won]} takes the trick.`:'You take the trick.';
+  if(S.turn)return N&&!N.players[S.turn].bot&&!N.players[S.turn].away?`Waiting for ${nm[S.turn]}…`:`${nm[S.turn]} is thinking…`;
+  if(sel>=0)return'Tap the card again to play it.';
+  if(!S.trick.length)return S.count?S.broken||legal(S,0).length===S.hands[0].length?'Your turn. Lead any card.':'Your turn. Lead any card except a heart.':'You have the 2♣, so you start.';
+  const s=suit(S.trick[0].c);return suit(legal(S,0)[0])===s?`Your turn. Follow suit: ${SUITN[s].toLowerCase()}.`:`Your turn. You have no ${SUITN[s].toLowerCase()}, so play another suit.`;
+}
+let sayT=0;
+function say(x,ms=1700){const e=$('say');e.textContent=x;e.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>{e.hidden=true},ms)}
+// sound and words for the card just played; first: hearts were not broken before it
+function tellCard(x,first){SFX.card();if(x.c===QUEEN){setTimeout(()=>SFX.queen(),120);say('Queen of Spades: 13 points!',2000)}else if(first&&suit(x.c)===3){setTimeout(()=>SFX.heart(),120);say('Hearts are broken')}}
+function tellTrick(w,n){const q=NAMES()[w];return w?n?`${q} took ${pts(n)}.`:'':n?`You took ${pts(n)}.`:''}
+const tellPass=()=>S.got[0]?`You received ${list(S.got[0])}.`:'';
+
+/* ---------- playing ---------- */
+// how long the computer thinks and finished tricks stay. A tap on the table moves on sooner
+const FIX={slow:1},SLOW={slow:3,mid:1.7,fast:1};let hurry=null;
+const nap=(ms,own=SLOW)=>new Promise(r=>{const t0=Date.now(),id=setTimeout(r,ms*(own[cfg.pace]||own.slow));hurry=()=>{if(Date.now()-t0>250){clearTimeout(id);r()}}});
+$('table').addEventListener('click',()=>hurry&&hurry());
+function sweep(w){for(const e of $('felt').children){e.classList.remove('win');e.dataset.gone=1;gone(e,w);setTimeout(()=>e.remove(),320)}SFX.take()}
+// against the computer: moves the game on until it is the player's turn. A new run stops the older one
+async function go(){
+  const me=++run,stop=()=>me!==run||!$('modal').hidden;
+  if(N||!S){render();return}
+  for(;;){
+    render();keep();if(stop())return;
+    if(S.phase==='over'){await nap(500,FIX);if(stop())return;return endHand()}
+    if(S.phase==='pass'){if(!S.sent[0])return;while(S.phase==='pass')autoMove(S,cfg.level);SFX.deal();note=tellPass();continue}
+    if(S.phase==='moon'){if(!S.turn){await nap(700,FIX);if(stop())return;return showView('moon')}await nap(1300);if(stop())return;autoMove(S,cfg.level);continue}
+    if(S.won>=0){
+      await nap(1200);if(stop())return;const w=S.won,n=S.trick.reduce((a,x)=>a+cost(x.c),0);
+      sweep(w);collect(S);note=S.phase==='play'?tellTrick(w,n):'';await nap(330,FIX);if(stop())return;continue;
+    }
+    if(!S.turn){SFX.turn();return}
+    await nap(S.trick.length?900:1050);if(stop())return;if(!S.trick.length)note='';put(chooseCard(S,cfg.level));
+  }
+}
+function put(c){
+  if(!legal(S,S.turn).includes(c))return false;
+  if(N&&!tell({t:'card',c,turnId:N.turnId})){note='No connection right now. Trying again…';render();return false}
+  const first=!S.broken;if(!play(S,c))return false;
+  tellCard(S.trick[S.trick.length-1],first);if(S.trick.length>1||!S.turn)note='';sel=-1;tip=[];return true;
+}
+const back=c=>{const b=$('hand').querySelector(`[data-c="${c}"]`);if(b)b.focus({preventScroll:true})};
+$('hand').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-c]');if(!b)return;const c=+b.dataset.c;
+  if(passing()){if(pick.includes(c))pick=pick.filter(x=>x!==c);else if(pick.length<3)pick.push(c);else{note='You can only pass 3 cards. Tap a chosen card to put it back.';render();note='';return back(c)}note='';tip=[];SFX.card(.5);render();return back(c)}
+  if(!myMove())return;
+  if(!legal(S,0).includes(c)){sel=-1;note=S.trick.length?suit(legal(S,0)[0])===suit(S.trick[0].c)?'You have to follow suit.':'No points may be played on the first trick.':S.count?'Hearts are not broken yet.':'The 2♣ always starts.';render();note='';return back(c)}
+  if(cfg.taps===2&&sel!==c){sel=c;note='';render();return back(c)}
+  if(put(c))go();
+});
+$('passBtn').onclick=()=>{
+  if(!passing()||pick.length!==3)return;const a=[...pick];
+  if(N){if(!tell({t:'pass',cards:a,turnId:N.turnId})){note='No connection right now. Trying again…';return render()}sent=true;note='';return render()}
+  pass(S,0,a);pick=[];note='';go();
+};
+$('hintBtn').onclick=()=>{
+  if(passing()){pick=choosePass(S,0,'hard');tip=[...pick];note='These three are a good choice.'}
+  else if(myMove()){tip=[chooseCard(S,'hard')];note='The highlighted card is a good choice.'}
+  render();note='';
+};
+$('backBtn').onclick=()=>{if(tell({t:'back'})){N.players[0].away=false;note='Welcome back.'}else note='No connection right now. Trying again…';render()};
+
+/* ---------- menu, rooms, end of a hand ---------- */
+const seg=(k,o,v0=cfg[k],q='k')=>`<div class="seg">${o.map(([v,x])=>`<button type="button" data-${q}="${k}" data-v="${v}" aria-pressed="${String(v0)===String(v)}">${x}</button>`).join('')}</div>`;
+const btn=(a,x,c='alt')=>`<button type="button" data-a="${a}" class="${c}">${x}</button>`;
+const homeBtn=()=>canOnline?'<a class="homeBtn" href="/">Home</a>':'';
+const errBox=()=>netErr?`<p class="err" role="alert">${esc(netErr)}</p>`:'';
+const LEVELS=[['easy','Easy'],['normal','Normal'],['hard','Hard']];
+const modes=(v0=cfg.target,q='k')=>`<div class="pick">${[[100,'Standard game','Play until somebody reaches 100 points.'],[50,'Quick game','Play until somebody reaches 50 points.']].map(([v,h,x])=>`<button type="button" data-${q}="target" data-v="${v}" aria-pressed="${v0===v}"><b>${h}</b><span>${x}</span></button>`).join('')}</div>`;
+const LANGS='<div class="fxlang"></div>';
+const family=a=>`<div class="fam" aria-hidden="true">${a.map(cardSVG).join('')}</div>`;
+const cell=i=>`<td${i?' translate="no"':''}>${esc(i?FX.say(who(i)):'You')}</td>`;
+// the hand that just ended, player by player, and then every hand of the game
+function handTable(){
+  const r=S.result;return `<table><tr><th>Player</th><th>♥</th><th>Q♠</th><th>Hand</th><th>Total</th></tr>${[0,1,2,3].map(i=>{const q=S.took[i];return `<tr class="${i?'':'me'}">${cell(i)}<td>${S.pts[i]-q}</td><td>${q||'–'}</td><td>${r.got[i]>0?'+'+r.got[i]:r.got[i]}</td><td>${S.score[i]}</td></tr>`}).join('')}</table>`;
+}
+function allHands(){
+  return `<table class="hands"><tr><th>Hand</th>${[0,1,2,3].map(i=>`<th${i?' translate="no"':''}>${esc(i?FX.say(who(i)):'You')}</th>`).join('')}</tr>${S.hist.map((g,k)=>`<tr><td>${k+1}</td>${g.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}<tr class="sum"><td>Total</td>${S.score.map(x=>`<td>${x}</td>`).join('')}</tr></table>`;
+}
+const VIEWS={
+  menu(){
+    const act=S&&S.phase!=='over';
+    return `<div class="top"><h2>Hearts</h2>${homeBtn()}</div>${LANGS}<p>Avoid the hearts and the Queen of Spades. The lowest score wins.</p>`+(N?`<h3>Online game</h3><p>You are still connected to the others.</p><div class="row">${btn('back','Back to the game','go')}${btn('leave','Leave the game')}</div>`
+:`${act?`<div class="row">${btn('back','Resume game','go')}</div>`:''}
+<h3>Choose a game</h3>${modes()}
+<h3>Play the computer</h3><div class="lbl">Computer skill</div>${seg('level',LEVELS)}
+<div class="lbl">Computer speed</div>${seg('pace',[['slow','Relaxed'],['mid','Normal'],['fast','Quick']])}<p>Tap the table whenever you want to move on sooner.</p>
+<div class="row">${btn('new',act?'New game':'Start game',act?'alt':'go')}</div>
+${canOnline?`<h3>Play other people</h3><p>Find a game in seconds, or invite up to three friends.</p><div class="row">${btn('online','Play online','go')}</div>`:''}`)+`
+<h3>Settings</h3><div class="lbl">Playing a card</div>${seg('taps',[[1,'One tap'],[2,'Select it first']])}
+<div class="lbl">Sound</div>${seg('mute',[[false,'On'],[true,'Off']])}
+<div class="row">${btn('help','How to play')}</div>${cfg.games?`<p style="margin-top:16px">Games won: ${cfg.wins} of ${cfg.games}</p>`:''}
+<p class="foot"><a href="/guides/hearts-rules/" data-en="/guides/hearts-rules/" data-ro="/ro/ghiduri/hearts-reguli/">Rules and tips</a> <a href="/">Fuxi Games</a> <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`;
+  },
+  help:()=>`<div class="top"><h2>How to play</h2></div><p>Cards with a tinted background cost points: 1 for each heart and 13 for the Queen of Spades.</p>${family([39,46,51,36])}<ul>
+<li>Four players get 13 cards each. Aces are high and twos are low.</li>
+<li>First you pass three cards on: to the left, then to the right, then across. In every fourth hand nobody passes.</li>
+<li>The player with the two of clubs leads it to the first trick.</li>
+<li>Follow the suit that was led if you can. If you cannot, play any card.</li>
+<li>The highest card of the suit that was led takes the trick and leads the next one.</li>
+<li>You cannot lead a heart until hearts are broken, which means that a heart has been played. The only exception is a hand with nothing but hearts.</li>
+<li>No hearts and no Queen of Spades on the first trick, unless you have nothing else.</li>
+<li><b>Shooting the moon</b>: if you take all 26 points, you choose. Either everyone else gets 26 points, or 26 come off your own score.</li>
+<li>When somebody reaches the limit, the player with the lowest score wins. If the lowest score is shared, you play another hand.</li></ul>
+<p>Cards you cannot play are dark. Tap a bright card to play it.</p>
+<div class="row">${btn('shut',S||N?'Back to the game':'Back','go')}</div>
+<p class="foot"><a href="/guides/hearts-rules/" data-en="/guides/hearts-rules/" data-ro="/ro/ghiduri/hearts-reguli/">Rules and tips</a> <a href="/">Fuxi Games</a> <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`,
+  scores:()=>`<h2>Scores</h2><p>${S.target===50?'Play until somebody reaches 50 points.':'Play until somebody reaches 100 points.'} The lowest score wins.</p>${S.hist.length?allHands():'<p>No hand has been finished yet.</p>'}<div class="row">${btn('shut','Back to the game','go')}</div>`,
+  moon:()=>`<h2>You shot the moon!</h2><p>All 26 points went to you. What should they do?</p><div class="big"><button type="button" data-a="moonAdd" class="go">Everyone else gets 26 points</button><button type="button" data-a="moonSub">Take 26 points off your score</button></div>${S.hist.length?allHands():''}`,
+  online:()=>`<div class="top"><h2>Play online</h2>${homeBtn()}</div>${errBox()}<h3>Quick match</h3><p>We look for other players for 4 seconds. The computer takes the empty seats. The game goes to 50 points.</p>
+<div class="row">${btn('quick','Find a game','go')}</div><h3>Play with friends</h3><p>Create a room and send the link to up to three friends, or join with a 4-letter code.</p><div class="row">${btn('create','Create a room')}</div>
+<div class="lbl"><label for="codeIn">Room code</label></div><div class="row" style="margin-top:0"><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(codeIn)}" placeholder="ABCD" translate="no">${btn('join','Join')}</div>
+<div class="row">${btn('menu','Back')}</div>`,
+  search:()=>`<h2>Looking for players…</h2><div class="find"><i></i></div><p>If nobody is free in a few seconds, you play the computer.</p><div class="row">${btn('stop','Cancel')}</div>`,
+  room(){
+    if(!N)return VIEWS.online();
+    if(!N.seen||N.lost)return `<h2>Room ${N.code}</h2><p>${N.lost?'Connection lost. Reconnecting…':'Connecting…'}</p><div class="row">${btn('leave','Cancel')}</div>`;
+    if(N.quick)return '<h2>Players found</h2><p>Dealing the cards…</p>';
+    const ps=[...N.players].sort((a,b)=>a.seat-b.seat),kind=p=>p.seat===N.host?'host':p.bot?'computer':p.off?'not connected':'';
+    return `<h2>Room ${N.code}</h2><p>Send the link to your friends, or tell them the code. They join from Play online in Hearts. The computer takes the empty seats.</p><div class="row">${btn('copy','Copy link')}</div><div id="linkOut"></div>
+<div class="lbl"><label for="nickIn">Your name (friends in this room see it)</label></div><input id="nickIn" maxlength="16" autocomplete="off" spellcheck="false" value="${esc(cfg.nick||'')}" placeholder="Player ${N.me+1}">
+<div class="pairs">${ps.map(p=>`<div>${p.seat!==N.me&&p.name?`<b translate="no">${esc(p.name)}</b>`:`<b>${p.seat===N.me?'You':'Player '+(p.seat+1)}</b>`}${kind(p)?`<br><span>${kind(p)}</span>`:''}</div>`).join('')}</div>
+${N.hostMe?`${modes(N.target,'o')}<div class="lbl">Turn timer</div>${seg('timer',[30,45,60].map(x=>[x,x===60?'1 min':x+' s']),N.timer,'o')}
+<div class="lbl">Computer skill</div>${seg('diff',LEVELS,N.diff,'o')}`:`<p><b>${N.target===50?'Quick game':'Standard game'}</b></p><p>Waiting for the host to start the game.</p>`}
+<div class="row">${N.hostMe?btn('start','Start game','go'):''}${btn('leave','Leave room')}</div>`;
+  },
+  end(){
+    const r=S.result,nm=NAMES(),m=r.moon,w=r.win;
+    const head=w>=0?w?esc(`${nm[w]} wins the game`):'You won the game!':m>=0?m?esc(`${nm[m]} shot the moon`):'You shot the moon!':r.got[0]?r.got[0]===Math.min(...r.got)?'A good hand':`You took ${pts(r.got[0])}`:'No points for you. Well played!';
+    const why=m<0?'':r.got[m]<0?m?`${nm[m]} took all 26 points and takes 26 off their score.`:'You took all 26 points and take 26 off your score.':m?`${nm[m]} took all 26 points, so everyone else gets 26.`:'You took all 26 points, so everyone else gets 26.';
+    const tie=w<0&&Math.max(...S.score)>=S.target?'The lowest score is shared, so you play another hand.':'';
+    return `<h2>${head}</h2>${why?`<p>${esc(why)}</p>`:''}${tie?`<p>${tie}</p>`:''}${handTable()}${S.hist.length>1?`<div class="lbl">All hands</div>${allHands()}`:''}
+<div class="row">${w<0?btn('next','Next hand','go'):btn(N?'next':'new','New game','go')}${N?btn('leave','Leave game'):btn('menu','Menu')}${homeBtn()}</div>${w>=0&&canOnline?`<p class="foot also"><span>You might also like</span> <a href="/cribbage/">Cribbage</a> <a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a></p>`:''}`;
+  }
+};
+let from='';
+function showView(v){
+  const top=view===v&&!$('modal').hidden?$('card').scrollTop:0,f=document.activeElement,id=f&&['codeIn','nickIn'].includes(f.id)&&{id:f.id,at:f.selectionStart};
+  view=v;$('card').innerHTML=VIEWS[v]();render();$('modal').hidden=false;$('app').inert=true;$('card').scrollTop=top;
+  if(id&&$(id.id)){$(id.id).focus();$(id.id).setSelectionRange(id.at,id.at)}else if(!$('card').contains(document.activeElement))$('card').focus({preventScroll:true});
+}
+function hide(){$('modal').hidden=true;$('app').inert=false;view=''}
+function closeModal(){hide();go()}
+function endHand(){
+  const r=S.result;if(r.win>=0&&!counted){counted=true;cfg.games++;if(r.win===0)cfg.wins++;keep()}
+  (r.win>=0?r.win===0:r.got[0]<=0||r.got[0]===Math.min(...r.got))?SFX.win():SFX.lose();showView('end');
+}
+function clean(){note='';pick=[];tip=[];sel=-1;sent=false;$('felt').innerHTML=''}
+const dealt=()=>S.phase==='play'?'No passing in this hand.':'';
+function startLocal(){S=newGame({target:cfg.target});counted=false;clean();SFX.deal();closeModal()}
+function takeMoon(add){if(N){if(tell({t:'moon',add,turnId:N.turnId}))hide();else note='No connection right now. Trying again…';return render()}moon(S,add);closeModal()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const{k,v,a,o}=b.dataset,val=v==='true'?true:v==='false'?false:isNaN(v)?v:+v,again=q=>{const x=$('card').querySelector(q);x&&x.focus({preventScroll:true})};
+  if(k){cfg[k]=val;keep();if(k==='mute'&&!val)SFX.card();showView(view);again(`[data-k=${k}][data-v="${v}"]`);return}
+  if(o){tell({t:'opt',[o]:val});return}
+  if(a==='back')N&&N.lobby?showView('room'):S&&S.phase==='over'?showView('end'):closeModal();
+  else if(a==='menu')showView('menu');
+  else if(a==='help')openHelp();
+  else if(a==='shut')from==='menu'||!S?showView(N&&N.lobby?'room':'menu'):S.phase==='over'?showView('end'):closeModal();
+  else if(a==='moonAdd')takeMoon(true);else if(a==='moonSub')takeMoon(false);
+  else if(a==='online'){netErr='';showView('online')}
+  else if(a==='quick')quickMatch();
+  else if(a==='stop')stopFinding();
+  else if(a==='create')createRoom();
+  else if(a==='join'){const c=codeIn.toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4){netErr='Enter the 4-letter room code.';showView('online')}else enterRoom(c)}
+  else if(a==='copy'){const u=`${location.origin}${location.pathname}?room=${N.code}`;Promise.resolve().then(()=>navigator.clipboard.writeText(u)).then(()=>{b.textContent='Link copied'},()=>{$('linkOut').innerHTML=`<p translate="no">${esc(u)}</p>`})}
+  else if(a==='start')tell({t:a});
+  else if(a==='leave')leaveRoom();
+  else if(a==='next'){if(N)tell({t:'next',round:S.hand});else{note='';nextHand(S);clean();note=dealt();SFX.deal();closeModal()}}
+  else if(a==='new')startLocal();
+});
+function openHelp(){from=$('modal').hidden?'':view;showView('help')}
+$('card').addEventListener('input',e=>{if(e.target.id==='codeIn')codeIn=e.target.value;else if(e.target.id==='nickIn')cfg.nick=e.target.value});
+$('card').addEventListener('change',e=>{if(e.target.id==='nickIn'){keep();tell({t:'name',name:e.target.value})}});
+$('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='codeIn')$('card').querySelector('[data-a=join]').click()});
+$('menuBtn').onclick=()=>showView('menu');$('scoreBtn').onclick=()=>{if(!S)return;from='';showView(S.phase==='over'?'end':'scores')};$('helpBtn').onclick=openHelp;
+$('house').onclick=e=>{if(N&&S&&S.phase!=='over'){e.preventDefault();showView('menu')}}; // the menu explains what going away means
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('modal').hidden){if(['menu','help','scores'].includes(view)&&S&&S.phase!=='over')closeModal()}else if(sel>=0){sel=-1;render()}});
+addEventListener('fxlang',()=>{render()});
+let sizeT=0;new ResizeObserver(()=>{cancelAnimationFrame(sizeT);sizeT=requestAnimationFrame(()=>S&&render())}).observe($('table'));addEventListener('resize',()=>S&&render());
+load();render();if(!initOnline()||!N){if(S&&S.phase==='over')showView('end');else showView('menu')}else if(N.quiet){hide();render()}
+</script>
+<style>
+#about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
+#about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
+#more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
+</style>
+<section id="about" translate="no"><div lang="en"><h2>About Hearts and quick rules</h2><p>Play the card game Hearts free in your browser, with large cards and clear colors. Play three computer players, invite friends, or find other people online.</p><p>Four players get 13 cards each and pass three of them on. Follow suit if you can. The highest card of the suit that was led takes the trick. Every heart costs 1 point and the Queen of Spades 13, and the lowest score wins. Take all 26 points and the others pay instead.</p><p><a href="/guides/hearts-rules/">Full rules</a><a href="/guides/hearts-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre Hearts și regulile pe scurt</h2><p>Joacă Hearts gratuit în browser, cu cărți mari și culori clare. Joci cu calculatorul, cu prietenii sau cu alți oameni online.</p><p>Patru jucători primesc câte 13 cărți și dau trei mai departe. Joci aceeași culoare dacă poți. Cea mai mare carte din culoarea cerută ia levata. Fiecare inimă costă 1 punct, iar dama de pică 13. Câștigă scorul cel mai mic. Dacă iei toate cele 26 de puncte, plătesc ceilalți.</p><p><a href="/ro/ghiduri/hearts-reguli/">Toate regulile</a><a href="/ro/ghiduri/hearts-strategie/">Sfaturi de strategie</a></p></div></section>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Hearts</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/#games">All games</a></p></nav>
+<script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=pace]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mahjong Solitaire online free: large, easy-to-read tiles</title>
+<meta name="description" content="Play Mahjong Solitaire free in your browser, with large tiles, clear numbers and bold colors. Every board can be cleared. No timer pressure, no account.">
+<link rel="canonical" href="https://fuxi.games/mahjong-solitaire/">
+<link rel="apple-touch-icon" href="/mahjong-solitaire.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fuxi Games">
+<meta property="og:title" content="Mahjong Solitaire online free: large, easy-to-read tiles">
+<meta property="og:description" content="Play Mahjong Solitaire free in your browser, with large tiles, clear numbers and bold colors. Every board can be cleared. No timer pressure, no account.">
+<meta property="og:url" content="https://fuxi.games/mahjong-solitaire/">
+<meta property="og:image" content="https://fuxi.games/share/mahjong.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mahjong Solitaire, with large mahjong tiles">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Mahjong Solitaire", "url": "https://fuxi.games/mahjong-solitaire/", "description": "Play Mahjong Solitaire free in your browser, with large tiles, clear numbers and bold colors. Every board can be cleared. No timer pressure, no account.", "image": "https://fuxi.games/share/mahjong.jpg", "inLanguage": ["en", "de", "es", "fr", "id", "it", "ro", "zh"], "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "GameApplication", "playMode": ["https://schema.org/SinglePlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 1}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Fuxi Games", "url": "https://fuxi.games/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuxi Games", "item": "https://fuxi.games/"}, {"@type": "ListItem", "position": 2, "name": "Mahjong Solitaire", "item": "https://fuxi.games/mahjong-solitaire/"}]}</script>
+<link rel="icon" href="/mahjong-solitaire.svg" type="image/svg+xml">
+<style>
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--cloth:#6b4526;--deep:#3a2212;--cream:#fbf1dd;--gold:#ffc94a;--ink:#2a180c;--act:#7a3d12;--wood:linear-gradient(#7c4a24,#5a3216)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cloth);color:var(--cream);font:18px/1.4 Outfit,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;min-height:48px;padding:0 16px;background:#f0e2c6;color:var(--ink)}
+button:focus-visible,.house:focus-visible,.homeBtn:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#app{height:100dvh;overflow:clip;display:grid;grid-template-rows:auto 1fr auto;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px}
+h1{margin:0;font-size:27px;font-weight:800;line-height:1}
+.house{display:grid;place-items:center;flex:none;width:46px;height:48px;border-radius:10px;background:rgba(255,255,255,.14);color:var(--cream)}.house svg{width:27px}
+#helpBtn{width:48px;padding:0;font-size:24px;background:rgba(255,255,255,.14);color:var(--cream);flex:none}
+#stats{display:flex;gap:8px;margin:0 auto}
+.sc{background:var(--deep);border-radius:12px;padding:3px 13px;font-size:16px;line-height:1.2;text-align:center}.sc span{display:block}.sc b{font-size:23px;font-weight:800;display:block;font-variant-numeric:tabular-nums}
+header,#bar,#card{zoom:var(--z,1)}
+#table{position:relative;min-height:0;overflow:hidden;background:var(--wood) 0 0/1800px 400px,#6b4526;border-block:3px solid rgba(0,0,0,.28)}
+#felt{position:absolute;inset:0}
+.tl{position:absolute;left:0;top:0;width:var(--w);height:var(--t);min-height:0;padding:0;background:none;border-radius:calc(var(--w)*.12);transition:translate .18s,opacity .22s,scale .22s;touch-action:manipulation;box-shadow:calc(var(--w)*.035) calc(var(--w)*.04) 0 #cdbd98,calc(var(--w)*.07) calc(var(--w)*.085) 0 #2f6f55,calc(var(--w)*.12) calc(var(--w)*.14) calc(var(--w)*.1) rgba(20,8,0,.5)}
+.tl svg{display:block;width:100%;height:100%;pointer-events:none}
+.shade .tl.no>svg{filter:brightness(.66) saturate(.75)}.tl.no{cursor:default}
+.tl.up>svg{border-radius:12%/9.600%;outline:calc(var(--w)*.08 + 1px) solid #ff9d00;outline-offset:-2px}.tl.up{scale:1.06;z-index:9999!important}
+.tl.tip>svg{border-radius:12%/9.600%;outline:calc(var(--w)*.08 + 1px) solid #9a5cff;outline-offset:-2px;animation:tip 1.1s ease-in-out infinite}
+@keyframes tip{50%{outline-color:#d9c0ff}}
+.tl.off{opacity:0;scale:.7;pointer-events:none}.tl.shake{animation:shake .28s}@keyframes shake{25%{margin-left:-4px}75%{margin-left:4px}}
+.tl:focus-visible{outline:4px solid #fff;outline-offset:1px;z-index:9999!important}
+#say{position:absolute;left:50%;bottom:10px;translate:-50% 0;background:var(--gold);color:var(--ink);font-weight:800;font-size:clamp(19px,2.6dvh,36px);line-height:1.2;padding:9px 18px;border-radius:14px;text-align:center;z-index:10000;pointer-events:none;width:max-content;max-width:90%}
+footer{padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(--deep)}
+#bar{display:flex;align-items:center;justify-content:center;gap:10px;max-width:900px;margin:0 auto}
+#msg{flex:1;margin:0;font-weight:600;line-height:1.25;min-height:2.5em;display:flex;align-items:center}
+#bar button{flex:none;min-height:54px;padding:0 20px}#bar button:disabled{opacity:.45;cursor:default}#bar .gold{background:var(--gold)}
+#modal{position:fixed;inset:0;background:rgba(30,9,4,.74);display:grid;place-items:center;padding:12px;z-index:10}
+#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(580px,100%);max-height:calc((100dvh - 24px)/var(--z,1));overflow:auto}
+#card:focus{outline:none}
+#card h2{margin:0 0 8px;font-size:32px;line-height:1.1}#card h3{margin:22px 0 4px;font-size:21px}#card p{margin:0 0 10px}#card li{margin:7px 0}#card ul{padding-left:22px;margin:6px 0}
+.lbl{font-weight:700;margin:14px 0 6px}
+.seg,.row{display:flex;flex-wrap:wrap;gap:8px}.row{margin-top:16px}
+.seg button,#card .alt{background:#ecdcbc}.seg button[aria-pressed=true]{background:var(--act);color:#fff}
+.row .go{background:var(--act);color:#fff}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.pick button{display:grid;gap:3px;align-content:start;text-align:left;padding:13px 16px;background:#ecdcbc;font-weight:500;line-height:1.3}.pick b{font-size:20px}.pick button[aria-pressed=true]{background:var(--act);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:18px;margin:12px 0}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #d9c7a2;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}td:last-child{font-weight:800}
+.homeBtn{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;background:#ecdcbc;color:var(--ink);font-weight:700;text-decoration:none}
+.foot a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:#7a2d10}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.top .homeBtn{flex:none}
+.fam{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.fam>svg{width:52px;display:block;filter:drop-shadow(2px 3px 0 #2f6f55)}
+.day{display:grid;gap:4px;background:#f3dcae;border:2px solid #c98a00;border-radius:14px;padding:14px 16px;margin:14px 0}.day b{font-size:21px}.day .row{margin-top:8px}
+@media(max-width:860px){.wide{display:none}}
+@media(max-width:700px){#bar{flex-wrap:wrap;gap:6px 8px}#msg{flex:1 0 100%;min-height:1.25em;justify-content:center;text-align:center;font-size:17px}#bar button{flex:1;padding:0 8px}}
+@media(max-width:600px){header{padding:8px 10px;gap:7px}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sc{padding:2px 10px;font-size:15px}.sc b{font-size:21px}.house{width:42px}#helpBtn{width:42px}#menuBtn{padding:0 11px}footer{padding:6px 8px calc(8px + env(safe-area-inset-bottom))}#card{padding:18px}}
+@media(max-height:560px) and (orientation:landscape){#app{grid-template:auto 1fr/1fr 190px}#table{grid-area:1/1/3/2;border:0}header{grid-area:1/2;flex-wrap:wrap;gap:6px;padding:6px 8px}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}button,#bar button{min-height:44px}.house,#helpBtn{width:44px;height:44px}#menuBtn{padding:0 6px;flex:1;min-width:0}#stats{order:5;width:100%;gap:6px;margin:0}.sc{flex:1;padding:2px 4px;font-size:14px}.sc b{font-size:19px}footer{grid-area:2/2;padding:4px 8px 8px;display:grid;align-content:end}#bar{flex-direction:column;align-items:stretch;gap:6px}#msg{display:none}}
+@media(prefers-reduced-motion:reduce){.tl{transition:none}.tl.tip,.tl.shake{animation:none}}
+.fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
+</style>
+</head>
+<body>
+<div id="app">
+<header><a class="house" id="house" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200 2.800 11h2.700v9.300h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><h1>Mahjong Solitaire</h1><div id="stats"></div><span class="wide"><div class="fxlang"></div></span><button type="button" id="helpBtn" aria-label="How to play" title="How to play"><span translate="no">?</span></button><button type="button" id="menuBtn">Menu</button></header>
+<main id="table"><div id="felt" role="group" aria-label="The board"></div><div id="say" role="status" hidden></div></main>
+<footer><div id="bar"><p id="msg" role="status" aria-live="polite"></p><button type="button" id="undoBtn">Undo</button><button type="button" id="hintBtn">Hint</button><button type="button" id="mixBtn">Shuffle</button></div></footer>
+</div>
+<div id="modal" hidden><div id="card" role="dialog" aria-modal="true" aria-label="Mahjong Solitaire" tabindex="-1"></div></div>
+<script>
+// the chosen language, and its dictionary before anything is drawn
+window.FXT={};
+const FXL={
+names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
+file:l=>'/lang/'+l+'.js?v='+({de:'8d97e922',es:'0bc2ce13',fr:'662d8253',id:'09673d16',it:'e586388e',ro:'64e064ee',zh:'7afd008e'})[l],
+saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
+first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
+if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
+</script>
+<script>
+/* Language choice for the Fuxi Games pages. The pages are written in English; this puts another language over them.
+   FXT holds the dictionaries (lang/ro.js and so on); only the one in use is loaded. boot.js lists the languages. In a dictionary
+     {#} is a number, {t} a tile such as "red 7", {} anything else (a player's name). They come back as $1, $2 …
+     «$1|one|few|many» or «$1|one|many» picks the right form for a number.
+   Cruce has its own texts but remembers the same choice ("fuxi-lang"). */
+(()=>{
+const NAMES=FXL.names,KEY='fuxi-lang';
+let lang=FXL.first();if(lang!=='en'&&!FXT[lang])lang='en'; // the dictionary did not arrive
+const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1},made={},miss=new Set();
+const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+function book(l){
+  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name};
+  for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1])]):b.x.set(k,d.text[k]);
+  return made[l]=b;
+}
+function one(s,b){
+  const r=find(s,b);if(r!==null||!/[^.]\.$/.test(s))return r;
+  const q=find(s.slice(0,-1),b);return q===null?null:q+(lang==='zh'?'。':'.'); // the same message with a full stop
+}
+function find(s,b){
+  if(b.x.has(s))return b.x.get(s);
+  for(const[r,v,kind]of b.p){const m=r.exec(s);if(!m)continue;
+    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:b.name(x));
+    return v.replace(/\$(\d)/g,(_,i)=>a[i-1]).replace(/«(\d+)\|([^»]*)»/g,(_,n,f)=>f.split('|')[many[lang]?many[lang](+n):+n===1?0:1].replace(/#/g,n))}
+  return null;
+}
+// whole text first, then its parts (several messages are often joined in one line)
+function say(s){
+  if(lang==='en')return s;const b=book(lang),t=s.replace(/\s+/g,' ').trim();if(!/[A-Za-z]{2}|^\d+ s$/.test(t))return s;
+  const keep=x=>s.match(/^\s*/)[0]+(lang==='zh'?x.replace(/([。！？：，）]) /g,'$1').replace(/ （/g,'（'):x)+s.match(/\s*$/)[0];let r=one(t,b);if(r!==null)return keep(r);
+  return keep(t.split(/( · )/).map(x=>one(x,b)??sentences(x,b)).join(''));
+}
+const sentences=(x,b)=>x.split(/(?<=[.!?…])( )/).map(y=>{const z=one(y,b);if(z===null&&/[A-Za-z]{2}/.test(y))miss.add(y);return z??y}).join('');
+const done=new WeakMap(),ATTR=['aria-label','title','placeholder'];
+function text(n){
+  const d=done.get(n),src=d&&d.out===n.data?d.src:n.data,p=n.parentElement;if(p&&p.closest('script,style,textarea,[translate=no]'))return;
+  const out=say(src);done.set(n,{src,out});if(out!==n.data)n.data=out;
+}
+function attrs(e){
+  if(e.dataset.ro){const h=e.dataset[lang]||e.dataset.en;if(e.getAttribute('href')!==h)e.setAttribute('href',h)}
+  if(e.closest('[translate=no]'))return;let d=done.get(e);if(!d)done.set(e,d={});
+  for(const a of ATTR){const v=e.getAttribute(a);if(v===null)continue;const src=d[a]&&d[a].out===v?d[a].src:v,out=say(src);d[a]={src,out};if(out!==v)e.setAttribute(a,out)}
+}
+function walk(n){
+  if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;
+  if(n.matches('.fxlang')&&!n.firstChild||n.querySelector('.fxlang:empty'))buttons();
+  attrs(n);const w=document.createTreeWalker(n,5);let x;while(x=w.nextNode())x.nodeType===3?text(x):x.attributes.length&&attrs(x);
+}
+const LABEL={ro:'Limba',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua',id:'Bahasa',zh:'语言'};
+function buttons(){
+  for(const e of document.querySelectorAll('.fxlang')){e.setAttribute('translate','no');
+    if(!e.firstChild)e.innerHTML=`<select data-fxlang>${Object.keys(NAMES).map(k=>`<option lang="${k}" value="${k}">${NAMES[k]}</option>`).join('')}</select>`;
+    e.firstChild.value=lang;e.firstChild.setAttribute('aria-label',lang==='en'?'Language':LABEL[lang]+' / Language')}
+}
+const title=document.title;
+function apply(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.title=lang==='en'?title:one(title,book(lang))||title;buttons();walk(document.body)}
+const load=l=>l==='en'||FXT[l]?Promise.resolve():new Promise((yes,no)=>{const f=document.createElement('script');f.src=FXL.file(l);f.onload=()=>FXT[l]?yes():no();f.onerror=()=>{f.remove();no()};document.head.append(f)});
+let want=lang;
+async function change(l,save){
+  want=l;try{await load(l)}catch(e){if(want===l){want=lang;buttons()}return} // no connection: stay with the language there is
+  if(want!==l)return;lang=l;if(save)try{localStorage.setItem(KEY,l)}catch(e){}
+  apply();dispatchEvent(new Event('fxlang'));
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-fxlang]')){e.stopPropagation();change(e.target.value,true)}},true);
+window.FX={say,miss,get lang(){return lang}};
+apply();
+new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else if(!m.target.closest('[translate=no]'))attrs(m.target)})
+  .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+const follow=()=>{const l=FXL.saved();if(l&&l!==lang)change(l)}; // chosen in another tab, or on a page the player comes back from
+addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+})();
+</script>
+<script>
+/* Mahjong Solitaire: boards, a dealer that always leaves a way to the end, and the rules.
+   A place is [x, y, z] in half tiles: a tile covers x..x+2 and y..y+2 on floor z. */
+const rect=(x,y,w,h,z)=>{const a=[];for(let j=0;j<h;j++)for(let i=0;i<w;i++)a.push([Math.round((x+i)*2),Math.round((y+j)*2),z]);return a};
+const rows=(mid,y,list,z)=>list.flatMap((w,j)=>rect(mid-w/2,y+j,w,1,z));
+const turtle=()=>[...rows(7,0,[12,8,10,12,12,10,8,12],0),...rect(0,3.5,1,1,0),...rect(13,3.5,2,1,0),...rect(4,1,6,6,1),...rect(5,2,4,4,2),...rect(6,3,2,2,3),...rect(6.5,3.5,1,1,4)];
+const BOARDS={
+  turtle:turtle(),
+  upright:[...rows(4,0,[2,6,8,8,8,8,8,8,8,8,6,2],0),...rect(1,3,6,6,1),...rect(2,3,4,6,2),...rect(3,5,2,2,3)], // a tall turtle for phones: also 144 tiles, and they get much larger
+  pyramid:[...rect(0,0,8,6,0),...rect(1,1,6,4,1),...rect(2,2,4,2,2)],
+  diamond:[...rows(4,0,[2,4,6,8,8,6,4,2],0),...rows(4,1,[2,4,6,6,4,2],1),...rows(4,2,[2,4,4,2],2),...rows(4,3,[2,2],3)],
+  castle:[...rect(0,0,8,6,0),...[[0,0],[6,0],[0,4],[6,4],[3,2]].flatMap(([x,y])=>rect(x,y,2,2,1)),...[[0,0],[7,0],[0,5],[7,5]].flatMap(([x,y])=>rect(x,y,1,1,2))],
+  cross:[...rect(2,0,4,8,0),...rect(0,2,2,4,0),...rect(6,2,2,4,0),...rect(3,1,2,6,1),...rect(1,3,1,2,1),...rect(6,3,1,2,1),...rect(3,2,2,4,2)],
+  waves:[...[0,1,2,3,4,5,6,7].flatMap(y=>rect(y%2/2,y,7,1,0)),...rect(1.25,2,5,4,1),...rect(2.75,3,2,2,2)]};
+const DAILY=['diamond','pyramid','waves','castle','cross'];
+/* Faces: 0-8 dots, 9-17 bamboos, 18-26 characters, 27-30 winds, 31-33 dragons, 34-37 flowers, 38-41 seasons.
+   Any flower goes with any flower, any season with any season. */
+const group=f=>f>=38?38:f>=34?34:f,pairs=(a,b)=>group(a)===group(b);
+// the same numbers for everybody on the same day
+function seeded(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const mix=(a,r)=>{for(let i=a.length;i>1;){const j=r()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// what lies on or beside each place; worked out once for a list of places
+function links(P){
+  const hit=(a,b)=>a<b+2&&b<a+2;
+  return P.map(([x,y,z])=>{const l={up:[],left:[],right:[]};P.forEach(([u,v,w],j)=>{if(w===z+1&&hit(x,u)&&hit(y,v))l.up.push(j);else if(w===z&&hit(y,v)){if(u===x-2)l.left.push(j);if(u===x+2)l.right.push(j)}});return l});
+}
+const open=(L,on,i)=>!L[i].up.some(j=>on[j])&&(!L[i].left.some(j=>on[j])||!L[i].right.some(j=>on[j]));
+// takes pairs of free places away until nothing is left: the way back is a deal that can be solved. null when it got stuck
+function path(L,on0,r){
+  const on=[...on0],out=[];let n=on.filter(Boolean).length;
+  while(n){
+    const f=[];for(let i=0;i<on.length;i++)if(on[i]&&open(L,on,i))f.push(i);if(f.length<2)return null;
+    mix(f,r);on[f[0]]=on[f[1]]=false;out.push([f[0],f[1]]);n-=2;
+  }
+  return out;
+}
+// pairs of faces for n tiles: the whole set, or a part of it with four of a kind
+function faces(n,r){
+  const a=[];const kinds=mix([...Array(34).keys()],r);
+  if(n===144){for(let k=0;k<34;k++)a.push([k,k],[k,k]);a.push(...extras(r))}
+  else{let left=n/2;if(left%2===0){a.push(...extras(r));left-=4}else{a.push(...extras(r).slice(0,2));left-=2}for(const k of kinds){if(left<=0)break;a.push([k,k]);left--;if(left>0){a.push([k,k]);left--}}}
+  return mix(a,r);
+}
+function extras(r){const f=mix([34,35,36,37],r),s=mix([38,39,40,41],r);return mix([[f[0],f[1]],[f[2],f[3]]],r).flatMap((x,i)=>[x,i?[s[2],s[3]]:[s[0],s[1]]])}
+function newGame(board,seed){
+  const P=BOARDS[board],r=seeded(seed),L=links(P),on=P.map(()=>true);let way;while(!(way=path(L,on,r)));
+  const F=faces(P.length,r),t=Array(P.length);way.forEach(([a,b],i)=>{t[a]=F[i][0];t[b]=F[i][1]});
+  return{board,seed,at:P.map(p=>[...p]),t,on:on.map(()=>1),left:P.length,hist:[],ms:0,hints:0,mixes:0,done:false};
+}
+const cache=new WeakMap(),net=S=>{let L=cache.get(S.at);if(!L)cache.set(S.at,L=links(S.at));return L};
+const isFree=(S,i)=>!!S.on[i]&&open(net(S),S.on,i);
+const freeTiles=S=>S.on.flatMap((x,i)=>x&&isFree(S,i)?[i]:[]);
+function moves(S){const f=freeTiles(S),o=[];for(let i=0;i<f.length;i++)for(let j=0;j<i;j++)if(pairs(S.t[f[i]],S.t[f[j]]))o.push([f[j],f[i]]);return o}
+function take(S,a,b){
+  if(a===b||!isFree(S,a)||!isFree(S,b)||!pairs(S.t[a],S.t[b]))return false;
+  S.on[a]=S.on[b]=0;S.left-=2;S.hist.push([a,b]);S.done=!S.left;return true;
+}
+// every step can be taken back, a new mix too
+function undo(S){
+  const h=S.hist.pop();if(!h)return null;
+  if(h.length===2){S.on[h[0]]=S.on[h[1]]=1;S.left+=2;S.done=false}else{S.t=h[0].t;S.at=h[0].at;S.on=h[0].on}
+  return h;
+}
+// mixes the tiles that are left, again so that the board can be finished
+function shuffle(S,r=Math.random){
+  if(S.left<2)return false;
+  const ids=S.on.flatMap((x,i)=>x?[i]:[]),old={t:[...S.t],at:S.at,on:[...S.on]};
+  // faces in pairs
+  const by={};for(const i of ids)(by[group(S.t[i])]??=[]).push(S.t[i]);const F=mix(Object.values(by).flatMap(a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o}),r);
+  let way=null;for(let k=0;k<200&&!way;k++)way=path(net(S),S.on,r);
+  if(!way){ // tiles on top of each other: lay them out again on the lowest places of the board
+    const P=BOARDS[S.board].map((p,i)=>[p,i]).sort((a,b)=>a[0][2]-b[0][2]||a[1]-b[1]),n=S.left;
+    for(let k=0;k<400&&!way;k++){const z=k<200?P.slice(0,n):mix(P.filter(p=>!p[0][2]),r).slice(0,n);if(z.length<n)continue;const at=S.at.map(p=>[...p]);ids.forEach((id,i)=>{at[id]=[...z[i][0]]});const L=links(at);way=path(L,S.on,r);if(way)S.at=at}
+    if(!way)return false;
+  }
+  S.t=[...S.t];way.forEach(([a,b],i)=>{S.t[a]=F[i][0];S.t[b]=F[i][1]});S.hist.push([old]);S.mixes++;return true;
+}
+// one pair that can go; if possible one after which the board can still be finished
+function hint(S,r=Math.random,ms=120){
+  const M=mix(moves(S),r);if(M.length<2)return M[0]||null;
+  const t0=Date.now();let b=M[0],low=1e9;
+  for(let k=0;Date.now()-t0<ms||k<M.length;k++){
+    const m=M[k%M.length],T={...S,on:[...S.on],hist:[],left:S.left};take(T,...m);
+    for(;T.left;){const q=moves(T);if(!q.length)break;take(T,...q[r()*q.length|0])}
+    if(T.left<low){low=T.left;b=m}if(!low)return b;
+  }
+  return b;
+}
+</script>
+<script>
+/* Tile faces drawn for Fuxi Games, in code: a large number or letter, and one bold sign for each suit. Nothing is taken from an existing set. */
+const C={dot:'#0f4fb8',bam:'#14662c',chr:'#b5121f',wind:'#4a2a8a',ink:'#17171f'};
+const FACE=[...[1,2,3,4,5,6,7,8,9].map(n=>'Dots '+n),...[1,2,3,4,5,6,7,8,9].map(n=>'Bamboos '+n),...[1,2,3,4,5,6,7,8,9].map(n=>'Characters '+n),'North wind','East wind','South wind','West wind','Red dragon','Green dragon','White dragon','Flower: plum','Flower: orchid','Flower: lily','Flower: aster','Season: spring','Season: summer','Season: autumn','Season: winter'];
+const big=(x,col,y=43,s=48)=>`<text x="30" y="${y}" text-anchor="middle" font-size="${s}" font-weight="800" fill="${col}">${x}</text>`;
+const SIGN={ // under the number, 60 wide
+  dot:`<circle cx="30" cy="58" r="11.500" fill="${C.dot}"/><circle cx="30" cy="58" r="6" fill="#fffaf0"/><circle cx="30" cy="58" r="2.600" fill="${C.dot}"/>`,
+  bam:`<g fill="${C.bam}"><rect x="13" y="47" width="9" height="22" rx="3.500"/><rect x="25.500" y="47" width="9" height="22" rx="3.500"/><rect x="38" y="47" width="9" height="22" rx="3.500"/></g><path d="M12 58h36" stroke="#fffaf0" stroke-width="2.500"/>`,
+  chr:`<rect x="10" y="47" width="40" height="22" rx="4" fill="${C.chr}"/><path d="M18 52.500h24M27.500 53c-.3 6-2.500 9.500-7 12M26.500 58h11.500c0 5-1 7-4.500 6.500" fill="none" stroke="#fffaf0" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/>`};
+const petals=(n,rx,ry,d,col,mid)=>[...Array(n).keys()].map(i=>`<ellipse cx="30" cy="${32-d}" rx="${rx}" ry="${ry}" fill="${col}" transform="rotate(${i*360/n} 30 32)"/>`).join('')+`<circle cx="30" cy="32" r="5.500" fill="${mid}"/>`;
+const stem='<path d="M30 40c1 10 0 18-1 27M30 60c5-7 11-8 15-7-2 6-8 9-15 8" fill="none" stroke="#14662c" stroke-width="3.500" stroke-linecap="round"/>';
+const PLANT=[petals(5,8,9,11,'#c2185b','#ffd24d'),petals(3,7,14,12,'#8e24aa','#ffd24d'),petals(6,4.500,14,12,'#e0218a','#fff'),petals(12,3,13,12,'#a3195b','#ffd24d')].map(x=>stem+x);
+const YEAR=[
+  '<path d="M30 68V34M30 46C18 46 12 38 12 27c12 0 18 7 18 19zM30 38c0-13 7-20 19-20 0 13-7 20-19 20z" fill="#2e8b3d" stroke="#14662c" stroke-width="3" stroke-linejoin="round"/>',
+  `<g stroke="#d96a00" stroke-width="5" stroke-linecap="round">${[...Array(8).keys()].map(i=>`<path d="M30 11v8" transform="rotate(${i*45} 30 38)"/>`).join('')}</g><circle cx="30" cy="38" r="13" fill="#f59a00" stroke="#d96a00" stroke-width="3"/>`,
+  '<path d="M30 69V50M30 10l6 9 8-3-1 11 9 1-6 9 5 7-12 1-9 8-9-8-12-1 5-7-6-9 9-1-1-11 8 3z" fill="#c8500a" stroke="#8a3205" stroke-width="3" stroke-linejoin="round"/>',
+  `<g fill="none" stroke="#0b6fa8" stroke-width="4.500" stroke-linecap="round">${[0,60,120].map(a=>`<path d="M30 13v50M23 18l7 7 7-7M23 58l7-7 7 7" transform="rotate(${a} 30 38)"/>`).join('')}</g>`];
+const TURN=[0,90,180,270];
+function faceArt(f){
+  if(f<27){const k=['dot','bam','chr'][f/9|0];return big(f%9+1,C[k])+SIGN[k]}
+  if(f<31)return big('NESW'[f-27],C.wind)+`<g transform="rotate(${TURN[f-27]} 30 59)"><path d="M30 48l8 12h-5v10h-6V60h-5z" fill="${C.wind}"/></g>`;
+  if(f===31)return `<path d="M30 8v59" stroke="${C.chr}" stroke-width="7" stroke-linecap="round"/><rect x="11" y="21" width="38" height="25" rx="4" fill="none" stroke="${C.chr}" stroke-width="7"/>`;
+  if(f===32)return `<path d="M44 20C35 9 14 12 13 28c-1 14 14 17 21 12 6-5 1-13-5-10M14 34c0 18 10 30 30 30-7-5-9-10-9-16" fill="none" stroke="${C.bam}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="45" cy="30" r="4" fill="${C.bam}"/>`;
+  if(f===33)return `<rect x="12" y="13" width="36" height="50" rx="5" fill="none" stroke="${C.dot}" stroke-width="6"/><rect x="21" y="22" width="18" height="32" rx="2" fill="none" stroke="${C.dot}" stroke-width="3"/>`;
+  return f<38?PLANT[f-34]:YEAR[f-38];
+}
+// flowers lie on rose, seasons on honey: every tile of one tint goes with every other
+const paper=f=>f>=38?'#ffe7b0':f>=34?'#ffdfe9':'#fffaf0';
+const tileSVG=f=>`<svg viewBox="0 0 60 75" aria-hidden="true"><rect x=".75" y=".75" width="58.500" height="73.500" rx="7" fill="${paper(f)}" stroke="#8d7a5a" stroke-width="1.500"/>${faceArt(f)}</svg>`;
+</script>
+<script>
+const $=i=>document.getElementById(i),SAVE='fuxi-mahjong',canOnline=location.protocol!=='file:';
+const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const cfg={board:'turtle',shade:true,clock:true,mute:false};
+// the game on the table, the one started from the menu, today's board, and what was reached so far
+let S=null,own=null,daily=null,done={n:0,best:{},last:-1,streak:0},view='menu',sel=-1,tip=[],tick=0;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+function keep(){const h=N?held:{S,counted};mem.set(SAVE,JSON.stringify({cfg,S:h.S,counted:h.counted}))}
+function load(){try{const d=JSON.parse(mem.get(SAVE));if(d){Object.assign(cfg,d.cfg);S=d.S;counted=!!d.counted}}catch(e){S=null}}
+
+/* ---------- sound: marble tiles on wood ---------- */
+let AC=null,NB=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AC=new C()}catch(e){return}}if(AC.state==='suspended')AC.resume().catch(()=>{})}
+for(const e of['pointerdown','keydown'])document.addEventListener(e,ac,true);
+const live=()=>AC&&!cfg.mute&&AC.state==='running';
+function tone(f,d,v,at=0,type='sine'){if(!live())return;const t0=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.002);g.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d+.03)}
+function hiss(type,f,d,v,at=0,q=1){if(!live())return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.4|0,AC.sampleRate);const b=NB.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}
+  const t0=AC.currentTime+at,s=AC.createBufferSource(),w=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;w.type=type;w.frequency.value=f;w.Q.value=q;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+d);s.connect(w).connect(g).connect(AC.destination);s.start(t0,Math.random()*.1);s.stop(t0+d+.02)}
+function clack(v=1,at=0){const k=.94+Math.random()*.12;hiss('bandpass',2500*k,.028,.55*v,at,1.4);hiss('lowpass',520,.07,.6*v,at);tone(1480*k,.045,.07*v,at,'triangle');tone(2310*k,.03,.04*v,at);tone(168*k,.1,.2*v,at)}
+const SFX={pick(){clack(.35)},pair(){clack(.8);clack(.9,.07)},no(){hiss('lowpass',260,.09,.35)},back(){clack(.5)},mix(){for(let i=0;i<14;i++)clack(.15+Math.random()*.3,i*.055+Math.random()*.04)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.45,.08,i*.13))}};
+const today=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,19))/864e5)};
+const streak=()=>done.last>=today()-1?done.streak:0;
+function keep(){mem.set(SAVE,JSON.stringify({cfg,own,daily,done,on:S&&S===daily?'daily':'own'}))}
+function load(){try{const d=JSON.parse(mem.get(SAVE));if(d){Object.assign(cfg,d.cfg);Object.assign(done,d.done);own=d.own;daily=d.daily&&d.daily.day===today()?d.daily:null;S=d.on==='daily'?daily:own}}catch(e){}}
+
+/* ---------- drawing ---------- */
+const time=ms=>{const s=ms/1000|0;return(s>=3600?(s/3600|0)+':'+String((s/60|0)%60).padStart(2,'0'):(s/60|0))+':'+String(s%60).padStart(2,'0')};
+const LIFT=.11,TALL=1.25; // how far each floor is shifted; height of a tile for its width
+function layout(){
+  const T=$('table'),W=T.clientWidth,H=T.clientHeight;if(!S||H<40)return;
+  const A=S.at,x1=Math.max(...A.map(p=>p[0]))/2+1,y1=Math.max(...A.map(p=>p[1]))/2+1,z1=Math.max(...A.map(p=>p[2])),e=.16;
+  const w=Math.min((W-10)/(x1+z1*LIFT+e),(H-10)/((y1+e)*TALL+z1*LIFT),150),h=w*TALL,F=$('felt');F.style.setProperty('--w',w+'px');F.style.setProperty('--t',h+'px');
+  const x0=(W-w*(x1+e-z1*LIFT))/2,y0=(H-h*(y1+e)+w*z1*LIFT)/2;
+  for(const b of F.children){const[x,y,z]=A[+b.dataset.i];b.style.translate=`${(x0+x/2*w-z*LIFT*w).toFixed(1)}px ${(y0+y/2*h-z*LIFT*w).toFixed(1)}px`;b.style.zIndex=z*400+x+y*3}
+}
+let shown=null;
+function draw(){ // all tiles of a board; afterwards only classes change
+  const F=$('felt');F.innerHTML='';shown=S&&S.at;if(!S)return;
+  S.t.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.dataset.f=f;b.setAttribute('aria-label',FACE[f]);b.innerHTML=tileSVG(f);F.append(b)});layout();
+}
+function render(){
+  $('house').hidden=!canOnline;$('table').classList.toggle('shade',cfg.shade);
+  for(const[i,x]of[['undoBtn',!S||!S.hist.length],['hintBtn',!S||S.done],['mixBtn',!S||S.done]])$(i).disabled=x;
+  if(!S){$('felt').innerHTML=$('stats').innerHTML='';$('msg').textContent='';shown=null;return}
+  if(shown!==S.at)draw();
+  const free=new Set(freeTiles(S)),stuck=!S.done&&!moves(S).length;if(sel>=0&&!free.has(sel))sel=-1;tip=tip.filter(i=>free.has(i));
+  for(const b of $('felt').children){const i=+b.dataset.i,f=free.has(i),gone=!S.on[i];if(+b.dataset.f!==S.t[i]){b.dataset.f=S.t[i];b.innerHTML=tileSVG(S.t[i]);b.setAttribute('aria-label',FACE[S.t[i]])}
+    b.className='tl'+(gone?' off':f?'':' no')+(i===sel?' up':'')+(tip.includes(i)?' tip':'');b.tabIndex=f?0:-1;gone?b.setAttribute('aria-hidden','true'):b.removeAttribute('aria-hidden');f?b.removeAttribute('aria-disabled'):b.setAttribute('aria-disabled','true');b.setAttribute('aria-pressed',i===sel)}
+  $('mixBtn').classList.toggle('gold',stuck);
+  $('stats').innerHTML=`<div class="sc"><span>Pairs left</span><b id="left">${S.left/2}</b></div>`+(cfg.clock?`<div class="sc"><span>Time</span><b id="time">${time(S.ms)}</b></div>`:'');
+  $('msg').textContent=S.done?'The board is clear.':stuck?'No open pair is left. Shuffle the tiles or undo a few steps.':sel>=0?'Now tap a tile that matches it.':`${moves(S).length===1?'1 open pair':moves(S).length+' open pairs'}. Tap two matching bright tiles.`;
+  if(stuck&&matchMedia('(max-height:560px) and (orientation:landscape)').matches)say('No open pair is left. Shuffle the tiles or undo a few steps.',6000);
+}
+let sayT=0;
+function say(x,ms=1800){const e=$('say');e.textContent=x;e.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>{e.hidden=true},ms)}
+const playing=()=>!!S&&!S.done&&$('modal').hidden&&!document.hidden;
+setInterval(()=>{if(!playing())return;S.ms+=1000;const t=$('time');if(t)t.textContent=time(S.ms);if(++tick%10===0)keep()},1000);
+
+/* ---------- playing ---------- */
+function tap(i){
+  if(!S||S.done||!S.on[i])return;$('say').hidden=true;
+  if(!isFree(S,i)){const b=$('felt').children[i];SFX.no();b.classList.remove('shake');b.offsetWidth;b.classList.add('shake');return say(net(S)[i].up.some(j=>S.on[j])?'Another tile lies on top of this one.':'This tile is blocked on the left and on the right.')}
+  if(sel===i){sel=-1;SFX.back();return render()}
+  if(sel<0||!pairs(S.t[sel],S.t[i])){sel=i;if(!tip.includes(i))tip=[];SFX.pick();return render()}
+  const a=sel;sel=-1;tip=[];take(S,a,i);SFX.pair();render();keep();if(S.done)setTimeout(win,650);
+}
+$('felt').addEventListener('click',e=>{const b=e.target.closest('.tl');if(b)tap(+b.dataset.i);else if(sel>=0){sel=-1;render()}});
+$('undoBtn').onclick=()=>{if(!S||S.done||!undo(S))return;sel=-1;tip=[];SFX.back();$('say').hidden=true;render();keep()};
+$('hintBtn').onclick=()=>{if(!S||S.done)return;const h=hint(S);$('say').hidden=true;if(!h)return say('No open pair is left. Shuffle the tiles or undo a few steps.',3000);sel=-1;tip=h;S.hints++;SFX.pick();render();keep()};
+$('mixBtn').onclick=()=>{if(!S||S.done||!shuffle(S))return;sel=-1;tip=[];SFX.mix();render();say('The tiles are mixed. The board can still be cleared.',2600);keep()};
+function win(){
+  if(!S||!S.done)return;SFX.win();
+  if(!S.told){S.told=1;done.n++;const k=S===daily?'daily':S.board==='pyramid'?'pyramid':'turtle';if(!S.hints&&!S.mixes&&(!done.best[k]||S.ms<done.best[k])){S.best=!!done.best[k];done.best[k]=S.ms}
+    if(S===daily&&done.last<daily.day){done.streak=done.last===daily.day-1?done.streak+1:1;done.last=daily.day}}
+  keep();showView('end');
+}
+// on a phone held upright the turtle is tall too, so that its tiles are larger
+const tall=()=>innerWidth<innerHeight*.8;
+function start(board){own=newGame(board==='turtle'&&tall()?'upright':board,Math.random()*2**31|0);S=own;begin()}
+function startDaily(){const n=today();if(!daily||daily.day!==n){daily=newGame(DAILY[(n%DAILY.length+DAILY.length)%DAILY.length],n*7919+20261219);daily.day=n}S=daily;begin()}
+function begin(){sel=-1;tip=[];shown=null;if(!S.hist.length&&!S.done)SFX.mix();hide();render();keep();if(S.done)showView('end')}
+
+/* ---------- menu ---------- */
+const seg=(k,o,v0=cfg[k],q='k')=>`<div class="seg">${o.map(([v,x])=>`<button type="button" data-${q}="${k}" data-v="${v}" aria-pressed="${String(v0)===String(v)}">${x}</button>`).join('')}</div>`;
+const btn=(a,x,c='alt')=>`<button type="button" data-a="${a}" class="${c}">${x}</button>`;
+const homeBtn=()=>canOnline?'<a class="homeBtn" href="/">Home</a>':'';
+const days=n=>n+(n===1?' day in a row':' days in a row');
+const BOARD=[['turtle','Classic Turtle','144 tiles, the full set.'],['pyramid','Quick Pyramid','80 tiles, for a short break.']];
+const family=a=>`<div class="fam" aria-hidden="true">${a.map(tileSVG).join('')}</div>`;
+const VIEWS={
+  menu(){
+    const act=own&&!own.done,d=daily&&daily.day===today()?daily:null,k=streak();
+    return `<div class="top"><h2>Mahjong Solitaire</h2>${homeBtn()}</div><div class="fxlang"></div><p>Find two matching tiles and take them away. Clear the whole board.</p>
+<div class="day"><b>Board of the day</b><span>${done.last===today()?'Solved today. Come back tomorrow for a new one.':'The same board for everyone, with a new one every day.'}</span>${k?`<span>${days(k)}</span>`:''}<div class="row">${btn('daily',d&&!d.done&&d.hist.length?'Continue today’s board':d&&d.done?'See the result':'Play today’s board','go')}</div></div>
+${act?`<div class="row">${btn('back','Resume game','go')}</div><p style="margin-top:8px">Pairs left: ${own.left/2}</p>`:''}
+<h3>Choose a board</h3><div class="pick">${BOARD.map(([v,h,x])=>`<button type="button" data-k="board" data-v="${v}" aria-pressed="${cfg.board===v}"><b>${h}</b><span>${x}</span></button>`).join('')}</div>
+<div class="row">${btn('new',act?'New game':'Start game',act?'alt':'go')}</div><p style="margin-top:8px">Every board can be cleared.</p>
+<h3>Settings</h3><div class="lbl">Blocked tiles</div>${seg('shade',[[true,'Darker'],[false,'Same as the others']])}
+<div class="lbl">Clock</div>${seg('clock',[[true,'Show'],[false,'Hide']])}
+<div class="lbl">Sound</div>${seg('mute',[[false,'On'],[true,'Off']])}
+<div class="row">${btn('help','How to play')}</div>${done.n?`<p style="margin-top:16px">Boards cleared: ${done.n}</p>`:''}
+<p class="foot"><a href="/guides/mahjong-solitaire-rules/" data-en="/guides/mahjong-solitaire-rules/" data-ro="/ro/ghiduri/mahjong-solitaire-reguli/">Rules and tips</a> <a href="/">Fuxi Games</a> <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`;
+  },
+  help:()=>`<h2>How to play</h2><ul>
+<li>Take away two matching tiles at a time until the board is empty.</li>
+<li>You can only take a tile that is free: nothing lies on top of it, and its left or its right side is open.</li>
+<li>Bright tiles are free. Darker tiles are blocked for now.</li></ul>
+<h3>Three suits with numbers</h3><p>Dots are blue, bamboos are green and characters are red. The number and the suit must be the same.</p>${family([2,6,11,15,20,26])}
+<h3>Winds and dragons</h3><p>Four winds with a letter and three dragons. Two of the same kind match.</p>${family([27,28,29,30,31,32,33])}
+<h3>Flowers and seasons</h3><p>Any flower on rose matches any other flower. Any season on yellow matches any other season.</p>${family([34,35,36,37,38,39,40,41])}
+<h3>The buttons</h3><ul><li><b>Undo</b>: takes back as many steps as you like.</li><li><b>Hint</b>: shows one pair that you can take.</li><li><b>Shuffle</b>: mixes the tiles that are left. The board can still be cleared afterwards.</li></ul>
+<div class="row">${btn('shut',S&&!S.done?'Back to the game':'Back','go')}</div>
+<p class="foot"><a href="/guides/mahjong-solitaire-rules/" data-en="/guides/mahjong-solitaire-rules/" data-ro="/ro/ghiduri/mahjong-solitaire-reguli/">Rules and tips</a> <a href="/">Fuxi Games</a> <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`,
+  end(){
+    const d=S===daily;
+    return `<h2>${d?'Today’s board is clear!':'The board is clear!'}</h2><p>${S.best?'Your best time so far.':'Well played!'}</p>${d&&streak()?`<p><b>${days(streak())}</b></p>`:''}
+<table><tr><td>Time</td><td>${time(S.ms)}</td></tr><tr><td>Hints</td><td>${S.hints}</td></tr><tr><td>Shuffles</td><td>${S.mixes}</td></tr></table>${d?'<p>A new board is waiting tomorrow.</p>':''}
+<div class="row">${btn('new','New game','go')}${d?'':done.last===today()?'':btn('daily','Play today’s board')}${btn('menu','Menu')}${homeBtn()}</div>${canOnline?`<p class="foot also"><span>You might also like</span> <a href="/tessera/daily/">Tessera Daily</a> <a href="/dominoes/">Dominoes</a></p>`:''}`;
+  }
+};
+let from='';
+function showView(v){const top=view===v&&!$('modal').hidden?$('card').scrollTop:0;view=v;$('card').innerHTML=VIEWS[v]();render();$('modal').hidden=false;$('app').inert=true;$('card').scrollTop=top;if(!$('card').contains(document.activeElement))$('card').focus({preventScroll:true})}
+function hide(){$('modal').hidden=true;$('app').inert=false;view=''}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const{k,v,a}=b.dataset,val=v==='true'?true:v==='false'?false:v;
+  if(k){cfg[k]=val;keep();if(k==='mute'&&!val)SFX.pair();showView(view);const x=$('card').querySelector(`[data-k=${k}][data-v="${v}"]`);if(x)x.focus({preventScroll:true});return}
+  if(a==='back'){S=own;begin()}else if(a==='daily')startDaily();else if(a==='new')start(cfg.board);else if(a==='menu')showView('menu');
+  else if(a==='help')openHelp();else if(a==='shut'){if(from==='menu'||!S||S.done)showView(from==='end'?'end':'menu');else{hide();render()}}
+});
+function openHelp(){from=$('modal').hidden?'':view;showView('help')}
+$('menuBtn').onclick=()=>{keep();showView('menu')};$('helpBtn').onclick=openHelp;
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('modal').hidden){if(view!=='end'&&S&&!S.done){hide();render()}}else if(sel>=0){sel=-1;render()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)keep()});addEventListener('pagehide',()=>{if(S)keep()});
+addEventListener('fxlang',()=>render());new ResizeObserver(()=>layout()).observe($('table'));
+load();render();showView('menu');
+</script>
+<style>
+#about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
+#about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
+#more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
+</style>
+<section id="about" translate="no"><div lang="en"><h2>About Mahjong Solitaire and quick rules</h2><p>Play Mahjong Solitaire free in your browser, with large tiles, clear numbers and one bold color for each suit. There is nothing to install and no time limit.</p><p>Take away two matching tiles at a time until the board is empty. A tile is free when nothing lies on it and its left or right side is open. Choose the Classic Turtle with 144 tiles, the Quick Pyramid with 80, or the board of the day. Every board can be cleared.</p><p><a href="/guides/mahjong-solitaire-rules/">Full rules</a><a href="/guides/mahjong-solitaire-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre Mahjong Solitaire și regulile pe scurt</h2><p>Joacă Mahjong Solitaire gratuit în browser, cu piese mari, numere clare și câte o culoare pentru fiecare serie. Nu instalezi nimic și nu ai limită de timp.</p><p>Iei câte două piese care se potrivesc, până golești masa. O piesă este liberă dacă nu are nimic deasupra și partea stângă sau dreaptă este deschisă. Alege țestoasa clasică, cu 144 de piese, piramida rapidă, cu 80, sau masa zilei. Orice masă poate fi golită.</p><p><a href="/ro/ghiduri/mahjong-solitaire-reguli/">Toate regulile</a><a href="/ro/ghiduri/mahjong-solitaire-strategie/">Sfaturi de strategie</a></p></div></section>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Mahjong Solitaire</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/cribbage/">Cribbage</a><a href="/#games">All games</a></p></nav>
+<script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=board]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
+</body>
+</html>

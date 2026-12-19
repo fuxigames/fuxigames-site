@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play cribbage online free: big pegs and large, clear cards</title>
+<meta name="description" content="Play cribbage online free, with large cards, big pegs and every point counted for you. Full or quick game against the computer or a friend. No account.">
+<link rel="canonical" href="https://fuxi.games/cribbage/">
+<link rel="apple-touch-icon" href="/cribbage.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fuxi Games">
+<meta property="og:title" content="Play cribbage online free: big pegs and large, clear cards">
+<meta property="og:description" content="Play cribbage online free, with large cards, big pegs and every point counted for you. Full or quick game against the computer or a friend. No account.">
+<meta property="og:url" content="https://fuxi.games/cribbage/">
+<meta property="og:image" content="https://fuxi.games/share/cribbage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cribbage, with playing cards">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Cribbage", "url": "https://fuxi.games/cribbage/", "description": "Play cribbage online free, with large cards, big pegs and every point counted for you. Full or quick game against the computer or a friend. No account.", "image": "https://fuxi.games/share/cribbage.jpg", "inLanguage": ["en", "de", "es", "fr", "id", "it", "ro", "zh"], "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "GameApplication", "playMode": ["https://schema.org/SinglePlayer", "https://schema.org/MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Fuxi Games", "url": "https://fuxi.games/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuxi Games", "item": "https://fuxi.games/"}, {"@type": "ListItem", "position": 2, "name": "Cribbage", "item": "https://fuxi.games/cribbage/"}]}</script>
+<link rel="icon" href="/cribbage.svg" type="image/svg+xml">
+<style>
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--cloth:#1f3f68;--deep:#10253f;--cream:#fbf4e6;--gold:#ffc94a;--ink:#10223a;--act:#1b4f8f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cloth);color:var(--cream);font:18px/1.4 Outfit,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;min-height:48px;padding:0 16px;background:#f0e2c6;color:var(--ink)}
+button:focus-visible,.house:focus-visible,.homeBtn:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#app{height:100dvh;overflow:clip;display:grid;grid-template-rows:auto 1fr auto;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px}
+h1{margin:0;font-size:27px;font-weight:800;line-height:1}
+.house{display:grid;place-items:center;flex:none;width:46px;height:48px;border-radius:10px;background:rgba(255,255,255,.14);color:var(--cream)}.house svg{width:27px}
+#helpBtn{width:48px;padding:0;font-size:24px;background:rgba(255,255,255,.14);color:var(--cream);flex:none}
+header,#bar,#card{zoom:var(--z,1)}
+h1{margin-right:auto}
+#table{position:relative;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);background:radial-gradient(ellipse at 50% 50%,#2c5688,transparent 74%);border-block:3px solid rgba(0,0,0,.22)}
+/* the wooden track: above the cards on a phone held upright, next to them everywhere else */
+#board{display:grid;place-items:center;padding:6px 8px}#board svg{display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+#board text{font-family:Outfit,system-ui,sans-serif;font-weight:800;fill:#3a1d08}
+.peg{transition:transform .7s cubic-bezier(.3,.8,.4,1)}
+#play{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+#table.side{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) auto;justify-content:center}#table.side #board{grid-column:2;grid-row:1;padding:8px 14px}#table.side #play{grid-column:1;grid-row:1}
+#opp{display:flex;align-items:center;gap:10px;padding:4px 8px;min-height:54px}#opp .nm{flex:0 1 auto}
+#opp .bk{display:flex;flex:none}.bk>svg{width:clamp(24px,4dvh,50px);display:block}.bk>svg+svg{margin-left:clamp(-34px,-2.600dvh,-15px)}
+#crib{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:700;font-size:clamp(16px,2.200dvh,28px);line-height:1.15;text-align:right}
+.nm{background:var(--deep);border:3px solid transparent;border-radius:14px;padding:.1em .6em .15em;font-size:clamp(17px,2.300dvh,32px);font-weight:700;line-height:1.15;max-width:100%}
+.nm>div{display:flex;align-items:center;gap:.4em}.nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nm b{font-size:1.35em;font-weight:800;font-variant-numeric:tabular-nums}.nm small{display:block;font-size:max(15px,.7em);font-weight:600}
+.nm svg{width:1em;flex:none;display:block}.nm.on{background:var(--gold);color:var(--ink);border-color:#fff3cf}
+#area{position:relative;min-height:0;overflow:hidden}
+.pc{position:absolute;left:0;top:0;width:var(--tw);transition:translate .35s ease-out,opacity .3s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}.pc>svg{display:block;width:100%}
+.pc.old>svg{filter:brightness(.58) saturate(.7)}.pc.new>svg{border-radius:10%/6.900%;outline:4px solid var(--gold);outline-offset:-1px}
+.lab{position:absolute;font-weight:700;font-size:clamp(17px,2.600dvh,32px);line-height:1.2;white-space:nowrap}#cnt{font-weight:800;font-size:clamp(24px,4dvh,50px);line-height:1.1;font-variant-numeric:tabular-nums}
+.mid{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-weight:700;font-size:clamp(19px,2.700dvh,38px);line-height:1.25;padding:4px 12px}.mid p{margin:0}
+.cuts{display:flex;gap:22px}.cuts div{display:grid;justify-items:center;gap:4px;font-size:.85em}.cuts div>svg{width:var(--tw);display:block}
+.count{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.200dvh,16px);padding:2px 10px}
+.count h2{margin:0;font-size:clamp(22px,3.600dvh,42px);line-height:1.1;text-align:center}.count h2 b{color:var(--gold)}
+.five{display:flex;gap:5px;align-items:center;flex:none}.five div>svg{width:var(--tw);display:block}.five div:last-child{margin-left:8px}.five div:last-child>svg{border-radius:10%/6.900%;outline:4px solid var(--gold);outline-offset:-1px}
+.items{list-style:none;margin:0;padding:2px 12px;background:var(--deep);border-radius:14px;font-size:clamp(17px,2.500dvh,30px);line-height:1.2;font-weight:600;overflow:auto;min-height:0;flex:0 1 auto}
+.items li{display:flex;gap:.5em;align-items:baseline;padding:.16em 0;break-inside:avoid}.items li span+span{font-weight:700;color:#cfe3ff}.items b{margin-left:auto;padding-left:.5em;font-weight:800;font-size:1.1em;font-variant-numeric:tabular-nums;color:var(--gold)}
+.items.two{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r),auto);column-gap:1.200em}.items span{white-space:nowrap}
+.flat #opp{min-height:0;padding:2px 8px}.flat .count{gap:4px}.flat.show #opp{display:none}.flat .items{font-size:16px;line-height:1.15}.flat .items li{padding:.03em 0}.flat .count h2{font-size:20px}
+#say{position:absolute;left:50%;bottom:8px;translate:-50% 0;background:var(--gold);color:var(--ink);font-weight:800;font-size:clamp(20px,3dvh,40px);line-height:1.2;padding:8px 16px;border-radius:14px;z-index:5;pointer-events:none;width:max-content;max-width:94%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 14px}#say[hidden]{display:none}
+#say svg{width:1em;flex:none}#say.b1{background:#e8f1ff;color:#0d2a55}
+footer{padding:8px 8px calc(10px + env(safe-area-inset-bottom));background:var(--deep)}
+#bar{display:flex;align-items:center;gap:10px;min-height:58px;max-width:1000px;margin:0 auto 6px}
+#me{flex:none;max-width:46%}#me .nm{background:rgba(255,255,255,.12);font-size:17px}#me .nm.on{background:var(--gold)}
+#msg{flex:1;margin:0;font-weight:600;line-height:1.25}
+#bar .gold{background:var(--gold);padding:0 22px}#bar .gold:disabled{background:#8d7a86;color:#fff;cursor:default}
+#clock{flex:none;min-width:62px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px}#clock.low{background:var(--gold);color:var(--ink)}
+/* the hand (on a phone held sideways, its lower edge is below the screen): one row, or two where the corners would get too narrow to read and to tap */
+#hand{position:relative;height:var(--hh);margin:0 auto}
+#hand button{position:absolute;left:0;top:0;width:var(--cw);height:calc(var(--cw)*1.455);min-height:0;padding:0;background:none;border-radius:calc(var(--cw)*.1);transition:translate .16s;touch-action:manipulation}
+#hand svg{display:block;width:100%;pointer-events:none}#hand button>svg{filter:drop-shadow(-2px 1px 2px rgba(0,0,0,.4))}
+#hand.mine button.no>svg{filter:brightness(.55) saturate(.6)}
+#hand button.up>svg{border-radius:10%/6.900%;outline:5px solid var(--gold);outline-offset:-2px}
+#hand button.got>svg{border-radius:10%/6.900%;outline:4px solid #7fd6ff;outline-offset:-2px}
+#hand button.tip>svg{border-radius:10%/6.900%;outline:5px solid #b78bff;outline-offset:-2px}
+#hand button:focus-visible{outline:4px solid #fff;outline-offset:-1px;z-index:3}
+#modal{position:fixed;inset:0;background:rgba(30,9,4,.74);display:grid;place-items:center;padding:12px;z-index:10}
+#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(580px,100%);max-height:calc((100dvh - 24px)/var(--z,1));overflow:auto}
+#card:focus{outline:none}
+#card h2{margin:0 0 8px;font-size:32px;line-height:1.1}#card h3{margin:22px 0 4px;font-size:21px}#card p{margin:0 0 10px}#card li{margin:7px 0}#card ul{padding-left:22px;margin:6px 0}
+.lbl{font-weight:700;margin:14px 0 6px}
+.seg,.row{display:flex;flex-wrap:wrap;gap:8px}.row{margin-top:16px}
+.seg button,#card .alt{background:#ecdcbc}.seg button[aria-pressed=true]{background:var(--act);color:#fff}
+.row .go{background:var(--act);color:#fff}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.pick button{display:grid;gap:3px;align-content:start;text-align:left;padding:13px 16px;background:#ecdcbc;font-weight:500;line-height:1.3}.pick b{font-size:20px}.pick button[aria-pressed=true]{background:var(--act);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:18px;margin:12px 0}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #d9c7a2;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}td:last-child{font-weight:800}
+.homeBtn{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;background:#ecdcbc;color:var(--ink);font-weight:700;text-decoration:none}
+.foot a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:#7a2d10}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.top .homeBtn{flex:none}
+.find{height:12px;border-radius:6px;background:#e2cfa8;overflow:hidden;margin:12px 0}.find i{display:block;height:100%;background:var(--act);transform-origin:left;animation:find 4s linear forwards}@keyframes find{from{transform:scaleX(0)}}
+input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;padding:0 14px;border:2px solid #b99a66;border-radius:10px;background:#fff;color:var(--ink)}#codeIn{width:130px;text-transform:uppercase;letter-spacing:4px}input:focus-visible{outline:4px solid #7b3fe4;outline-offset:1px}
+.err{background:#9c1226;color:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pairs div{background:#efe0c0;border-radius:12px;padding:10px 14px}
+.scroll{overflow-x:auto}.me td{background:#f1dfc4}tr.sum td{font-weight:800;border-bottom:0}.hands td:last-child{font-weight:400}.hands .sum td:last-child{font-weight:800}.hands td,.hands th{padding:7px 4px}.hands{table-layout:fixed}.hands th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hands th:first-child{width:3.200em}
+.fam{display:flex;gap:6px;margin:10px 0}.fam>svg{flex:1;width:0;max-width:84px}
+.big{display:grid;gap:10px;margin-top:14px}.big button{min-height:64px;font-size:20px;text-align:left;padding:10px 18px;line-height:1.25}
+@media(max-width:860px){.wide{display:none}}
+@media(max-width:600px){header{padding:8px 10px;gap:7px}h1{font-size:22px}.house{width:42px}#helpBtn{width:42px}#menuBtn,#scoreBtn{padding:0 11px}.nm{font-size:16px;border-radius:12px}#bar{gap:8px}#bar button{padding:0 14px}#bar .gold{padding:0 14px}#bar.pass{flex-wrap:wrap;gap:4px 8px}#bar.pass #msg{flex:1 0 100%;order:-1;text-align:center}#bar.pass #me{margin-right:auto}#card{padding:18px}}@media(max-width:400px){.items{font-size:16px;padding:2px 8px}.items.two{column-gap:.8em}.items b{padding-left:.3em}.items li{gap:.35em}}
+@media(max-height:560px) and (orientation:landscape){header{padding:3px 12px}button{min-height:44px}.house,#helpBtn{height:44px}footer{padding:3px 8px calc(5px + env(safe-area-inset-bottom))}#bar{min-height:46px;margin-bottom:2px}.nm,#me .nm{font-size:15px;display:flex;align-items:center;gap:8px;padding:2px 10px}.nm small{font-size:15px}.items{font-size:16px}#say{font-size:18px;padding:5px 14px;bottom:4px}}
+@media(prefers-reduced-motion:reduce){.pc,.peg,#hand button{transition:none}}
+.fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
+#backBtn small{display:block;font-size:14px;font-weight:600;line-height:1.15}#backBtn{line-height:1.15;flex-wrap:wrap;align-content:center}
+</style>
+</head>
+<body>
+<div id="app">
+<header><a class="house" id="house" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200 2.800 11h2.700v9.300h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><h1>Cribbage</h1><span class="wide"><div class="fxlang"></div></span><button type="button" id="helpBtn" aria-label="How to play" title="How to play"><span translate="no">?</span></button><button type="button" id="scoreBtn">Scores</button><button type="button" id="menuBtn">Menu</button></header>
+<main id="table"><div id="board"></div><div id="play"><div id="opp"></div><div id="area"></div></div><div id="say" hidden></div></main>
+<footer><div id="bar"><div id="me"></div><p id="msg" role="status" aria-live="polite"></p><span id="clock" hidden></span><button type="button" id="backBtn" class="gold" hidden>I'm back<small>Take over from the computer</small></button><button type="button" id="cribBtn" class="gold" hidden>To the crib</button><button type="button" id="goBtn" class="gold" hidden>Go</button><button type="button" id="okBtn" class="gold" hidden>Continue</button><button type="button" id="hintBtn">Hint</button></div><div id="hand" role="group" aria-label="Your cards"></div></footer>
+</div>
+<div id="modal" hidden><div id="card" role="dialog" aria-modal="true" aria-label="Cribbage" tabindex="-1"></div></div>
+<script>
+// the chosen language, and its dictionary before anything is drawn
+window.FXT={};
+const FXL={
+names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
+file:l=>'/lang/'+l+'.js?v='+({de:'8d97e922',es:'0bc2ce13',fr:'662d8253',id:'09673d16',it:'e586388e',ro:'64e064ee',zh:'7afd008e'})[l],
+saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
+first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
+if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
+</script>
+<script>
+/* Language choice for the Fuxi Games pages. The pages are written in English; this puts another language over them.
+   FXT holds the dictionaries (lang/ro.js and so on); only the one in use is loaded. boot.js lists the languages. In a dictionary
+     {#} is a number, {t} a tile such as "red 7", {} anything else (a player's name). They come back as $1, $2 …
+     «$1|one|few|many» or «$1|one|many» picks the right form for a number.
+   Cruce has its own texts but remembers the same choice ("fuxi-lang"). */
+(()=>{
+const NAMES=FXL.names,KEY='fuxi-lang';
+let lang=FXL.first();if(lang!=='en'&&!FXT[lang])lang='en'; // the dictionary did not arrive
+const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1},made={},miss=new Set();
+const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+function book(l){
+  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name};
+  for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1])]):b.x.set(k,d.text[k]);
+  return made[l]=b;
+}
+function one(s,b){
+  const r=find(s,b);if(r!==null||!/[^.]\.$/.test(s))return r;
+  const q=find(s.slice(0,-1),b);return q===null?null:q+(lang==='zh'?'。':'.'); // the same message with a full stop
+}
+function find(s,b){
+  if(b.x.has(s))return b.x.get(s);
+  for(const[r,v,kind]of b.p){const m=r.exec(s);if(!m)continue;
+    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:b.name(x));
+    return v.replace(/\$(\d)/g,(_,i)=>a[i-1]).replace(/«(\d+)\|([^»]*)»/g,(_,n,f)=>f.split('|')[many[lang]?many[lang](+n):+n===1?0:1].replace(/#/g,n))}
+  return null;
+}
+// whole text first, then its parts (several messages are often joined in one line)
+function say(s){
+  if(lang==='en')return s;const b=book(lang),t=s.replace(/\s+/g,' ').trim();if(!/[A-Za-z]{2}|^\d+ s$/.test(t))return s;
+  const keep=x=>s.match(/^\s*/)[0]+(lang==='zh'?x.replace(/([。！？：，）]) /g,'$1').replace(/ （/g,'（'):x)+s.match(/\s*$/)[0];let r=one(t,b);if(r!==null)return keep(r);
+  return keep(t.split(/( · )/).map(x=>one(x,b)??sentences(x,b)).join(''));
+}
+const sentences=(x,b)=>x.split(/(?<=[.!?…])( )/).map(y=>{const z=one(y,b);if(z===null&&/[A-Za-z]{2}/.test(y))miss.add(y);return z??y}).join('');
+const done=new WeakMap(),ATTR=['aria-label','title','placeholder'];
+function text(n){
+  const d=done.get(n),src=d&&d.out===n.data?d.src:n.data,p=n.parentElement;if(p&&p.closest('script,style,textarea,[translate=no]'))return;
+  const out=say(src);done.set(n,{src,out});if(out!==n.data)n.data=out;
+}
+function attrs(e){
+  if(e.dataset.ro){const h=e.dataset[lang]||e.dataset.en;if(e.getAttribute('href')!==h)e.setAttribute('href',h)}
+  if(e.closest('[translate=no]'))return;let d=done.get(e);if(!d)done.set(e,d={});
+  for(const a of ATTR){const v=e.getAttribute(a);if(v===null)continue;const src=d[a]&&d[a].out===v?d[a].src:v,out=say(src);d[a]={src,out};if(out!==v)e.setAttribute(a,out)}
+}
+function walk(n){
+  if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;
+  if(n.matches('.fxlang')&&!n.firstChild||n.querySelector('.fxlang:empty'))buttons();
+  attrs(n);const w=document.createTreeWalker(n,5);let x;while(x=w.nextNode())x.nodeType===3?text(x):x.attributes.length&&attrs(x);
+}
+const LABEL={ro:'Limba',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua',id:'Bahasa',zh:'语言'};
+function buttons(){
+  for(const e of document.querySelectorAll('.fxlang')){e.setAttribute('translate','no');
+    if(!e.firstChild)e.innerHTML=`<select data-fxlang>${Object.keys(NAMES).map(k=>`<option lang="${k}" value="${k}">${NAMES[k]}</option>`).join('')}</select>`;
+    e.firstChild.value=lang;e.firstChild.setAttribute('aria-label',lang==='en'?'Language':LABEL[lang]+' / Language')}
+}
+const title=document.title;
+function apply(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.title=lang==='en'?title:one(title,book(lang))||title;buttons();walk(document.body)}
+const load=l=>l==='en'||FXT[l]?Promise.resolve():new Promise((yes,no)=>{const f=document.createElement('script');f.src=FXL.file(l);f.onload=()=>FXT[l]?yes():no();f.onerror=()=>{f.remove();no()};document.head.append(f)});
+let want=lang;
+async function change(l,save){
+  want=l;try{await load(l)}catch(e){if(want===l){want=lang;buttons()}return} // no connection: stay with the language there is
+  if(want!==l)return;lang=l;if(save)try{localStorage.setItem(KEY,l)}catch(e){}
+  apply();dispatchEvent(new Event('fxlang'));
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-fxlang]')){e.stopPropagation();change(e.target.value,true)}},true);
+window.FX={say,miss,get lang(){return lang}};
+apply();
+new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else if(!m.target.closest('[translate=no]'))attrs(m.target)})
+  .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+const follow=()=>{const l=FXL.saved();if(l&&l!==lang)change(l)}; // chosen in another tab, or on a page the player comes back from
+addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+})();
+</script>
+<script>
+/* Cribbage for two. Cards 0-51 = suit*13+rank; suits: clubs, diamonds, spades, hearts; ranks 0-12 = ace (low) to king.
+   phases: cut (who deals), discard, play, show, done (hand over), over (game over) */
+let shuffleDeck=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rankOf=c=>c%13,suitOf=c=>c/13|0,worth=c=>Math.min(10,c%13+1),JACK=10;
+
+/* ---------- counting ---------- */
+// every single way to score, so that it can be shown: {k:kind, c:cards, n:points}
+function count(hand,starter,crib=false){
+  const all=starter==null?[...hand]:[...hand,starter],out=[],N=all.length;
+  for(let m=1;m<1<<N;m++){const c=all.filter((_,i)=>m>>i&1);if(c.length>1&&c.reduce((s,x)=>s+worth(x),0)===15)out.push({k:'15',c,n:2})}
+  const by=new Map();for(const c of all)by.set(rankOf(c),[...(by.get(rankOf(c))||[]),c]);
+  for(const c of by.values())if(c.length>1)out.push({k:'pair',c,n:c.length*(c.length-1)}); // 2, 6 or 12
+  for(let a=0;a<13;a++){
+    if(!by.has(a)||by.has(a-1))continue;let z=a;while(by.has(z+1))z++;if(z-a<2)continue;
+    let runs=[[]];for(let r=a;r<=z;r++)runs=runs.flatMap(q=>by.get(r).map(c=>[...q,c]));
+    for(const c of runs)out.push({k:'run',c,n:c.length});
+  }
+  if(hand.length===4&&hand.every(c=>suitOf(c)===suitOf(hand[0]))){
+    if(starter!=null&&suitOf(starter)===suitOf(hand[0]))out.push({k:'flush',c:all,n:5});else if(!crib)out.push({k:'flush',c:[...hand],n:4});
+  }
+  if(starter!=null)for(const c of hand)if(rankOf(c)===JACK&&suitOf(c)===suitOf(starter))out.push({k:'nobs',c:[c],n:1});
+  return out;
+}
+const total=a=>a.reduce((s,x)=>s+x.n,0);
+// what the last card of the row scores during the play
+function pegPoints(row){
+  const out=[],sum=row.reduce((s,c)=>s+worth(c),0);
+  if(sum===15)out.push({k:'15',c:[...row],n:2});if(sum===31)out.push({k:'31',c:[...row],n:2});
+  let same=1;while(same<row.length&&rankOf(row[row.length-1-same])===rankOf(row.at(-1)))same++;
+  if(same>1)out.push({k:'pair',c:row.slice(-same),n:same*(same-1)});
+  for(let n=row.length;n>2;n--){const c=row.slice(-n),r=c.map(rankOf);if(new Set(r).size===n&&Math.max(...r)-Math.min(...r)===n-1){out.push({k:'run',c,n});break}}
+  return out;
+}
+
+/* ---------- the game ---------- */
+function newGame({target=121}={}){
+  const S={target,score:[0,0],back:[0,0],n:0,hist:[],tally:[0,1].map(()=>({play:0,hand:0,crib:0})),hand:0,dealer:0,phase:'cut',turn:0,cut:null,result:null};
+  let d;do{d=shuffleDeck([...Array(52).keys()])}while(rankOf(d[0])===rankOf(d[1])); // a tie is cut again
+  S.cut=[d[0],d[1]];S.dealer=rankOf(d[0])<rankOf(d[1])?0:1;deal(S);return S;
+}
+function deal(S){
+  const d=shuffleDeck([...Array(52).keys()]),pone=1-S.dealer;S.hand++;
+  S.hands=[[],[]];S.hands[pone]=d.slice(0,6);S.hands[S.dealer]=d.slice(6,12);for(const h of S.hands)h.sort((a,b)=>rankOf(a)-rankOf(b)||a-b);
+  S.pause=null;S.stock=d.slice(12);S.sent=[false,false];S.kept=[null,null];S.crib=[];S.starter=null;S.row=[];S.sum=0;S.played=[];S.said=[false,false];S.lastBy=-1;
+  S.show=null;S.last=null;S.log=[];S.phase='discard';S.turn=pone;S.result=null;
+}
+const nextHand=S=>{if(S.phase!=='done')return false;S.n++;S.dealer=1-S.dealer;deal(S);return true};
+// moves the peg. The game is over the moment somebody reaches the target, whatever is still to come
+function peg(S,p,n,src='play'){
+  if(!n||S.phase==='over')return S.phase==='over';
+  S.back[p]=S.score[p];S.score[p]=Math.min(S.target,S.score[p]+n);S.tally[p][src]+=S.score[p]-S.back[p];
+  if(S.score[p]>=S.target){S.phase='over';S.hist.push([...S.score]);S.result={win:p,skunk:S.target===121?(S.score[1-p]<61?2:S.score[1-p]<91?1:0):0};return true}
+  return false;
+}
+function discard(S,p,cards){
+  if(S.phase!=='discard'||S.sent[p]||!Array.isArray(cards)||cards.length!==2||cards[0]===cards[1]||!cards.every(c=>S.hands[p].includes(c)))return false;
+  S.hands[p]=S.hands[p].filter(c=>!cards.includes(c));S.crib.push(...cards);S.sent[p]=true;S.n++;S.turn=1-p;
+  if(!S.sent[0]||!S.sent[1])return true;
+  S.kept=S.hands.map(h=>[...h]);S.crib.sort((a,b)=>rankOf(a)-rankOf(b)||a-b);S.starter=S.stock[0];S.phase='play';S.turn=1-S.dealer;S.last={p:-1,k:'cut',c:S.starter,got:[]};
+  if(rankOf(S.starter)===JACK){S.last={p:S.dealer,k:'cut',c:S.starter,got:[{k:'heels',c:[S.starter],n:2}]};peg(S,S.dealer,2)}
+  return true;
+}
+const canPlay=(S,c)=>S.sum+worth(c)<=31;
+const legal=(S,p)=>S.phase==='play'&&S.turn===p?S.hands[p].filter(c=>canPlay(S,c)):[];
+const canGo=(S,p)=>S.phase==='play'&&S.turn===p&&!S.hands[p].some(c=>canPlay(S,c));
+function fresh(S){S.row=[];S.sum=0;S.said=[false,false]}
+// the hand is played out: on to the counting
+function toShow(S){if(S.phase==='play'){S.phase='show';S.show={at:0,items:null,p:1-S.dealer};S.turn=1-S.dealer;lay(S)}}
+function play(S,c){
+  const p=S.turn;if(S.phase!=='play'||!S.hands[p].includes(c)||!canPlay(S,c))return false;
+  if(S.sum===0&&S.row.length)fresh(S);
+  S.hands[p]=S.hands[p].filter(x=>x!==c);S.row.push(c);S.sum+=worth(c);S.played.push({c,p});S.lastBy=p;S.n++;
+  const got=pegPoints(S.row),end=!S.hands[0].length&&!S.hands[1].length;
+  const q=1-p,alone=!end&&S.sum!==31&&(S.said[q]||!S.hands[q].length),stop=alone&&!S.hands[p].some(x=>canPlay(S,x));
+  if(end&&S.sum!==31)got.push({k:'last',c:[c],n:1});if(stop)got.push({k:'go',c:[],n:1});
+  S.last={p,k:'card',c,got,sum:S.sum};if(peg(S,p,total(got)))return true;
+  if(end){S.pause='show';return true}
+  if(S.sum===31||stop){S.pause='row';S.turn=S.hands[q].length?q:p;return true}
+  // the other one goes on, unless "go" was said or there are no cards left
+  S.turn=alone?p:q;return true;
+}
+// "go": no card fits. The other player goes on alone if possible; the last card then earns a point
+function go(S){
+  const p=S.turn;if(!canGo(S,p)||S.pause)return false;
+  S.said[p]=true;S.n++;S.last={p,k:'go',got:[],sum:S.sum};
+  const q=1-p;
+  if(S.hands[q].some(c=>canPlay(S,c))&&!S.said[q]){S.turn=q;return true}
+  const w=S.lastBy;S.last.got=[{k:'go',c:[],n:1}];S.last.to=w;if(peg(S,w,1))return true;
+  S.pause='row';S.turn=S.hands[1-w].length?1-w:w;return true;
+}
+// after 31, after "go" or after the last card everybody looks for a moment; then it goes on
+function goOn(S){if(!S.pause||S.phase!=='play')return false;S.n++;const w=S.pause;S.pause=null;if(w==='show')toShow(S);else fresh(S);return true}
+// counts in the right order: the player who did not deal, the dealer, the crib
+const PARTS=S=>[{p:1-S.dealer,cards:S.kept[1-S.dealer],crib:false},{p:S.dealer,cards:S.kept[S.dealer],crib:false},{p:S.dealer,cards:S.crib,crib:true}];
+function lay(S){const x=PARTS(S)[S.show.at],items=count(x.cards,S.starter,x.crib),n=total(items);S.show={at:S.show.at,p:x.p,crib:x.crib,cards:[...x.cards],items,n};S.log.push({p:x.p,crib:x.crib,n});S.last={p:x.p,k:'show',got:items};peg(S,x.p,n,x.crib?'crib':'hand')}
+function nextShow(S){if(S.phase!=='show')return false;S.n++;if(S.show.at<2){S.show.at++;lay(S);return true}S.phase='done';S.hist.push([...S.score]);return true}
+
+/* ---------- the computer ---------- */
+function cribGuess(a,b){
+  const x=rankOf(a),y=rankOf(b),d=Math.abs(x-y);let v=3.600;
+  if(x===y)v+=2.200;if(worth(a)+worth(b)===15)v+=2;if(x===4)v+=1.300;if(y===4)v+=1.300;if(d===1)v+=1;else if(d===2)v+=.5;if(worth(a)+worth(b)===5)v+=.8;if(suitOf(a)===suitOf(b))v+=.15;if(x===JACK||y===JACK)v+=.2;if(d>6)v-=.5;
+  return v;
+}
+// which two cards to give away: the average of the four kept over every starter, plus or minus the crib
+function chooseDiscard(S,p,level='normal'){
+  const h=S.hands[p],mine=S.dealer===p;let best=null;
+  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){
+    const out=[h[i],h[j]],keep=h.filter(c=>!out.includes(c));let v;
+    if(level==='easy')v=total(count(keep,null))+Math.random()*5;
+    else{
+      let s=0,n=0;for(let c=0;c<52;c++)if(!h.includes(c)){s+=total(count(keep,c));n++}
+      v=s/n+(mine?1:-1)*cribGuess(...out)*(level==='hard'?1:.6)+(level==='hard'?.12*keep.filter(c=>worth(c)<5).length:Math.random()*3);
+    }
+    if(!best||v>best.v)best={v,out};
+  }
+  return best.out;
+}
+function chooseCard(S,p,level='normal'){
+  const can=legal(S,p);if(can.length<2)return can[0]??null;if(level==='easy'&&Math.random()<.35)return can[Math.random()*can.length|0];
+  const row=S.sum===0?[]:S.row,seen=new Set([...S.hands[p],...S.played.map(x=>x.c),S.starter]);let best=null;
+  for(const c of can){
+    const r=[...row,c],sum=S.sum+worth(c);let v=total(pegPoints(r))*(level==='easy'?1:1.1);
+    if(level!=='easy'){
+      // what the other player could make of it, over all cards that may be in that hand
+      let risk=0,n=0,back=0;if(!S.said[1-p]&&S.hands[1-p].length!==0&&sum<31)for(let x=0;x<52;x++)if(!seen.has(x)){n++;if(sum+worth(x)<=31){const t=total(pegPoints([...r,x]));risk+=t;if(level==='hard'&&t&&S.hands[p].some(y=>y!==c&&sum+worth(x)+worth(y)<=31&&total(pegPoints([...r,x,y]))>t))back+=1}}
+      const held=Math.min(4,S.hands[1-p].length||4);if(n)v-=risk/n*held*.75-back/n*held*.5;
+      if(!row.length){if(worth(c)===5)v-=1;else if(worth(c)<5)v+=.5;if(S.hands[p].filter(x=>rankOf(x)===rankOf(c)).length>1)v+=.5}
+      else if(sum===21)v-=.6;
+      v+=worth(c)*.02;if(level==='normal')v+=Math.random()*1.3;
+    }
+    if(!best||v>best.v)best={v,c};
+  }
+  return best.c;
+}
+// one step for whoever's turn it is
+function autoMove(S,level='normal'){
+  if(S.phase==='discard'){const p=S.turn;return discard(S,p,chooseDiscard(S,p,level))}
+  if(S.pause)return goOn(S);
+  if(S.phase==='play')return canGo(S,S.turn)?go(S):play(S,chooseCard(S,S.turn,level));
+  if(S.phase==='show')return nextShow(S);
+  return false;
+}
+</script>
+<script>
+/* Playing cards drawn for Fuxi Games, in code. Nothing is taken from an existing deck.
+   Large print: a big number and suit in the corner, which stay visible when the cards overlap. */
+const SUITN=['Clubs','Diamonds','Spades','Hearts'],COL=['#14662c','#0f4fb8','#17171f','#c20f28'];
+const SIGN=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],RANKN=['Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Jack','Queen','King','Ace'];
+const ART=[
+  `<g fill="#14662c"><circle cx="12" cy="6.500" r="4.800"/><circle cx="6.500" cy="13.500" r="4.800"/><circle cx="17.500" cy="13.500" r="4.800"/><path d="M10.500 10h3c0 5 .6 9 2.600 12.500H7.900C9.900 19 10.500 15 10.500 10z"/></g>`,
+  `<path d="M12 1.200L20.500 12 12 22.800 3.500 12z" fill="#0f4fb8"/>`,
+  `<path d="M12 1.500c5.800 4.600 9.200 8 9.200 11.900 0 2.900-2.100 4.800-4.600 4.800-1.500 0-2.700-.6-3.600-1.700.2 2.300 1 4.300 2.300 6H8.700c1.300-1.700 2.100-3.700 2.300-6-.9 1.100-2.100 1.700-3.600 1.700-2.500 0-4.600-1.900-4.600-4.800C2.800 9.500 6.200 6.100 12 1.500z" fill="#17171f"/>`,
+  `<path d="M12 21.500C5.200 16.200 2 12.600 2 8.200 2 5 4.400 2.700 7.300 2.700c2 0 3.700 1.100 4.700 2.800 1-1.700 2.700-2.800 4.700-2.800C19.600 2.700 22 5 22 8.200c0 4.400-3.200 8-10 13.300z" fill="#c20f28"/>`];
+const pip=(s,x,y,w)=>`<svg x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}" viewBox="0 0 24 24">${ART[s]}</svg>`;
+const suitSVG=s=>`<svg class="suit" viewBox="0 0 24 24" aria-hidden="true">${ART[s]}</svg>`;
+// jack, queen and king, drawn in the color of their suit
+const SKIN='#f2c9a1',INK='#2b1a14';
+const face=(cx,cy)=>`<circle cx="${cx-5}" cy="${cy}" r="1.700" fill="${INK}"/><circle cx="${cx+5}" cy="${cy}" r="1.700" fill="${INK}"/>`;
+const FIG=[
+  c=>`<path d="M16 104c0-25 13-36 34-36s34 11 34 36z" fill="${c}"/><path d="M50 69l-13 8 13 14 13-14z" fill="#fff6e2"/><path d="M50 91v13" stroke="#fff6e2" stroke-width="3"/><rect x="44" y="58" width="12" height="14" fill="#dba97c"/>
+   <path d="M31 42c0 16 8 24 19 24s19-8 19-24c0-9-7-14-19-14s-19 5-19 14z" fill="${SKIN}"/><path d="M30 46c-4-18 6-24 20-24s24 6 20 24c-3-7-9-9-20-9s-17 2-20 9z" fill="#8a4b1f"/>
+   <path d="M27 30c4-14 14-19 25-18 12 1 20 8 21 18-14-5-32-5-46 0z" fill="${c}"/><path d="M27 30c14-5 32-5 46 0v5c-14-5-32-5-46 0z" fill="#ffc94a"/><path d="M68 22C80 18 84 8 81 0c-9 3-15 11-13 22z" fill="#fff6e2" stroke="${INK}" stroke-width="1.500"/>${face(50,47)}<path d="M44 56c4 3 8 3 12 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+  c=>`<path d="M24 62c-4-34 4-50 26-50s30 16 26 50c-2 10-8 14-14 14H38c-6 0-12-4-14-14z" fill="#8a4b1f"/><path d="M14 104c0-24 13-33 36-33s36 9 36 33z" fill="${c}"/><path d="M36 73c3 9 8 13 14 13s11-4 14-13z" fill="#dba97c"/><path d="M34 74c4 12 9 17 16 17s12-5 16-17" fill="none" stroke="#ffc94a" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="94" r="4.500" fill="#ffc94a"/><rect x="44" y="60" width="12" height="15" fill="#dba97c"/>
+   <path d="M32 40c0 18 8 28 18 28s18-10 18-28c0-9-7-13-18-13s-18 4-18 13z" fill="${SKIN}"/><path d="M31 44c1-12 9-18 20-19 10 1 17 7 18 19-8-3-14-7-18-13-5 7-12 11-20 13z" fill="#8a4b1f"/><path d="M32 22L28 3l11 8L50-2l11 13 11-8-4 19c-12-4-24-4-36 0z" fill="#ffc94a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>${face(50,48)}<path d="M45 57c3 3 7 3 10 0" fill="none" stroke="#b3202f" stroke-width="3" stroke-linecap="round"/>`,
+  c=>`<path d="M10 104c0-25 15-35 40-35s40 10 40 35z" fill="${c}"/><path d="M26 72c6 10 14 14 24 14s18-4 24-14l8 6c-7 13-18 19-32 19s-25-6-32-19z" fill="#fff6e2"/><path d="M36 85l2 5M50 88v6M64 85l-2 5" stroke="${INK}" stroke-width="2.500" stroke-linecap="round"/>
+   <path d="M30 36h40v12c0 14-8 22-20 22s-20-8-20-22z" fill="${SKIN}"/><path d="M29 42c5 8 11 11 21 11s16-3 21-11c4 24-4 42-21 42S25 66 29 42z" fill="#6e6259"/><path d="M42 61c5 3 11 3 16 0" fill="none" stroke="${SKIN}" stroke-width="3" stroke-linecap="round"/>
+   <path d="M27 34L22 8l14 11L50 2l14 17L78 8l-5 26c-15-4-31-4-46 0z" fill="#ffc94a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="23" r="4" fill="${c}"/>${face(50,44)}`];
+// hearts lie on rose paper; the queen of spades, worth 13, on gold with a gold frame
+let TINT=true; // off for games in which no card is special
+function cardSVG(c){
+  const s=c/13|0,r=c%13,col=COL[s],t=SIGN[r],q=TINT&&c===36;
+  const m=r>8&&r<12?`<g transform="translate(27 59) scale(.83)">${FIG[r-9](col)}</g>`:pip(s,69,104,r===12?76:62);
+  return `<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="${q?'#ffe9a8':TINT&&s===3?'#ffe6e6':'#fffdf7'}" stroke="#2c211b" stroke-width="2"/>${q?'<rect x="5" y="5" width="100" height="150" rx="8" fill="none" stroke="#c98a00" stroke-width="4"/>':''}<text x="${t==='10'?4:9}" y="44" font-size="${t==='10'?45:48}" font-weight="800" fill="${col}" letter-spacing="${t==='10'?-4:0}">${t}</text>${pip(s,24,65,31)}${m}</svg>`;
+}
+const BACK=`<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="#fffdf7" stroke="#2c211b" stroke-width="2"/><rect x="8" y="8" width="94" height="144" rx="6" fill="#8d1a3c"/>${[0,1,2,3,4].map(y=>[0,1,2].map(x=>`<svg x="${17+x*27}" y="${16+y*27}" width="22" height="22" viewBox="0 0 24 24"><path d="M12 21.500C5.200 16.200 2 12.600 2 8.200 2 5 4.400 2.700 7.300 2.700c2 0 3.700 1.100 4.700 2.800 1-1.700 2.700-2.800 4.700-2.800C19.600 2.700 22 5 22 8.200c0 4.400-3.200 8-10 13.300z" fill="${(x+y)%2?'#ffd9a0':'#e2889f'}"/></svg>`).join('')).join('')}</svg>`;
+</script>
+<script>
+/* Online play for Cribbage. The server deals, checks every card and only sends a player their own hand.
+   N is the online game, seats turned so that this player is number 0. N is null when playing the computer. */
+let N=null,ws=null,wsTry=0,wsBeat=0,wsSeen=0,finding=null,netErr='',codeIn='';
+const canOnline=location.protocol!=='file:',ROOM='fuxi-cribbage-room';
+const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function myKey(){let k=mem.get('tessera-key');if(!/^[a-z0-9]{32}$/.test(k||'')){k=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>'abcdefghijklmnopqrstuvwxyz012345'[b&31]).join('');mem.set('tessera-key',k)}return k}
+const post=(p,b,signal)=>fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{}),signal}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const tell=o=>ws&&ws.readyState===1?(ws.send(JSON.stringify(o)),true):false;
+async function quickMatch(){
+  const stop=new AbortController();if(finding)finding.abort();finding=stop;netErr='';showView('search');
+  let code=null;const late=setTimeout(()=>stop.abort(),7000);
+  try{code=(await post('/api/match',{key:myKey(),seats:2,game:'cribbage'},stop.signal)).code}catch(e){}
+  clearTimeout(late);if(finding!==stop)return;finding=null;
+  if(code)return enterRoom(code);
+  cfg.target=61;startLocal();note='Nobody else was free just now, so you are playing the computer.';render();
+}
+function stopFinding(){const f=finding;finding=null;if(f)f.abort();showView('online')}
+async function createRoom(){
+  netErr='';let code=null;try{code=(await post('/api/room',{game:'cribbage'})).code}catch(e){}
+  if(code)return enterRoom(code);netErr='Could not create a room. Check your connection and try again.';showView('online');
+}
+function enterRoom(code,quiet){
+  hangUp();if(!N)held={S,counted};
+  N={code,players:[],lobby:true,quiet:!!quiet,seen:false};S=null;clean();netErr='';wsTry=0;run++;mem.set(ROOM,code);
+  quiet?render():showView('room');connect();
+}
+function connect(){
+  const n=N;if(!n)return;const w=ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/api/room/'+n.code);
+  w.onopen=()=>{wsSeen=Date.now();w.send(JSON.stringify({t:'hi',key:myKey(),name:cfg.nick||'',game:'cribbage'}))};
+  w.onmessage=e=>{
+    if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
+    if(m.t==='st'){wsTry=0;n.seen=true;take(m)}
+    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
+    else if(m.t==='gone'){const q=n.quiet&&!n.seen;dropRoom();netErr=q?'':m.why||'That room no longer exists.';showView(q?'menu':'online')}
+  };
+  w.onclose=e=>{
+    if(w!==ws||N!==n)return;
+    if(e.code===4001){dropRoom();netErr='This game is now open in another tab.';return showView('online')}
+    n.lost=true;render();if(view==='room'&&!$('modal').hidden)showView('room');
+    setTimeout(()=>{if(w===ws&&N===n)connect()},Math.min(8000,400*2**wsTry++));
+  };
+  clearInterval(wsBeat);wsBeat=setInterval(()=>{if(w===ws&&w.readyState===1){if(Date.now()-wsSeen>40e3)w.close();else w.send('ping')}},15e3);
+}
+function hangUp(){clearInterval(wsBeat);const w=ws;ws=null;if(w)try{w.close()}catch(e){}}
+function dropRoom(){hangUp();N=null;mem.set(ROOM,'');run++;S=held.S;counted=held.counted;clean()}
+function leaveRoom(){tell({t:'leave'});dropRoom();showView('menu')}
+// turns the table so that the player who received this is number 0
+function turned(c,me){
+  const ro=a=>me?[a[1],a[0]]:a,at=i=>i<0||!me?i:1-i,bl=h=>Array.isArray(h)?h:h==null?h:Array(h).fill(-1);
+  return{...c,hands:ro(c.hands).map(bl),kept:ro(c.kept).map(bl),crib:bl(c.crib),score:ro(c.score),back:ro(c.back),sent:ro(c.sent),said:ro(c.said),tally:ro(c.tally),cut:ro(c.cut),hist:c.hist.map(ro),
+    dealer:at(c.dealer),turn:at(c.turn),lastBy:at(c.lastBy),played:c.played.map(x=>({...x,p:at(x.p)})),log:c.log.map(x=>({...x,p:at(x.p)})),last:c.last&&{...c.last,p:at(c.last.p),...(c.last.to!=null?{to:at(c.last.to)}:{})},show:c.show&&{...c.show,p:at(c.show.p)},result:c.result&&{...c.result,win:at(c.result.win)}};
+}
+function take(m){
+  const d=m.s,old=S,wasLobby=N.lobby,k=d.players.length;
+  Object.assign(N,{...d,cb:null,quick:m.quick,me:m.you,lost:false,skew:Date.now()-m.now,players:d.players.map((_,i)=>({...d.players[(i+m.you)%k],seat:(i+m.you)%k})),hostMe:d.host===m.you});
+  if(m.you&&d.ready.length===2)N.ready=[d.ready[1],d.ready[0]];
+  if(N.lobby){S=null;return view==='menu'&&!$('modal').hidden?0:showView('room')}
+  if(!d.cb)return;
+  S=turned(d.cb,m.you);
+  const game=wasLobby||!old||old.phase==='over'&&S.phase!=='over',fresh=game||old.hand!==S.hand,moved=fresh||old.n!==S.n;
+  if(moved||m.no){note='';sel=-1;tip=[]}
+  if(m.no||S.sent[0]||S.phase!=='discard')sent=false;
+  if(fresh){clean();if(S.phase!=='over')SFX.deal();if(game){counted=S.phase==='over'&&!old;if(!$('modal').hidden&&view!=='menu')hide()}}
+  else if(moved)tellLast();
+  if(m.late)note=N.players[0].away?'Time ran out twice, so the computer is playing for you. Press I\'m back to take over again.':'Time ran out, so the computer made this move for you. If it happens twice in a row, the computer plays for you.';
+  if(m.no)note=m.no==='late'?'Your time ran out before the move arrived.':'That move was not possible.';
+  if(m.say)note=`${m.say.left||'Player '+(m.say.seat+1)} left, so the computer takes over as ${m.say.as}.`;
+  if(moved&&myMove())setTimeout(()=>SFX.turn(),250);
+  render();
+  if(S.phase!=='over')N.told=false;else if(!N.told){N.told=true;const n=S.n;setTimeout(()=>{if(N&&S&&S.phase==='over'&&S.n===n&&(view!=='menu'||$('modal').hidden))endHand()},old?S.show?4500:1800:0)}
+}
+function initOnline(){
+  if(!canOnline)return false;
+  const q=new URLSearchParams(location.search).get('room');if(q!=null)history.replaceState(null,'',location.pathname);
+  const invited=/^[A-Za-z]{4}$/.test(q||''),code=invited?q.toUpperCase():mem.get(ROOM);
+  if(code)enterRoom(code,!invited);return !!code;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&N&&ws&&(ws.readyState>1||Date.now()-wsSeen>40e3)){ws.onclose=null;connect()}});
+// the clock of whoever has to move
+setInterval(()=>{
+  const c=$('clock');if(!N||!S||N.lost||!['discard','play'].includes(S.phase)||S.pause||S.phase==='discard'&&!choosing()||S.phase==='play'&&(N.players[S.turn].bot||N.players[S.turn].away)){c.hidden=true;return}
+  const s=Math.max(0,Math.ceil(N.timer-(Date.now()-N.skew-N.turnStart)/1000));c.hidden=false;c.textContent=s+' s';c.classList.toggle('low',(S.turn===0||S.phase==='discard')&&s<=10);
+},250);
+
+</script>
+<script>
+const $=i=>document.getElementById(i),SAVE='fuxi-cribbage';TINT=false;
+const cfg={level:'normal',pace:'slow',target:121,taps:1,mute:false,wins:0,games:0,nick:''};
+let S=null,held={S:null,counted:false},view='menu',run=0,pick=[],sel=-1,tip=[],note='',counted=false,sent=false;
+const who=i=>N?N.players[i].name||'Player '+(N.players[i].seat+1):['You','Mira'][i],NAMES=()=>[0,1].map(i=>i?who(i):'You');
+const away=()=>!!N&&N.players[0]&&N.players[0].away;
+const free=()=>!!S&&!away()&&!(N&&N.lost);
+const choosing=()=>free()&&S.phase==='discard'&&!S.sent[0]&&!sent;
+const myMove=()=>free()&&S.phase==='play'&&S.turn===0&&!S.pause;
+const counting=()=>free()&&S.phase==='show'&&!(N&&N.ready&&N.ready[0]);
+// the cards are drawn with the ace on top, here it is the lowest
+const art=c=>cardSVG((c/13|0)*13+(c%13+12)%13),short=c=>['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c%13],cname=c=>short(c)+'♣♦♠♥'[c/13|0];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+function keep(){const h=N?held:{S,counted};mem.set(SAVE,JSON.stringify({cfg,S:h.S,counted:h.counted}))}
+function load(){try{const d=JSON.parse(mem.get(SAVE));if(d){Object.assign(cfg,d.cfg);S=d.S;counted=!!d.counted}}catch(e){S=null}}
+
+/* ---------- sound: cards on a cloth ---------- */
+let AC=null,NB=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AC=new C()}catch(e){return}}if(AC.state==='suspended')AC.resume().catch(()=>{})}
+for(const e of['pointerdown','keydown'])document.addEventListener(e,ac,true);
+const live=()=>AC&&!cfg.mute&&AC.state==='running';
+function tone(f,d,v,at=0,type='sine'){if(!live())return;const t0=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.002);g.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d+.03)}
+function hiss(type,f,d,v,at=0,q=1){if(!live())return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.4|0,AC.sampleRate);const b=NB.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}
+  const t0=AC.currentTime+at,s=AC.createBufferSource(),w=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;w.type=type;w.frequency.value=f;w.Q.value=q;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+d);s.connect(w).connect(g).connect(AC.destination);s.start(t0,Math.random()*.1);s.stop(t0+d+.02)}
+const SFX={card(v=1){hiss('bandpass',3000+Math.random()*500,.06,.16*v);hiss('lowpass',420,.09,.5*v,.045);tone(118,.07,.12*v,.045)},take(){for(let i=0;i<3;i++)hiss('bandpass',2300,.08,.1,i*.06)},deal(){for(let i=0;i<9;i++)hiss('bandpass',2700+Math.random()*400,.05,.11,i*.085)},
+  peg(n){for(let i=0;i<Math.min(n,6);i++){tone(760+i*18,.05,.1,i*.11,'triangle');tone(190,.06,.16,i*.11);hiss('bandpass',1500,.03,.2,i*.11)}},win(){[523,659,784].forEach((f,i)=>tone(f,.4,.08,i*.12))},lose(){[392,330].forEach((f,i)=>tone(f,.4,.07,i*.16))},turn(){tone(660,.16,.04)}};
+
+/* ---------- drawing ---------- */
+const pts=n=>n+(n===1?' point':' points');
+function status(i){const q=N&&N.players[i];return !q?'':q.away?'away, computer playing':q.off?'reconnecting':q.bot?'computer':''}
+// the pegs differ in color and in shape: round for you, square for the other player
+const PEG=['#c8102e','#123f9c'],shape=(p,r)=>p?`<rect x="${-r*.9}" y="${-r*.9}" width="${r*1.8}" height="${r*1.8}" rx="${r*.25}" fill="${PEG[1]}" stroke="#fff" stroke-width="${r*.26}"/>`:`<circle r="${r}" fill="${PEG[0]}" stroke="#fff" stroke-width="${r*.26}"/>`;
+const badge=p=>`<svg viewBox="-12 -12 24 24" aria-hidden="true">${shape(p,10)}</svg>`;
+const turnOf=i=>S.phase==='discard'?!S.sent[i]&&!(i===0&&sent):S.phase==='play'&&!S.pause&&S.turn===i;
+const plate=i=>`<div class="nm${turnOf(i)?' on':''}"><div>${badge(i)}<span${i?' translate="no"':''}>${esc(i?FX.say(who(i)):'You')}</span><b role="img" aria-label="${pts(S.score[i])}"><span translate="no">${S.score[i]}</span></b></div>${i&&status(i)?`<small>${status(i)}</small>`:''}</div>`;
+// the track. All numbers in hole widths; as many holes in a row as give the largest holes
+let built='',kept=[0,''],at=()=>[0,0];
+function drawBoard(W,H){
+  const T=S?S.target:cfg.target,n=T-1,ask=[T,innerWidth,innerHeight].join();let best=null;
+  for(const per of[10,15,20,30,60]){if(n%per||S&&S.phase==='show'&&kept[1]===ask&&kept[0]!==per)continue;const rows=n/per,w=per+(per/5-1)*.35+5.300,h=rows*2.550+.45,u=Math.min(W/w,H/h,34);if(!best||u>best.u)best={per,rows,w,h,u}}
+  const{per,rows,w,h,u}=best;kept=[per,ask];const fs=Math.min(1.700,Math.max(1.050,16/u)),key=[T,per,fs.toFixed(2)].join();
+  if(built!==key){
+    built=key;const X=k=>2.700+k+(k/5|0)*.35,Y=(r,p)=>.95+r*2.550+p*1.150;
+    at=(p,s)=>s<1?[1.750+s,Y(0,p)]:s>=T?[X(per-1)+1.700,Y(rows-1,0)+.575]:[X((s-1)%per),Y((s-1)/per|0,p)];
+    let o=`<svg viewBox="0 0 ${w.toFixed(2)} ${h.toFixed(2)}" role="img"><defs><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#e9bd7c"/><stop offset="1" stop-color="#cf9650"/></linearGradient></defs><rect width="${w}" height="${h}" rx=".7" fill="#7a4517"/><rect x=".15" y=".15" width="${w-.3}" height="${h-.3}" rx=".6" fill="url(#wood)"/>`;
+    for(let g=1;g<7;g++)o+=`<path d="M.3 ${(h*g/7).toFixed(2)}q${w/4} ${g%2?.5:-.5} ${w/2} 0t${w/2-.6} 0" fill="none" stroke="#b67a38" stroke-width=".06" opacity=".7"/>`;
+    for(let r=0;r<rows;r++){for(const p of[0,1])o+=`<rect x="${r?2.100:.35}" y="${Y(r,p)-.5}" width="${X(per-1)+.55-(r?2.100:.35)}" height="1" rx=".5" fill="${PEG[p]}" opacity=".2"/>`;
+      if(r<rows-1)o+=`<text x="${X(per-1)+.75}" y="${Y(r,0)+.575+fs*.35}" font-size="${fs}">${(r+1)*per}</text>`}
+    let holes='';for(const p of[0,1])for(let s=-1;s<T;s++){const[x,y]=at(p,s);holes+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".24"/>`}
+    const[fx,fy]=at(0,T);o+=`<g fill="#3a1d08">${holes}</g><circle cx="${fx}" cy="${fy}" r=".95" fill="#ffc94a" stroke="#7a4517" stroke-width=".16"/><circle cx="${fx}" cy="${fy}" r=".3" fill="#3a1d08"/>`;
+    for(const p of[1,0])for(const k of[0,1])o+=`<g class="peg" data-p="${p}" data-k="${k}">${shape(p,.58)}</g>`;
+    $('board').innerHTML=o+'</svg>';pegs=[[0,-1],[0,-1]];
+  }
+  const e=$('board').firstChild;e.style.width=Math.floor(w*u)+'px';e.style.height=Math.floor(h*u)+'px';return Math.floor(w*u);
+}
+// two pegs each: the one behind jumps over the one in front
+let pegs=[[0,-1],[0,-1]];
+function movePegs(){
+  for(const p of[0,1]){
+    const front=S?S.score[p]:0,back=S&&front?S.back[p]:-1,a=pegs[p];
+    if(!(a[0]===front&&a[1]===back||a[1]===front&&a[0]===back)){if(a[0]===back)a[1]=front;else if(a[1]===back)a[0]=front;else{a[0]=front;a[1]=back}}
+    for(const k of[0,1]){const e=$('board').querySelector(`.peg[data-p="${p}"][data-k="${k}"]`),[x,y]=at(p,a[k]),f=a[k]===front;e.style.transform=`translate(${x}px,${y}px) scale(${f?1.120:.8})`;e.style.opacity=f?1:.85}
+  }
+  $('board').firstChild.setAttribute('aria-label',S?`Score board: you ${S.score[0]}, ${who(1)} ${S.score[1]}, playing to ${S.target}`:'Score board');
+}
+const flat=()=>innerHeight<=560&&innerWidth>innerHeight;
+function layout(){
+  const T=$('table'),W=T.clientWidth,H=T.clientHeight;if(H<40)return;
+  const side=W>=600&&W>H*1.150;T.classList.toggle('side',side);T.classList.toggle('flat',flat());T.classList.toggle('show',!!S&&S.phase==='show');
+  const w=side?drawBoard(Math.min(W*(W>2200?.36:.46),1300)-28,H-18):drawBoard(W-16,Math.max(84,H*(S&&S.phase==='show'&&innerHeight<720?.25:H>400?.37:S&&S.phase==='show'?.25:.32)));
+  T.style.gridTemplateColumns=side?`minmax(0,${W>1700?Math.round(Math.max(1150,innerHeight*1.150))+'px':'1fr'}) ${w+28}px`:'';movePegs();
+}
+function handShape(n){
+  const W=Math.min(innerWidth-16,1100),cw=Math.min(innerHeight*(flat()?.2:.175),W/4.500,280),hh=cw*(flat()?1.080:1.455)+14,g=n>1?Math.min(cw*1.070,(W-cw)/(n-1)):0;
+  return{cw,hh,W,xy:[...Array(n)].map((_,i)=>[(W-cw-g*(n-1))/2+g*i,12])};
+}
+const KINDS={15:'Fifteen',31:'Thirty-one',flush:'Flush',nobs:'His Nobs',heels:'His Heels',go:'Go',last:'Last card'};
+const kind=x=>x.k==='pair'?['Pair','Three of a kind','Four of a kind'][x.c.length-2]:x.k==='run'?`Run of ${x.c.length}`:KINDS[x.k];
+const which=x=>x.k==='15'||x.k==='31'?[...x.c].sort((a,b)=>a%13-b%13).map(short).join('+'):x.k==='nobs'||x.k==='heels'?cname(x.c[0]):x.k==='flush'?'♣♦♠♥'[x.c[0]/13|0]:x.k==='go'||x.k==='last'?'':[...x.c].sort((a,b)=>a%13-b%13).map(short).join(' ');
+const line=x=>`<span>${kind(x)}</span>${which(x)?` <span translate="no">${which(x)}</span>`:''}<b translate="no">${x.n}</b>`;
+const owner=(p,crib)=>crib?p?`${esc(who(p))}’s crib`:'Your crib':p?`${esc(who(p))}’s hand`:'Your hand';
+let mode='';
+function drawArea(){
+  const A=$('area'),W=A.clientWidth,H=A.clientHeight,m=S.phase==='discard'?S.hand===1?'cut':'lay':S.phase==='play'||!S.show?'play':'show'+S.show.at;
+  if(m==='cut'||m==='lay'){
+    const mine=S.dealer===0,tw=Math.min(W/3.600,(H-40-5*parseFloat(getComputedStyle(A).fontSize)*1.25)/1.455,170);A.style.setProperty('--tw',tw+'px');const key=m+S.hand+who(1);
+    if(mode!==key){mode=key;A.innerHTML=`<div class="mid">${m==='cut'?`<div class="cuts">${[0,1].map(i=>`<div>${art(S.cut[i])}<span${i?' translate="no"':''}>${esc(i?FX.say(who(i)):'You')}</span></div>`).join('')}</div><p>${mine?'You cut the lower card, so you deal first.':`${esc(who(1))} cut the lower card and deals first.`}</p>`:`<p>${mine?'Choose 2 cards for your crib.':`Choose 2 cards for ${esc(who(1))}’s crib.`}</p>`}</div>`}
+    $('area').querySelector('.mid').classList.toggle('low',tw<40);const c=A.querySelector('.cuts');if(c)c.hidden=tw<40;return;
+  }
+  if(m==='play'){
+    if(mode!=='play'+S.hand){mode='play'+S.hand;A.innerHTML='<div class="lab" id="st">Starter</div><div class="lab" id="cnt"></div>'}
+    const st=$('st'),cn=$('cnt');cn.innerHTML=`Count: ${S.sum}`;const lab=cn.offsetHeight+5,a=Math.min((H-lab-8)/1.650,W/5.600,Math.max(200,innerHeight*.2)),b=Math.min((H-lab-16)/3.150,W/4.500,Math.max(200,innerHeight*.2)),two=b>a,tw=Math.max(34,two?b:a),ch=tw*1.455;A.style.setProperty('--tw',tw+'px');
+    const gap=tw*.16,x0=two?8:tw*1.250+Math.max(6,(W-tw*5.600)/4),room=W-x0-8,step=Math.min(tw*.62,(room-tw)/7),top=two?(H-ch*2-gap-lab-8)/2:(H-ch-gap-lab)/2,y0=two?top+ch+lab+8:top+lab;
+    const sx=two?Math.max(8,W/2-tw*1.500):Math.max(4,(W-tw*5.600)/4),sy=two?top:y0+gap/2,narrow=!two&&st.offsetWidth>x0-sx-4;st.style.visibility=narrow?'hidden':'';
+    st.style.translate=two?`${sx+tw+14}px ${top+ch*.18}px`:`${sx}px ${y0+gap/2-st.offsetHeight-5}px`;cn.style.translate=two?`${sx+tw+14}px ${top+ch*.46}px`:`${x0}px ${top-2}px`;
+    const want=new Map([[S.starter,-1],...S.played.map((x,i)=>[x.c,i])]);
+    for(const e of A.querySelectorAll('.pc'))if(!want.has(+e.dataset.c))e.remove();
+    const now=S.played.length-S.row.length;
+    for(const[c,i]of want){
+      let e=A.querySelector(`.pc[data-c="${c}"]`);const p=i<0?-1:S.played[i].p;
+      const x=i<0?sx:x0+(two?(room-tw-step*(S.played.length-1))/2:0)+i*step,y=i<0?sy:y0+(p?0:gap);
+      if(!e){e=document.createElement('div');e.dataset.c=c;e.className='pc';e.innerHTML=art(c);e.setAttribute('role','img');e.setAttribute('translate','no');e.style.translate=i<0?`${x}px ${-ch}px`:`${x}px ${p?-ch-40:H+40}px`;A.append(e);e.offsetWidth}
+      e.setAttribute('aria-label',(i<0?'':NAMES()[p]+': ')+cname(c));e.style.zIndex=i+1;e.className='pc'+(i>=0&&i<now?' old':'')+(i>=now&&i===S.played.length-1?' new':'');e.style.translate=`${x.toFixed(1)}px ${y.toFixed(1)}px`;
+    }
+    return;
+  }
+  const s=S.show,k=s.items.length,low=$('table').classList.contains('flat'),two=k>(low||H<330?3:5),lines=two?Math.ceil(k/2):Math.max(1,k);
+  const tw=Math.min((W-58)/5.100,(H-(low?38:Math.max(62,innerHeight*.085))-lines*(low?20:Math.max(28,innerHeight*.036)))/1.500,Math.max(160,innerHeight*.19));A.style.setProperty('--tw',Math.max(34,tw)+'px');
+  if(mode!==m+S.hand+who(1)){mode=m+S.hand+who(1);
+    A.innerHTML=`<div class="count"><h2><span>${owner(s.p,s.crib)}</span> <b>${pts(s.n)}</b></h2><div class="five" translate="no">${[...s.cards,S.starter].map(c=>`<div role="img" aria-label="${cname(c)}">${art(c)}</div>`).join('')}</div><ul class="items${two?' two':''}" style="--r:${lines}">${k?s.items.map(x=>`<li>${line(x)}</li>`).join(''):'<li><span>Nothing to count this time.</span></li>'}</ul></div>`}
+}
+function render(){
+  $('house').hidden=!canOnline;$('scoreBtn').hidden=!S;
+  for(const i of['backBtn','cribBtn','goBtn','okBtn','hintBtn'])$(i).hidden=true;
+  if(!S){for(const i of['opp','area','hand','me'])$(i).innerHTML='';mode='';$('hand').hidden=false;$('hand').style.setProperty('--hh',handShape(6).hh+'px');$('msg').textContent=N?'Connecting…':'';layout();return}
+  const mine=myMove(),ps=choosing(),h=S.hands[0],show=S.phase==='show'||S.phase==='over'&&!!S.show;
+  if(!ps)pick=[];if(!mine)sel=-1;pick=pick.filter(c=>h.includes(c));if(!mine&&!ps)tip=[];
+  $('backBtn').hidden=!(away()&&S.phase!=='over');
+  const there=Array.isArray(S.crib)?S.crib.length:S.crib;
+  $('opp').innerHTML=plate(1)+`<div class="bk" aria-hidden="true">${BACK.repeat(S.hands[1].length)}</div><div id="crib"><span>${owner(S.dealer,true)}</span>${there&&!(show&&S.show.at>1)?`<div class="bk" aria-hidden="true">${BACK.repeat(Math.min(4,there))}</div>`:''}</div>`;
+  $('me').innerHTML=plate(0);
+  const H=$('hand'),q=handShape(S.phase==='discard'&&h.length>4?6:4),xy=handShape(h.length||1).xy;H.hidden=show;H.style.setProperty('--hh',handShape(6).hh+'px');H.style.setProperty('--cw',q.cw+'px');H.style.width=q.W+'px';H.classList.toggle('mine',mine);
+  $('bar').classList.toggle('pass',ps||mine||counting());
+  $('cribBtn').hidden=!ps;$('cribBtn').disabled=pick.length!==2;$('goBtn').hidden=!(mine&&canGo(S,0));$('hintBtn').hidden=!(ps||mine&&!canGo(S,0));$('okBtn').hidden=!counting();
+  $('msg').textContent=N&&N.lost?'Connection lost. Reconnecting…':[note,nowText()].filter(Boolean).join(' ');
+  layout();drawArea();
+  // the cards keep their elements: a tap is not lost when something changes while the finger is down
+  const ok=mine?legal(S,0):h,old=new Map([...H.children].map(e=>[+e.dataset.c,e]));for(const[c,e]of old)if(!h.includes(c))e.remove();
+  h.forEach((c,i)=>{
+    const no=!ok.includes(c),up=pick.includes(c)||c===sel,y=xy[i][1]-(up?10:mine&&!no?5:0);let e=old.get(c);
+    if(!e){e=document.createElement('button');e.type='button';e.dataset.c=c;e.setAttribute('aria-label',cname(c));e.innerHTML=art(c)}
+    if(H.children[i]!==e)H.insertBefore(e,H.children[i]||null);
+    e.className=`${no?'no ':''}${up?'up ':''}${tip.includes(c)?'tip ':''}`;e.style.translate=`${xy[i][0].toFixed(1)}px ${y.toFixed(1)}px`;
+    no?e.setAttribute('aria-disabled','true'):e.removeAttribute('aria-disabled');ps?e.setAttribute('aria-pressed',pick.includes(c)):e.removeAttribute('aria-pressed');
+  });
+}
+function nowText(){
+  const q=who(1),man=N&&!N.players[1].bot&&!N.players[1].away;
+  if(S.phase==='over')return'Game over.';
+  if(away())return note?'':'The computer is playing for you…';
+  if(S.phase==='discard')return choosing()?pick.length===2?'Ready.':pick.length?'Choose one more card.':S.hand>1?'Choose 2 cards.':S.dealer?`Choose 2 cards for ${q}’s crib.`:'Choose 2 cards for your crib.':`Waiting for ${q}…`;
+  if(S.phase==='show')return counting()?S.show.at?'':'Now the hands are counted.':N?`Waiting for ${q}…`:'';
+  if(S.pause==='show')return'All cards are played.';
+  if(S.pause)return S.sum===31?'31! The count starts again at 0.':'The count starts again at 0.';
+  if(S.turn)return man?`Waiting for ${q}…`:`${q} is thinking…`;
+  if(sel>=0)return'Tap the card again to play it.';
+  if(canGo(S,0))return'No card fits under 31. Say “Go”.';
+  return S.sum?'Your turn.':'Your turn. Play any card.';
+}
+let sayT=0;
+function say(p,items,ms){const e=$('say');e.className='b'+p;e.innerHTML=badge(p)+items.map(x=>`<span><span>${kind(x)}</span>${x.n?` <span translate="no">+${x.n}</span>`:''}</span>`).join('');e.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>{e.hidden=true},ms||[0,2600,1900,1400][{slow:1,mid:2,fast:3}[cfg.pace]||1])}
+// sound and words for what just happened
+function tellLast(){
+  const x=S.last;if(!x)return;const n=total(x.got),p=x.to!=null?x.to:x.p;
+  if(x.k==='card')SFX.card();else if(x.k==='cut')SFX.card();
+  if(x.k==='show'){$('say').hidden=true;n?SFX.peg(n):SFX.card(.5);return}
+  if(S.pause===null&&x.k!=='cut'&&S.phase==='play'&&!S.row.length)return;
+  if(x.k==='go'&&!n){say(x.p,[{k:'go',n:0}]);tone(300,.16,.06);note=x.p?`${who(1)} has no card that fits.`:'';return}
+  if(n){setTimeout(()=>SFX.peg(n),140);say(p,x.got);note=p?`${who(p)} scores ${pts(n)}.`:`You score ${pts(n)}.`}
+}
+
+/* ---------- playing ---------- */
+// how long the computer thinks and how long things stay. A tap on the table moves on sooner
+const FIX={slow:1},SLOW={slow:3,mid:1.7,fast:1};let hurry=null;
+const nap=(ms,own=SLOW)=>new Promise(r=>{const t0=Date.now(),id=setTimeout(r,ms*(own[cfg.pace]||own.slow));hurry=()=>{if(Date.now()-t0>250){clearTimeout(id);r()}}});
+$('table').addEventListener('click',()=>hurry&&hurry());
+// against the computer: moves the game on until it is the player's turn. A new run stops the older one
+async function go1(){
+  const me=++run,stop=()=>me!==run||!$('modal').hidden;
+  if(N||!S){render();return}
+  for(;;){
+    render();keep();if(stop())return;
+    if(S.phase==='over'){await nap(S.show?1500:900);if(stop())return;return endGame()}
+    if(S.phase==='done'){nextHand(S);clean();SFX.deal();continue}
+    if(S.phase==='discard'){if(!S.sent[1])discard(S,1,chooseDiscard(S,1,cfg.level));if(!S.sent[0])return;continue}
+    if(S.phase==='show')return;
+    if(S.pause){await nap(900);if(stop())return;const w=S.pause;goOn(S);note='';if(w==='show')tellLast();continue}
+    if(!S.turn){SFX.turn();return}
+    await nap(950);if(stop())return;note='';autoMove(S,cfg.level);tellLast();
+  }
+}
+const offline=()=>{note='No connection right now. Trying again…';render()};
+function put(c){
+  if(!legal(S,0).includes(c))return;
+  if(N&&!tell({t:'card',c,turnId:N.turnId}))return offline();
+  sel=-1;tip=[];note='';play(S,c);tellLast();N?render():go1();
+}
+const back=c=>{const b=$('hand').querySelector(`[data-c="${c}"]`);if(b)b.focus({preventScroll:true})};
+$('hand').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-c]');if(!b)return;const c=+b.dataset.c;
+  if(choosing()){if(pick.includes(c))pick=pick.filter(x=>x!==c);else if(pick.length<2)pick.push(c);else pick=[pick[1],c];note='';tip=[];SFX.card(.5);render();return back(c)}
+  if(!myMove())return;
+  if(!legal(S,0).includes(c)){sel=-1;note=canGo(S,0)?'':'That card would go past 31.';render();note='';return back(c)}
+  if(cfg.taps===2&&sel!==c){sel=c;note='';render();return back(c)}
+  put(c);
+});
+$('cribBtn').onclick=()=>{
+  if(!choosing()||pick.length!==2)return;const a=[...pick];
+  if(N){if(!tell({t:'crib',cards:a,turnId:N.turnId}))return offline();sent=true;note='';SFX.card();return render()}
+  if(!S.sent[1])discard(S,1,chooseDiscard(S,1,cfg.level));discard(S,0,a);pick=[];note='';tellLast();go1();
+};
+$('goBtn').onclick=()=>{if(!myMove()||!canGo(S,0))return;note='';if(N){if(!tell({t:'go',turnId:N.turnId}))offline();return}go(S);tellLast();go1()};
+$('okBtn').onclick=()=>{
+  if(!counting())return;if(N){if(!tell({t:'ok',turnId:N.turnId}))return offline();N.ready=[true];return render()}
+  note='';nextShow(S);if(S.phase!=='done')tellLast();go1();
+};
+$('hintBtn').onclick=()=>{
+  if(choosing()){pick=chooseDiscard(S,0,'hard');tip=[...pick];note='These two are a good choice.'}
+  else if(myMove()){tip=[chooseCard(S,0,'hard')];note='The highlighted card is a good choice.'}
+  render();note='';
+};
+$('backBtn').onclick=()=>{if(tell({t:'back'})){N.players[0].away=false;note='Welcome back.'}else note='No connection right now. Trying again…';render()};
+
+/* ---------- menu, rooms, end of the game ---------- */
+const seg=(k,o,v0=cfg[k],q='k')=>`<div class="seg">${o.map(([v,x])=>`<button type="button" data-${q}="${k}" data-v="${v}" aria-pressed="${String(v0)===String(v)}">${x}</button>`).join('')}</div>`;
+const btn=(a,x,c='alt')=>`<button type="button" data-a="${a}" class="${c}">${x}</button>`;
+const homeBtn=()=>canOnline?'<a class="homeBtn" href="/">Home</a>':'';
+const errBox=()=>netErr?`<p class="err" role="alert">${esc(netErr)}</p>`:'';
+const LEVELS=[['easy','Easy'],['normal','Normal'],['hard','Hard']];
+const modes=(v0=cfg.target,q='k')=>`<div class="pick">${[[121,'Full game','Play to 121 points. About 20 minutes.'],[61,'Quick game','Half the board: play to 61 points.']].map(([v,h,x])=>`<button type="button" data-${q}="target" data-v="${v}" aria-pressed="${v0===v}"><b>${h}</b><span>${x}</span></button>`).join('')}</div>`;
+const LANGS='<div class="fxlang"></div>';
+const family=a=>`<div class="fam" aria-hidden="true">${a.map(art).join('')}</div>`;
+const sums=()=>`<table><tr><th>Points</th><th>You</th><th translate="no">${esc(FX.say(who(1)))}</th></tr>${[['play','Playing the cards'],['hand','Hands'],['crib','Cribs']].map(([k,x])=>`<tr><td>${x}</td>${S.tally.map(t=>`<td>${t[k]}</td>`).join('')}</tr>`).join('')}<tr class="sum"><td>Total</td>${S.score.map(x=>`<td>${x}</td>`).join('')}</tr></table>`;
+const VIEWS={
+  menu(){
+    const act=S&&S.phase!=='over';
+    return `<div class="top"><h2>Cribbage</h2>${homeBtn()}</div>${LANGS}<p>Make fifteens, pairs and runs, and be first to the end of the board.</p>`+(N?`<h3>Online game</h3><p>You are still connected to the others.</p><div class="row">${btn('back','Back to the game','go')}${btn('leave','Leave the game')}</div>`
+:`${act?`<div class="row">${btn('back','Resume game','go')}</div>`:''}
+<h3>Choose a game</h3>${modes()}
+<h3>Play the computer</h3><div class="lbl">Computer skill</div>${seg('level',LEVELS)}
+<div class="lbl">Computer speed</div>${seg('pace',[['slow','Relaxed'],['mid','Normal'],['fast','Quick']])}<p>Tap the table whenever you want to move on sooner.</p>
+<div class="row">${btn('new',act?'New game':'Start game',act?'alt':'go')}</div>
+${canOnline?`<h3>Play other people</h3><p>Find a game in seconds, or invite a friend.</p><div class="row">${btn('online','Play online','go')}</div>`:''}`)+`
+<h3>Settings</h3><div class="lbl">Playing a card</div>${seg('taps',[[1,'One tap'],[2,'Select it first']])}
+<div class="lbl">Sound</div>${seg('mute',[[false,'On'],[true,'Off']])}
+<div class="row">${btn('help','How to play')}</div>${cfg.games?`<p style="margin-top:16px">Games won: ${cfg.wins} of ${cfg.games}</p>`:''}
+<p class="foot"><a href="/guides/cribbage-rules/" data-en="/guides/cribbage-rules/" data-ro="/ro/ghiduri/cribbage-reguli/">Rules and tips</a> <a href="/">Fuxi Games</a> <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`;
+  },
+  help:()=>`<div class="top"><h2>How to play</h2></div><p>Two players race their pegs along the board. The first to reach 121 points wins, or 61 in the quick game.</p>${family([4,22,36,10])}<ul>
+<li>Each player gets 6 cards and puts 2 of them in the crib. The crib is an extra hand for the dealer.</li>
+<li>A card is turned over: the starter. If it is a jack, the dealer gets 2 points.</li>
+<li>Take turns to play a card and add up the values. Aces count 1, and jacks, queens and kings count 10.</li>
+<li>The count may not go past 31. If no card fits, say “Go”. Whoever plays the last card gets 1 point.</li></ul>
+<h3>Points while you play</h3><table><tr><td>Count of 15 or 31</td><td>2</td></tr><tr><td>Pair</td><td>2</td></tr><tr><td>Three of a kind</td><td>6</td></tr><tr><td>Four of a kind</td><td>12</td></tr><tr><td>Run of 3 or more, in any order</td><td>1 per card</td></tr></table>
+<h3>Counting the hands</h3><p>Then each hand is counted together with the starter. The dealer goes second and counts the crib last.</p><table><tr><td>Each group of cards that adds up to 15</td><td>2</td></tr><tr><td>Each pair</td><td>2</td></tr><tr><td>Run of 3 or more</td><td>1 per card</td></tr><tr><td>Four cards of one suit in the hand</td><td>4</td></tr><tr><td>All five of one suit</td><td>5</td></tr><tr><td>Jack of the same suit as the starter</td><td>1</td></tr></table>
+<p>In the crib, only five cards of one suit count as a flush. The game does all the counting for you.</p>
+<div class="row">${btn('shut',S||N?'Back to the game':'Back','go')}</div>
+<p class="foot"><a href="/guides/cribbage-rules/" data-en="/guides/cribbage-rules/" data-ro="/ro/ghiduri/cribbage-reguli/">Rules and tips</a> <a href="/">Fuxi Games</a> <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`,
+  scores:()=>`<h2>Scores</h2><p>${S.target===61?'Half the board: play to 61 points.':'Play to 121 points.'}</p>${sums()}<div class="row">${btn('shut','Back to the game','go')}</div>`,
+  online:()=>`<div class="top"><h2>Play online</h2>${homeBtn()}</div>${errBox()}<h3>Quick match</h3><p>We look for another player for 4 seconds. If nobody is free, you play the computer. The game goes to 61 points.</p>
+<div class="row">${btn('quick','Find a game','go')}</div><h3>Play with a friend</h3><p>Create a room and send the link to a friend, or join with a 4-letter code.</p><div class="row">${btn('create','Create a room')}</div>
+<div class="lbl"><label for="codeIn">Room code</label></div><div class="row" style="margin-top:0"><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(codeIn)}" placeholder="ABCD" translate="no">${btn('join','Join')}</div>
+<div class="row">${btn('menu','Back')}</div>`,
+  search:()=>`<h2>Looking for players…</h2><div class="find"><i></i></div><p>If nobody is free in a few seconds, you play the computer.</p><div class="row">${btn('stop','Cancel')}</div>`,
+  room(){
+    if(!N)return VIEWS.online();
+    if(!N.seen||N.lost)return `<h2>Room ${N.code}</h2><p>${N.lost?'Connection lost. Reconnecting…':'Connecting…'}</p><div class="row">${btn('leave','Cancel')}</div>`;
+    if(N.quick)return '<h2>Players found</h2><p>Dealing the cards…</p>';
+    const ps=[...N.players].sort((a,b)=>a.seat-b.seat),kind=p=>p.seat===N.host?'host':p.bot?'computer':p.off?'not connected':'';
+    return `<h2>Room ${N.code}</h2><p>Send the link to your friend, or tell them the code. They join from Play online in Cribbage. If nobody comes, you play the computer.</p><div class="row">${btn('copy','Copy link')}</div><div id="linkOut"></div>
+<div class="lbl"><label for="nickIn">Your name (your friend sees it)</label></div><input id="nickIn" maxlength="16" autocomplete="off" spellcheck="false" value="${esc(cfg.nick||'')}" placeholder="Player ${N.me+1}">
+<div class="pairs">${ps.map(p=>`<div>${p.seat!==N.me&&p.name?`<b translate="no">${esc(p.name)}</b>`:`<b>${p.seat===N.me?'You':'Player '+(p.seat+1)}</b>`}${kind(p)?`<br><span>${kind(p)}</span>`:''}</div>`).join('')}</div>
+${N.hostMe?`${modes(N.target,'o')}<div class="lbl">Turn timer</div>${seg('timer',[30,45,60].map(x=>[x,x===60?'1 min':x+' s']),N.timer,'o')}
+<div class="lbl">Computer skill</div>${seg('diff',LEVELS,N.diff,'o')}`:`<p><b>${N.target===61?'Quick game':'Full game'}</b></p><p>Waiting for the host to start the game.</p>`}
+<div class="row">${N.hostMe?btn('start','Start game','go'):''}${btn('leave','Leave room')}</div>`;
+  },
+  end(){
+    const r=S.result,w=r.win,by=S.score[w]-S.score[1-w];
+    return `<h2>${w?`${esc(who(1))} wins the game`:'You won the game!'}</h2><p>${w?`${esc(who(1))} was ${pts(by)} ahead.`:`You were ${pts(by)} ahead.`}${r.skunk?w?' That is a skunk: a win by more than 30 points.':' A skunk! That is a win by more than 30 points.':''}</p>${sums()}
+<div class="row">${btn(N?'next':'new','New game','go')}${N?btn('leave','Leave game'):btn('menu','Menu')}${homeBtn()}</div>${canOnline?`<p class="foot also"><span>You might also like</span> <a href="/hearts/">Hearts</a> <a href="/backgammon/">Backgammon</a></p>`:''}`;
+  }
+};
+let from='';
+function showView(v){
+  const top=view===v&&!$('modal').hidden?$('card').scrollTop:0,f=document.activeElement,id=f&&['codeIn','nickIn'].includes(f.id)&&{id:f.id,at:f.selectionStart};
+  view=v;$('card').innerHTML=VIEWS[v]();render();$('modal').hidden=false;$('app').inert=true;$('card').scrollTop=top;
+  if(id&&$(id.id)){$(id.id).focus();$(id.id).setSelectionRange(id.at,id.at)}else if(!$('card').contains(document.activeElement))$('card').focus({preventScroll:true});
+}
+function hide(){$('modal').hidden=true;$('app').inert=false;view=''}
+function closeModal(){hide();go1()}
+function endGame(){if(!counted){counted=true;cfg.games++;if(S.result.win===0)cfg.wins++;keep()}S.result.win===0?SFX.win():SFX.lose();showView('end')}
+const endHand=endGame;
+function clean(){note='';pick=[];tip=[];sel=-1;sent=false;mode='';$('say').hidden=true}
+function startLocal(){S=newGame({target:cfg.target});counted=false;clean();SFX.deal();closeModal()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const{k,v,a,o}=b.dataset,val=v==='true'?true:v==='false'?false:isNaN(v)?v:+v,again=q=>{const x=$('card').querySelector(q);x&&x.focus({preventScroll:true})};
+  if(k){cfg[k]=val;keep();if(k==='mute'&&!val)SFX.card();showView(view);again(`[data-k=${k}][data-v="${v}"]`);return}
+  if(o){tell({t:'opt',[o]:val});return}
+  if(a==='back')N&&N.lobby?showView('room'):S&&S.phase==='over'?showView('end'):closeModal();
+  else if(a==='menu')showView('menu');
+  else if(a==='help')openHelp();
+  else if(a==='shut')from==='menu'||!S?showView(N&&N.lobby?'room':'menu'):S.phase==='over'?showView('end'):closeModal();
+  else if(a==='online'){netErr='';showView('online')}
+  else if(a==='quick')quickMatch();
+  else if(a==='stop')stopFinding();
+  else if(a==='create')createRoom();
+  else if(a==='join'){const c=codeIn.toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4){netErr='Enter the 4-letter room code.';showView('online')}else enterRoom(c)}
+  else if(a==='copy'){const u=`${location.origin}${location.pathname}?room=${N.code}`;Promise.resolve().then(()=>navigator.clipboard.writeText(u)).then(()=>{b.textContent='Link copied'},()=>{$('linkOut').innerHTML=`<p translate="no">${esc(u)}</p>`})}
+  else if(a==='start')tell({t:a});
+  else if(a==='leave')leaveRoom();
+  else if(a==='next')tell({t:'next',round:S.hand});
+  else if(a==='new')startLocal();
+});
+function openHelp(){from=$('modal').hidden?'':view;showView('help')}
+$('card').addEventListener('input',e=>{if(e.target.id==='codeIn')codeIn=e.target.value;else if(e.target.id==='nickIn')cfg.nick=e.target.value});
+$('card').addEventListener('change',e=>{if(e.target.id==='nickIn'){keep();tell({t:'name',name:e.target.value})}});
+$('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='codeIn')$('card').querySelector('[data-a=join]').click()});
+$('menuBtn').onclick=()=>showView('menu');$('scoreBtn').onclick=()=>{if(!S)return;from='';showView(S.phase==='over'?'end':'scores')};$('helpBtn').onclick=openHelp;
+$('house').onclick=e=>{if(N&&S&&S.phase!=='over'){e.preventDefault();showView('menu')}}; // the menu explains what going away means
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('modal').hidden){if(['menu','help','scores'].includes(view)&&S&&S.phase!=='over')closeModal()}else if(sel>=0){sel=-1;render()}});
+addEventListener('fxlang',()=>{render()});
+let sizeT=0;new ResizeObserver(()=>{cancelAnimationFrame(sizeT);sizeT=requestAnimationFrame(()=>S&&render())}).observe($('table'));addEventListener('resize',()=>S&&render());
+load();render();if(!initOnline()||!N){if(S&&S.phase==='over')showView('end');else showView('menu')}else if(N.quiet){hide();render()}
+</script>
+<style>
+#about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
+#about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
+#more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
+</style>
+<section id="about" translate="no"><div lang="en"><h2>About cribbage and quick rules</h2><p>Play cribbage free in your browser, with large cards, a clear wooden board and big pegs. Play the computer, invite a friend, or find somebody online.</p><p>Keep four of your six cards and put two in the crib, which counts for the dealer. Play cards in turn and add them up to 31 at most. Then score fifteens, pairs and runs. Every point is listed, so you can see where it comes from. The first to reach 121 wins, or 61 in the quick game.</p><p><a href="/guides/cribbage-rules/">Full rules</a><a href="/guides/cribbage-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre cribbage și regulile pe scurt</h2><p>Joacă cribbage gratuit în browser, cu cărți mari, o tablă de lemn clară și țăruși mari. Joci cu calculatorul, cu un prieten sau cu cineva online.</p><p>Păstrezi patru din șase cărți și pui două în crib, care aduce puncte celui care împarte. Puneți cărți pe rând și le adunați până la cel mult 31. Apoi primești puncte pentru sume de 15, perechi și suite. Fiecare punct este explicat. Câștigă primul care ajunge la 121 sau la 61 în jocul rapid.</p><p><a href="/ro/ghiduri/cribbage-reguli/">Toate regulile</a><a href="/ro/ghiduri/cribbage-strategie/">Sfaturi de strategie</a></p></div></section>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Cribbage</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/#games">All games</a></p></nav>
+<script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=pace]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
+</body>
+</html>

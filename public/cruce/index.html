@@ -3,20 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cruce online gratuit: free card game with large cards</title>
-<meta name="description" content="Joacă Cruce online gratuit, cu cărți mari și clare, fără cont. Play the card game Cruce free, with large cards, against friends or the computer.">
+<title>Play Cruce online free: card game with large, clear cards</title>
+<script>{let l=null;try{l=localStorage.getItem('fuxi-lang')}catch(e){}if(l?l==='ro':/^ro/i.test(navigator.language||''))location.replace('/ro/cruce/'+location.search)}</script>
+<meta name="description" content="Play the card game Cruce free in your browser, with large, clear cards. Bid, name trumps, and play friends or the computer. No account needed.">
 <link rel="canonical" href="https://fuxi.games/cruce/">
 <link rel="apple-touch-icon" href="/cruce.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fuxi Games">
-<meta property="og:title" content="Cruce online gratuit: free card game with large cards">
-<meta property="og:description" content="Joacă Cruce online gratuit, cu cărți mari și clare, fără cont. Play the card game Cruce free, with large cards, against friends or the computer.">
+<meta property="og:title" content="Play Cruce online free: card game with large, clear cards">
+<meta property="og:description" content="Play the card game Cruce free in your browser, with large, clear cards. Bid, name trumps, and play friends or the computer. No account needed.">
 <meta property="og:url" content="https://fuxi.games/cruce/">
 <meta property="og:image" content="https://fuxi.games/share/cruce.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cruce, with playing cards">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://fuxi.games/cruce/">
+<link rel="alternate" hreflang="ro" href="https://fuxi.games/ro/cruce/">
+<link rel="alternate" hreflang="x-default" href="https://fuxi.games/cruce/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Cruce", "url": "https://fuxi.games/cruce/", "description": "Play the card game Cruce free in your browser, with large, clear cards. Bid, name trumps, and play friends or the computer. No account needed.", "image": "https://fuxi.games/share/cruce.jpg", "inLanguage": ["en"], "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "GameApplication", "playMode": ["https://schema.org/SinglePlayer", "https://schema.org/MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Fuxi Games", "url": "https://fuxi.games/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuxi Games", "item": "https://fuxi.games/"}, {"@type": "ListItem", "position": 2, "name": "Cruce", "item": "https://fuxi.games/cruce/"}]}</script>
 <link rel="icon" href="/cruce.svg" type="image/svg+xml">
 <style>
 @media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
@@ -106,6 +112,7 @@ header,#bar,#bid,#card{zoom:var(--z,1)}
 @media(max-height:560px){#table{border-block-width:6px}#table::before,#table::after{display:none}:root{--cw:clamp(62px,19dvh,90px);--tw:clamp(52px,17dvh,80px)}#bar{min-height:40px;margin-bottom:0}header{padding:4px 10px}#bid .g{grid-template-columns:repeat(6,1fr)}#bid{width:min(620px,96%);padding:10px}#bid p{margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){.pc,#hand button{transition:none}}
 .also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
+#backBtn small{display:block;font-size:14px;font-weight:600;line-height:1.15}#backBtn{line-height:1.15}
 </style>
 </head>
 <body>
@@ -434,7 +441,7 @@ en:{
   card:(r,s)=>`${r} of ${s.toLowerCase()}`,
   also:'You might also like',dominoes:'Dominoes',
   links:[['/guides/cruce-rules/','Rules in detail'],['/guides/cruce-strategy/','Strategy'],['/privacy/','Privacy']],
-  menu:'Menu',home:'Home',hint:'Hint',imBack:'I’m back',language:'Language',you:'You',we:'We',they:'They',player:n=>`Player ${n}`,
+  menu:'Menu',home:'Home',hint:'Hint',imBack:'I’m back',backWhy:'Take over from the computer',language:'Language',you:'You',we:'We',they:'They',player:n=>`Player ${n}`,
   partner:'partner',computer:'computer',away:'away',off:'reconnecting',bid:b=>b?`Bid ${b}`:'Pass',cardsLeft:n=>`${n} cards`,left:n=>`${n} left`,trumps:'Trumps',playTo:n=>`Playing to ${n}`,
   didBid:(p,n,b)=>`${p?n:'You'} bid ${b}`,
   lead0:'You won the bidding. The suit of your first card becomes trumps.',lead:'You lead. Play any card.',stock:'Your turn. You can play any card while there are cards to draw.',
@@ -475,7 +482,7 @@ ro:{
   card:(r,s)=>`${r} de ${s.toLowerCase()}`,
   also:'Poate îți place și',dominoes:'Domino',
   links:[['/ro/ghiduri/cruce-reguli/','Reguli pe larg'],['/ro/ghiduri/cruce-strategie/','Strategie'],['/ro/confidentialitate/','Confidențialitate']],
-  menu:'Meniu',home:'Acasă',hint:'Sfat',imBack:'M-am întors',language:'Limba',you:'Tu',we:'Noi',they:'Ei',player:n=>`Jucătorul ${n}`,
+  menu:'Meniu',home:'Acasă',hint:'Sfat',imBack:'M-am întors',backWhy:'Preiau de la calculator',language:'Limba',you:'Tu',we:'Noi',they:'Ei',player:n=>`Jucătorul ${n}`,
   partner:'partener',computer:'calculator',away:'plecat',off:'se reconectează',bid:b=>b?`Licitează ${b}`:'Pas',cardsLeft:n=>n===1?'o carte':`${n} cărți`,left:n=>n===1?'1 rămasă':`${n} rămase`,trumps:'Tromf',playTo:n=>`Se joacă până la ${n}`,
   didBid:(p,n,b)=>p?`${n} a licitat ${b}`:`Ai licitat ${b}`,
   lead0:'Ai câștigat licitația. Culoarea primei tale cărți devine tromf.',lead:'Tu începi. Joacă orice carte.',stock:'E rândul tău. Cât timp mai sunt cărți de tras, poți juca orice carte.',
@@ -512,9 +519,9 @@ ro:{
 }};
 for(const l of['en','ro'])for(const k of['suits','ranks'])TEXT[l][k].hung=TEXT[l][k].trad;
 // one choice for all Fuxi Games pages; the first time, the browser's own language decides
-const readLang=()=>{let l=null;try{l=localStorage.getItem('fuxi-lang')}catch(e){}return l==='ro'||l==='en'?l:/^ro/i.test(navigator.language||'')?'ro':'en'};
+const readLang=()=>'en';
 let lang=readLang(),t=TEXT[lang];
-function setLang(l){lang=l;t=TEXT[l];document.documentElement.lang=l;try{localStorage.setItem('fuxi-lang',l)}catch(e){}}
+function setLang(l){if(l!=='en'){try{localStorage.setItem('fuxi-lang',l)}catch(e){}location.href=l==='ro'?'/ro/cruce/':'/cruce/';return}lang=l;t=TEXT[l];document.documentElement.lang=l;try{localStorage.setItem('fuxi-lang',l)}catch(e){}}
 document.documentElement.lang=lang;
 
 </script>
@@ -551,7 +558,7 @@ function connect(){
   w.onmessage=e=>{
     if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;n.seen=true;take(m)}
-    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
+    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
     else if(m.t==='gone'){const q=n.quiet&&!n.seen;dropRoom();netErr=q?'':/started/.test(m.why)?t.started:/full/.test(m.why)?t.full:t.gone;showView(q?'menu':'online')}
   };
   w.onclose=e=>{
@@ -647,7 +654,7 @@ function small(p){ // the line under a player's name
 }
 function render(){
   document.documentElement.style.setProperty('--band',BAND);
-  $('menuBtn').textContent=t.menu;$('hintBtn').textContent=t.hint;$('backBtn').textContent=t.imBack;$('house').setAttribute('aria-label',t.home);$('house').hidden=!canOnline;$('langBox').innerHTML=langHTML();
+  $('menuBtn').textContent=t.menu;$('hintBtn').textContent=t.hint;$('backBtn').innerHTML=t.imBack+`<small>${t.backWhy}</small>`;$('house').setAttribute('aria-label',t.home);$('house').hidden=!canOnline;$('langBox').innerHTML=langHTML();
   $('backBtn').hidden=!(S&&away()&&S.phase!=='over');
   if(!S){for(const i of['scores','info','seats','hand'])$(i).innerHTML='';$('felt').innerHTML='';$('msg').textContent=N?t.connecting:'';$('hintBtn').hidden=true;$('bid').hidden=true;$('stock').hidden=true;return}
   const f=cfg.deck,nm=NAMES(),mine=S.phase==='play'&&myMove();
@@ -665,7 +672,16 @@ function render(){
     e.setAttribute('aria-label',`${nm[x.p]}: ${cname(x.c)}`);e.className=cls;e.style.zIndex=i});
   const ok=mine?legal(S,0):[];
   $('hand').classList.toggle('mine',mine);
-  $('hand').innerHTML=S.hands[0].map(c=>`<button type="button" data-c="${c}" ${ok.includes(c)?'':'disabled'} class="${c===sel?'up ':''}${c===tip?'tip':''}" aria-label="${cname(c)}">${cardSVG(c,f)}</button>`).join('');
+  // the cards stay the same elements: one that is replaced while a finger is on it would lose the tap
+  const H=$('hand'),old=new Map([...H.children].map(b=>[+b.dataset.c,b]));
+  S.hands[0].forEach((c,i)=>{
+    let b=old.get(c);old.delete(c);const art=cardSVG(c,f);
+    if(!b){b=document.createElement('button');b.type='button';b.dataset.c=c}
+    if(b.art!==art){b.art=art;b.innerHTML=art}
+    b.disabled=!ok.includes(c);b.className=(c===sel?'up ':'')+(c===tip?'tip':'');b.setAttribute('aria-label',cname(c));
+    if(H.children[i]!==b)H.insertBefore(b,H.children[i]||null);
+  });
+  old.forEach(b=>b.remove());
   $('hintBtn').hidden=!(mine||S.phase==='bid'&&myMove());
   $('msg').textContent=N&&N.lost?t.lost:note||(away()?t.autoYou:mine?yourTurn():S.phase==='play'?(S.won<0?waiting(S.turn):t.wins(S.won,nm[S.won])):S.phase==='bid'?(S.turn===0?t.howMany:t.bids(nm[S.turn])):S.phase==='passed'?t.passed:'');
   showBid();
@@ -795,7 +811,7 @@ ${N.hostMe?`${ps.length===4?btn('swap',t.swap):''}<div class="lbl">${t.players}<
     return `<h2>${r.win>=0?(r.win===0&&duo&&lang==='ro'?'Ai câștigat jocul':esc(t.winGame(side(r.win),duo&&r.win===1,r.win===0))):made?t.made:t.missed}</h2>
 <p>${esc(t.endBid(side(b),S.high,tot[b],made))}</p>
 <table><tr><th></th><th>${duo?t.you:t.we}</th><th>${duo?esc(nm[1]):t.they}</th></tr>${tr(R[0],...S.pts)}${tr(R[1],...S.ann)}${tr(R[2],...tot)}${tr(R[3],...r.got.map(sg))}${tr(R[4](S.target),...S.score.map(n))}</table>
-<div class="row">${r.win<0?btn('next',t.next,'go'):N?btn('next',t.rematch,'go'):btn('menu',t.newGame,'go')}${N?btn('leave',t.leave):r.win<0?btn('menu',t.newGame):''}${homeBtn()}</div>${r.win>=0&&canOnline?`<p class="foot also"><span>${t.also}</span> <a href="/dominoes/">${t.dominoes}</a> <a href="/tessera/remi/">Tessera Remi</a></p>`:''}`;
+<div class="row">${r.win<0?btn('next',t.next,'go'):N?btn('next',t.rematch,'go'):btn('menu',t.newGame,'go')}${N?btn('leave',t.leave):r.win<0?btn('menu',t.newGame):''}${homeBtn()}</div>${r.win>=0&&canOnline?`<p class="foot also"><span>${t.also}</span> <a href="/hearts/">Hearts</a> <a href="/dominoes/">${t.dominoes}</a></p>`:''}`;
   }
 };
 function showView(v){
@@ -822,7 +838,7 @@ document.addEventListener('click',e=>{
   else if(a==='stop')stopFinding();
   else if(a==='create')createRoom();
   else if(a==='join'){const c=codeIn.toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4){netErr=t.need4;showView('online')}else enterRoom(c)}
-  else if(a==='copy'){const u=`${location.origin}${location.pathname}?room=${N.code}`;Promise.resolve().then(()=>navigator.clipboard.writeText(u)).then(()=>{b.textContent=t.copied},()=>{$('linkOut').innerHTML=`<p>${esc(u)}</p>`})}
+  else if(a==='copy'){const u=`${location.origin}/cruce/?room=${N.code}`;Promise.resolve().then(()=>navigator.clipboard.writeText(u)).then(()=>{b.textContent=t.copied},()=>{$('linkOut').innerHTML=`<p>${esc(u)}</p>`})}
   else if(a==='swap'||a==='start')tell({t:a});
   else if(a==='leave')leaveRoom();
   else if(a==='next'){if(N){tell({t:'next',round:S.hand})}else{note='';nextHand(S);SFX.deal();closeModal()}}
@@ -837,11 +853,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden&
 load();render();if(!initOnline()||!N){if(S&&S.phase==='over')showView('end');else showView('menu')}else if(N.quiet){hide();render()}
 </script>
 <style>
-#about{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p{margin:0 0 10px}
-#about a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
+#about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
+#more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
 </style>
-<section id="about" translate="no"><div lang="en"><h2>About Cruce and quick rules</h2><p>Cruce is a card game of bids, trumps and tricks, usually for four players in two pairs. Play it free in your browser with large, clear cards, against the computer, friends or other people online.</p><p>Players bid how many points their side will make or pass, and the highest bidder chooses trumps by leading the first card. You follow suit when you can. If you hold the three and the four of one suit, leading one of them earns 20 points, or 40 in trumps.</p><p><a href="/guides/cruce-rules/">Full rules</a><a href="/guides/cruce-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre Cruce și regulile pe scurt</h2><p>Cruce este un joc de cărți cu licitație, tromf și levate, de obicei pentru patru jucători în două echipe. Îl joci gratuit în browser, cu cărți mari și clare, cu calculatorul, cu prietenii sau cu alți oameni online.</p><p>Jucătorii licitează câte puncte va face echipa lor sau spun pas, iar cine licitează cel mai mult alege tromful prin prima carte jucată. Răspunzi la culoare când poți. Dacă ai trei și patru de aceeași culoare și joci unul dintre ele, primești 20 de puncte, sau 40 la tromf.</p><p><a href="/ro/ghiduri/cruce-reguli/">Toate regulile</a><a href="/ro/ghiduri/cruce-strategie/">Sfaturi de strategie</a></p></div></section>
-<script>{const a=document.getElementById('about'),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=pace]');a.hidden=!m;if(m&&a.parentNode!==c)c.append(a)};f();new MutationObserver(f).observe(c,{childList:true})}</script>
+<section id="about" translate="no"><div lang="en"><h2>About Cruce and quick rules</h2><p>Cruce is a card game of bids, trumps and tricks, usually for four players in two pairs. Play it free in your browser with large, clear cards, against the computer, friends or other people online.</p><p>Players bid how many points their side will make or pass, and the highest bidder chooses trumps by leading the first card. You follow suit when you can. If you hold the three and the four of one suit, leading one of them earns 20 points, or 40 in trumps.</p><p class="vals" aria-label="Card points"><b>Ace<i>11</i></b><b>Ten<i>10</i></b><b>Four<i>4</i></b><b>Three<i>3</i></b><b>Two<i>2</i></b><b>Nine<i>0</i></b></p><p><a href="/guides/cruce-rules/">Full rules</a><a href="/guides/cruce-strategy/">Strategy tips</a></p></div></section>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Cruce</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/#games">All games</a></p></nav>
+<script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=pace]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
 </body>
 </html>
