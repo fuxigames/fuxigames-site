@@ -125,6 +125,7 @@ html.xl .pl b{font-size:16px}html.xl .pl small{font-size:14px}
 .home{display:inline-flex;align-items:center;min-height:50px;padding:0 12px;border-radius:10px;background:#efe0c8;color:#2a0f18;font-weight:600;font-size:17px;text-decoration:none}.home:focus-visible{outline:3px solid #6b3818;outline-offset:2px}
 .find{height:12px;margin:10px 0 14px;border-radius:6px;background:#e6d3b3;overflow:hidden}.find i{display:block;height:100%;width:100%;background:#6b3818;transform-origin:left;animation:find 4s linear forwards}@keyframes find{from{transform:scaleX(0)}}
 #nickIn{width:100%;max-width:280px;letter-spacing:normal;text-transform:none}
+@media(max-width:1180px){.wide{display:none}}@media(max-width:600px){.pl .av{display:none}.pl{padding-inline-start:12px}#ctrls button:not(.primary):not(#drawBtn):not(#discBtn){padding:0 9px;font-size:15px}}
 body{grid-template-rows:auto minmax(0,1fr) auto auto}
 h1 small{font-size:inherit;font-weight:500;opacity:.9}
 #mid{display:flex;align-items:center;gap:12px;padding:8px 12px 10px;background:rgba(35,14,3,.5);box-shadow:inset 0 2px 6px rgba(0,0,0,.35);--rw:calc(var(--tw)*.8)}
@@ -142,7 +143,8 @@ h1 small{font-size:inherit;font-weight:500;opacity:.9}
 #rack{min-height:calc(var(--th)*2 + 26px)}
 #discBtn,#drawBtn{min-width:96px}
 .card .five td,.card .five th{padding-inline:3px;font-size:15px}
-@media(max-width:600px){#board{padding:8px 10px}.sets{gap:10px 12px}#info{min-height:0}header{padding:8px 12px;gap:6px 10px}#mid{padding:6px 10px 8px;gap:10px}#ctrls{gap:6px}#ctrls .sp{display:none}#drawBtn,#discBtn{flex:1 0 100%;font-size:19px}}
+@media(max-width:600px){#board{padding:8px 10px}.sets{gap:10px 12px}#info{min-height:0}header{padding:8px 12px;gap:6px 10px}#mid{padding:6px 10px 8px;gap:10px}#ctrls{gap:6px}#ctrls .sp{display:none}#drawBtn,#discBtn{flex:1 0 50%;font-size:19px}}
+.fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
 </style>
 </head>
 <body>
@@ -150,7 +152,7 @@ h1 small{font-size:inherit;font-weight:500;opacity:.9}
 <header>
   <a class="house" id="house" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><h1>Tess<span>e</span>ra <small>Remi</small></h1>
   <div id="players"></div>
-  <button id="menuBtn" type="button">Menu</button>
+  <span class="wide"><div class="fxlang"></div></span><button id="menuBtn" type="button">Menu</button>
 </header>
 <main id="board"><div id="sets" class="sets"></div></main>
 <section id="mid" aria-label="Drawing pile and discard row">
@@ -175,6 +177,89 @@ h1 small{font-size:inherit;font-weight:500;opacity:.9}
 </section>
 <div id="modal" class="modal" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
 
+<script>
+// the chosen language, and its dictionary before anything is drawn
+window.FXT={};
+const FXL={
+names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
+file:l=>'/lang/'+l+'.js?v='+({de:'e69cad3b',es:'d1e1e517',fr:'f083ae99',id:'b78acdef',it:'b793e284',ro:'c730aea2',zh:'806ac271'})[l],
+saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
+first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
+if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
+</script>
+<script>
+/* Language choice for the Fuxi Games pages. The pages are written in English; this puts another language over them.
+   FXT holds the dictionaries (lang/ro.js and so on); only the one in use is loaded. boot.js lists the languages. In a dictionary
+     {#} is a number, {t} a tile such as "red 7", {} anything else (a player's name). They come back as $1, $2 …
+     «$1|one|few|many» or «$1|one|many» picks the right form for a number.
+   Cruce has its own texts but remembers the same choice ("fuxi-lang"). */
+(()=>{
+const NAMES=FXL.names,KEY='fuxi-lang';
+let lang=FXL.first();if(lang!=='en'&&!FXT[lang])lang='en'; // the dictionary did not arrive
+const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1},made={},miss=new Set();
+const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+function book(l){
+  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name};
+  for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1])]):b.x.set(k,d.text[k]);
+  return made[l]=b;
+}
+function one(s,b){
+  const r=find(s,b);if(r!==null||!/[^.]\.$/.test(s))return r;
+  const q=find(s.slice(0,-1),b);return q===null?null:q+(lang==='zh'?'。':'.'); // the same message with a full stop
+}
+function find(s,b){
+  if(b.x.has(s))return b.x.get(s);
+  for(const[r,v,kind]of b.p){const m=r.exec(s);if(!m)continue;
+    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:b.name(x));
+    return v.replace(/\$(\d)/g,(_,i)=>a[i-1]).replace(/«(\d+)\|([^»]*)»/g,(_,n,f)=>f.split('|')[many[lang]?many[lang](+n):+n===1?0:1].replace(/#/g,n))}
+  return null;
+}
+// whole text first, then its parts (several messages are often joined in one line)
+function say(s){
+  if(lang==='en')return s;const b=book(lang),t=s.replace(/\s+/g,' ').trim();if(!/[A-Za-z]{2}|^\d+ s$/.test(t))return s;
+  const keep=x=>s.match(/^\s*/)[0]+(lang==='zh'?x.replace(/([。！？：，）]) /g,'$1').replace(/ （/g,'（'):x)+s.match(/\s*$/)[0];let r=one(t,b);if(r!==null)return keep(r);
+  return keep(t.split(/( · )/).map(x=>one(x,b)??sentences(x,b)).join(''));
+}
+const sentences=(x,b)=>x.split(/(?<=[.!?…])( )/).map(y=>{const z=one(y,b);if(z===null&&/[A-Za-z]{2}/.test(y))miss.add(y);return z??y}).join('');
+const done=new WeakMap(),ATTR=['aria-label','title','placeholder'];
+function text(n){
+  const d=done.get(n),src=d&&d.out===n.data?d.src:n.data,p=n.parentElement;if(p&&p.closest('script,style,textarea,[translate=no]'))return;
+  const out=say(src);done.set(n,{src,out});if(out!==n.data)n.data=out;
+}
+function attrs(e){
+  if(e.dataset.ro){const h=e.dataset[lang]||e.dataset.en;if(e.getAttribute('href')!==h)e.setAttribute('href',h)}
+  if(e.closest('[translate=no]'))return;let d=done.get(e);if(!d)done.set(e,d={});
+  for(const a of ATTR){const v=e.getAttribute(a);if(v===null)continue;const src=d[a]&&d[a].out===v?d[a].src:v,out=say(src);d[a]={src,out};if(out!==v)e.setAttribute(a,out)}
+}
+function walk(n){
+  if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;
+  if(n.matches('.fxlang')&&!n.firstChild||n.querySelector('.fxlang:empty'))buttons();
+  attrs(n);const w=document.createTreeWalker(n,5);let x;while(x=w.nextNode())x.nodeType===3?text(x):x.attributes.length&&attrs(x);
+}
+const LABEL={ro:'Limba',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua',id:'Bahasa',zh:'语言'};
+function buttons(){
+  for(const e of document.querySelectorAll('.fxlang')){e.setAttribute('translate','no');
+    if(!e.firstChild)e.innerHTML=`<select data-fxlang>${Object.keys(NAMES).map(k=>`<option lang="${k}" value="${k}">${NAMES[k]}</option>`).join('')}</select>`;
+    e.firstChild.value=lang;e.firstChild.setAttribute('aria-label',lang==='en'?'Language':LABEL[lang]+' / Language')}
+}
+const title=document.title;
+function apply(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.title=lang==='en'?title:one(title,book(lang))||title;buttons();walk(document.body)}
+const load=l=>l==='en'||FXT[l]?Promise.resolve():new Promise((yes,no)=>{const f=document.createElement('script');f.src=FXL.file(l);f.onload=()=>FXT[l]?yes():no();f.onerror=()=>{f.remove();no()};document.head.append(f)});
+let want=lang;
+async function change(l,save){
+  want=l;try{await load(l)}catch(e){if(want===l){want=lang;buttons()}return} // no connection: stay with the language there is
+  if(want!==l)return;lang=l;if(save)try{localStorage.setItem(KEY,l)}catch(e){}
+  apply();dispatchEvent(new Event('fxlang'));
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-fxlang]')){e.stopPropagation();change(e.target.value,true)}},true);
+window.FX={say,miss,get lang(){return lang}};
+apply();
+new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else if(!m.target.closest('[translate=no]'))attrs(m.target)})
+  .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+const follow=()=>{const l=FXL.saved();if(l&&l!==lang)change(l)}; // chosen in another tab, or on a page the player comes back from
+addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+})();
+</script>
 <script>
 {
 const COLORS=['#d22f45','#1d5bd6','#e08a00','#0d8c8c'];
@@ -802,7 +887,7 @@ function connect(){
     let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;applyRemote(m)}
     else if(m.t==='live'){if(S&&!S.over&&m.turnId===S.turnId&&S.cur!==ME){ui.live=m.table;marble(0,1,.5);render()}}
-    else if(m.t==='other'){dropRoom();location.href='/tessera/'+m.game+'/?room='+code} // the code belongs to the other Tessera game
+    else if(m.t==='other'){dropRoom();location.href=(m.game==='cruce'?'/cruce/':'/tessera/'+m.game+'/')+'?room='+code} // the code belongs to another game
     else if(m.t==='gone'){const why=m.why||'That room no longer exists.',asked=!!S||!ON.auto;dropRoom();ui.view=asked?'online':'start';ON.err=asked?why:'';render()}
   };
   w.onclose=e=>{
@@ -939,7 +1024,7 @@ function render(){
   if(play){
     const recent=new Set((S.recent||[]).flat()),b=S.start?base(S):0,drawing=mt&&S.phase==='draw'&&!ui.busy;
     const cls=id=>[ui.sel.has(id)&&'sel',ui.hint.has(id)&&'hint',ui.drawn===id&&'drawn'].filter(Boolean).join(' ');
-    $('players').innerHTML=S.players.map((p,i)=>`<div class="pl ${i===S.cur&&!S.over?'on':''}"><span class="av">${esc(pname(i)[0])}</span><span><b>${esc(pname(i))}${i===ME?badge(PROF.pts):''}</b><small>${p.away?'away, computer playing':`${online()&&p.bot?'computer · ':p.off?'reconnecting · ':''}${p.rack.length} tile${p.rack.length===1?'':'s'} · ${p.score} pts`}</small></span></div>`).join('');
+    $('players').innerHTML=S.players.map((p,i)=>`<div class="pl ${i===S.cur&&!S.over?'on':''}"><span class="av" translate="no">${esc(FX.say(pname(i))[0])}</span><span><b>${esc(pname(i))}${i===ME?badge(PROF.pts):''}</b><small>${p.away?'away, computer playing':`${online()&&p.bot?'computer · ':p.off?'reconnecting · ':''}${p.rack.length} tile${p.rack.length===1?'':'s'} · ${p.score} pts`}</small></span></div>`).join('');
     $('sets').innerHTML=S.table.map((s,i)=>{const a=read(s),mine=mt&&i>=b;
       return`<div class="set ${a.ok?'':'bad'} ${!a.ok&&ui.loud?'loud':''}" data-set="${i}">${s.map(id=>tileHTML(id,cls(id)+(mine?' mine':recent.has(id)?' fresh':''))).join('')}</div>`}).join('')
       +(mt&&S.phase==='play'?`<div class="newset" data-new>${S.table.length?'+ New set':'Drag tiles here to start a set'}</div>`:'')
@@ -1000,7 +1085,7 @@ function renderModal(){
   const err=ON.err?`<p class="neg">${esc(ON.err)}</p>`:'';
   let h='';
   if(ui.view==='start'){
-    h=`<div class="top"><h2>Tessera Remi</h2><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div><div class="demo">${demoHTML()}</div>
+    h=`<div class="top"><h2>Tessera Remi</h2><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div><div class="fxlang"></div><div class="demo">${demoHTML()}</div>
 <p>Draw, lay down, discard. Sets stay where they are. Be the first to empty your rack.</p>
 ${online()?`<h3>Online game</h3><p>${midRound()?`The round is still going. Leaving now costs ${AWAY_COST} rating points, and the computer plays on for you. If you only go Home, you can come back while the round lasts, but your turns keep running.`:'You are still connected to the others.'}</p>
 <div class="row"><button type="button" class="primary" data-act="resume">Back to the game</button><button type="button" data-act="leave">Leave the game</button></div>`:`<h3>Play other people</h3>
@@ -1016,7 +1101,7 @@ ${RULES}
 <h3>Settings</h3>
 <div class="lbl">Tile size</div>${seg('size',SIZES.map((s,i)=>[i,s]),ui.size)}
 <div class="lbl">Sound</div>${seg('sound',[[1,'On'],[0,'Off']],muted?0:1)}
-<p class="foot"><a href="/tessera/">Tessera games</a> &nbsp; <a href="/">Fuxi Games</a> &nbsp; <a href="/privacy/">Privacy</a></p>`;
+<p class="foot"><a href="/guides/remi-rules/" data-en="/guides/remi-rules/" data-ro="/ro/ghiduri/remi-reguli/">Rules and tips</a> &nbsp; <a href="/tessera/">Tessera games</a> &nbsp; <a href="/">Fuxi Games</a> &nbsp; <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`;
   }else if(ui.view==='online'){
     h=`<div class="top"><h2>Play online</h2><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div>${err}
 <h3>Quick match</h3><p>We look for other players for 4 seconds. If nobody is free, the computer takes the empty seats.</p>
@@ -1116,5 +1201,6 @@ setInterval(tickTimer,250);
 initOnline();
 }
 </script>
+<script>addEventListener('fxlang',()=>render())</script>
 </body>
 </html>

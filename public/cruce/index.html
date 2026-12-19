@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cruce: free online card game (Cruce online gratuit)</title>
+<meta name="description" content="Play Cruce online for free, the card game with partners, bids and trumps. Joacă Cruce online gratuit, cu prietenii sau cu calculatorul.">
+<link rel="canonical" href="https://fuxi.games/cruce/">
+<link rel="apple-touch-icon" href="/cruce.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fuxi Games">
+<meta property="og:title" content="Cruce">
+<meta property="og:description" content="Play Cruce online for free, the card game with partners, bids and trumps. Joacă Cruce online gratuit, cu prietenii sau cu calculatorul.">
+<meta property="og:url" content="https://fuxi.games/cruce/">
+<meta property="og:image" content="https://fuxi.games/share/cruce.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cruce, with playing cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/cruce.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--cloth:#173a4c;--deep:#0d2633;--cream:#f9f0dd;--gold:#ffc94a;--ink:#24160f;--cw:clamp(74px,min(21vw,13.5dvh),124px);--tw:clamp(62px,min(18vw,11.5dvh),104px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cloth);color:var(--cream);font:18px/1.4 Outfit,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;min-height:48px;padding:0 16px;background:#f0e2c6;color:var(--ink)}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.gold{background:var(--gold)}
+#app{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:1180px;margin:0 auto}
+header{display:flex;align-items:center;gap:8px 14px;padding:10px 14px;flex-wrap:wrap}
+h1{margin:0;font-size:27px;font-weight:800;line-height:1}
+#scores{display:flex;gap:8px;margin-left:auto;order:2}
+.sc{background:var(--deep);border-radius:10px;padding:5px 12px;font-size:16px;line-height:1.2;text-align:center}.sc b{font-size:23px;font-weight:800;display:block;font-variant-numeric:tabular-nums}
+#menuBtn{order:3}
+#table{position:relative;min-height:0;border-block:44px solid transparent;border-image:none;background:radial-gradient(ellipse at 50% 50%,#23536a,transparent 70%)}
+#table::before,#table::after{content:"";position:absolute;left:0;right:0;height:33px;background:var(--band) 50% 0/45px 33px repeat-x;pointer-events:none}
+#table::before{top:-38px}#table::after{bottom:-38px}
+.seat{position:absolute;display:grid;justify-items:center;gap:4px;font-weight:700;text-align:center;line-height:1.15;z-index:1}
+.seat .nm{background:var(--deep);border:3px solid transparent;border-radius:999px;padding:4px 13px;white-space:nowrap}
+.seat.on .nm{background:var(--gold);color:var(--ink)}
+.seat small{display:block;font-size:15px;font-weight:600}
+.bk{display:flex;justify-content:center}.bk>svg{width:24px;display:block}.bk>svg+svg{margin-left:-14px}
+.s0{display:none}.s1{left:10px;top:50%;translate:0 -50%}.s2{top:0;left:50%;translate:-50% 0}.s3{right:10px;top:50%;translate:0 -50%}
+#felt{position:absolute;inset:0}
+.pc{position:absolute;left:50%;top:50%;width:var(--tw);margin:calc(var(--tw)*-.73) 0 0 calc(var(--tw)/-2);transition:translate .28s ease-out,opacity .28s,scale .28s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.pc>svg{display:block;width:100%}
+.pc.p0{translate:0 46%}.pc.p1{translate:-82% 4%}.pc.p2{translate:0 -42%}.pc.p3{translate:82% 4%}
+.duo .pc.p0{translate:56% 8%}.duo .pc.p2{translate:-56% -8%}
+.pc.in0{translate:0 190%;opacity:0}.pc.in1{translate:-260% 0;opacity:0}.pc.in2{translate:0 -190%;opacity:0}.pc.in3{translate:260% 0;opacity:0}
+.pc.win>svg{border-radius:11%/7.500%;outline:5px solid var(--gold);outline-offset:-1px}
+.duo .s2{top:0}
+#stock{position:absolute;left:14px;top:50%;translate:0 -50%;width:calc(var(--tw)*.72);text-align:center;font-weight:700}#stock>svg{display:block;width:100%}
+#info{position:absolute;right:12px;top:2px;display:grid;gap:2px;justify-items:end;font-weight:700;font-size:16px;line-height:1.2;z-index:1;text-align:right}
+#info .suit{width:34px;height:34px;padding:3px;background:#fffdf7;border-radius:8px;vertical-align:middle;margin-left:6px}
+#say{position:absolute;left:50%;bottom:6px;translate:-50% 0;background:var(--gold);color:var(--ink);font-weight:800;font-size:23px;line-height:1.2;padding:10px 20px;border-radius:14px;text-align:center;z-index:5;pointer-events:none;width:max-content;max-width:88%}
+#bid{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:4;background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;width:min(400px,calc(100% - 20px));box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#bid h2{margin:0 0 2px;font-size:23px;line-height:1.15}#bid p{margin:0 0 12px;font-size:17px}
+#bid .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#bid .g button{display:grid;place-content:center;min-height:58px;line-height:1.1;font-size:23px;padding:0}#bid .g small{font-size:15px;font-weight:600}
+#bid .r{display:flex;gap:8px;margin-top:8px}#bid .r button{flex:1;min-height:54px}
+#bid button.tip{outline:4px solid #7b3fe4;outline-offset:1px}
+footer{padding:6px 10px calc(12px + env(safe-area-inset-bottom))}
+#bar{display:flex;align-items:center;gap:10px;min-height:52px;max-width:860px;margin:0 auto 8px}
+#msg{flex:1;margin:0;font-weight:600;line-height:1.25}
+#hand{display:flex;justify-content:center;padding-top:14px;min-height:calc(var(--cw)*1.46 + 14px)}
+#hand button{flex:0 1 var(--cw);width:var(--cw);min-height:0;padding:0;background:none;border-radius:11px;position:relative;transition:translate .14s;display:block}
+#hand button>svg{display:block;width:var(--cw);filter:drop-shadow(-2px 1px 2px rgba(0,0,0,.35))}
+#hand button:last-child{flex-shrink:0}
+#hand button:disabled{opacity:1}#hand.mine button:disabled>svg{filter:brightness(.58) saturate(.6)}
+#hand.mine button:not(:disabled){translate:0 -8px}
+@media(hover:hover){#hand.mine button:not(:disabled):hover{translate:0 -16px}}
+#hand button.up,#hand.mine button.up{translate:0 -20px}
+#hand button.tip>svg{border-radius:11px;outline:5px solid #a97bff;outline-offset:-2px}
+#modal{position:fixed;inset:0;background:rgba(5,16,22,.72);display:grid;place-items:center;padding:12px;z-index:10}
+#modal[hidden],#bid[hidden],#say[hidden]{display:none}
+#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(560px,100%);max-height:calc(100dvh - 24px);overflow:auto}
+#card h2{margin:0 0 8px;font-size:32px;line-height:1.1}#card h3{margin:22px 0 4px;font-size:21px}#card p{margin:0 0 10px}#card li{margin:5px 0}#card ul{padding-left:22px;margin:6px 0}
+.lbl{font-weight:700;margin:14px 0 6px}
+.seg,.row{display:flex;flex-wrap:wrap;gap:8px}.row{margin-top:16px}
+.seg button{background:#eadbbd}.seg button[aria-pressed=true]{background:#8d1826;color:#fff}
+.row .go{background:#8d1826;color:#fff}
+table{border-collapse:collapse;width:100%;font-size:18px;margin:12px 0}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #d9c7a2;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}tr:last-child td{font-weight:800}
+.fam{display:flex;gap:6px;margin:10px 0}.fam>svg{flex:1;width:0;max-width:78px}
+.house{display:grid;place-items:center;flex:none;width:46px;height:48px;border-radius:10px;background:rgba(255,255,255,.14);color:var(--cream)}.house svg{width:27px}.house:focus-visible,.homeBtn:focus-visible{outline:4px solid var(--gold);outline-offset:2px}.house[hidden],#clock[hidden],#backBtn[hidden],#hintBtn[hidden]{display:none}
+.homeBtn{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;background:#eadbbd;color:var(--ink);font-weight:700;text-decoration:none}
+.foot a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;color:#7a2d10}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lang{display:inline-flex;border-radius:10px;overflow:hidden;flex:none}.lang button{border-radius:0;background:rgba(255,255,255,.14);color:var(--cream);padding:0 13px}.lang button[aria-pressed=true]{background:var(--cream);color:var(--ink)}#langBox{order:2}
+#card .lang{margin:2px 0 14px}#card .lang button{background:#eadbbd;color:var(--ink);padding:0 18px}#card .lang button[aria-pressed=true]{background:#8d1826;color:#fff}
+#clock{flex:none;min-width:62px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;background:var(--deep);border-radius:10px;padding:8px 10px}#clock.low{background:var(--gold);color:var(--ink)}
+.find{height:12px;border-radius:6px;background:#e2cfa8;overflow:hidden;margin:12px 0}.find i{display:block;height:100%;background:#8d1826;transform-origin:left;animation:find 4s linear forwards}@keyframes find{from{transform:scaleX(0)}}
+input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;padding:0 14px;border:2px solid #b99a66;border-radius:10px;background:#fff;color:var(--ink)}#codeIn{width:130px;text-transform:uppercase;letter-spacing:4px}input:focus-visible{outline:4px solid #7b3fe4;outline-offset:1px}
+.err{background:#8d1826;color:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pairs div{background:#efe0c0;border-radius:12px;padding:10px 14px}.pairs b{display:block;font-size:16px}
+@media(max-width:700px){#langBox{display:none}}
+@media(max-width:600px){.s1{left:6px}.s3{right:6px}.seat .nm{padding:3px 10px;font-size:16px}.sc{padding:4px 9px;font-size:15px}.sc b{font-size:21px}header{padding:8px 10px;gap:8px}h1{font-size:21px}.sc{min-width:48px}.house{width:42px}#menuBtn{padding:0 12px}#table{border-block-width:34px}#table::before,#table::after{height:26px;background-size:36px 26px}#table::before{top:-30px}#table::after{bottom:-30px}.bk>svg{width:19px}.bk>svg+svg{margin-left:-12px}
+ #info{top:auto;bottom:2px;right:10px}#say{bottom:74px}:root{--tw:clamp(62px,min(21.5vw,12dvh),104px)}
+ .seat.s1,.seat.s3{top:16%}.pc.p1{translate:-92% 14%}.pc.p3{translate:92% 14%}}
+@media(max-height:560px){#table{border-block-width:6px}#table::before,#table::after{display:none}:root{--cw:clamp(62px,19dvh,90px);--tw:clamp(52px,17dvh,80px)}#bar{min-height:40px;margin-bottom:0}header{padding:4px 10px}#bid .g{grid-template-columns:repeat(6,1fr)}#bid{width:min(620px,96%);padding:10px}#bid p{margin-bottom:6px}}
+@media(prefers-reduced-motion:reduce){.pc,#hand button{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><a class="house" id="house" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200 2.800 11h2.700v9.300h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><h1>Cruce</h1><div id="scores"></div><div id="langBox"></div><button type="button" id="menuBtn"></button></header>
+<main id="table"><div id="info"></div><div id="seats"></div><div id="stock" hidden></div><div id="felt"></div><div id="say" hidden></div><section id="bid" hidden></section></main>
+<footer><div id="bar"><p id="msg" role="status" aria-live="polite"></p><span id="clock" hidden></span><button type="button" id="backBtn" class="gold" hidden></button><button type="button" id="hintBtn"></button></div><div id="hand" role="group"></div></footer>
+</div>
+<div id="modal" hidden><div id="card" role="dialog" aria-modal="true" aria-label="Cruce" tabindex="-1"></div></div>
+<script>
+/* Cruce: rules and computer players. A card is a number 0-23: suit = c/6|0, rank = c%6.
+   Suits: 0 red, 1 bells, 2 leaves, 3 acorns. Ranks, low to high: nine, two, three, four, ten, ace. */
+const PTS=[0,2,3,4,10,11],suit=c=>c/6|0,rank=c=>c%6,team=p=>p%2;
+const mix=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let shuffleDeck=mix; // the game server puts a stronger shuffle here
+const sortHand=h=>h.sort((a,b)=>suit(a)-suit(b)||b-a);
+
+function newGame(o){return deal({n:o.n||4,target:o.target||11,beat:!!o.beat,score:[0,0],dealer:(Math.random()*(o.n||4))|0,hand:0})}
+// 4 players: 6 cards each. 2 players: 8 each and 8 in the stock.
+function deal(S){
+  const d=shuffleDeck([...Array(24).keys()]),k=S.n===4?6:8;
+  S.hands=Array.from({length:S.n},()=>sortHand(d.splice(0,k)));S.stock=d;S.hand++;
+  Object.assign(S,{phase:'bid',turn:(S.dealer+1)%S.n,bids:Array(S.n).fill(null),high:0,bidder:-1,trump:null,trick:[],won:-1,pts:[0,0],ann:[0,0],tricks:[0,0],seen:[],voids:Array.from({length:S.n},()=>[0,0,0,0]),known:{},last:null,result:null});
+  return S;
+}
+// everybody speaks once; a bid must be higher than the one before. b = 0 is a pass
+function bid(S,b){
+  if(S.phase!=='bid'||b&&(b<=S.high||b>6))return false;
+  S.bids[S.turn]=b;if(b){S.high=b;S.bidder=S.turn}
+  if(S.turn===S.dealer){if(S.high){S.phase='play';S.turn=S.bidder}else S.phase='passed'}
+  else S.turn=(S.turn+1)%S.n;
+  return true;
+}
+const nextHand=S=>{S.dealer=(S.dealer+1)%S.n;return deal(S)};
+const above=(c,b,tr)=>suit(c)===suit(b)?c>b:suit(c)===tr; // does c beat b, the best card so far
+function best(S){let b=S.trick[0];for(const x of S.trick)if(above(x.c,b.c,S.trump))b=x;return b}
+function legal(S,p){
+  const h=S.hands[p];if(!S.trick.length||S.stock.length)return h; // while there is a stock (2 players) any card may be played
+  const l=suit(S.trick[0].c),same=h.filter(c=>suit(c)===l);
+  if(same.length){
+    const b=best(S).c;if(S.beat&&suit(b)===l){const up=same.filter(c=>c>b);if(up.length)return up}
+    return same;
+  }
+  const tr=h.filter(c=>suit(c)===S.trump);return tr.length?tr:h;
+}
+// the three and four of one suit, shown when one of them is led
+const pairOf=c=>rank(c)===2?c+1:rank(c)===3?c-1:-1;
+function announce(S,p,c){if(S.trick.length)return 0;const m=pairOf(c);return m>=0&&S.hands[p].includes(m)?(S.trump===null||suit(c)===S.trump?40:20):0}
+function play(S,c){
+  const p=S.turn,h=S.hands[p],i=h.indexOf(c);
+  if(S.phase!=='play'||S.won>=0||i<0||!legal(S,p).includes(c))return false;
+  const a=announce(S,p,c);if(S.trump===null)S.trump=suit(c);
+  if(a){S.ann[team(p)]+=a;S.known[pairOf(c)]=p}
+  if(S.trick.length&&!S.stock.length&&suit(c)!==suit(S.trick[0].c)){S.voids[p][suit(S.trick[0].c)]=1;if(suit(c)!==S.trump)S.voids[p][S.trump]=1}
+  h.splice(i,1);S.trick.push({p,c,a});S.seen.push(c);
+  if(S.trick.length===S.n)S.won=best(S).p;else S.turn=(p+1)%S.n;
+  return true;
+}
+// the winner takes the trick, draws first if there is a stock, and leads
+function collect(S){
+  const w=S.won;if(w<0)return;
+  for(const x of S.trick)S.pts[team(w)]+=PTS[rank(x.c)];
+  S.tricks[team(w)]++;S.last=S.trick;S.trick=[];S.won=-1;S.turn=w;
+  if(S.stock.length)for(let k=0;k<S.n;k++){const h=S.hands[(w+k)%S.n];h.push(S.stock.pop());sortHand(h)}
+  if(!S.hands[w].length)finish(S);
+}
+// every full 33 is worth one point; the bidding side loses its bid if it falls short
+function points(S){
+  const tot=[0,1].map(t=>S.pts[t]+S.ann[t]),b=team(S.bidder);
+  return tot.map((x,t)=>{const g=x/33|0;return t===b&&g<S.high?-S.high:g});
+}
+function finish(S){
+  const got=points(S);S.phase='over';got.forEach((g,t)=>S.score[t]+=g);
+  const[a,b]=S.score;S.result={got,win:Math.max(a,b)>=S.target&&a!==b?(a>b?0:1):-1};
+}
+
+/* ---------- computer players: they only use what a person at the table could know ---------- */
+// a quick sensible card, used to play imagined hands to the end
+function quick(S){
+  const p=S.turn,h=S.hands[p];
+  if(!S.trick.length){
+    if(S.trump===null){
+      let b=h[0],v=-1;
+      for(let s=0;s<4;s++){const q=h.filter(c=>suit(c)===s);if(!q.length)continue;
+        const m=q.includes(s*6+2)&&q.includes(s*6+3),x=q.length*3+(m?9:0)+(q.includes(s*6+5)?2:0);if(x>v){v=x;b=m?s*6+3:Math.max(...q)}}
+      return b;
+    }
+    let m=-1;for(const c of h)if(rank(c)===3&&h.includes(c-1)&&(m<0||suit(c)===S.trump))m=c;
+    if(m>=0)return m;
+    let top=-1,low=h[0],lv=99;
+    for(const c of h){
+      const up=suit(c)*6+5;let boss=true;for(let x=c+1;x<=up;x++)if(!S.seen.includes(x)&&!h.includes(x)){boss=false;break}
+      if(boss&&(top<0||suit(top)!==S.trump&&(suit(c)===S.trump||c%6>top%6)))top=c;
+      const v=PTS[rank(c)]+(suit(c)===S.trump?5:0)+(pairOf(c)>=0&&!S.seen.includes(pairOf(c))?2:0);if(v<lv){lv=v;low=c}
+    }
+    return top>=0?top:low;
+  }
+  const L=legal(S,p);if(L.length===1)return L[0];
+  const b=best(S),mine=team(b.p)===team(p),end=S.trick.length===S.n-1;
+  const cost=c=>PTS[rank(c)]+(suit(c)===S.trump?6:0);
+  let w=-1,lo=L[0],hi=L[0];
+  for(const c of L){
+    if(cost(c)<cost(lo))lo=c;
+    if(suit(c)!==S.trump||suit(hi)===S.trump)if(suit(hi)===S.trump&&suit(c)!==S.trump||PTS[rank(c)]>PTS[rank(hi)])hi=c;
+    if(above(c,b.c,S.trump)){if(w<0)w=c;else if(suit(c)!==S.trump&&suit(w)===S.trump)w=c;else if((suit(c)===S.trump)===(suit(w)===S.trump)&&(end&&suit(c)!==S.trump?c>w:end?c<w:c>w))w=c}
+  }
+  if(mine&&(end||rank(b.c)===5||suit(b.c)===S.trump))return hi;
+  if(S.stock.length){ // nothing has to be followed yet: only take what is worth it
+    const v=PTS[rank(b.c)];return w>=0&&(suit(w)!==S.trump||v>=10)?w:lo;
+  }
+  return w>=0&&!mine?w:lo;
+}
+// deal the cards p cannot see at random, respecting what the others have shown
+function imagine(S,p){
+  const un=[];for(let c=0;c<24;c++)if(!S.seen.includes(c)&&!S.hands[p].includes(c))un.push(c);
+  const need=S.hands.map((h,i)=>i===p?0:h.length);
+  const T={n:S.n,beat:S.beat,phase:'play',turn:S.turn,trump:S.trump,won:-1,bidder:S.bidder,high:S.high,score:[0,0],target:99,known:{},voids:S.voids.map(v=>[...v]),
+    pts:[...S.pts],ann:[...S.ann],tricks:[0,0],trick:[...S.trick],seen:[...S.seen]};
+  for(let go=0;;go++){
+    const h=S.hands.map((x,i)=>i===p?[...x]:[]),left=mix([...un]),st=[];let ok=true;
+    // cards with the fewest possible owners first
+    const can=c=>{const o=[];for(let i=0;i<S.n;i++)if(i!==p&&(go>20||!S.voids[i][suit(c)]))o.push(i);return o};
+    left.sort((a,b)=>(S.known[a]!=null?0:can(a).length)-(S.known[b]!=null?0:can(b).length));
+    for(const c of left){
+      if(S.known[c]!=null&&S.known[c]!==p){h[S.known[c]].push(c);continue}
+      const o=can(c).map(i=>[i,need[i]-h[i].length-Object.entries(S.known).filter(([k,q])=>q===i&&un.includes(+k)&&!h[i].includes(+k)).length]).filter(x=>x[1]>0);
+      const free=S.stock.length-st.length,sum=o.reduce((a,x)=>a+x[1],0)+free;
+      if(sum<=0){ok=false;break}
+      let r=Math.random()*sum,to=-1;for(const[i,k]of o){if((r-=k)<0){to=i;break}}
+      if(to<0)st.push(c);else h[to].push(c);
+    }
+    if(ok||go>40){if(!ok)continue;T.hands=h;T.stock=mix(st);return T}
+  }
+}
+function playOut(T){while(T.phase==='play'){if(T.won>=0)collect(T);else play(T,quick(T))}return T}
+function worth(T,t){const g=points(T);return g[t]-g[1-t]+(T.pts[t]+T.ann[t]-T.pts[1-t]-T.ann[1-t])/160}
+const copy=T=>({...T,hands:T.hands.map(h=>[...h]),stock:[...T.stock],trick:[...T.trick],seen:[...T.seen],pts:[...T.pts],ann:[...T.ann],tricks:[0,0],score:[0,0],known:{},voids:T.voids.map(v=>[...v])});
+const LEVEL={easy:{deals:0,slip:.2},normal:{deals:8,slip:0},hard:{deals:60,slip:0}};
+function chooseCard(S,level){
+  const L=legal(S,S.turn),lv=LEVEL[level],p=S.turn;if(L.length===1)return L[0];
+  if(!lv.deals){if(Math.random()<lv.slip)return L[Math.random()*L.length|0];return quick({...S,phase:'play'})}
+  const sum=L.map(()=>0);
+  for(let k=0;k<lv.deals;k++){const T=imagine(S,p);L.forEach((c,i)=>{const U=copy(T);play(U,c);sum[i]+=worth(playOut(U),team(p))})}
+  return L[sum.indexOf(Math.max(...sum))];
+}
+// try out what the hand is worth as the one who names trumps, and what it is worth to pass
+function chooseBid(S,level){
+  const p=S.turn,me=team(p),deals=level==='hard'?60:level==='normal'?24:12,h=S.hands[p];
+  // one opening card for each suit
+  const open=[];for(let s=0;s<4;s++){const q=h.filter(c=>suit(c)===s);if(q.length)open.push(q.includes(s*6+2)&&q.includes(s*6+3)?s*6+3:Math.max(...q))}
+  const res=open.map(()=>[]);let pass=0;
+  const base={...S,phase:'play',bidder:p,high:1};
+  for(let k=0;k<deals;k++){
+    const T=imagine(base,p);
+    open.forEach((c,i)=>{const U=copy(T);U.turn=p;play(U,c);playOut(U);res[i].push([U.pts[me]+U.ann[me],U.pts[1-me]+U.ann[1-me]])});
+    const others=[];for(let i=0;i<S.n;i++)if(i!==p)others.push(i);
+    const q=S.bidder>=0?S.bidder:others[Math.random()*others.length|0],U=copy(T);
+    U.turn=q;U.bidder=q;U.high=S.high||1;playOut(U);pass+=worth(U,me);
+  }
+  pass/=deals;if(S.bidder<0&&p===S.dealer)pass=0; // everybody else passed: the cards are dealt again
+  const care=level==='easy'?-.5+Math.random()*1.2:.15;let b=0,top=pass+care;
+  for(let x=S.high+1;x<=5;x++)for(const r of res){
+    const v=r.reduce((a,[m,o])=>a+((m/33|0)>=x?(m/33|0):-x)-(o/33|0)+(m-o)/160,0)/deals+(p===S.dealer?0:.12*x);
+    if(v>top){top=v;b=x}
+  }
+  return b;
+}
+</script>
+<script>
+/* Card drawings made for Fuxi Games. Everything is drawn here in code; nothing is taken from an existing deck. */
+const SUITS={
+  trad:[['Hearts','#c4162d'],['Bells','#b36b00'],['Leaves','#1e7034'],['Acorns','#74401a']],
+  intl:[['Hearts','#c4162d'],['Diamonds','#1557c0'],['Spades','#1c1c24'],['Clubs','#1e7034']]};
+const RANKS={trad:[['9','Nine'],['2','Two'],['3','Three'],['4','Four'],['10','Ten'],['A','Ace']],
+  intl:[['9','Nine'],['J','Jack'],['Q','Queen'],['K','King'],['10','Ten'],['A','Ace']]};
+const HEART='M12 21.500C5.200 16.200 2 12.600 2 8.200 2 5 4.400 2.700 7.300 2.700c2 0 3.700 1.100 4.700 2.800 1-1.700 2.700-2.800 4.700-2.800C19.600 2.700 22 5 22 8.200c0 4.400-3.200 8-10 13.300z';
+const ART={
+  trad:[
+    `<path d="${HEART}" fill="#c4162d"/><path d="M6.300 6.200c-1.400.5-2 1.600-1.900 3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.300" stroke-linecap="round"/>`,
+    `<path d="M9.600 3.200a2.400 2.400 0 0 1 4.800 0" fill="none" stroke="#7a4300" stroke-width="1.600"/><circle cx="12" cy="13" r="9.200" fill="#f0a81c" stroke="#7a4300" stroke-width="1.400"/><path d="M3.200 11.200c5.800 2.300 11.800 2.300 17.600 0M3 14.200c5.800 2.300 12.200 2.300 18 0" fill="none" stroke="#7a4300" stroke-width="1.200"/><circle cx="12" cy="18" r="1.500" fill="#7a4300"/><path d="M12 18v4" stroke="#7a4300" stroke-width="1.400"/>`,
+    `<path d="M12 1.500c5.800 4.400 9 8 9 11.800 0 3-2.200 5-4.800 5-1.800 0-3.300-.8-4.200-2.300-.9 1.500-2.400 2.300-4.200 2.300-2.600 0-4.800-2-4.800-5C3 9.500 6.200 5.900 12 1.500z" fill="#1e7034"/><path d="M12 5.500V22.500M12 10.500l4-2.600M12 10.500L8 7.900M12 14l4.600-2.600M12 14l-4.600-2.600" fill="none" stroke="#0f4a20" stroke-width="1.300" stroke-linecap="round"/>`,
+    `<path d="M5.200 11.500c.2 6 3.200 9.300 6.800 11 3.600-1.700 6.600-5 6.800-11z" fill="#c98a3c" stroke="#5c3010" stroke-width="1"/><path d="M8.200 13.500c.3 2.800 1.300 4.600 2.600 5.900" fill="none" stroke="#f3cf94" stroke-width="1.300" stroke-linecap="round"/><path d="M3 11.300c0-4 3.800-6.800 9-6.800s9 2.800 9 6.800c0 1-.8 1.500-1.700 1.500H4.700C3.800 12.800 3 12.300 3 11.300z" fill="#74401a"/><path d="M12 4.800c0-1.500.5-2.600 1.700-3.500" fill="none" stroke="#74401a" stroke-width="2" stroke-linecap="round"/><path d="M6.500 9l2 2M10 7.500l2.500 2.500M14 7.500l2.500 2.500" stroke="#b97f4a" stroke-width="1" stroke-linecap="round"/>`],
+  intl:[
+    `<path d="${HEART}" fill="#c4162d"/>`,
+    `<path d="M12 1.200L20.500 12 12 22.800 3.500 12z" fill="#1557c0"/>`,
+    `<path d="M12 1.500c5.800 4.600 9.200 8 9.200 11.900 0 2.900-2.100 4.800-4.600 4.800-1.500 0-2.700-.6-3.600-1.700.2 2.300 1 4.300 2.300 6H8.700c1.300-1.700 2.100-3.700 2.300-6-.9 1.100-2.100 1.700-3.600 1.700-2.500 0-4.600-1.900-4.600-4.800C2.800 9.500 6.200 6.100 12 1.500z" fill="#1c1c24"/>`,
+    `<g fill="#1e7034"><circle cx="12" cy="6.500" r="4.800"/><circle cx="6.500" cy="13.500" r="4.800"/><circle cx="17.500" cy="13.500" r="4.800"/><path d="M10.500 10h3c0 5 .6 9 2.600 12.500H7.900C9.900 19 10.500 15 10.500 10z"/></g>`]};
+const pip=(f,s,x,y,w,flip)=>`<svg x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}" viewBox="0 0 24 24">${flip?`<g transform="rotate(180 12 12)">${ART[f][s]}</g>`:ART[f][s]}</svg>`;
+// three figures, drawn with the colour of their suit
+const SKIN='#f2c9a1',INK='#2b1a14';
+const face=(cx,cy)=>`<circle cx="${cx-5}" cy="${cy}" r="1.700" fill="${INK}"/><circle cx="${cx+5}" cy="${cy}" r="1.700" fill="${INK}"/>`;
+const FIG=[
+  c=>`<path d="M16 104c0-25 13-36 34-36s34 11 34 36z" fill="${c}"/><path d="M50 69l-13 8 13 14 13-14z" fill="#fff6e2"/><path d="M50 91v13" stroke="#fff6e2" stroke-width="3"/><rect x="44" y="58" width="12" height="14" fill="#dba97c"/>
+   <path d="M31 42c0 16 8 24 19 24s19-8 19-24c0-9-7-14-19-14s-19 5-19 14z" fill="${SKIN}"/><path d="M30 46c-4-18 6-24 20-24s24 6 20 24c-3-7-9-9-20-9s-17 2-20 9z" fill="#8a4b1f"/>
+   <path d="M27 30c4-14 14-19 25-18 12 1 20 8 21 18-14-5-32-5-46 0z" fill="${c}"/><path d="M27 30c14-5 32-5 46 0v5c-14-5-32-5-46 0z" fill="#ffc94a"/><path d="M68 22C80 18 84 8 81 0c-9 3-15 11-13 22z" fill="#fff6e2" stroke="${INK}" stroke-width="1.500"/>${face(50,47)}<path d="M44 56c4 3 8 3 12 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+  c=>`<path d="M12 104c0-25 14-36 38-36s38 11 38 36z" fill="${c}"/><path d="M24 76l14-7 12 35H36zM76 76l-14-7-12 35h14z" fill="#ffc94a"/><rect x="43" y="57" width="14" height="14" fill="#dba97c"/>
+   <path d="M30 38c0 19 8 28 20 28s20-9 20-28z" fill="${SKIN}"/><path d="M50 52c-5-4-14-3-19 4 7 3 14 2 19-1 5 3 12 4 19 1-5-7-14-8-19-4z" fill="#3a2317"/>
+   <path d="M18 37c10-6 20-8 32-8s22 2 32 8c-4 5-14 6-32 6s-28-1-32-6z" fill="${INK}"/><path d="M32 31c1-13 7-20 18-20s17 7 18 20c-12-3-24-3-36 0z" fill="${INK}"/><path d="M32 31c12-3 24-3 36 0v-5c-12-3-24-3-36 0z" fill="${c}"/><circle cx="64" cy="25" r="5" fill="#ffc94a"/>${face(50,48)}`,
+  c=>`<path d="M20 104c-2-20 3-31 12-41C23 66 15 65 12 59c-2-5 2-9 8-13l15-17c5-6 13-10 24-9 18 1 29 17 30 40 1 17-2 31-5 44z" fill="#f7efdf" stroke="${INK}" stroke-width="2.500" stroke-linejoin="round"/>
+   <path d="M60 21c18 2 28 17 29 39 1 17-2 31-5 44H70c6-24 5-60-10-83z" fill="${c}"/><path d="M44 26l3-14 12 10z" fill="#f7efdf" stroke="${INK}" stroke-width="2.500" stroke-linejoin="round"/>
+   <path d="M37 29l8 34M22 45l21 8M45 63c9 5 17 5 25-1" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/><circle cx="43" cy="39" r="3" fill="${INK}"/><circle cx="18" cy="55" r="1.800" fill="${INK}"/>
+   <path d="M53 12L50-3l9 7 5-11 6 11 9-5-4 16z" fill="#ffc94a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`];
+// queen and king for the deck with hearts and spades
+const FIGI=[FIG[0],
+  c=>`<path d="M24 62c-4-34 4-50 26-50s30 16 26 50c-2 10-8 14-14 14H38c-6 0-12-4-14-14z" fill="#8a4b1f"/><path d="M14 104c0-24 13-33 36-33s36 9 36 33z" fill="${c}"/><path d="M36 73c3 9 8 13 14 13s11-4 14-13z" fill="#dba97c"/><path d="M34 74c4 12 9 17 16 17s12-5 16-17" fill="none" stroke="#ffc94a" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="94" r="4.500" fill="#ffc94a"/><rect x="44" y="60" width="12" height="15" fill="#dba97c"/>
+   <path d="M32 40c0 18 8 28 18 28s18-10 18-28c0-9-7-13-18-13s-18 4-18 13z" fill="${SKIN}"/><path d="M31 44c1-12 9-18 20-19 10 1 17 7 18 19-8-3-14-7-18-13-5 7-12 11-20 13z" fill="#8a4b1f"/><path d="M32 22L28 3l11 8L50-2l11 13 11-8-4 19c-12-4-24-4-36 0z" fill="#ffc94a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>${face(50,48)}<path d="M45 57c3 3 7 3 10 0" fill="none" stroke="#b3202f" stroke-width="3" stroke-linecap="round"/>`,
+  c=>`<path d="M10 104c0-25 15-35 40-35s40 10 40 35z" fill="${c}"/><path d="M26 72c6 10 14 14 24 14s18-4 24-14l8 6c-7 13-18 19-32 19s-25-6-32-19z" fill="#fff6e2"/><path d="M36 85l2 5M50 88v6M64 85l-2 5" stroke="${INK}" stroke-width="2.500" stroke-linecap="round"/>
+   <path d="M30 36h40v12c0 14-8 22-20 22s-20-8-20-22z" fill="${SKIN}"/><path d="M29 42c5 8 11 11 21 11s16-3 21-11c4 24-4 42-21 42S25 66 29 42z" fill="#6e6259"/><path d="M42 61c5 3 11 3 16 0" fill="none" stroke="${SKIN}" stroke-width="3" stroke-linecap="round"/>
+   <path d="M27 34L22 8l14 11L50 2l14 17L78 8l-5 26c-15-4-31-4-46 0z" fill="#ffc94a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="23" r="4" fill="${c}"/>${face(50,44)}`];
+// a drawn card: big corner number and suit, a clear picture in the middle
+function cardSVG(c,f){
+  if(f==='hung')return HU.card(c);
+  const s=c/6|0,r=c%6,col=SUITS[f][s][1],t=RANKS[f][r][0];let m='';
+  if(r===0)for(const[x,y]of[[39,56],[61,56],[83,56],[39,84],[61,84],[83,84],[39,112],[61,112],[83,112]])m+=pip(f,s,x,y,20,false);
+  else if(r===4)for(const[x,y]of[[40,50],[78,50],[59,63],[40,78],[78,78],[40,104],[78,104],[59,91],[40,130],[78,130]])m+=pip(f,s,x,y,20,false);
+  else if(r===5)m=`<circle cx="60" cy="94" r="39" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>`+pip(f,s,60,94,58,false);
+  else m=`<g transform="translate(18 ${46}) scale(.9)">${(f==='intl'?FIGI:FIG)[r-1](col)}</g>`;
+  return `<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="#fffdf7" stroke="#3a2a20" stroke-width="2"/><text x="${t==='10'?7:9}" y="35" font-size="36" font-weight="800" fill="${col}" letter-spacing="${t==='10'?-2.500:0}">${t}</text>${pip(f,s,r===4?60:t==='Q'||t==='K'||t==='A'?52:46,23,23)}<g>${m}</g></svg>`;
+}
+const suitSVG=(s,f)=>`<svg class="suit" viewBox="0 0 24 24" aria-hidden="true">${ART[f][s]}</svg>`;
+// cross-stitch, the needlework of village tablecloths: each letter in a pattern is one stitch
+const STITCH=['....r.....r....','...rrr...rrr...','..rr.rr.rr.rr..','.rr...rrr...rr.','rr..w..r..w..rr','r..www...www..r','rr..w..r..w..rr','.rr...rrr...rr.','..rr.rr.rr.rr..','...rrr...rrr...','....r.....r....'];
+const stitches=(rows,col,k=4)=>rows.map((r,y)=>[...r].map((ch,x)=>col[ch]?`<path d="M${x*k+.6} ${y*k+.6}l${k-1.2} ${k-1.2}m0-${k-1.2}l-${k-1.2} ${k-1.2}" stroke="${col[ch]}"/>`:'').join('')).join('');
+const uri=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const BAND=uri(`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="44" stroke-width="1.500" stroke-linecap="round">${stitches(STITCH,{r:'#f3e7cf',w:'#ff8f7a'})}</svg>`);
+const BACK=`<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="#fffdf7" stroke="#3a2a20" stroke-width="2"/><rect x="8" y="8" width="94" height="144" rx="6" fill="#b3202f"/><svg x="10" y="10" width="90" height="140" viewBox="0 0 60 93.300" stroke-width="1.300" stroke-linecap="round">${[0,1,2].map(i=>`<g transform="translate(0 ${i*31-5})">${stitches(STITCH,{r:'#fff3dc',w:'#ffc94a'})}</g>`).join('')}</svg></svg>`;
+
+</script>
+<script>
+/* Hungarian-style deck, newly drawn in code for Fuxi Games. It follows the traditional layout of about 1835
+   (seasons on the aces, mounted kings, characters from the story of William Tell); no existing card was copied or traced. */
+const HU=(()=>{
+const K='#2b1a14',G='#f2b632',W='#fffaf0',RED='#c4162d',GRN='#2c7d3c',BLU='#2d5f9e',BRN='#7a4a22',SK='#f3cda6',ST='#aeb9c2';
+const COL=[RED,'#b36b00','#1e7034','#74401a'];
+const P=(d,f='none',x='')=>`<path d="${d}" fill="${f}" ${x}/>`,E=(x,y,a,b,f,q='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${q}/>`;
+const L=(d,c,w=2)=>P(d,'none',`stroke="${c}" stroke-width="${w}" stroke-linecap="round"`),N='stroke="none"';
+const at=(x,y,s,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${s}</g>`;
+// suit symbols in the old colours
+const SUIT=[
+  P(HEART,RED,'stroke="#7d0a1a" stroke-width="1.200"')+L('M6.500 6.200c-1.500.6-2.100 1.700-2 3.200','#ff9aa5',1.500),
+  P('M9.500 3.400a2.500 2.500 0 0 1 5 0',"none",`stroke="${K}" stroke-width="1.500"`)+E(12,13,9.300,9.300,G,`stroke="${K}" stroke-width="1.200"`)+P('M2.900 11.500c6 2.200 12.200 2.200 18.200 0v3.200c-6 2.200-12.200 2.200-18.200 0z',RED,`stroke="${K}" stroke-width=".9"`)+P('M4.200 17.700c5 1.800 10.600 1.800 15.600 0-1.600 2.800-4.500 4.600-7.800 4.600s-6.200-1.800-7.800-4.600z',GRN,`stroke="${K}" stroke-width=".9"`)+E(12,19.300,1.300,1.300,K)+L('M6.500 7.500c1-1 2-1.500 3-1.700','#fff3c4',1.300),
+  P('M12 1.500l2.600 3.300 3.600-.3-.2 3.800 3.300 2-2.200 3 1.300 3.700-4 .4-1.700 2.700L12 18.400l-2.700 1.700-1.700-2.700-4-.4 1.300-3.700-2.200-3 3.300-2-.2-3.800 3.600.3z',GRN,'stroke="#123f1e" stroke-width="1.100" stroke-linejoin="round"')+L('M12 5v18M12 10l3.300-2M12 10L8.700 8M12 14l3.800-2M12 14l-3.800-2','#bfe08a',1.100),
+  P('M6 11.500h12c.3 5.500-2.200 9.300-6 11.200-3.800-1.900-6.300-5.700-6-11.200z',G,`stroke="${K}" stroke-width="1.100"`)+P('M6 11.500h4c0 4.500.5 8 2 11.200-3.800-1.900-6.300-5.700-6-11.200z',RED,N)+P('M3 11.200C3 7 6.800 4.300 12 4.300S21 7 21 11.200c0 1-.8 1.600-1.800 1.600H4.800c-1 0-1.800-.6-1.800-1.600z',GRN,`stroke="${K}" stroke-width="1.100"`)+L('M12 4.300c0-1.500.5-2.400 1.600-3.200',BRN,1.800)+L('M7 8.500l2 2M11 7l3 3M15.500 7l2 2','#9fd07f',1)];
+const suit=(s,x,y,w)=>`<svg x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}" viewBox="0 0 24 24">${SUIT[s]}</svg>`;
+
+// people: the middle of the head is 0,0 and the card's middle line lies at about y=50
+const body=(c,d='M-25 54c-1-22 5-34 15-37h20c10 3 16 15 15 37z')=>P(d,c);
+const head=(o={})=>(o.long?P('M-11-5c-3 10-3 19 0 24h22c3-6 3-15 0-24z',o.long):'')+P('M-4 8h8v10h-8z','#dba97c',N)+P('M-9-4c0-7 18-7 18 0 0 9-3 16-9 16S-9 5-9-4z',o.skin||SK)
+  +E(-4.200,-.5,1.200,1.400,K,N)+E(3.800,-.5,1.200,1.400,K,N)+L('M-6.300-3.600l3.600-.6M2.200-4.200l3.600.6',o.brow||K,1.200)+L('M-.4 0l-1.200 3.600 1.800.3','#b87648',1)+E(-6,3.500,1.500,1,'#e79a86',N)+E(5.800,3.500,1.500,1,'#e79a86',N);
+const smile=L('M-3 7.300c2 1.500 4 1.500 6 0','#a33',1.300);
+const tache=c=>P('M0 4.700c-2.500-1.200-6-.5-8 2.400 3 .6 6 .3 8-1 2 1.300 5 1.600 8 1-2-2.900-5.500-3.600-8-2.400z',c,N);
+const beard=(c,n=19)=>P(`M-9-1c0 4 2 6 4 6h10c2 0 4-2 4-6 2 9 0 ${n-5}-9 ${n}C-9 ${n-5}-11 8-9-1z`,c)+L('M-2.500 8.300c1.500 1 3.500 1 5 0','#a33',1.300);
+const beret=(c,band=G)=>P('M-14-5c-4-10 4-17 14-17s18 6 15 16c-9-4-20-4-29 1z',c)+P('M-12-4.500c8-4.500 17-4.800 25-1.700v3.200c-8-2.600-17-2.300-25 1.700z',band);
+const plume=(c,x=8,y=-19,k=1)=>at(x,y,P('M0 2C2-9 13-13 20-6c3 3 2 8-1 9-1-5-9-6-19-1z',c)+L('M2 1C6-5 12-7 17-3',K,.8),k);
+const armour=c=>P('M-17 20c6-3 28-3 34 0l1 34h-36z',ST)+L('M0 20v34M-16 36c10 3 22 3 32 0','#6d7b86',1.200)+P('M-25 54c-2-20 1-31 9-35l5 7-3 28zM25 54c2-20-1-31-9-35l-5 7 3 28z',c)+L('M-23 34c4 2 6 2 10 1M23 34c-4 2-6 2-10 1',K,1);
+const ruff=P('M-10 13l3 5 3-3 4 5 4-5 3 3 3-5c-6 4-14 4-20 0z',W);
+const crossbow=P('M-2-24h5v46h-5z',BRN)+P('M-19-12C-12-24 13-24 20-12c-9-6-30-6-39 0z',ST)+L('M-19-12L.5-5 20-12',K,.9);
+const hand=(x,y)=>E(x,y,3.800,3.400,SK);
+
+const THREE=[
+  // hearts: the governor with his falcon
+  ()=>body(RED)+P('M-10 17c3 8 4 20 4 37H6c0-17 1-29 4-37-6 4-14 4-20 0z',W)+L('M-5 27l2 2M3 33l2 2M-4 40l2 2M3 47l2 2',K,1.300)+L('M0 19v35',G,2)+head({long:'#4a2c1a'})+tache('#4a2c1a')+P('M-3 9h6l-3 6z','#4a2c1a',N)+beret('#33243f')+plume(W)
+    +at(-27,30,P('M-6 8c-3-9-1-16 5-19 5 0 7 4 6 9-1 6-3 12-6 18z',BRN)+P('M0-11c-5-1-8 2-7 5l-4 2 5 2','#a56a38')+E(-2.500,-7,1.100,1.100,K,N)+L('M-2-1l4 3M-3 3l4 3','#e6b980',1))+P('M-19 42c-4-5-9-5-12-2 2 4 7 7 13 8z',G),
+  // bells: the huntsman
+  ()=>body('#d98a1d')+P('M-10 17l10 12 10-12-2-1H-8z',W)+L('M-14 20L16 52',BRN,4)+head({long:'#8a4b1f'})+smile+beret(GRN,RED)+plume(RED)
+    +at(-22,40,P('M-9-6c2 11 12 15 21 9l-2-4c-6 4-12 1-13-7z',G)+E(-6,-6.500,3.600,1.600,W))+hand(-13,45),
+  // leaves: the knight
+  ()=>armour(GRN)+ruff+head({long:'#33211a'})+tache('#33211a')+P('M-2 9h4l-2 4z','#33211a',N)+beret(RED)+plume(W)+plume('#8fc1ea',3,-20,.8)+L('M-28 54V22',K,4.500)+L('M-28 54V22',G,2.600)+P('M-28 4l5 12-5 8-5-8z',ST)+hand(-28,42),
+  // acorns: the archer
+  ()=>at(19,18,`<g transform="rotate(24)">${crossbow}</g>`)+body(GRN)+P('M-8 17l8 9 8-9 4 2-3 35H-9l-3-35z',G)+L('M-6 30H6M-7 38H7M-7 46H7',BRN,1.500)+head({long:'#5a3519'})+beard('#5a3519',17)+tache('#5a3519')+beret(BRN,RED)+plume('#e9502e')+hand(-21,44)+L('M-21 44V22',BRN,2)+P('M-21 14l3 8h-6z',ST)];
+const TWO=[
+  // hearts: the shepherd
+  ()=>L('M-28 54V4',K,4.200)+L('M-28 54V4',BRN,2.600)+L('M-28 4c0-9 11-9 11-1 0 4-4 5-6 3',BRN,2.800)+body('#4b6f96')+P('M-16 19c4 10 4 22 2 35h28c-2-13-2-25 2-35l-6-2H-10z',W)+L('M-10 18L14 52',BRN,3.500)+head()+beard('#3a241a',22)+P('M-11-3c-3-13 5-18 12-18s13 6 10 18c-7-4-15-4-22 0z',RED)+L('M-10-5c7-3.500 14-3.500 20 0',W,1.800)+hand(-27,38),
+  // bells: the old captain
+  ()=>body('#6b3f86')+P('M-25 54c0-20 4-31 13-35l3 35zM25 54c0-20-4-31-13-35l-3 35z',G)+head({long:'#b9b1a6',brow:'#8d867c'})+beard('#d8d2c8',24)+tache('#eee9df')+beret(BLU)+plume(W)+L('M-12 54V34',ST,4)+L('M-18 37h12',K,4)+L('M-18 37h12',G,2.400)+hand(-11,32),
+  // leaves: the elder in his fur hat
+  ()=>body('#8d2a2a')+P('M-9 17c-5 10-6 24-5 37h7L-3 24h6l4 30h7c1-13 0-27-5-37z','#9a6b3f')+head({long:'#6b4526'})+beard('#8b5a30',20)+tache('#6b4526')+P('M-13-4c-3-9 1-18 13-18S16-13 13-4c-8-4-18-4-26 0z','#5a3a22')+P('M-14-3c-1-4 1-6 3-6 7-3 15-3 22 0 2 0 4 2 3 6-9-4-19-4-28 0z','#a87645')+at(-18,42,P('M-9-7L3-9l5 13-12 3z',GRN)+L('M-6-4l7-1.500M-5 0l7-1.500',G,1.200))+hand(-11,48),
+  // acorns: the guard
+  ()=>L('M-28 54V2',K,4.200)+L('M-28 54V2',BRN,2.600)+P('M-28-12l4 12-4 5-4-5z',ST)+P('M-25 4c7-3 10 2 9 9-3-3-6-4-9-3zM-31 5l-5 2 5 3z',ST)+armour('#a3561f')+head()+tache('#8a4b1f')+P('M-3 9h6l-3 5z','#8a4b1f',N)+P('M-11-2c-2-14 4-19 11-19S13-16 11-2l-3-4H-8z',ST)+P('M-13-5c9-4 17-4 26 0l-2 4c-7-3-15-3-22 0z','#d3dbe0')+P('M0-20c-1-5 5-8 11-6 6 2 8 7 6 12-4-6-10-8-17-6z',RED)+hand(-28,38)];
+const crown=c=>P('M-12-8l-3-15 8 6 7-9 7 9 8-6-3 15C5-11-5-11-12-8z',G)+P('M-12-8c7-3 17-3 24 0v3.500c-7-2.600-17-2.600-24 0z',c)+E(0,-13,1.800,1.800,c,N);
+const KING=[['#f4efe6','#8a8076',RED,'#5a3519',W],['#b06a33','#4a2a14',BLU,'#c9c2b6',G],['#8f979d','#4b5359',GRN,'#33211a',G],['#4b3a33','#1c1411','#8d3b8a','#8a4b1f',RED]];
+const king=s=>{const[h,m,c,b,tr]=KING[s];return at(78,30,P('M-21 54c-3-21 2-34 11-37h20c11 4 17 17 18 37z',c)+P('M-10 17c-1 9 4 14 10 14s11-5 10-14c5 1 9 4 11 8-3 10-11 15-21 15s-18-5-21-15c2-4 6-7 11-8z',W)+L('M-14 27l1.500 2.500M-6 33l1 2.500M6 33l-1 2.500M14 27l-1.500 2.500',K,1.300)+head({long:b})+beard(b,18)+tache(b)+crown(c)+hand(-15,40)+L('M-18 46L-9 22',G,2.600)+E(-8.500,20.500,2.800,2.800,c))
+  +P('M16 84c1-9-1-12-6-14-4-2-6-6-3-10l13-12c4-5 10-8 17-7 13 2 21 18 24 43z',h)+P('M37 41c12 0 24 16 28 43H51c-1-20-6-33-14-43z',m)+P('M25 46l2-10 8 6z',h)+E(25.500,54,1.900,2.100,K,N)+E(11,65,1.200,1,K,N)+L('M21 46l7 21M12 60l14 5M28 67c8 4 14 4 22 0',tr===W?RED:tr,2.600)+E(27.500,66.500,2.200,2.200,G)};
+
+// aces: one scene for each season
+const SCENE=[
+  ()=>P('M0 80V62c18-9 36-9 55-3s37 4 55-4v25z','#9fd07a',N)+P('M0 80V72c30-7 70-7 110-1v9z','#6fb65a',N)+L('M14 64V50M98 66V50',BRN,2.500)+E(14,46,8,7,'#f6b3c4')+E(98,46,8,7,'#f6b3c4')+L('M11 45h0M16 43h0M15 49h0M95 45h0M101 44h0M98 49h0',W,2.600)
+    +at(55,46,P('M-18 36c1-11 6-18 12-21H6c6 3 11 10 12 21z','#e0566b')+P('M-7 15c2 5 12 5 14 0l3 21h-20z',W)+head({long:'#c98a2e'})+smile+P('M-9-6C-8-15 8-15 9-6z','#f0cf6a')+E(0,-6,17,3.600,'#f7dd8a')+L('M-9-8c6-2 12-2 18 0',RED,2.200)+L('M-13 30l3-9M13 30l-3-9',K,.8))+L('M36 78l5-10M41 79l2-11M46 78l-2-10',GRN,1.600)+E(40,67,3,3,RED)+E(45,65,3,3,G)+E(35,69,3,3,W)+L('M76 76h0M84 72h0M92 77h0M20 76h0M28 72h0','#fff',3),
+  ()=>E(96,50,9,9,'#f7c531')+L('M96 36v-3M83 50h-3M86 40l-2-2M106 40l2-2','#f7c531',2)+P('M0 80V60c36-7 74-7 110 0v20z','#e9bd4a',N)+L('M6 78V60M13 79V58M20 78V60M27 79V59M83 79V59M90 78V60M97 79V58M104 78V60','#b97a14',1.800)+L('M6 60l-2-4M6 60l2-4M13 58l-2-4M13 58l2-4M20 60l-2-4M20 60l2-4M27 59l-2-4M27 59l2-4M83 59l-2-4M83 59l2-4M90 60l-2-4M90 60l2-4M97 58l-2-4M97 58l2-4M104 60l-2-4M104 60l2-4','#b97a14',1.800)
+    +at(55,46,P('M-19 36c0-11 5-18 12-21H7c7 3 12 10 12 21z',W)+L('M-9 17l3 19M9 17l-3 19',RED,3)+head({skin:'#e8b487'})+smile+L('M-8-4c1 3 0 5 1 7M8-4c-1 3 0 5-1 7','#6b3f1c',2)+P('M-9-6C-8-16 8-16 9-6z','#e3b650')+E(0,-6,18,3.800,'#f2d272')+L('M-9-8c6-2 12-2 18 0',GRN,2.200))+P('M74 74c10 0 14-8 10-17-1 8-6 12-12 12z',ST)+L('M73 72l-6 5',BRN,3.500)+hand(68,75),
+  ()=>L('M4 80V44c0-5 14-6 20-4M106 80V44c0-5-14-6-20-4',BRN,2.500)+[[10,52],[18,46],[100,52],[92,46]].map(([x,y])=>at(x-7,y-6,`<g transform="scale(.6)">${SUIT[2]}</g>`)).join('')+[[14,62],[96,62]].map(([x,y])=>[[0,0],[5,0],[-5,0],[2.500,4.500],[-2.500,4.500],[0,9]].map(([a,b])=>E(x+a,y+b,2.900,2.900,'#6d3a8c')).join('')).join('')
+    +at(56,50,P('M-16 34c0-10 3-16 9-19H7c6 3 9 9 9 19z',W)+P('M-8 16h16l1 18H-9z',BLU)+head({long:'#5a3519'})+smile+P('M-10-5c-1-10 4-13 10-13s11 3 10 13c-6-3-14-3-20 0z',RED),.84)+P('M29 66h52l-4 18H33z',BRN)+E(55,66,26,5,'#6d3a8c')+L('M31 73h48',G,2.600)+L('M42 71v12M55 72v12M68 71v12','#4a2a14',1.300)+E(40,64.500,2.600,2.600,'#8d56ad')+E(47,66,2.600,2.600,'#8d56ad')+E(64,66,2.600,2.600,'#8d56ad')+E(71,64.500,2.600,2.600,'#8d56ad'),
+  ()=>P('M0 46c30-9 80-9 110 0v34H0z','#cfe1ee',N)+P('M0 80V66c30-8 80-8 110 0v14z','#fff',N)+L('M97 72V46M97 58l-8-8M97 54l8-8M97 50l-4-5',BRN,2.800)+L('M10 46h0M24 54h0M34 44h0M82 46h0M74 42h0M106 56h0M15 62h0M86 60h0','#fff',3.200)
+    +at(44,55,P('M-19 36c0-12 5-19 12-22H7c7 3 12 10 12 22z','#7a3b2a')+P('M-10 12c6 5 14 5 20 0l1 6c-7 5-15 5-22 0z',GRN)+P('M4 17l5 0 1 13-5 1z',GRN)+head()+beard('#d8d2c8',15)+tache('#eee9df')+P('M-10-5c-2-13 5-15 10-15s12 2 10 15c-6-3-14-3-20 0z',BLU)+P('M-11-3c7-4 15-4 22 0v-4c-7-4-15-4-22 0z',W)+E(0,-20.500,3,3,W),.84)
+    +at(79,74,L('M-9 5L9 0M-9 0L9 5',BRN,3.600)+P('M-7 1c-3-8 3-10 2-17 5 3 5 6 5 9 2-2 2-4 2-5 5 4 6 9 4 13z','#ee6a1f')+P('M-3 1c-1-5 2-6 2-9 3 3 5 6 3 9z',G,N))];
+const T=['9','2','3','4','10','A'];
+function card(c){
+  const s=c/6|0,r=c%6,ink=COL[s];let half='',all='';
+  const num=`<text x="${r===4?5:8}" y="35" font-size="${r===4?35:37}" font-weight="800" fill="${ink}" letter-spacing="${r===4?-2.500:0}" stroke="${W}" stroke-width="4" paint-order="stroke">${T[r]}</text>`;
+  if(r===5)half=SCENE[s]()+suit(s,90,21,29)+suit(s,49,21,23);
+  else if(r===3)half=king(s)+suit(s,45,22,25);
+  else if(r===2)half=at(79,30,THREE[s]())+suit(s,44,22,25);
+  else if(r===1)half=at(78,30,TWO[s]())+suit(s,21,61,28);
+  else{
+    // nine or ten symbols: a column of four on each side, the rest in the middle
+    const col=[20,44,68,92].map(y=>suit(s,89,y,22)).join('');
+    all=col+`<g transform="rotate(180 55 80)">${col}</g>`+(r===0?suit(s,55,80,26):suit(s,55,56,22)+`<g transform="rotate(180 55 80)">${suit(s,55,56,22)}</g>`);
+  }
+  // both ends show the same picture, like the real cards
+  const h=`<svg x="0" y="0" width="110" height="80" viewBox="0 0 110 80"><g stroke="${K}" stroke-width="1.100" stroke-linejoin="round">${half}</g></svg>`;
+  return `<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="#fffaf0"/><g stroke="${K}" stroke-width="1.100">${h}<g transform="rotate(180 55 80)">${h}</g>${all}</g>${r>0&&r!==4?`<path d="M2 80h106" stroke="${K}" stroke-width="3.600"/><path d="M2 80h106" stroke="${G}" stroke-width="1.600"/>`:''}${num}<g transform="rotate(180 55 80)">${num}</g><rect x="1" y="1" width="108" height="158" rx="11" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>`;
+}
+return{card,suit:s=>SUIT[s]};
+})();
+// the same suits and ranks as the simple deck, with the old coloured symbols
+SUITS.hung=SUITS.trad;RANKS.hung=RANKS.trad;ART.hung=[0,1,2,3].map(HU.suit);
+
+</script>
+<script>
+/* Every text of Cruce, in English and Romanian. p = 0 is the player, otherwise n is the name. */
+const ptRo=n=>n===1?'1 punct':n===0||n%100>0&&n%100<20?`${n} puncte`:`${n} de puncte`;
+const TEXT={
+en:{
+  suits:{trad:['Hearts','Bells','Leaves','Acorns'],intl:['Hearts','Diamonds','Spades','Clubs']},
+  ranks:{trad:['nine','two','three','four','ten','ace'],intl:['nine','jack','queen','king','ten','ace']},
+  card:(r,s)=>`${r} of ${s.toLowerCase()}`,
+  links:[['/guides/cruce-rules/','Rules in detail'],['/guides/cruce-strategy/','Strategy'],['/privacy/','Privacy']],
+  menu:'Menu',home:'Home',hint:'Hint',imBack:'I’m back',language:'Language',you:'You',we:'We',they:'They',player:n=>`Player ${n}`,
+  partner:'partner',computer:'computer',away:'away',off:'reconnecting',bid:b=>b?`Bid ${b}`:'Pass',cardsLeft:n=>`${n} cards`,left:n=>`${n} left`,trumps:'Trumps',playTo:n=>`Playing to ${n}`,
+  didBid:(p,n,b)=>`${p?n:'You'} bid ${b}`,
+  lead0:'You won the bidding. The suit of your first card becomes trumps.',lead:'You lead. Play any card.',stock:'Your turn. You can play any card while there are cards to draw.',
+  follow:s=>`Follow suit: ${s.toLowerCase()}.`,higher:s=>`Follow suit with a higher card: ${s.toLowerCase()}.`,must:s=>`You have no ${s.toLowerCase()}, so you must play a trump.`,free:s=>`You have no ${s.toLowerCase()} and no trumps. Play any card.`,
+  thinks:n=>`${n} is thinking…`,waits:n=>`Waiting for ${n}…`,wins:(p,n)=>p?`${n} wins the trick.`:'You win the trick.',bids:n=>`${n} is bidding…`,howMany:'How many points will your side make?',autoYou:'The computer is playing for you.',
+  bidTitle:'Your bid',bidOver:(p,n,b)=>`${n} bid ${b}. Bid higher or pass.`,bidFirst:'One bid is worth 33 card points.',pts:n=>`${n} pts`,pass:'Pass',
+  passed:'Everybody passed. New cards.',takes:(p,n,x)=>`${p?`${n} takes`:'You take'} ${x} ${x===1?'point':'points'}.${p?'':' You lead.'}`,wonBid:(p,n,b)=>`${p?`${n} wins`:'You win'} the bidding with ${b}.`,
+  pair:(p,n,a)=>`${p?`${n} announces`:'You announce'} ${a}!`,isTrump:s=>`Trumps: ${s}`,again:c=>`Tap the ${c} again to play it.`,
+  tipBid:b=>b?`With these cards, ${b} looks right.`:'With these cards, passing looks best.',tipCard:(c,a)=>`Try the ${c}.${a?` It announces a pair for ${a} points.`:''}`,
+  intro:'The trick-taking card game with partners, bids and trumps.',resume:'Back to the game',others:'Play other people',othersText:'Find a game in seconds, or invite friends.',online:'Play online',
+  vsComputer:'Play the computer',players:'Players',four:'4, in pairs',two:'2',skill:'Computer skill',easy:'Easy',normal:'Normal',hard:'Hard',target:'Play to',beat:'Must beat',offW:'Off',on:'On',deal:'Deal the cards',
+  look:'Cards and sound',deck:'Deck',hung:'Hungarian',simple:'Simple',intl:'Hearts and spades',tapWith:'Play a card with',tap1:'One tap',tap2:'Two taps',sound:'Sound',won:(w,g)=>`Games won: ${w} of ${g}`,
+  winGame:(s,one)=>`${s} ${one?'wins':'win'} the game`,side:(a,b)=>`${a} and ${b}`,made:'Bid made',missed:'Bid missed',
+  endBid:(s,b,x,ok)=>`${s} bid ${b}, so ${b*33} points were needed. ${ok?`That worked with ${x}.`:`With ${x}, that was not enough.`}`,
+  rows:['Cards taken','Pairs','Together','This hand',n=>`Score (to ${n})`],next:'Next hand',newGame:'New game',rematch:'Play again',leave:'Leave the game',
+  quick:'Quick match',quickText:'We look for other players for 4 seconds. If nobody is free, the computer takes the empty seats. Quick matches go to 6.',find:'Find a game',friends:'Play with friends',friendsText:'Create a room and send the link to your friends, or join with a 4-letter code.',create:'Create a room',code:'Room code',join:'Join',back:'Back',
+  looking:'Looking for players…',lookingText:'If nobody is free in a few seconds, you play the computer.',cancel:'Cancel',found:'Players found',foundText:'Dealing the cards…',nobody:'Nobody else was free just now, so you are playing the computer.',
+  room:c=>`Room ${c}`,roomText:'Send the link to your friends, or tell them the code. The computer plays on the empty seats.',copy:'Copy link',copied:'Link copied',yourName:'Your name (friends in this room see it)',team:n=>`Pair ${n}`,host:'host',swap:'Change the pairs',timer:'Turn timer',sec:n=>n===60?'1 min':`${n} s`,start:'Start the game',waitHost:'The host starts the game.',
+  onGame:'Online game',onText:'The game is still going. If you leave, the computer plays on for you. If you only go Home, you can come back, but your turns keep running.',
+  connecting:'Connecting…',lost:'Connection lost. Reconnecting…',noConn:'No connection right now. Trying again…',noRoom:'Could not create a room. Check your connection and try again.',need4:'Enter the 4-letter room code.',gone:'That room no longer exists.',started:'That game has already started.',full:'That room is full.',elsewhere:'This game is now open in another tab.',
+  late:'Your time ran out before the move arrived.',bad:'That move was not valid.',lateBid:'Time ran out, so you passed. If it happens twice in a row, the computer plays for you.',lateCard:'Time ran out, so a card was played for you. If it happens twice in a row, the computer plays for you.',lateAway:'Time ran out twice, so the computer is playing for you. Press I’m back to take over again.',welcome:'Welcome back. You are playing again.',
+  hasLeft:(n,c)=>`${n} left, so the computer takes over as ${c}.`,
+  rules:(r,cap)=>`<h3>How to play</h3><p>Cruce means “cross”. With four players, partners sit across from each other and their points count together.</p>@CARDS@
+<p>There are 24 cards. From high to low: ace (11 points), ten (10), ${r[3]} (4), ${r[2]} (3), ${r[1]} (2) and nine (0). Note that the ten beats the ${r[3]}.</p>
+<ul><li><b>Bidding.</b> Everybody speaks once. A bid of 1 promises 33 points for your side, 2 promises 66, and so on. The highest bid plays first. If all pass, the cards are dealt again.</li>
+<li><b>Trumps.</b> The suit of the very first card becomes trumps and beats the other suits.</li>
+<li><b>Following.</b> Play the suit that was led. If you have none, you must play a trump. If you have no trumps either, play anything.</li>
+<li><b>Pairs.</b> Lead the ${r[2]} or ${r[3]} while you hold the other one of the same suit, and your side gets 20 points, or 40 in trumps. The game announces it for you.</li>
+<li><b>Score.</b> Every full 33 points is worth 1. If the side that won the bidding makes less than it promised, it loses its bid instead.</li>
+<li><b>Two players.</b> You each get 8 cards and draw one after every trick. While there are cards to draw, you may play anything.</li>
+<li><b>Must beat.</b> With this option on, you must also play a higher card if you can, unless a trump has already been played on another suit.</li>
+<li><b>Online.</b> If your time runs out twice in a row, the computer plays for you until you press “I’m back”.</li></ul>
+<p>House rules differ from region to region. These are the ones used here.</p>`
+},
+ro:{
+  suits:{trad:['Roșu','Dubă','Verde','Ghindă'],intl:['Inimă roșie','Romb','Pică','Treflă']},
+  ranks:{trad:['nouar','doiar','treiar','pătrar','zecar','as'],intl:['nouar','valet','damă','rege','zecar','as']},
+  card:(r,s)=>`${r} de ${s.toLowerCase()}`,
+  links:[['/ro/ghiduri/cruce-reguli/','Reguli pe larg'],['/ro/ghiduri/cruce-strategie/','Strategie'],['/ro/confidentialitate/','Confidențialitate']],
+  menu:'Meniu',home:'Acasă',hint:'Sfat',imBack:'M-am întors',language:'Limba',you:'Tu',we:'Noi',they:'Ei',player:n=>`Jucătorul ${n}`,
+  partner:'partener',computer:'calculator',away:'plecat',off:'se reconectează',bid:b=>b?`Licitează ${b}`:'Pas',cardsLeft:n=>n===1?'o carte':`${n} cărți`,left:n=>n===1?'1 rămasă':`${n} rămase`,trumps:'Tromf',playTo:n=>`Se joacă până la ${n}`,
+  didBid:(p,n,b)=>p?`${n} a licitat ${b}`:`Ai licitat ${b}`,
+  lead0:'Ai câștigat licitația. Culoarea primei tale cărți devine tromf.',lead:'Tu începi. Joacă orice carte.',stock:'E rândul tău. Cât timp mai sunt cărți de tras, poți juca orice carte.',
+  follow:s=>`Răspunde la culoare: ${s.toLowerCase()}.`,higher:s=>`Răspunde la culoare cu o carte mai mare: ${s.toLowerCase()}.`,must:s=>`Nu ai ${s.toLowerCase()}, deci trebuie să dai tromf.`,free:s=>`Nu ai nici ${s.toLowerCase()}, nici tromf. Joacă orice carte.`,
+  thinks:n=>`${n} se gândește…`,waits:n=>`Așteptăm: ${n}…`,wins:(p,n)=>p?`${n} ia mâna.`:'Ai luat mâna.',bids:n=>`${n} licitează…`,howMany:'Câte puncte va face echipa ta?',autoYou:'Calculatorul joacă în locul tău.',
+  bidTitle:'Licitația ta',bidOver:(p,n,b)=>`${n} a licitat ${b}. Licitează mai mult sau spune pas.`,bidFirst:'Fiecare punct licitat înseamnă 33 de puncte din cărți.',pts:n=>`${n} pct`,pass:'Pas',
+  passed:'Toți au zis pas. Se împart din nou cărțile.',takes:(p,n,x)=>p?`${n} ia ${ptRo(x)}.`:`Ai luat ${ptRo(x)}. Tu începi.`,wonBid:(p,n,b)=>`${p?`${n} a câștigat`:'Ai câștigat'} licitația cu ${b}.`,
+  pair:(p,n,a)=>p?`${n} anunță ${a}!`:`Anunți ${a}!`,isTrump:s=>`Tromf: ${s}`,again:c=>`Atinge din nou cartea (${c}) ca s-o joci.`,
+  tipBid:b=>b?`Cu aceste cărți, ${b} pare potrivit.`:'Cu aceste cărți, cel mai bine e să spui pas.',tipCard:(c,a)=>`Încearcă ${c}.${a?` Anunți ${a} de puncte.`:''}`,
+  intro:'Jocul de cărți cu parteneri, licitație și tromf.',resume:'Înapoi la joc',others:'Joacă cu alți oameni',othersText:'Găsești un joc în câteva secunde sau îți inviți prietenii.',online:'Joacă online',
+  vsComputer:'Joacă împotriva calculatorului',players:'Jucători',four:'4, pe echipe',two:'2',skill:'Nivelul calculatorului',easy:'Ușor',normal:'Mediu',hard:'Greu',target:'Se joacă până la',beat:'Obligatoriu mai mare',offW:'Nu',on:'Da',deal:'Împarte cărțile',
+  look:'Cărți și sunet',deck:'Pachet',hung:'Ungurești',simple:'Simple',intl:'Franțuzești',tapWith:'Joacă o carte cu',tap1:'O atingere',tap2:'Două atingeri',sound:'Sunet',won:(w,g)=>`Jocuri câștigate: ${w} din ${g}`,
+  winGame:(s,one,me)=>me?'Ați câștigat jocul':`${s} ${one?'a':'au'} câștigat jocul`,side:(a,b)=>`${a} și ${b}`,made:'Licitație reușită',missed:'Licitație pierdută',
+  endBid:(s,b,x,ok)=>`Licitație: ${s}, ${b}. Era nevoie de ${ptRo(b*33)}. ${ok?`A reușit, cu ${ptRo(x)}.`:`Cu ${ptRo(x)} nu a fost de ajuns.`}`,
+  rows:['Cărți luate','Anunțuri','În total','Mâna aceasta',n=>`Scor (până la ${n})`],next:'Următoarea împărțire',newGame:'Joc nou',rematch:'Încă un joc',leave:'Ieși din joc',
+  quick:'Joc rapid',quickText:'Căutăm alți jucători timp de 4 secunde. Dacă nu e nimeni liber, calculatorul ocupă locurile goale. Jocul rapid merge până la 6.',find:'Găsește un joc',friends:'Joacă cu prietenii',friendsText:'Creează o cameră și trimite linkul prietenilor sau intră cu un cod de 4 litere.',create:'Creează o cameră',code:'Codul camerei',join:'Intră',back:'Înapoi',
+  looking:'Căutăm jucători…',lookingText:'Dacă nu e nimeni liber în câteva secunde, joci cu calculatorul.',cancel:'Renunță',found:'Am găsit jucători',foundText:'Se împart cărțile…',nobody:'Nu era nimeni liber acum, așa că joci cu calculatorul.',
+  room:c=>`Camera ${c}`,roomText:'Trimite linkul prietenilor sau spune-le codul. Pe locurile goale joacă și calculatorul.',copy:'Copiază linkul',copied:'Link copiat',yourName:'Numele tău (îl văd prietenii din cameră)',team:n=>`Echipa ${n}`,host:'gazdă',swap:'Schimbă echipele',timer:'Timp pentru o mutare',sec:n=>n===60?'1 min':`${n} s`,start:'Începe jocul',waitHost:'Gazda pornește jocul.',
+  onGame:'Joc online',onText:'Jocul continuă. Dacă ieși, calculatorul joacă în locul tău. Dacă mergi doar la pagina principală, poți reveni, dar timpul tău curge în continuare.',
+  connecting:'Se conectează…',lost:'Conexiune pierdută. Se reconectează…',noConn:'Nu există conexiune acum. Mai încercăm…',noRoom:'Camera nu a putut fi creată. Verifică conexiunea și încearcă din nou.',need4:'Scrie codul de 4 litere al camerei.',gone:'Camera nu mai există.',started:'Jocul a început deja.',full:'Camera este plină.',elsewhere:'Jocul este deschis acum în altă filă.',
+  late:'Timpul s-a terminat înainte să ajungă mutarea.',bad:'Mutarea nu era permisă.',lateBid:'Timpul s-a terminat, așa că ai zis pas. Dacă se întâmplă de două ori la rând, calculatorul joacă în locul tău.',lateCard:'Timpul s-a terminat, așa că s-a jucat o carte pentru tine. Dacă se întâmplă de două ori la rând, calculatorul joacă în locul tău.',lateAway:'Timpul s-a terminat de două ori, așa că acum joacă calculatorul. Apasă „M-am întors” ca să joci din nou.',welcome:'Bine ai revenit! Joci din nou.',
+  hasLeft:(n,c)=>`${n} a ieșit, așa că locul este preluat de calculator (${c}).`,
+  rules:(r)=>`<h3>Cum se joacă</h3><p>În patru jucători, partenerii stau față în față, în cruce, iar punctele lor se adună.</p>@CARDS@
+<p>Se joacă cu 24 de cărți. De la mare la mic: as (11 puncte), zecar (10), ${r[3]} (4), ${r[2]} (3), ${r[1]} (2) și nouar (0). Atenție: zecarul e mai mare decât cartea de 4 puncte.</p>
+<ul><li><b>Licitația.</b> Fiecare vorbește o singură dată. 1 înseamnă că echipa ta promite 33 de puncte, 2 înseamnă 66 și așa mai departe. Cine licitează cel mai mult începe. Dacă toți zic pas, cărțile se împart din nou.</li>
+<li><b>Tromful.</b> Culoarea primei cărți jucate devine tromf și bate celelalte culori.</li>
+<li><b>Răspunsul.</b> Joci culoarea cerută. Dacă nu o ai, trebuie să dai tromf. Dacă nu ai nici tromf, joci orice.</li>
+<li><b>Anunțul.</b> Începi mâna cu cartea de 3 sau de 4 puncte și o ai și pe cealaltă, de aceeași culoare: echipa ta primește 20 de puncte, sau 40 la tromf. Jocul anunță în locul tău.</li>
+<li><b>Scorul.</b> Fiecare 33 de puncte întregi valorează 1. Dacă echipa care a câștigat licitația face mai puțin decât a promis, pierde cât a licitat.</li>
+<li><b>În doi.</b> Fiecare primește 8 cărți și trage câte una după fiecare mână. Cât timp mai sunt cărți de tras, se poate juca orice.</li>
+<li><b>Obligatoriu mai mare.</b> Cu această opțiune trebuie să dai o carte mai mare, dacă ai, în afară de cazul în care s-a tăiat deja cu tromf.</li>
+<li><b>Online.</b> Dacă îți expiră timpul de două ori la rând, calculatorul joacă în locul tău până apeși „M-am întors”.</li></ul>
+<p>Regulile diferă de la o zonă la alta. Acestea sunt cele folosite aici.</p>`
+}};
+for(const l of['en','ro'])for(const k of['suits','ranks'])TEXT[l][k].hung=TEXT[l][k].trad;
+// one choice for all Fuxi Games pages; the first time, the browser's own language decides
+const readLang=()=>{let l=null;try{l=localStorage.getItem('fuxi-lang')}catch(e){}return l==='ro'||l==='en'?l:/^ro/i.test(navigator.language||'')?'ro':'en'};
+let lang=readLang(),t=TEXT[lang];
+function setLang(l){lang=l;t=TEXT[l];document.documentElement.lang=l;try{localStorage.setItem('fuxi-lang',l)}catch(e){}}
+document.documentElement.lang=lang;
+
+</script>
+<script>
+/* Online play for Cruce. The Fuxi Games server deals, checks every card and only sends a player their own hand.
+   N is the online game: seats are turned so that this player is always number 0. N is null when playing the computer. */
+let N=null,ws=null,wsTry=0,wsBeat=0,wsSeen=0,finding=null,netErr='',codeIn='';
+const canOnline=location.protocol!=='file:',ROOM='fuxi-cruce-room';
+const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function myKey(){let k=mem.get('tessera-key');if(!/^[a-z0-9]{32}$/.test(k||'')){k=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>'abcdefghijklmnopqrstuvwxyz012345'[b&31]).join('');mem.set('tessera-key',k)}return k}
+const post=(p,b,signal)=>fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{}),signal}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const tell=o=>ws&&ws.readyState===1?(ws.send(JSON.stringify(o)),true):false;
+async function quickMatch(){
+  const stop=new AbortController();if(finding)finding.abort();finding=stop;netErr='';showView('search');
+  let code=null;const late=setTimeout(()=>stop.abort(),7000);
+  try{code=(await post('/api/match',{key:myKey(),seats:cfg.n,game:'cruce'},stop.signal)).code}catch(e){}
+  clearTimeout(late);if(finding!==stop)return;finding=null;
+  if(code)return enterRoom(code);
+  startLocal();note=t.nobody;render();
+}
+function stopFinding(){const f=finding;finding=null;if(f)f.abort();showView('online')}
+async function createRoom(){
+  netErr='';let code=null;try{code=(await post('/api/room',{game:'cruce'})).code}catch(e){}
+  if(code)return enterRoom(code);netErr=t.noRoom;showView('online');
+}
+function enterRoom(code,quiet){
+  hangUp();if(!N)held={S,counted};
+  N={code,players:[],lobby:true,quiet:!!quiet,seen:false};S=null;note='';netErr='';wsTry=0;run++;mem.set(ROOM,code);$('felt').innerHTML='';
+  quiet?render():showView('room');connect();
+}
+function connect(){
+  const n=N;if(!n)return;const w=ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/api/room/'+n.code);
+  w.onopen=()=>{wsSeen=Date.now();w.send(JSON.stringify({t:'hi',key:myKey(),name:cfg.nick||'',game:'cruce'}))};
+  w.onmessage=e=>{
+    if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
+    if(m.t==='st'){wsTry=0;n.seen=true;take(m)}
+    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(m.game==='cruce'?'/cruce/':'/tessera/'+m.game+'/')+'?room='+c}
+    else if(m.t==='gone'){const q=n.quiet&&!n.seen;dropRoom();netErr=q?'':/started/.test(m.why)?t.started:/full/.test(m.why)?t.full:t.gone;showView(q?'menu':'online')}
+  };
+  w.onclose=e=>{
+    if(w!==ws||N!==n)return;
+    if(e.code===4001){dropRoom();netErr=t.elsewhere;return showView('online')}
+    n.lost=true;render();if(view==='room'&&!$('modal').hidden)showView('room');
+    setTimeout(()=>{if(w===ws&&N===n)connect()},Math.min(8000,400*2**wsTry++));
+  };
+  clearInterval(wsBeat);wsBeat=setInterval(()=>{if(w===ws&&w.readyState===1){if(Date.now()-wsSeen>40e3)w.close();else w.send('ping')}},15e3);
+}
+function hangUp(){clearInterval(wsBeat);const w=ws;ws=null;if(w)try{w.close()}catch(e){}}
+function dropRoom(){hangUp();N=null;mem.set(ROOM,'');run++;S=held.S;counted=held.counted;note='';sel=-1;tip=null;$('felt').innerHTML=''}
+function leaveRoom(){tell({t:'leave'});dropRoom();showView('menu')}
+// turns the table so that the player who received this sits at number 0
+function turned(c,me,n){
+  const at=i=>i<0?i:(i-me+n)%n,ro=a=>a.map((_,i)=>a[(i+me)%n]),two=a=>me%2?[a[1],a[0]]:a,tr=a=>a&&a.map(x=>({...x,p:at(x.p)}));
+  return{...c,hands:ro(c.hands).map(h=>Array.isArray(h)?h:Array(h).fill(-1)),stock:Array(c.stock).fill(-1),turn:at(c.turn),dealer:at(c.dealer),bidder:at(c.bidder),won:at(c.won),bids:ro(c.bids),voids:ro(c.voids),
+    trick:tr(c.trick),last:tr(c.last),pts:two(c.pts),ann:two(c.ann),tricks:two(c.tricks),score:two(c.score),known:Object.fromEntries(Object.entries(c.known).map(([k,v])=>[k,at(v)])),
+    result:c.result&&{got:two(c.result.got),win:c.result.win<0?-1:me%2?1-c.result.win:c.result.win}};
+}
+function take(m){
+  const d=m.s,k=d.players.length,old=S,wasLobby=N.lobby;
+  Object.assign(N,{...d,cr:null,quick:m.quick,me:m.you,lost:false,skew:Date.now()-m.now,players:d.players.map((_,i)=>({...d.players[(i+m.you)%k],seat:(i+m.you)%k})),hostMe:d.host===m.you});
+  if(N.lobby){S=null;return view==='menu'&&!$('modal').hidden?0:showView('room')}
+  if(!d.cr)return;
+  S=turned(d.cr,m.you,k);sel=-1;if(!old||old.turn!==S.turn||old.trick.length!==S.trick.length||old.phase!==S.phase)tip=null;
+  const nm=NAMES(),moved=!old||old.hand!==S.hand||old.phase!==S.phase||old.seen.length!==S.seen.length||old.won!==S.won||old.turn!==S.turn;
+  if(moved||m.no)note='';
+  if(wasLobby||!old||old.hand!==S.hand||old.phase==='over'&&S.phase!=='over'){if(S.phase==='bid')SFX.deal();$('felt').innerHTML='';counted=S.phase==='over'&&!old;if(!$('modal').hidden&&view!=='menu')hide()}
+  else{
+    const x=S.trick[S.trick.length-1];
+    if(S.seen.length>old.seen.length&&x){SFX.card();callOut(x.p,x.a,old.trump===null)}
+    if(old.phase==='bid'&&S.phase==='play')say(t.wonBid(S.bidder,nm[S.bidder],S.high),1800);
+    if(old.trick.length&&!S.trick.length&&S.last){
+      const w=S.phase==='play'?S.turn:old.won,p=S.last.reduce((a,x)=>a+PTS[rank(x.c)],0);SFX.take();
+      for(const e of[...$('felt').children]){e.classList.remove('win');e.dataset.gone=1;e.classList.add('in'+seatOf(w));setTimeout(()=>e.remove(),280)}
+      if(S.phase==='play')note=t.takes(w,nm[w],p);
+    }
+  }
+  if(S.phase==='passed'&&(!old||old.phase!=='passed'))say(t.passed,1700);
+  if(m.late)note=N.players[0].away?t.lateAway:old&&old.phase==='bid'?t.lateBid:t.lateCard;
+  if(m.no)note=t[m.no]||t.bad;
+  if(m.say)note=t.hasLeft(m.say.left||t.player(m.say.seat+1),m.say.as);
+  if(moved&&S.turn===0&&S.won<0&&(S.phase==='play'||S.phase==='bid')&&!N.players[0].away)SFX.turn();
+  render();
+  if(S.phase==='over'&&(!old||old.phase!=='over')){const h=S.hand;setTimeout(()=>{if(N&&S&&S.phase==='over'&&S.hand===h&&(view!=='menu'||$('modal').hidden))endHand()},old?800:0)}
+}
+function initOnline(){
+  if(!canOnline)return false;
+  const q=new URLSearchParams(location.search).get('room');if(q!=null)history.replaceState(null,'',location.pathname);
+  const invited=/^[A-Za-z]{4}$/.test(q||''),code=invited?q.toUpperCase():mem.get(ROOM);
+  if(code)enterRoom(code,!invited);return !!code;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&N&&ws&&(ws.readyState>1||Date.now()-wsSeen>40e3)){ws.onclose=null;connect()}});
+// the clock of whoever has to move
+setInterval(()=>{
+  const c=$('clock');if(!N||!S||N.lost||S.won>=0||S.phase!=='play'&&S.phase!=='bid'||N.players[S.turn].bot||N.players[S.turn].away){c.hidden=true;return}
+  const s=Math.max(0,Math.ceil(N.timer-(Date.now()-N.skew-N.turnStart)/1000));c.hidden=false;c.textContent=s+' s';c.classList.toggle('low',S.turn===0&&s<=10);
+},250);
+
+</script>
+<script>
+const $=i=>document.getElementById(i),SAVE='fuxi-cruce';
+const cfg={n:4,level:'normal',target:11,beat:false,deck:'hung',taps:1,mute:false,wins:0,games:0,nick:''};
+let S=null,held={S:null,counted:false},view='menu',run=0,sel=-1,tip=null,note='',counted=false;
+const NAMES=()=>N&&N.players.length?N.players.map((p,i)=>i?p.name||t.player(p.seat+1):t.you):S&&S.n===2?[t.you,'Ana']:[t.you,'Radu','Ana','Ilinca'];
+const seatOf=p=>S&&S.n===2?p*2:p; // in a duel the other player sits opposite
+const side=x=>{const n=NAMES();return S.n===4?t.side(n[x],n[x+2]):n[x]};
+const cname=c=>t.card(t.ranks[cfg.deck][rank(c)],t.suits[cfg.deck][suit(c)]);
+const away=()=>!!N&&N.players[0]&&N.players[0].away;
+const myMove=()=>S&&S.turn===0&&S.won<0&&!away()&&!(N&&N.lost);
+function keep(){const h=N?held:{S,counted};mem.set(SAVE,JSON.stringify({cfg,S:h.S,counted:h.counted}))}
+function load(){try{const d=JSON.parse(mem.get(SAVE));if(d){Object.assign(cfg,d.cfg);S=d.S;counted=!!d.counted}}catch(e){S=null}}
+
+/* ---------- sound ---------- */
+let AC=null,NB=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AC=new C()}catch(e){return}}if(AC.state==='suspended')AC.resume().catch(()=>{})}
+for(const e of['pointerdown','keydown'])document.addEventListener(e,ac,true);
+const live=()=>AC&&!cfg.mute&&AC.state==='running';
+function tone(f,d,v,at=0){if(!live())return;const t0=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.008);g.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d+.03)}
+function hiss(type,f,d,v,at=0){if(!live())return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.4|0,AC.sampleRate);const b=NB.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}
+  const t0=AC.currentTime+at,s=AC.createBufferSource(),q=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;q.type=type;q.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+d*.25);g.gain.exponentialRampToValueAtTime(.0008,t0+d);s.connect(q).connect(g).connect(AC.destination);s.start(t0,Math.random()*.1);s.stop(t0+d+.02)}
+const SFX={card(){hiss('bandpass',3200,.07,.16);hiss('lowpass',420,.09,.5,.05);tone(120,.07,.12,.05)},take(){for(let i=0;i<3;i++)hiss('bandpass',2400,.08,.1,i*.05)},deal(){for(let i=0;i<6;i++)hiss('bandpass',2800,.06,.12,i*.09)},
+  pair(){[523,659,784].forEach((f,i)=>tone(f,.3,.09,i*.09))},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.4,.1,i*.12))},lose(){[392,330,262].forEach((f,i)=>tone(f,.4,.09,i*.15))},turn(){tone(660,.16,.06)}};
+
+/* ---------- drawing ---------- */
+const esc=x=>String(x).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const langHTML=()=>`<div class="lang" role="group" aria-label="${t.language}">${[['ro','Română'],['en','English']].map(([k,n])=>`<button type="button" lang="${k}" data-lang="${k}" aria-pressed="${lang===k}">${n}</button>`).join('')}</div>`;
+function small(p){ // the line under a player's name
+  if(S.phase==='bid'&&S.bids[p]!==null)return t.bid(S.bids[p]);
+  const q=N&&N.players[p];if(q&&q.away)return t.away;if(q&&q.off)return t.off;if(q&&q.bot)return t.computer;
+  return S.n===4&&p===2?t.partner:'';
+}
+function render(){
+  document.documentElement.style.setProperty('--band',BAND);
+  $('menuBtn').textContent=t.menu;$('hintBtn').textContent=t.hint;$('backBtn').textContent=t.imBack;$('house').setAttribute('aria-label',t.home);$('house').hidden=!canOnline;$('langBox').innerHTML=langHTML();
+  $('backBtn').hidden=!(S&&away()&&S.phase!=='over');
+  if(!S){for(const i of['scores','info','seats','hand'])$(i).innerHTML='';$('felt').innerHTML='';$('msg').textContent=N?t.connecting:'';$('hintBtn').hidden=true;$('bid').hidden=true;$('stock').hidden=true;return}
+  const f=cfg.deck,nm=NAMES(),mine=S.phase==='play'&&myMove();
+  $('table').classList.toggle('duo',S.n===2);
+  $('scores').innerHTML=[0,1].map(x=>`<div class="sc">${S.n===4?(x?t.they:t.we):esc(nm[x])}<b>${S.score[x]}</b></div>`).join('');
+  $('seats').innerHTML=nm.map((x,p)=>p?`<div class="seat s${seatOf(p)}${S.turn===p&&S.won<0&&(S.phase==='play'||S.phase==='bid')?' on':''}"><div class="nm">${esc(x)}${small(p)?`<small>${small(p)}</small>`:''}</div><div class="bk" role="img" aria-label="${t.cardsLeft(S.hands[p].length)}">${BACK.repeat(S.hands[p].length)}</div></div>`:'').join('');
+  const b=`<span>${esc(S.bidder>=0?t.didBid(S.bidder,nm[S.bidder],S.high):'')}</span>`;
+  $('info').innerHTML=S.trump!==null?`<span>${t.trumps}${suitSVG(S.trump,f)}</span>${b}`:S.phase==='play'?b:`<span>${t.playTo(S.target)}</span>`;
+  $('stock').hidden=!S.stock.length;if(S.stock.length)$('stock').innerHTML=`${BACK}${t.left(S.stock.length)}`;
+  // cards on the table keep their element, so a new one can slide in
+  const felt=$('felt'),want=S.trick.map(x=>x.c);
+  for(const e of[...felt.children])if(!want.includes(+e.dataset.c)&&!e.dataset.gone)e.remove();
+  S.trick.forEach((x,i)=>{let e=felt.querySelector(`[data-c="${x.c}"]:not([data-gone])`);const cls=`pc p${seatOf(x.p)}${S.won===x.p?' win':''}`;
+    if(!e){e=document.createElement('div');e.dataset.c=x.c;e.className=`pc p${seatOf(x.p)} in${seatOf(x.p)}`;e.innerHTML=cardSVG(x.c,f);e.setAttribute('role','img');felt.append(e);e.offsetWidth}
+    e.setAttribute('aria-label',`${nm[x.p]}: ${cname(x.c)}`);e.className=cls;e.style.zIndex=i});
+  const ok=mine?legal(S,0):[];
+  $('hand').classList.toggle('mine',mine);
+  $('hand').innerHTML=S.hands[0].map(c=>`<button type="button" data-c="${c}" ${ok.includes(c)?'':'disabled'} class="${c===sel?'up ':''}${c===tip?'tip':''}" aria-label="${cname(c)}">${cardSVG(c,f)}</button>`).join('');
+  $('hintBtn').hidden=!(mine||S.phase==='bid'&&myMove());
+  $('msg').textContent=N&&N.lost?t.lost:note||(away()?t.autoYou:mine?yourTurn():S.phase==='play'?(S.won<0?waiting(S.turn):t.wins(S.won,nm[S.won])):S.phase==='bid'?(S.turn===0?t.howMany:t.bids(nm[S.turn])):S.phase==='passed'?t.passed:'');
+  showBid();
+}
+const waiting=p=>N&&!N.players[p].bot&&!N.players[p].away?t.waits(NAMES()[p]):t.thinks(NAMES()[p]);
+function yourTurn(){
+  if(S.trump===null)return t.lead0;
+  if(!S.trick.length)return t.lead;
+  const ok=legal(S,0),h=S.hands[0],l=suit(S.trick[0].c),L=t.suits[cfg.deck][l];
+  if(S.stock.length)return t.stock;
+  if(suit(ok[0])===l)return ok.length<h.filter(c=>suit(c)===l).length?t.higher(L):t.follow(L);
+  return ok.every(c=>suit(c)===S.trump)?t.must(L):t.free(L);
+}
+function showBid(){
+  const on=S.phase==='bid'&&myMove()&&$('modal').hidden,b=$('bid');b.hidden=!on;if(!on)return;
+  b.innerHTML=`<h2>${t.bidTitle}</h2><p>${S.high?esc(t.bidOver(S.bidder,NAMES()[S.bidder],S.high)):t.bidFirst}</p><div class="g">${[1,2,3,4,5,6].map(x=>`<button type="button" data-bid="${x}" ${x<=S.high?'disabled':''} class="${tip==='b'+x?'tip':''}">${x}<small>${t.pts(x*33)}</small></button>`).join('')}</div><div class="r"><button type="button" class="${tip==='b0'?'tip':''}" data-bid="0">${t.pass}</button></div>`;
+}
+let sayT=0;
+function say(x,ms=1500){const e=$('say');e.textContent=x;e.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>{e.hidden=true},ms)}
+// tells everyone about an announced pair and about new trumps
+function callOut(p,a,first){
+  const T=t.isTrump(t.suits[cfg.deck][S.trump]);
+  if(a){SFX.pair();say(`${t.pair(p,NAMES()[p],a)}${first?` ${T}`:''}`,1900)}else if(first)say(T,1500);
+}
+
+/* ---------- playing ---------- */
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+// against the computer: moves the game on until it is the player's turn. A new run stops the older one
+async function go(){
+  const me=++run,stop=()=>me!==run||!$('modal').hidden;
+  if(N||!S){render();return}
+  for(;;){
+    render();keep();if(stop())return;
+    if(S.phase==='passed'){note=t.passed;say(t.passed,1600);render();await nap(1700);if(stop())return;note='';nextHand(S);SFX.deal();continue}
+    if(S.phase==='over'){await nap(500);if(stop())return;return endHand()}
+    if(S.phase==='bid'){
+      if(S.turn===0)return;
+      await nap(850);if(stop())return;note='';bid(S,chooseBid(S,cfg.level));if(S.phase==='play')await won(stop);if(stop())return;continue;
+    }
+    if(S.won>=0){
+      await nap(1250);if(stop())return;const w=S.won,p=S.trick.reduce((a,x)=>a+PTS[rank(x.c)],0);
+      for(const e of $('felt').children){e.classList.remove('win');e.classList.add('in'+seatOf(w))}
+      SFX.take();await nap(260);if(stop())return;$('felt').innerHTML='';collect(S);
+      note=S.phase==='play'?t.takes(w,NAMES()[w],p):'';continue;
+    }
+    if(S.turn===0){SFX.turn();return}
+    await nap(S.trick.length?800:1000);if(stop())return;put(chooseCard(S,cfg.level));
+  }
+}
+async function won(stop){render();say(t.wonBid(S.bidder,NAMES()[S.bidder],S.high),1700);await nap(1500);if(!stop())note=''}
+function put(c){
+  const p=S.turn,first=S.trump===null,a=announce(S,p,c);if(!legal(S,p).includes(c))return false;
+  if(N&&!tell({t:'card',c,turnId:N.turnId})){note=t.noConn;render();return false}
+  if(!play(S,c))return false;
+  SFX.card();note='';sel=-1;tip=null;callOut(p,a,first);return true;
+}
+$('hand').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-c]');if(!b||b.disabled||!myMove())return;const c=+b.dataset.c;
+  if(cfg.taps===2&&sel!==c){sel=c;note=t.again(cname(c));render();$('hand').querySelector(`[data-c="${c}"]`).focus({preventScroll:true});return}
+  if(put(c))go();
+});
+$('bid').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-bid]');if(!b||b.disabled||!myMove())return;const x=+b.dataset.bid;
+  if(N&&!tell({t:'bid',b:x,turnId:N.turnId})){note=t.noConn;return render()}
+  if(!bid(S,x))return;tip=null;note='';
+  if(N){if(S.phase==='play')say(t.wonBid(S.bidder,NAMES()[S.bidder],S.high),1700);return render()}
+  if(S.phase==='play'){const me=++run;await won(()=>me!==run);if(me!==run)return}
+  go();
+});
+$('hintBtn').onclick=()=>{
+  if(S.phase==='bid'){const b=chooseBid(S,'hard');tip='b'+b;note=t.tipBid(b)}
+  else{const c=chooseCard(S,'hard');tip=c;note=t.tipCard(cname(c),announce(S,0,c))}
+  render();
+};
+$('backBtn').onclick=()=>{if(tell({t:'back'})){N.players[0].away=false;note=t.welcome}else note=t.noConn;render()};
+
+/* ---------- menu, rooms, end of a hand ---------- */
+const seg=(k,o,v0=cfg[k],q='k')=>`<div class="seg">${o.map(([v,x])=>`<button type="button" data-${q}="${k}" data-v="${v}" aria-pressed="${String(v0)===String(v)}">${x}</button>`).join('')}</div>`;
+const btn=(a,x,c='')=>`<button type="button" data-a="${a}" class="${c}">${x}</button>`;
+const homeBtn=()=>canOnline?`<a class="homeBtn" href="/">${t.home}</a>`:'';
+const errBox=()=>netErr?`<p class="err" role="alert">${esc(netErr)}</p>`:'';
+const levels=()=>[['easy',t.easy],['normal',t.normal],['hard',t.hard]];
+function rulesHTML(){return t.rules(t.ranks[cfg.deck]).replace('@CARDS@',`<div class="fam">${[5,4,3,2,1,0].map(c=>cardSVG(c,cfg.deck)).join('')}</div>`)}
+const looks=()=>`<h3>${t.look}</h3><div class="lbl">${t.deck}</div>${seg('deck',[['hung',t.hung],['trad',t.simple],['intl',t.intl]])}
+<div class="fam">${[3,11,16,23].map(c=>cardSVG(c,cfg.deck)).join('')}</div>
+<div class="lbl">${t.tapWith}</div>${seg('taps',[[1,t.tap1],[2,t.tap2]])}
+<div class="lbl">${t.sound}</div>${seg('mute',[[false,t.on],[true,t.offW]])}`;
+const VIEWS={
+  menu(){
+    const act=S&&S.phase!=='over';
+    return `<div class="top"><h2>Cruce</h2>${homeBtn()}</div>${langHTML()}<p>${t.intro}</p>`+(N?`<h3>${t.onGame}</h3><p>${t.onText}</p><div class="row">${btn('back',t.resume,'go')}${btn('leave',t.leave)}</div>`
+:`${act?`<div class="row">${btn('back',t.resume,'go')}</div>`:''}
+${canOnline?`<h3>${t.others}</h3><p>${t.othersText}</p><div class="row">${btn('online',t.online,'go')}</div>`:''}
+<h3>${t.vsComputer}</h3><div class="lbl">${t.players}</div>${seg('n',[[4,t.four],[2,t.two]])}
+<div class="lbl">${t.skill}</div>${seg('level',levels())}
+<div class="lbl">${t.target}</div>${seg('target',[[6,'6'],[11,'11'],[21,'21']])}
+<div class="lbl">${t.beat}</div>${seg('beat',[[false,t.offW],[true,t.on]])}
+<div class="row">${btn('new',t.deal,'go')}</div>`)+looks()+(cfg.games?`<p style="margin-top:16px">${t.won(cfg.wins,cfg.games)}</p>`:'')+rulesHTML()+(canOnline?`<p class="foot">${t.links.map(([u,x])=>`<a href="${u}">${x}</a>`).join(' ')}</p>`:'');
+  },
+  online:()=>`<div class="top"><h2>${t.online}</h2>${homeBtn()}</div>${errBox()}<h3>${t.quick}</h3><p>${t.quickText}</p><div class="lbl">${t.players}</div>${seg('n',[[4,t.four],[2,t.two]])}
+<div class="row">${btn('quick',t.find,'go')}</div><h3>${t.friends}</h3><p>${t.friendsText}</p><div class="row">${btn('create',t.create)}</div>
+<div class="lbl"><label for="codeIn">${t.code}</label></div><div class="row" style="margin-top:0"><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(codeIn)}" placeholder="ABCD">${btn('join',t.join)}</div>
+<div class="row">${btn('menu',t.back)}</div>`,
+  search:()=>`<h2>${t.looking}</h2><div class="find"><i></i></div><p>${t.lookingText}</p><div class="row">${btn('stop',t.cancel)}</div>`,
+  room(){
+    if(!N)return VIEWS.online();
+    if(!N.seen||N.lost)return `<h2>${t.room(N.code)}</h2><p>${N.lost?t.lost:t.connecting}</p><div class="row">${btn('leave',t.cancel)}</div>`;
+    if(N.quick)return `<h2>${t.found}</h2><p>${t.foundText}</p>`;
+    const ps=[...N.players].sort((a,b)=>a.seat-b.seat),one=p=>`<span>${esc(p.seat===N.me?t.you:p.name||t.player(p.seat+1))}${p.seat===N.host?` (${t.host})`:p.bot?` (${t.computer})`:p.off?` (${t.off})`:''}</span>`;
+    return `<h2>${t.room(N.code)}</h2><p>${t.roomText}</p><div class="row">${btn('copy',t.copy)}</div><div id="linkOut"></div>
+<div class="lbl"><label for="nickIn">${t.yourName}</label></div><input id="nickIn" maxlength="16" autocomplete="off" spellcheck="false" value="${esc(cfg.nick||'')}" placeholder="${t.player(N.me+1)}">
+<div class="pairs">${ps.length===4?[0,1].map(k=>`<div><b>${t.team(k+1)}</b>${one(ps[k])}<br>${one(ps[k+2])}</div>`).join(''):ps.map(p=>`<div>${one(p)}</div>`).join('')}</div>
+${N.hostMe?`${ps.length===4?btn('swap',t.swap):''}<div class="lbl">${t.players}</div>${seg('seats',[[4,t.four],[2,t.two]],N.seats,'o')}
+<div class="lbl">${t.timer}</div>${seg('timer',[30,45,60].map(x=>[x,t.sec(x)]),N.timer,'o')}
+<div class="lbl">${t.skill}</div>${seg('diff',levels(),N.diff,'o')}
+<div class="lbl">${t.target}</div>${seg('target',[[6,'6'],[11,'11'],[21,'21']],N.target,'o')}
+<div class="lbl">${t.beat}</div>${seg('beat',[[false,t.offW],[true,t.on]],N.beat,'o')}`:`<p>${t.waitHost}</p>`}
+<div class="row">${N.hostMe?btn('start',t.start,'go'):''}${btn('leave',t.leave)}</div>`;
+  },
+  end(){
+    const r=S.result,b=team(S.bidder),tot=[0,1].map(x=>S.pts[x]+S.ann[x]),made=r.got[b]>0,sg=x=>x>0?'+'+x:x<0?'−'+-x:'0',n=x=>x<0?'−'+-x:x,nm=NAMES(),duo=S.n===2,R=t.rows;
+    const tr=(h,a,c)=>`<tr><td>${h}</td><td>${a}</td><td>${c}</td></tr>`;
+    return `<h2>${r.win>=0?(r.win===0&&duo&&lang==='ro'?'Ai câștigat jocul':esc(t.winGame(side(r.win),duo&&r.win===1,r.win===0))):made?t.made:t.missed}</h2>
+<p>${esc(t.endBid(side(b),S.high,tot[b],made))}</p>
+<table><tr><th></th><th>${duo?t.you:t.we}</th><th>${duo?esc(nm[1]):t.they}</th></tr>${tr(R[0],...S.pts)}${tr(R[1],...S.ann)}${tr(R[2],...tot)}${tr(R[3],...r.got.map(sg))}${tr(R[4](S.target),...S.score.map(n))}</table>
+<div class="row">${r.win<0?btn('next',t.next,'go'):N?btn('next',t.rematch,'go'):btn('menu',t.newGame,'go')}${N?btn('leave',t.leave):r.win<0?btn('menu',t.newGame):''}${homeBtn()}</div>`;
+  }
+};
+function showView(v){
+  const top=view===v&&!$('modal').hidden?$('card').scrollTop:0,f=document.activeElement,id=f&&['codeIn','nickIn'].includes(f.id)&&{id:f.id,at:f.selectionStart};
+  view=v;$('card').innerHTML=VIEWS[v]();render();$('modal').hidden=false;$('app').inert=true;$('bid').hidden=true;$('card').scrollTop=top;
+  if(id&&$(id.id)){$(id.id).focus();$(id.id).setSelectionRange(id.at,id.at)}else if(!$('card').contains(document.activeElement))$('card').focus({preventScroll:true});
+}
+function hide(){$('modal').hidden=true;$('app').inert=false;view=''}
+function closeModal(){hide();go()}
+function endHand(){
+  const r=S.result;if(r.win>=0&&!counted){counted=true;cfg.games++;if(r.win===0)cfg.wins++;keep()}
+  (r.win>=0?r.win===0:r.got[0]>r.got[1])?SFX.win():SFX.lose();showView('end');
+}
+function startLocal(){S=newGame({n:cfg.n,target:cfg.target,beat:cfg.beat});counted=false;note='';tip=null;sel=-1;$('felt').innerHTML='';SFX.deal();closeModal()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const{k,v,a,o}=b.dataset,val=v==='true'?true:v==='false'?false:isNaN(v)?v:+v,again=q=>{const x=$('card').querySelector(q);x&&x.focus({preventScroll:true})};
+  if(b.dataset.lang){setLang(b.dataset.lang);note='';if($('modal').hidden)render();else{showView(view);again(`[data-lang=${lang}]`)}return}
+  if(k){cfg[k]=val;if(k==='deck')$('felt').innerHTML='';keep();showView(view);again(`[data-k=${k}][data-v="${v}"]`);return}
+  if(o){tell({t:'opt',[o]:val});return}
+  if(a==='back')N&&N.lobby?showView('room'):N&&S&&S.phase==='over'?showView('end'):closeModal();
+  else if(a==='menu')showView('menu');
+  else if(a==='online'){netErr='';showView('online')}
+  else if(a==='quick')quickMatch();
+  else if(a==='stop')stopFinding();
+  else if(a==='create')createRoom();
+  else if(a==='join'){const c=codeIn.toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4){netErr=t.need4;showView('online')}else enterRoom(c)}
+  else if(a==='copy'){const u=`${location.origin}${location.pathname}?room=${N.code}`;Promise.resolve().then(()=>navigator.clipboard.writeText(u)).then(()=>{b.textContent=t.copied},()=>{$('linkOut').innerHTML=`<p>${esc(u)}</p>`})}
+  else if(a==='swap'||a==='start')tell({t:a});
+  else if(a==='leave')leaveRoom();
+  else if(a==='next'){if(N){tell({t:'next',round:S.hand})}else{note='';nextHand(S);SFX.deal();closeModal()}}
+  else if(a==='new')startLocal();
+});
+$('card').addEventListener('input',e=>{if(e.target.id==='codeIn')codeIn=e.target.value;else if(e.target.id==='nickIn')cfg.nick=e.target.value});
+$('card').addEventListener('change',e=>{if(e.target.id==='nickIn'){keep();tell({t:'name',name:e.target.value})}});
+$('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='codeIn')$('card').querySelector('[data-a=join]').click()});
+$('menuBtn').onclick=()=>showView('menu');
+$('house').onclick=e=>{if(N&&S&&S.phase!=='over'){e.preventDefault();showView('menu')}}; // the menu explains what going away means
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden&&view==='menu'&&S&&S.phase!=='over')closeModal()});
+load();render();if(!initOnline()||!N){if(S&&S.phase==='over')showView('end');else showView('menu')}else if(N.quiet){hide();render()}
+</script>
+</body>
+</html>

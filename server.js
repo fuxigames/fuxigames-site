@@ -1,5 +1,5 @@
-// Fuxi Games server for Cloudflare: serves the website and runs online Tessera games.
-// Made by build-site.py from online/server.js and the rules in index.html (Classic) and remi/rules.js (Remi). Edit those, not the built copy.
+// Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera and Cruce.
+// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi) and cruce/rules.js (Cruce). Edit those, not the built copy.
 import {DurableObject} from 'cloudflare:workers';
 
 const WAIT=4000;            // quick match: the longest anyone waits for other players
@@ -464,11 +464,173 @@ function botTurn(st){
 
 return{use:f=>{shuffle=f},NAMES,deal,botTurn,drawTile,takeTile,noTake,discard,problem,timeUp,back,base,addTo,arrange,read,clone,isJ};
 })();
+/* ---------- Cruce, the card game ---------- */
+const CRUCE=(()=>{
+/* Cruce: rules and computer players. A card is a number 0-23: suit = c/6|0, rank = c%6.
+   Suits: 0 red, 1 bells, 2 leaves, 3 acorns. Ranks, low to high: nine, two, three, four, ten, ace. */
+const PTS=[0,2,3,4,10,11],suit=c=>c/6|0,rank=c=>c%6,team=p=>p%2;
+const mix=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let shuffleDeck=mix; // the game server puts a stronger shuffle here
+const sortHand=h=>h.sort((a,b)=>suit(a)-suit(b)||b-a);
+
+function newGame(o){return deal({n:o.n||4,target:o.target||11,beat:!!o.beat,score:[0,0],dealer:(Math.random()*(o.n||4))|0,hand:0})}
+// 4 players: 6 cards each. 2 players: 8 each and 8 in the stock.
+function deal(S){
+  const d=shuffleDeck([...Array(24).keys()]),k=S.n===4?6:8;
+  S.hands=Array.from({length:S.n},()=>sortHand(d.splice(0,k)));S.stock=d;S.hand++;
+  Object.assign(S,{phase:'bid',turn:(S.dealer+1)%S.n,bids:Array(S.n).fill(null),high:0,bidder:-1,trump:null,trick:[],won:-1,pts:[0,0],ann:[0,0],tricks:[0,0],seen:[],voids:Array.from({length:S.n},()=>[0,0,0,0]),known:{},last:null,result:null});
+  return S;
+}
+// everybody speaks once; a bid must be higher than the one before. b = 0 is a pass
+function bid(S,b){
+  if(S.phase!=='bid'||b&&(b<=S.high||b>6))return false;
+  S.bids[S.turn]=b;if(b){S.high=b;S.bidder=S.turn}
+  if(S.turn===S.dealer){if(S.high){S.phase='play';S.turn=S.bidder}else S.phase='passed'}
+  else S.turn=(S.turn+1)%S.n;
+  return true;
+}
+const nextHand=S=>{S.dealer=(S.dealer+1)%S.n;return deal(S)};
+const above=(c,b,tr)=>suit(c)===suit(b)?c>b:suit(c)===tr; // does c beat b, the best card so far
+function best(S){let b=S.trick[0];for(const x of S.trick)if(above(x.c,b.c,S.trump))b=x;return b}
+function legal(S,p){
+  const h=S.hands[p];if(!S.trick.length||S.stock.length)return h; // while there is a stock (2 players) any card may be played
+  const l=suit(S.trick[0].c),same=h.filter(c=>suit(c)===l);
+  if(same.length){
+    const b=best(S).c;if(S.beat&&suit(b)===l){const up=same.filter(c=>c>b);if(up.length)return up}
+    return same;
+  }
+  const tr=h.filter(c=>suit(c)===S.trump);return tr.length?tr:h;
+}
+// the three and four of one suit, shown when one of them is led
+const pairOf=c=>rank(c)===2?c+1:rank(c)===3?c-1:-1;
+function announce(S,p,c){if(S.trick.length)return 0;const m=pairOf(c);return m>=0&&S.hands[p].includes(m)?(S.trump===null||suit(c)===S.trump?40:20):0}
+function play(S,c){
+  const p=S.turn,h=S.hands[p],i=h.indexOf(c);
+  if(S.phase!=='play'||S.won>=0||i<0||!legal(S,p).includes(c))return false;
+  const a=announce(S,p,c);if(S.trump===null)S.trump=suit(c);
+  if(a){S.ann[team(p)]+=a;S.known[pairOf(c)]=p}
+  if(S.trick.length&&!S.stock.length&&suit(c)!==suit(S.trick[0].c)){S.voids[p][suit(S.trick[0].c)]=1;if(suit(c)!==S.trump)S.voids[p][S.trump]=1}
+  h.splice(i,1);S.trick.push({p,c,a});S.seen.push(c);
+  if(S.trick.length===S.n)S.won=best(S).p;else S.turn=(p+1)%S.n;
+  return true;
+}
+// the winner takes the trick, draws first if there is a stock, and leads
+function collect(S){
+  const w=S.won;if(w<0)return;
+  for(const x of S.trick)S.pts[team(w)]+=PTS[rank(x.c)];
+  S.tricks[team(w)]++;S.last=S.trick;S.trick=[];S.won=-1;S.turn=w;
+  if(S.stock.length)for(let k=0;k<S.n;k++){const h=S.hands[(w+k)%S.n];h.push(S.stock.pop());sortHand(h)}
+  if(!S.hands[w].length)finish(S);
+}
+// every full 33 is worth one point; the bidding side loses its bid if it falls short
+function points(S){
+  const tot=[0,1].map(t=>S.pts[t]+S.ann[t]),b=team(S.bidder);
+  return tot.map((x,t)=>{const g=x/33|0;return t===b&&g<S.high?-S.high:g});
+}
+function finish(S){
+  const got=points(S);S.phase='over';got.forEach((g,t)=>S.score[t]+=g);
+  const[a,b]=S.score;S.result={got,win:Math.max(a,b)>=S.target&&a!==b?(a>b?0:1):-1};
+}
+
+/* ---------- computer players: they only use what a person at the table could know ---------- */
+// a quick sensible card, used to play imagined hands to the end
+function quick(S){
+  const p=S.turn,h=S.hands[p];
+  if(!S.trick.length){
+    if(S.trump===null){
+      let b=h[0],v=-1;
+      for(let s=0;s<4;s++){const q=h.filter(c=>suit(c)===s);if(!q.length)continue;
+        const m=q.includes(s*6+2)&&q.includes(s*6+3),x=q.length*3+(m?9:0)+(q.includes(s*6+5)?2:0);if(x>v){v=x;b=m?s*6+3:Math.max(...q)}}
+      return b;
+    }
+    let m=-1;for(const c of h)if(rank(c)===3&&h.includes(c-1)&&(m<0||suit(c)===S.trump))m=c;
+    if(m>=0)return m;
+    let top=-1,low=h[0],lv=99;
+    for(const c of h){
+      const up=suit(c)*6+5;let boss=true;for(let x=c+1;x<=up;x++)if(!S.seen.includes(x)&&!h.includes(x)){boss=false;break}
+      if(boss&&(top<0||suit(top)!==S.trump&&(suit(c)===S.trump||c%6>top%6)))top=c;
+      const v=PTS[rank(c)]+(suit(c)===S.trump?5:0)+(pairOf(c)>=0&&!S.seen.includes(pairOf(c))?2:0);if(v<lv){lv=v;low=c}
+    }
+    return top>=0?top:low;
+  }
+  const L=legal(S,p);if(L.length===1)return L[0];
+  const b=best(S),mine=team(b.p)===team(p),end=S.trick.length===S.n-1;
+  const cost=c=>PTS[rank(c)]+(suit(c)===S.trump?6:0);
+  let w=-1,lo=L[0],hi=L[0];
+  for(const c of L){
+    if(cost(c)<cost(lo))lo=c;
+    if(suit(c)!==S.trump||suit(hi)===S.trump)if(suit(hi)===S.trump&&suit(c)!==S.trump||PTS[rank(c)]>PTS[rank(hi)])hi=c;
+    if(above(c,b.c,S.trump)){if(w<0)w=c;else if(suit(c)!==S.trump&&suit(w)===S.trump)w=c;else if((suit(c)===S.trump)===(suit(w)===S.trump)&&(end&&suit(c)!==S.trump?c>w:end?c<w:c>w))w=c}
+  }
+  if(mine&&(end||rank(b.c)===5||suit(b.c)===S.trump))return hi;
+  if(S.stock.length){ // nothing has to be followed yet: only take what is worth it
+    const v=PTS[rank(b.c)];return w>=0&&(suit(w)!==S.trump||v>=10)?w:lo;
+  }
+  return w>=0&&!mine?w:lo;
+}
+// deal the cards p cannot see at random, respecting what the others have shown
+function imagine(S,p){
+  const un=[];for(let c=0;c<24;c++)if(!S.seen.includes(c)&&!S.hands[p].includes(c))un.push(c);
+  const need=S.hands.map((h,i)=>i===p?0:h.length);
+  const T={n:S.n,beat:S.beat,phase:'play',turn:S.turn,trump:S.trump,won:-1,bidder:S.bidder,high:S.high,score:[0,0],target:99,known:{},voids:S.voids.map(v=>[...v]),
+    pts:[...S.pts],ann:[...S.ann],tricks:[0,0],trick:[...S.trick],seen:[...S.seen]};
+  for(let go=0;;go++){
+    const h=S.hands.map((x,i)=>i===p?[...x]:[]),left=mix([...un]),st=[];let ok=true;
+    // cards with the fewest possible owners first
+    const can=c=>{const o=[];for(let i=0;i<S.n;i++)if(i!==p&&(go>20||!S.voids[i][suit(c)]))o.push(i);return o};
+    left.sort((a,b)=>(S.known[a]!=null?0:can(a).length)-(S.known[b]!=null?0:can(b).length));
+    for(const c of left){
+      if(S.known[c]!=null&&S.known[c]!==p){h[S.known[c]].push(c);continue}
+      const o=can(c).map(i=>[i,need[i]-h[i].length-Object.entries(S.known).filter(([k,q])=>q===i&&un.includes(+k)&&!h[i].includes(+k)).length]).filter(x=>x[1]>0);
+      const free=S.stock.length-st.length,sum=o.reduce((a,x)=>a+x[1],0)+free;
+      if(sum<=0){ok=false;break}
+      let r=Math.random()*sum,to=-1;for(const[i,k]of o){if((r-=k)<0){to=i;break}}
+      if(to<0)st.push(c);else h[to].push(c);
+    }
+    if(ok||go>40){if(!ok)continue;T.hands=h;T.stock=mix(st);return T}
+  }
+}
+function playOut(T){while(T.phase==='play'){if(T.won>=0)collect(T);else play(T,quick(T))}return T}
+function worth(T,t){const g=points(T);return g[t]-g[1-t]+(T.pts[t]+T.ann[t]-T.pts[1-t]-T.ann[1-t])/160}
+const copy=T=>({...T,hands:T.hands.map(h=>[...h]),stock:[...T.stock],trick:[...T.trick],seen:[...T.seen],pts:[...T.pts],ann:[...T.ann],tricks:[0,0],score:[0,0],known:{},voids:T.voids.map(v=>[...v])});
+const LEVEL={easy:{deals:0,slip:.2},normal:{deals:8,slip:0},hard:{deals:60,slip:0}};
+function chooseCard(S,level){
+  const L=legal(S,S.turn),lv=LEVEL[level],p=S.turn;if(L.length===1)return L[0];
+  if(!lv.deals){if(Math.random()<lv.slip)return L[Math.random()*L.length|0];return quick({...S,phase:'play'})}
+  const sum=L.map(()=>0);
+  for(let k=0;k<lv.deals;k++){const T=imagine(S,p);L.forEach((c,i)=>{const U=copy(T);play(U,c);sum[i]+=worth(playOut(U),team(p))})}
+  return L[sum.indexOf(Math.max(...sum))];
+}
+// try out what the hand is worth as the one who names trumps, and what it is worth to pass
+function chooseBid(S,level){
+  const p=S.turn,me=team(p),deals=level==='hard'?60:level==='normal'?24:12,h=S.hands[p];
+  // one opening card for each suit
+  const open=[];for(let s=0;s<4;s++){const q=h.filter(c=>suit(c)===s);if(q.length)open.push(q.includes(s*6+2)&&q.includes(s*6+3)?s*6+3:Math.max(...q))}
+  const res=open.map(()=>[]);let pass=0;
+  const base={...S,phase:'play',bidder:p,high:1};
+  for(let k=0;k<deals;k++){
+    const T=imagine(base,p);
+    open.forEach((c,i)=>{const U=copy(T);U.turn=p;play(U,c);playOut(U);res[i].push([U.pts[me]+U.ann[me],U.pts[1-me]+U.ann[1-me]])});
+    const others=[];for(let i=0;i<S.n;i++)if(i!==p)others.push(i);
+    const q=S.bidder>=0?S.bidder:others[Math.random()*others.length|0],U=copy(T);
+    U.turn=q;U.bidder=q;U.high=S.high||1;playOut(U);pass+=worth(U,me);
+  }
+  pass/=deals;if(S.bidder<0&&p===S.dealer)pass=0; // everybody else passed: the cards are dealt again
+  const care=level==='easy'?-.5+Math.random()*1.2:.15;let b=0,top=pass+care;
+  for(let x=S.high+1;x<=5;x++)for(const r of res){
+    const v=r.reduce((a,[m,o])=>a+((m/33|0)>=x?(m/33|0):-x)-(o/33|0)+(m-o)/160,0)/deals+(p===S.dealer?0:.12*x);
+    if(v>top){top=v;b=x}
+  }
+  return b;
+}
+return{use:f=>{shuffleDeck=f},NAMES:['Ana','Radu','Ilinca','Mihai'],newGame,nextHand,bid,play,collect,chooseBid,chooseCard};
+})();
+const HOLD=1900;            // Cruce: how long a finished trick stays on the table
 shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-REMI.use(shuffle);
+REMI.use(shuffle);CRUCE.use(shuffle);
 
 const okKey=k=>typeof k==='string'&&/^[a-z0-9]{16,40}$/.test(k);
-const okGame=g=>g==='remi'?'remi':'classic';
+const okGame=g=>g==='remi'||g==='cruce'?g:'classic';
 const okTimer=t=>[30,45,60].includes(t)?t:45;
 const okDiff=d=>['easy','normal','hard'].includes(d)?d:'normal';
 const cleanName=n=>String(n??'').replace(/[^\p{L}\p{N} .'_-]/gu,'').replace(/\s+/g,' ').trim().slice(0,16);
@@ -476,7 +638,7 @@ const okTiles=a=>Array.isArray(a)&&a.length<=106&&a.every(x=>Number.isInteger(x)
 const isAuto=p=>p.bot||p.away;
 const person=(key,name='')=>({key,name,bot:false,score:0,rack:[],melded:false});
 function addBot(players,game){
-  const name=(game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
+  const name=(game==='cruce'?CRUCE.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
   return{key:null,name,bot:true,score:0,rack:[],melded:false};
 }
 const newRoom=o=>({lobby:true,round:0,turnId:0,table:[],pool:[],cur:0,over:null,recent:[],log:[],timer:45,diff:'normal',emptyAt:Date.now(),...o});
@@ -534,7 +696,8 @@ export class Room extends DurableObject{
     if(this.st)return false;
     const players=(o.keys||[]).map(k=>person(k));
     while(o.quick&&players.length<o.seats)players.push(addBot(players,o.game));
-    this.st=newRoom({game:okGame(o.game),players,quick:!!o.quick,startBy:o.quick?Date.now()+5000:0});
+    if(okGame(o.game)==='cruce')while(players.length<(o.seats||4))players.push(addBot(players,'cruce')); // free seats belong to the computer
+    this.st=newRoom({game:okGame(o.game),seats:o.seats||4,target:o.quick?6:11,players,quick:!!o.quick,startBy:o.quick?Date.now()+5000:0});
     await this.save();return true;
   }
   async fetch(){
@@ -547,6 +710,7 @@ export class Room extends DurableObject{
   send(ws,o){try{ws.send(JSON.stringify(o))}catch(e){}}
   view(seat,here){ // what one player may see: never the pool or anyone else's tiles
     const st=this.st;
+    if(st.game==='cruce')return this.cardView(seat,here);
     const remi=st.game==='remi';
     return{t:'st',you:seat,now:Date.now(),quick:st.quick,s:{
       ...(remi?{row:st.row||[],phase:st.phase,take:null,up:st.up??null,atu:!!st.atu}:{}),
@@ -556,6 +720,34 @@ export class Room extends DurableObject{
       players:st.players.map((p,i)=>({uid:'p'+i,name:p.name,bot:p.bot,score:p.score,melded:p.melded,away:!!p.away,strikes:p.strikes||0,awayCount:p.awayCount||0,...(remi?{bonus:!!p.bonus,laid:p.laid||0}:{}),
         off:!p.bot&&!here.has(p.key),rack:i===seat?p.rack:p.rack.length}))}};
   }
+  cardView(seat,here){ // Cruce: only your own cards, and only the number of all others
+    const st=this.st,c=st.cr;
+    return{t:'st',you:seat,now:Date.now(),quick:st.quick,s:{lobby:st.lobby,turnId:st.turnId,turnStart:st.turnStart,timer:st.timer,diff:st.diff,seats:st.seats,target:st.target,beat:!!st.beat,
+      host:st.players.findIndex(p=>!p.bot),players:st.players.map(p=>({name:p.name,bot:p.bot,away:!!p.away,off:!p.bot&&!here.has(p.key)})),
+      cr:c?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
+  }
+  cardStep(){const st=this.st,c=st.cr;st.turnId++;st.turnStart=Date.now();st.cur=c.turn;st.over=c.phase==='over';st.holdAt=c.won>=0||c.phase==='passed'?Date.now()+HOLD:0}
+  cardMove(p,level){const c=this.st.cr;if(c.phase==='bid')CRUCE.bid(c,level?CRUCE.chooseBid(c,level):0);else CRUCE.play(c,CRUCE.chooseCard(c,level||'normal'))}
+  cardAlarm(now){
+    const st=this.st,c=st.cr,p=st.players[st.cur];
+    if(st.holdAt){
+      if(now<st.holdAt-100)return this.save();
+      c.phase==='passed'?CRUCE.nextHand(c):CRUCE.collect(c);this.cardStep();return this.save();
+    }
+    if(isAuto(p)){this.cardMove(p,st.diff);this.cardStep();return this.save()}
+    if(now<st.turnStart+st.timer*1000+GRACE-200)return this.save();
+    // time is up: a pass or a sensible card. Twice in a row, and the computer plays until the player comes back
+    const i=st.cur;p.strikes=(p.strikes||0)+1;if(p.strikes>=2)p.away=true;
+    this.cardMove(p,'');this.cardStep();return this.save({seat:i,o:{late:true}});
+  }
+  async cardDeal(){
+    const st=this.st,here=this.present(),c=st.cr;
+    if(st.lobby)st.players.forEach((p,i)=>{if(!p.bot&&!here.has(p.key)&&!st.quick)st.players[i]=addBot(st.players,'cruce')});
+    if(!st.players.some(p=>!p.bot))return this.close();
+    if(!c||c.result&&c.result.win>=0)st.cr=CRUCE.newGame({n:st.seats,target:st.target,beat:st.beat});else CRUCE.nextHand(c);
+    st.lobby=false;st.players.forEach(p=>{p.strikes=0;p.away=!p.bot&&!here.has(p.key)});
+    this.cardStep();return this.save();
+  }
   // saves, shows everyone the new state, and sets the clock for whatever happens next
   async save(extra){
     const st=this.st,here=this.present();
@@ -564,6 +756,7 @@ export class Room extends DurableObject{
     let due=0;
     if(st.quick&&st.lobby)due=st.startBy;
     else if(!anyone)due=st.emptyAt+EMPTY;
+    else if(st.game==='cruce'&&st.holdAt)due=st.holdAt;
     else if(!st.lobby&&!st.over)due=isAuto(st.players[st.cur])?Date.now()+900+Math.random()*600:st.turnStart+st.timer*1000+GRACE;
     await this.ctx.storage.put('st',st);
     if(due)await this.ctx.storage.setAlarm(Math.max(due,Date.now()+50));else await this.ctx.storage.deleteAlarm();
@@ -577,6 +770,7 @@ export class Room extends DurableObject{
     this.st=null;await this.ctx.storage.deleteAlarm();await this.ctx.storage.deleteAll();
   }
   async deal(){ // before the first round, people who are not here are replaced; later the computer plays for them until they return
+    if(this.st.game==='cruce')return this.cardDeal();
     const st=this.st,here=this.present();
     st.players=st.players.filter(p=>p.bot||here.has(p.key)||st.quick||st.round);
     if(!st.round)st.players.forEach((p,i)=>{if(!p.bot&&!here.has(p.key)){st.players[i]={...addBot(st.players,st.game),score:p.score}}});
@@ -591,6 +785,7 @@ export class Room extends DurableObject{
     if(st.quick&&st.lobby)return this.deal();
     if(!st.players.some(p=>!p.bot&&here.has(p.key))){if(st.emptyAt&&now-st.emptyAt>=EMPTY-1000)return this.close();return this.save()}
     if(st.lobby||st.over)return;
+    if(st.game==='cruce')return this.cardAlarm(now);
     const i=st.cur,p=st.players[i];
     if(isAuto(p)){st.game==='remi'?REMI.botTurn(st):botStep(st);return this.save()}
     if(now<st.turnStart+st.timer*1000+GRACE-200)return this.save();
@@ -611,6 +806,31 @@ export class Room extends DurableObject{
     const key=this.keyOf(ws),i=key?st.players.findIndex(p=>p.key===key):-1;if(i<0)return;
     const p=st.players[i],host=i===st.players.findIndex(p=>!p.bot),mine=!st.lobby&&!st.over&&st.cur===i&&m.turnId===st.turnId&&!p.away;
     if(m.t==='leave')return this.leave(ws,i);
+    if(st.game==='cruce'){
+      const c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
+      if(m.t==='bid'||m.t==='card'){
+        if(!mine||st.holdAt)return no('late');
+        if(m.t==='bid'?!Number.isInteger(m.b)||!CRUCE.bid(c,m.b):!Number.isInteger(m.c)||!CRUCE.play(c,m.c))return no('bad');
+        p.strikes=0;this.cardStep();return this.save();
+      }
+      if(m.t==='back'&&p.away){p.away=false;p.strikes=0;if(st.cur===i&&!st.holdAt)st.turnStart=now;return this.save()}
+      if(m.t==='next'&&st.over&&m.round===c.hand)return this.deal();
+      if(!st.lobby||st.quick)return;
+      if(m.t==='name'){p.name=cleanName(m.name);return this.save()}
+      if(!host)return;
+      if(m.t==='opt'){
+        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if([6,11,21].includes(m.target))st.target=m.target;if(m.beat!=null)st.beat=!!m.beat;
+        const folk=st.players.filter(p=>!p.bot);
+        if((m.seats===2||m.seats===4)&&m.seats!==st.seats&&folk.length<=m.seats){
+          st.seats=m.seats;if(m.seats===2)st.players=folk;else if(folk.length===2)st.players=[folk[0],addBot(folk,'cruce'),folk[1]];
+          while(st.players.length<m.seats)st.players.push(addBot(st.players,'cruce'));
+        }
+        return this.save();
+      }
+      if(m.t==='swap'&&st.seats===4){st.players.splice(1,0,st.players.pop());return this.save()} // the other three move one seat on
+      if(m.t==='start')return this.deal();
+      return;
+    }
     if(st.game==='remi'){
       const late='Your time ran out before the move arrived.',refuse=no=>this.send(ws,{...this.view(i,this.present()),no});
       if(m.t==='draw'){if(!mine)return refuse(late);if(st.phase!=='draw')return refuse('You already have your tile for this turn.');const d=REMI.drawTile(st);return this.save({seat:i,o:{drew:d}})}
@@ -652,8 +872,12 @@ export class Room extends DurableObject{
     if(okGame(m.game)!==okGame(st.game)){this.send(ws,{t:'other',game:okGame(st.game)});return ws.close(4004,'other game')}
     if(!st.players.some(p=>p.key===m.key)){
       if(st.quick||!st.lobby){this.send(ws,{t:'gone',why:'That game has already started.'});return ws.close(4004,'started')}
-      if(st.players.length>=4){this.send(ws,{t:'gone',why:'That room is full.'});return ws.close(4004,'full')}
-      st.players.push(person(m.key,cleanName(m.name)));
+      if(st.game==='cruce'){ // the first one sits down, the next one opposite, as a partner
+        const at=(st.players.every(p=>p.bot)?[0]:[2,1,3,0]).find(x=>st.players[x]&&st.players[x].bot);
+        if(at==null){this.send(ws,{t:'gone',why:'That room is full.'});return ws.close(4004,'full')}
+        st.players[at]=person(m.key,cleanName(m.name));
+      }else if(st.players.length>=4){this.send(ws,{t:'gone',why:'That room is full.'});return ws.close(4004,'full')}
+      else st.players.push(person(m.key,cleanName(m.name)));
     }
     for(const o of this.ctx.getWebSockets())if(o!==ws&&this.keyOf(o)===m.key){o.serializeAttachment({});try{o.close(4001,'elsewhere')}catch(e){}}
     ws.serializeAttachment({key:m.key});
@@ -663,9 +887,11 @@ export class Room extends DurableObject{
   async leave(ws,i){
     const st=this.st,who=st.players[i].name||'Player '+(i+1);
     ws.serializeAttachment({});try{ws.close(4000,'bye')}catch(e){}
-    if(st.lobby&&!st.quick)st.players.splice(i,1);
+    const was=st.players[i].name;
+    if(st.lobby&&!st.quick&&st.game!=='cruce')st.players.splice(i,1);
     else{const b=addBot(st.players,st.game);Object.assign(st.players[i],{key:null,bot:true,away:false,name:b.name})}
     if(!st.players.some(p=>!p.bot))return this.close();
+    if(st.game==='cruce')return this.save({all:st.lobby?'':{left:was,seat:i,as:st.players[i].name}});
     return this.save({all:st.lobby?'':`${who} left, so the computer takes over as ${st.players[i].name}.`});
   }
   async webSocketClose(ws){this.rate.delete(ws);const k=this.keyOf(ws);ws.serializeAttachment({});try{ws.close()}catch(e){}if(k&&this.st)await this.save()}
@@ -711,7 +937,7 @@ export default{
     if(req.method==='POST'&&url.pathname==='/api/room'){let b={};try{b=await req.json()}catch(e){}return say({code:await openRoom(env,{game:okGame(b&&b.game)})})}
     if(req.method==='POST'&&url.pathname==='/api/match'){
       let b={};try{b=await req.json()}catch(e){}
-      if(!okKey(b.key)||![2,3,4].includes(b.seats))return say({error:'bad request'},400);
+      if(!okKey(b.key)||![2,3,4].includes(b.seats)||okGame(b.game)==='cruce'&&b.seats===3)return say({error:'bad request'},400);
       return say({code:await env.LOBBY.get(env.LOBBY.idFromName('main'))
         .find(b.key,b.seats,b.game)});
     }
