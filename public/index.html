@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuxi Games</title>
+<meta name="description" content="Calm, free puzzle games with large, easy-to-read tiles. Play Tessera Daily, a new tile puzzle every day.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--marble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='turbulence' baseFrequency='.009 .024' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .47 0 0 0 0 .42 -4 0 0 0 .9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");--wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .11' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .1 0 0 0 0 .03 1.8 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");--tw:clamp(58px,15vw,104px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;color:#fff6e8;font:18px/1.5 Outfit,system-ui,sans-serif;background:repeating-linear-gradient(to bottom,transparent 0 126px,rgba(45,20,6,.6) 126px 128px,rgba(255,225,180,.18) 128px 129px,transparent 129px 130px),var(--wood) 0 0/1800px 400px,radial-gradient(ellipse at 50% 30%,#a8723f,#70431f 85%) #70431f}
+header,footer{padding:16px max(20px,calc(50vw - 560px));background:rgba(35,14,3,.82)}
+header{font-size:24px;font-weight:800}
+main{flex:1;width:min(1120px,100%);margin:auto;padding:36px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:36px;align-items:center}
+h1{margin:0 0 12px;font-size:clamp(44px,8vw,72px);font-weight:800;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+p{margin:0 0 22px;max-width:34em;font-size:20px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+a{color:inherit}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.play{display:inline-flex;align-items:center;min-height:60px;padding:0 28px;border-radius:12px;background:#ffc94a;color:#2a0a14;font-size:21px;font-weight:800;text-decoration:none;box-shadow:0 5px 0 #93610a}
+.art{display:grid;gap:26px;justify-content:center}.art>div{display:flex;gap:6px}.art>div+div{translate:5% 0}
+.t{width:var(--tw);height:calc(var(--tw)*1.36);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--tw)*.06);border-radius:calc(var(--tw)*.14);color:var(--c);background:var(--marble) calc(var(--o)*-1px) 0/440px 440px,radial-gradient(130% 90% at 28% 18%,#fffdf6,#f4eddd 55%,#ddd2bd);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(110,95,75,.28),0 calc(var(--tw)*.07) 0 #cfc5b2,0 calc(var(--tw)*.07 + 1px) 0 #9d927e,0 12px 18px rgba(0,0,0,.5)}
+.t b{font-weight:800;font-size:calc(var(--tw)*.58);line-height:1}
+.t i{width:calc(var(--tw)*.2);height:calc(var(--tw)*.2);background:var(--c)}
+.c0 i{border-radius:50%}.c2 i{clip-path:polygon(50% 0,100% 100%,0 100%)}.c3 i{transform:rotate(45deg) scale(.82)}
+footer{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:16px}
+</style>
+</head>
+<body>
+<header>Fuxi Games</header>
+<main>
+<div><h1>Tessera Daily</h1>
+<p>One table, a few tiles on your rack, and everything can be moved. Make every tile fit. Free, with a new puzzle each day.</p>
+<a class="play" href="/daily/">Play today’s puzzle</a></div>
+<div class="art" aria-hidden="true"><div><div class="t c1" style="--c:#1d5bd6;--o:66;rotate:-5deg"><b>5</b><i></i></div><div class="t c1" style="--c:#1d5bd6;--o:103;rotate:-2deg"><b>6</b><i></i></div><div class="t c1" style="--c:#1d5bd6;--o:140;rotate:1deg"><b>7</b><i></i></div><div class="t c1" style="--c:#1d5bd6;--o:177;rotate:4deg"><b>8</b><i></i></div></div><div><div class="t c0" style="--c:#d22f45;--o:133;rotate:4deg"><b>9</b><i></i></div><div class="t c1" style="--c:#1d5bd6;--o:14;rotate:0deg"><b>9</b><i></i></div><div class="t c2" style="--c:#b86e00;--o:95;rotate:-3deg"><b>9</b><i></i></div><div class="t c3" style="--c:#0d8080;--o:176;rotate:-6deg"><b>9</b><i></i></div></div></div>
+</main>
+<footer><a href="/privacy/">Privacy</a><a href="mailto:fuxigames.studio@gmail.com">fuxigames.studio@gmail.com</a></footer>
+</body>
+</html>

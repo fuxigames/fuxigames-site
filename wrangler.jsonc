@@ -1,0 +1,6 @@
+{
+  // Cloudflare settings. "name" becomes the first part of the free web address.
+  "name": "play",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}
