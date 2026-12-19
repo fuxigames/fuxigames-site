@@ -34,7 +34,8 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;m
 button:focus-visible,.house:focus-visible,.homeBtn:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#app{height:100dvh;overflow:clip;display:grid;grid-template-rows:auto 1fr auto;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+/* whatever is stacked inside the game stays below the menu */
+#app{isolation:isolate;height:100dvh;overflow:clip;display:grid;grid-template-rows:auto 1fr auto;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 header{display:flex;align-items:center;gap:12px;padding:10px 14px}
 h1{margin:0;font-size:27px;font-weight:800;line-height:1}
 .house{display:grid;place-items:center;flex:none;width:46px;height:48px;border-radius:10px;background:rgba(255,255,255,.14);color:var(--cream)}.house svg{width:27px}
