@@ -19,7 +19,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:dark;--font:"Avenir Next","Segoe UI Variable Display","Segoe UI",Nunito,Roboto,system-ui,sans-serif;--marble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='turbulence' baseFrequency='.009 .024' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .47 0 0 0 0 .42 -4 0 0 0 .9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");--wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .11' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .1 0 0 0 0 .03 1.8 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");--felt:#6e2240;--felt2:#3d0d20;--ink:#fff6e8;--acc:#ffc94a;--tw:clamp(30px,6.4vw,46px);--th:calc(var(--tw)*1.36)}
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+:root{color-scheme:dark;--font:"Avenir Next","Segoe UI Variable Display","Segoe UI",Nunito,Roboto,system-ui,sans-serif;--marble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='turbulence' baseFrequency='.009 .024' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .47 0 0 0 0 .42 -4 0 0 0 .9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");--wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .11' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .1 0 0 0 0 .03 1.8 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");--felt:#6e2240;--felt2:#3d0d20;--ink:#fff6e8;--acc:#ffc94a;--mw:max(1240px,84vw);--tw:clamp(30px,6.4vw,max(46px,min(3.7vw,5.2vh)));--th:calc(var(--tw)*1.36)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none;background:repeating-linear-gradient(to bottom,transparent 0 126px,rgba(45,20,6,.6) 126px 128px,rgba(255,225,180,.18) 128px 129px,transparent 129px 130px),var(--wood) 0 0/1800px 400px,radial-gradient(ellipse at 50% 30%,#bd8650,#8a5a31 85%) #8a5a31;color:var(--ink);font:16px/1.5 var(--font);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
@@ -42,14 +46,17 @@ h1 span{color:var(--acc)}
 .pl.on .av{background:rgba(0,0,0,.15)}
 #pool{font-size:14px;opacity:.85}
 #board{overflow:auto;padding:16px}
-.sets{display:flex;flex-wrap:wrap;gap:14px 18px;align-content:flex-start;max-width:1240px;margin:0 auto;min-height:100%}
-.set{display:flex;gap:3px;padding:5px;border-radius:10px;background:rgba(50,22,6,.28);box-shadow:inset 0 2px 4px rgba(0,0,0,.25);outline:2px solid transparent;transition:outline-color .15s}
+.sets{position:relative;min-height:100%}
+.set{position:absolute;max-width:100%;display:flex;flex-wrap:wrap;gap:3px;padding:17px 5px 5px;touch-action:none;cursor:grab;border-radius:10px;background:rgba(50,22,6,.28);box-shadow:inset 0 2px 4px rgba(0,0,0,.25);outline:2px solid transparent;transition:outline-color .15s}
 .set.bad{outline:2px dashed rgba(255,160,160,.55)}
 .set.bad.loud{outline:3px solid #ff6b6b;background:rgba(255,80,80,.18)}
-.set.lock{opacity:.7}
-.set.drop,.newset.drop,#rack.drop{outline:3px solid var(--acc)}
-.newset{display:flex;align-items:center;justify-content:center;min-height:calc(var(--th) + 10px);min-width:140px;padding:0 16px;font-size:.95em;border:2px dashed rgba(255,240,215,.6);border-radius:10px;color:#fff6e8;background:rgba(50,22,6,.18);text-shadow:0 1px 2px rgba(0,0,0,.5);cursor:pointer}
-.empty{width:100%;text-align:center;opacity:.9;text-shadow:0 1px 2px rgba(0,0,0,.5);padding:24px 0 0}
+.set.lock{opacity:.9}
+.set::before{content:'';position:absolute;top:6px;left:50%;width:34px;height:5px;translate:-50% 0;border-radius:3px;background:rgba(255,238,212,.6)}
+.set.held{z-index:5;cursor:grabbing;box-shadow:0 12px 20px rgba(0,0,0,.5)}
+#mark{position:fixed;z-index:49;width:6px;border-radius:3px;background:var(--acc);box-shadow:0 0 0 2px rgba(60,20,5,.65);pointer-events:none}
+#tidyBtn{position:sticky;bottom:0;display:block;margin:-50px 0 0 auto;background:rgba(45,18,4,.85);z-index:6}#tidyBtn[hidden]{display:none}
+.set.drop,#rack.drop{outline:3px solid var(--acc)}
+.empty{margin:0;font-size:calc(1.05em*var(--z,1));width:100%;text-align:center;opacity:.9;text-shadow:0 1px 2px rgba(0,0,0,.5);padding:24px 0 0}
 .t{width:var(--tw);height:var(--th);flex:none;position:relative;border-radius:calc(var(--tw)*.14);background:var(--marble) calc(var(--o,0)*-1px) calc(var(--p,0)*-1px)/220px 220px,radial-gradient(130% 90% at 28% 18%,#fffdf6,#f4eddd 55%,#ddd2bd);box-shadow:inset 0 1px 0 #fff,inset 1px 0 1px rgba(255,255,255,.8),inset 0 -2px 4px rgba(110,95,75,.28),inset -1px 0 2px rgba(110,95,75,.18),0 calc(var(--tw)*.07) 0 #cfc5b2,0 calc(var(--tw)*.07 + 1px) 0 #9d927e,0 5px 9px rgba(0,0,0,.45);outline:3px solid transparent;outline-offset:1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--tw)*.06);color:var(--c);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .12s}
 .t b{font-weight:800;font-size:calc(var(--tw)*.56);line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.95),0 -1px 0 rgba(0,0,0,.28)}
 .t::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.55),transparent 38%,transparent 70%,rgba(255,255,255,.15));pointer-events:none}
@@ -67,11 +74,11 @@ h1 span{color:var(--acc)}
 .ghost{position:fixed;left:0;top:0;z-index:50;display:flex;gap:3px;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
 .ghost .t{transform:rotate(-3deg)}
 #dock{background:var(--wood) 0 0/1800px 400px,linear-gradient(#a8693b,#7a4522 60%,#68391b);border-top:5px solid #c48a52;box-shadow:inset 0 3px 0 rgba(255,225,180,.25);padding:8px 12px max(10px,env(safe-area-inset-bottom))}
-#info{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;max-width:1240px;margin:0 auto 6px;font-size:15px;min-height:23px}
+#info{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;max-width:calc(var(--mw)/var(--z,1));margin:0 auto 6px;font-size:15px;min-height:23px}
 #meld{font-weight:600;color:var(--acc)}
-#rack{display:flex;flex-wrap:wrap;gap:10px 4px;align-content:flex-start;min-height:calc(var(--th)*2 + 26px);max-width:1240px;margin:0 auto;padding:8px 10px;background:linear-gradient(rgba(30,12,3,.6) 0 2px,rgba(255,215,160,.22) 2px 4px,transparent 4px) 0 calc(var(--th) + 11px)/100% calc(var(--th) + 10px),var(--wood) -300px -60px/1800px 400px,linear-gradient(#6b3a1a,#552c12);box-shadow:inset 0 4px 8px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,220,170,.2),0 1px 0 rgba(255,220,170,.25);border-radius:8px;outline:3px solid transparent}
+#rack{display:flex;flex-wrap:wrap;gap:10px 4px;align-content:flex-start;min-height:calc(var(--th)*2 + 26px);max-width:var(--mw);margin:0 auto;padding:8px 10px;background:linear-gradient(rgba(30,12,3,.6) 0 2px,rgba(255,215,160,.22) 2px 4px,transparent 4px) 0 calc(var(--th) + 11px)/100% calc(var(--th) + 10px),var(--wood) -300px -60px/1800px 400px,linear-gradient(#6b3a1a,#552c12);box-shadow:inset 0 4px 8px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,220,170,.2),0 1px 0 rgba(255,220,170,.25);border-radius:8px;outline:3px solid transparent}
 .bind{display:flex;flex-wrap:wrap;gap:10px 4px;margin:0 7px 0 5px;border-radius:calc(var(--tw)*.14);background:rgba(255,225,170,.4);box-shadow:0 0 0 2px rgba(255,225,170,.4),0 0 0 4px #ffe3ae}
-#ctrls{display:flex;flex-wrap:wrap;gap:8px;max-width:1240px;margin:8px auto 0}
+#ctrls{display:flex;flex-wrap:wrap;gap:8px;max-width:calc(var(--mw)/var(--z,1));margin:8px auto 0}
 #ctrls .sp{flex:1}
 button.back{background:#ff8a3d;color:#2a0a14;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,138,61,.35)}}
@@ -97,15 +104,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .card td,.card th{padding:6px 4px;text-align:start;border-bottom:1px solid #ead9bf}
 .card td.n,.card th.n{text-align:end}
 .pos{color:#1d7a4a;font-weight:600}.neg{color:#b3243a}
-#timer{display:flex;align-items:center;gap:10px;max-width:1240px;margin:0 auto 6px;font-weight:600}
+#timer{display:flex;align-items:center;gap:10px;max-width:calc(var(--mw)/var(--z,1));margin:0 auto 6px;font-weight:600}
 #timer[hidden]{display:none}
 #timer i{flex:1;height:10px;border-radius:5px;background:rgba(0,0,0,.4);position:relative;overflow:hidden}
 #timer i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--w,100%);background:var(--acc);border-radius:inherit;transition:width .25s linear}
 #timer.low i::after{background:#ff5a4a}
 #timer.low #tsec{color:#ffb3a8}
 #tsec{font-weight:800;min-width:3.2ch;text-align:end;font-variant-numeric:tabular-nums}
-html.lg{--tw:clamp(40px,8.6vw,62px)}
-html.xl{--tw:clamp(48px,10.6vw,80px)}
+html.lg{--tw:clamp(40px,8.6vw,max(62px,min(5vw,7vh)))}
+html.xl{--tw:clamp(48px,10.6vw,max(80px,min(6.2vw,8.8vh)))}
 html.lg body{font-size:18px}
 html.xl body{font-size:20px}
 html.lg #info,html.xl #info{font-size:18px}
@@ -118,6 +125,8 @@ html.xl .pl b{font-size:16px}html.xl .pl small{font-size:14px}
 .card .who{list-style:none;padding:0;margin:6px 0 16px}
 .card .who li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ead9bf;min-height:44px}
 @media(max-width:600px){h1{font-size:22px}.pl{padding-inline-end:8px}.pl small{font-size:12px}#board{padding:10px}button{padding:0 12px}}
+@media(min-width:1000px){.pl b{font-size:17px}.pl small{font-size:15px}}
+header,#info,#ctrls,#timer,.card{zoom:var(--z,1)}.card{max-height:calc((100dvh - 32px)/var(--z,1))}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .foot a{color:#6b3818}
 .card .top{margin-bottom:12px}@media(max-width:600px){#house{order:-3}header h1{order:-2}#menuBtn{order:-1}}
@@ -141,10 +150,10 @@ h1 small{font-size:inherit;font-weight:500;opacity:.9}
 #row p{margin:auto;opacity:.9;font-size:.95em;text-align:center}
 #board .set.was{background:rgba(50,22,6,.4)}
 #rack{min-height:calc(var(--th)*2 + 26px)}
-#discBtn,#drawBtn{min-width:96px}
+#mid{zoom:1}#discBtn,#drawBtn{min-width:96px}
 .card .five td,.card .five th{padding-inline:3px;font-size:15px}
 .card .five td:first-child{overflow-wrap:anywhere}@media(max-width:480px){.card:has(.five){padding-inline:12px}.card .five th{font-size:13px;padding-inline:2px}.card .five td{padding-inline:2px}}
-@media(max-width:600px){#board{padding:8px 10px}.sets{gap:10px 12px}#info{min-height:0}header{padding:8px 12px;gap:6px 10px}#mid{padding:6px 10px 8px;gap:10px}#ctrls{gap:6px}#ctrls .sp{display:none}#drawBtn,#discBtn{flex:1 0 50%;font-size:19px}}
+@media(max-width:600px){#board{padding:8px 10px}#info{min-height:0}header{padding:8px 12px;gap:6px 10px}#mid{padding:6px 10px 8px;gap:10px}#ctrls{gap:6px}#ctrls .sp{display:none}#drawBtn,#discBtn,#skipBtn{flex:1 0 50%;font-size:19px}}
 .fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
 .also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
 </style>
@@ -156,7 +165,7 @@ h1 small{font-size:inherit;font-weight:500;opacity:.9}
   <div id="players"></div>
   <span class="wide"><div class="fxlang"></div></span><button id="menuBtn" type="button">Menu</button>
 </header>
-<main id="board"><div id="sets" class="sets"></div></main>
+<main id="board"><div id="sets" class="sets"></div><button id="tidyBtn" type="button" hidden>Tidy the table</button></main>
 <section id="mid" aria-label="Drawing pile and discard row">
   <button id="pile" type="button" aria-label="Draw a tile"><b></b><span>left</span></button>
   <div id="up"></div>
@@ -174,6 +183,7 @@ h1 small{font-size:inherit;font-weight:500;opacity:.9}
     <span class="sp"></span>
     <button id="drawBtn" type="button" class="primary">Draw</button>
     <button id="discBtn" type="button" class="primary">Discard</button>
+    <button id="skipBtn" type="button" class="primary" hidden>Don’t wait</button>
     <button id="backBtn" type="button" class="primary back" hidden>I'm back</button>
   </div>
 </section>
@@ -184,7 +194,7 @@ h1 small{font-size:inherit;font-weight:500;opacity:.9}
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'59caa130',es:'88fa116d',fr:'f956a650',id:'3b4b7fb6',it:'aff7908a',ro:'0e03c95d',zh:'b2d379c2'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'9979e258',es:'19d1a7a4',fr:'2226c072',id:'6cffa810',it:'ba8b5291',ro:'02480088',zh:'ab013da9'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -337,8 +347,9 @@ function deal(st){
   st.pool=pool;st.row=[];st.table=[];st.over=null;st.log=[];st.recent=[];st.last=null;st.lobby=false;
   begin(st,'play'); // the first player has 15 tiles and starts by discarding
 }
+const LOOK=8000; // a player's clock starts this much later, so there is time to look at the table first
 function begin(st,phase){
-  st.turnId=(st.turnId||0)+1;st.turnStart=Date.now();st.phase=phase;st.take=null;st.drew=false;mark(st);
+  const p=st.players[st.cur];st.turnId=(st.turnId||0)+1;st.turnStart=Date.now()+(p.bot||p.away?0:LOOK);st.phase=phase;st.take=null;st.drew=false;mark(st);
 }
 function mark(st){st.start={table:clone(st.table),rack:[...st.players[st.cur].rack],row:[...st.row],phase:st.phase}}
 function back(st){const s=clone(st.start);st.table=s.table;st.players[st.cur].rack=s.rack;st.row=s.row;st.phase=s.phase;st.take=null}
@@ -597,7 +608,7 @@ function setMute(m){muted=m;store.set('tessera-mute',m?'1':'0');if(!m){ac();SFX.
 /* ---------- state ---------- */
 let S=null,ME=0;
 const SIZES=['Normal','Large','Extra large'];
-const ui={sel:new Set(),msg:'',hist:[],adds:[],takeAt:null,hint:new Set(),drawn:null,loud:false,view:'start',cfg:{bots:2,diff:'normal',timer:0,atu:0},
+const ui={sel:new Set(),msg:'',hist:[],adds:[],takeAt:null,hint:new Set(),drawn:null,loud:false,view:'start',cfg:{bots:2,diff:'normal',timer:0,atu:0,pace:'slow'},pos:{},own:false,moved:false,first:null,
   lastDrag:0,toFired:-1,tick:-1,botFor:-1,busy:false,size:1,sortMode:'c',code:'',row:''};
 const ON={ready:false,ok:false,code:null,uid:null,names:{},err:''};
 
@@ -682,10 +693,10 @@ function pname(i){
 }
 
 /* ---------- after any state change ---------- */
-function fresh(){ui.hist=[];ui.adds=[];ui.takeAt=null;ui.sel.clear();ui.hint.clear();ui.loud=false}
+function newTurn(){ui.hist=[];ui.adds=[];ui.takeAt=null;ui.sel.clear();ui.hint.clear();ui.loud=false}
 function sync(prevTurn){
   if(!S)return render();
-  if(S.turnId!==prevTurn){fresh();ui.tick=-1;if(S.over)scoreRound();soundsFor(prevTurn)}
+  if(S.turnId!==prevTurn){newTurn();ui.tick=-1;if(S.over)scoreRound();soundsFor(prevTurn)}
   render();schedule();
 }
 function soundsFor(prevTurn){
@@ -700,11 +711,11 @@ function schedule(){
   const p=S.players[S.cur];if(!auto(p)||ui.botFor===S.turnId)return;
   ui.botFor=S.turnId;const tid=S.turnId;
   if(online())return; // the server plays the computer's turns
-  setTimeout(()=>{
+  wait(()=>{
     if(online()||!S||S.turnId!==tid)return;
     if(ui.view||!auto(S.players[S.cur])){ui.botFor=-1;return}
     botTurn(S);sync(tid);
-  },1000+Math.random()*800);
+  },p);
 }
 function newLocalGame(){
   if(online())leaveRoom(true);
@@ -713,18 +724,18 @@ function newLocalGame(){
   for(let i=0;i<bots;i++)S.players.push({name:NAMES[i],bot:true,score:0});
   ME=0;ui.view=null;ui.msg='';ui.drawn=null;nextDeal();
 }
-function nextDeal(){deal(S);sortIds(me().rack,ui.sortMode);ui.drawn=null;ui.msg='';sync(-1)}
+function nextDeal(){freshTable();deal(S);sortIds(me().rack,ui.sortMode);ui.drawn=null;ui.msg='';sync(-1)}
 
 /* ---------- player actions ---------- */
 function flash(m){ui.msg=m;render()}
 const no=m=>{SFX.bad();flash(m)};
-function save(){ui.hist.push(JSON.stringify([S.table,me().rack,S.row,S.phase,S.take??null,ui.adds,ui.takeAt]))}
+function save(){ui.hist.push(JSON.stringify([S.table,me().rack,S.row,S.phase,S.take??null,ui.adds,ui.takeAt,ui.pos]))}
 function undo(){
   if(!myTurn()||!ui.hist.length||ui.busy)return;
-  const[t,r,row,ph,tk,ad,at]=JSON.parse(ui.hist.pop());
+  const[t,r,row,ph,tk,ad,at,pos]=JSON.parse(ui.hist.pop());ui.pos=pos;
   S.table=t;me().rack=r;S.row=row;S.phase=ph;S.take=tk;ui.adds=ad;ui.takeAt=at;ui.sel.clear();ui.hint.clear();ui.msg='';ui.loud=false;SFX.back();render();
 }
-function sortRack(m){if(!S||ME<0)return;ui.sortMode=m;sortIds(me().rack,m);ui.drawn=null;SFX.sort();render()}
+function sortRack(m){if(!S||ME<0)return;ui.sortMode=m;ui.own=false;sortIds(me().rack,m);ui.drawn=null;SFX.sort();render()}
 function draw(){
   if(!myTurn()||ui.busy)return;
   if(S.phase!=='draw')return flash('You already have your tile. Lay down sets if you like, then discard one tile.');
@@ -754,7 +765,7 @@ function move(ids,target){
     for(let go=true;go&&left.length;){go=false;
       for(const i of left){const a=addTo(set,i,target.left);if(!a)continue;set=a.set;if(a.out!=null)freed.push(a.out);adds.push({s:target.i,i,l:target.left?1:0});left=left.filter(x=>x!==i);go=true;break}}
     if(left.length)return no(ids.length>1?'Those tiles don’t all fit on that set.':`The ${tileName(ids[0])} doesn’t fit on that set. Sets on the table can’t be rearranged.`);
-    save();ids.forEach(lift);S.table[target.i]=set;me().rack.push(...freed);ui.adds.push(...adds);
+    save();ids.forEach(lift);S.table[target.i]=set;ids.forEach(i=>delete ui.pos[i]);ui.first=set[0];me().rack.push(...freed);ui.adds.push(...adds);
     SFX.place(ids.length,true);ui.msg=freed.length?'You freed a star. Play it in another set before you discard.':'';if(freed.length)ui.drawn=freed[0];
   }else{
     const tgt=target.k==='set'?S.table[target.i]:null;
@@ -762,9 +773,10 @@ function move(ids,target){
     if(!ids.length)return render();
     save();
     ids.forEach(lift);
-    if(target.k==='rack'){let at=target.before!=null?rack.indexOf(target.before):-1;if(at<0)at=rack.length;rack.splice(at,0,...ids);SFX.back()}
+    if(target.k==='rack'){let at=target.before!=null?rack.indexOf(target.before):-1;if(at<0)at=rack.length;rack.splice(at,0,...ids);ui.own=true;SFX.back()}
     else{
-      if(tgt){const k=S.table.indexOf(tgt);S.table[k]=arrange([...tgt,...ids])}else S.table.push(arrange(ids));
+      if(tgt){const k=S.table.indexOf(tgt);S.table[k]=arrange([...tgt,...ids]);ids.forEach(i=>delete ui.pos[i]);ui.first=ids[0]}
+      else{const n=arrange(ids);S.table.push(n);if(target.x!=null)putAt(n,target.x,target.y)}
       SFX.place(ids.length,!!tgt);ui.msg='';
     }
     S.table=S.table.filter((s,k)=>k<b||s.length);
@@ -794,7 +806,7 @@ function discBtn(){
   flash(ui.sel.size?'Select just one tile to discard.':'Tap the tile you want to discard, then press Discard.');
 }
 function timeoutMine(){
-  const tid=S.turnId;timeUp(S);SFX.bad();sortIds(me().rack,ui.sortMode);ui.drawn=null;
+  const tid=S.turnId;timeUp(S);SFX.bad();if(!ui.own)sortIds(me().rack,ui.sortMode);ui.drawn=null;
   ui.msg=lateText();sync(tid);
 }
 const lateText=()=>me().away?'Time ran out twice, so the computer is playing for you. Press I\'m back to take over again.':'Time ran out, so a tile was discarded for you. If it happens twice in a row, the computer plays for you.';
@@ -824,7 +836,7 @@ function tickTimer(){
   const el=$('timer');
   const show=S&&!S.over&&!S.lobby&&S.timer>0&&S.players[S.cur]&&!auto(S.players[S.cur])&&(online()||!ui.view);
   if(!show){el.hidden=true;return}
-  const left=S.timer*1000-(Date.now()-S.turnStart),sec=Math.max(0,Math.ceil(left/1000));
+  const left=Math.min(S.timer*1000,S.timer*1000-(Date.now()-S.turnStart)),sec=Math.max(0,Math.ceil(left/1000));
   el.hidden=false;el.classList.toggle('low',sec<=10);
   el.style.setProperty('--w',Math.max(0,Math.min(100,left/(S.timer*10)))+'%');
   $('tsec').textContent=sec+'s';
@@ -930,9 +942,9 @@ function applyRemote(m){
   }
   if(ME>=0&&!d.lobby){
     const old=prev&&!prev.lobby&&prev.round===d.round&&prev.players[ME]?prev.players[ME].rack:null;
-    if(old)me().rack=keepOrder(old,me().rack);else sortIds(me().rack,ui.sortMode);
+    if(old)me().rack=keepOrder(old,me().rack);else{freshTable();sortIds(me().rack,ui.sortMode)}
   }
-  if(!same)ui.msg='';else if(mine)fresh();
+  if(!same)ui.msg='';else if(mine)newTurn();
   if('drew' in m)ui.drawn=m.drew;else if(!mine)ui.drawn=null;
   if(m.late){SFX.bad();ui.msg=lateText()}
   if(m.no)ui.msg=m.no;else if(m.say)ui.msg=m.say;
@@ -952,51 +964,182 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ON.code&&
 
 
 /* ---------- drag and tap ---------- */
-let drag=null;
-function targetAt(x,y){
-  const el=document.elementFromPoint(x,y);if(!el)return null;
-  if(el.closest('#mid'))return{k:'row',el:$('row')};
-  const nw=el.closest('[data-new]');if(nw)return{k:'new',el:nw};
-  const s=el.closest('[data-set]');if(s){const r=s.getBoundingClientRect();return{k:'set',i:+s.dataset.set,left:x<r.x+r.width/2,el:s}}
-  const r=el.closest('#rack');if(r){const t=el.closest('.t')||el.closest('.bind')?.firstElementChild;return{k:'rack',before:t?+t.dataset.id:null,el:r}}
-  if(el.closest('#board'))return{k:'new',el:document.querySelector('[data-new]')};
-  return null;
+const POSKEY='tessera-remi-table',liftable=movable;
+const elsewhere=(x,y)=>{const r=$('mid').getBoundingClientRect();return y>=r.top&&y<r.bottom?{k:'row',el:$('row')}:null};
+// Shared by Classic and Remi (build-site.py copies this part): the free table, the player's own rack order, and dragging.
+// ui.pos holds where each tile on the table lies, in tile widths from the middle of the table, so it fits any screen
+const unit=()=>{const t=document.querySelector('#rack .t,#sets .t');return t?t.offsetWidth:50};
+function freshTable(){ui.pos={};ui.moved=false;ui.own=false;ui.first=null}
+function place(){
+  const board=$('board'),box=$('sets'),W=box.clientWidth,u=unit(),who=online()?ON.code:'local',els=[...box.querySelectorAll('.set')];
+  if(S&&ui.posFor!==who){
+    freshTable();
+    if(who==='local')try{const[p,own,moved]=JSON.parse(store.get(POSKEY));ui.pos=p||{};ui.own=!!own;ui.moved=!!moved}catch(e){}
+    ui.posFor=who;
+  }
+  if(!ui.moved&&ui.fit!==W+':'+u)ui.pos={};
+  ui.fit=W+':'+u;
+  if(!S||!W||!els.length){
+    box.style.height='';if(S&&!S.lobby&&!S.table.length&&!ui.hist.length){ui.pos={};ui.moved=false}
+    $('tidyBtn').hidden=true;return keepPlaces();
+  }
+  const H=board.clientHeight-2*parseFloat(getComputedStyle(board).paddingTop),g=Math.max(6,Math.round(u*.2)),step=1+3/u,done=[];
+  const all=els.map(e=>{
+    const ids=[...e.children].map(t=>+t.dataset.id),k=ids.findIndex(i=>ui.pos[i]),p=ui.pos[ids[k]];
+    return{e,ids,w:e.offsetWidth,h:e.offsetHeight,at:p?[(p[0]-k*step)*u+W/2,p[1]*u]:null,rank:ids.includes(ui.first)?0:p?1:2};
+  }).sort((a,b)=>a.rank-b.rank);
+  const taken=(x,y,w,h)=>done.some(r=>x<r.x+r.w+g-.5&&x+w+g-.5>r.x&&y<r.y+r.h+g-.5&&y+h+g-.5>r.y);
+  // the free place closest to where the set should lie
+  const near=({w,h,at:[x,y]})=>{
+    const X=v=>Math.max(0,Math.min(W-w,v));x=X(x);y=Math.max(0,y);
+    const row=done.find(r=>Math.abs(r.y-y)<u*.3);if(row&&!taken(x,row.y,w,h))return[x,row.y]; // a little help with straight rows
+    if(!taken(x,y,w,h))return[x,y];
+    let best=null,d=1e9;
+    const xs=[x,0,...done.flatMap(r=>[r.x+r.w+g,r.x-w-g])].filter(v=>v>=0&&v<=W-w+.5),ys=[y,0,...done.flatMap(r=>[r.y,r.y+r.h+g,r.y-h-g])].filter(v=>v>=0);
+    for(const a of xs)for(const b of ys){const q=Math.hypot(a-x,b-y);if(q<d&&!taken(a,b,w,h)){d=q;best=[a,b]}}
+    return best||[x,Math.max(...done.map(r=>r.y+r.h))+g];
+  };
+  // sets nobody has placed yet fill the rows from the top, in the middle of a wide screen first
+  const next=({w,h})=>{
+    const rows=[0,...done.map(r=>r.y+r.h+g)].sort((a,b)=>a-b),cols=x0=>[x0,...done.map(r=>r.x+r.w+g)].sort((a,b)=>a-b);
+    const find=(x0,x1,max)=>{for(const y of rows)if(y+h<=max)for(const x of cols(x0))if(x>=x0&&x+w<=x1+.5&&!taken(x,y,w,h))return[x,y]};
+    const A=Math.min(W,u*24),m=(W-A)/2;
+    return find(m,m+A,H)||find(0,W,H)||find(0,W,1e9)||[0,rows[rows.length-1]];
+  };
+  for(const q of all){
+    const[x,y]=q.at?near(q):next(q);done.push({x,y,w:q.w,h:q.h});
+    q.e.style.left=x+'px';q.e.style.top=y+'px';
+    q.ids.forEach((i,k)=>ui.pos[i]=[(x-W/2)/u+k*step,y/u]);
+  }
+  const low=Math.max(...done.map(r=>r.y+r.h))+(myTurn()?u*1.6:0)+(ui.moved?54:0);
+  box.style.height=low>H?low+'px':'';
+  $('tidyBtn').hidden=!ui.moved;keepPlaces();
 }
-function hover(t){document.querySelectorAll('.drop').forEach(e=>e.classList.remove('drop'));t?.el?.classList.add('drop')}
+function keepPlaces(){
+  if(!S||online())return;
+  const v=JSON.stringify([ui.pos,ui.own?1:0,ui.moved?1:0]);if(v!==ui.kept){ui.kept=v;store.set(POSKEY,v)}
+}
+// remembers where the player laid these tiles; x and y are the pointer
+function putAt(ids,x,y){
+  const b=$('sets').getBoundingClientRect(),u=unit(),step=1+3/u;
+  ids.forEach((id,k)=>ui.pos[id]=[(x-b.left-b.width/2)/u+(k-ids.length/2)*step,(y-b.top-17)/u-.75]);
+  ui.first=ids[0];ui.moved=true;
+}
+$('tidyBtn').onclick=()=>{ui.pos={};ui.moved=false;ui.first=null;SFX.sort();render()};
+addEventListener('resize',()=>{if(S)place()});
+
+// the computer takes its time, so that everyone can look at the table; "Don't wait" moves on at once
+const PACE={slow:[20,30],mid:[7,11],fast:[1,2]};
+const paceHTML=()=>`<div class="lbl">Computer speed</div>${seg('pace',[['slow','Relaxed'],['mid','Normal'],['fast','Quick']],ui.cfg.pace)}<p class="note">Relaxed: the computer takes 20 to 30 seconds for a turn, so you can study the table. You can always skip the wait.</p>`;
+function wait(f,p){
+  const[a,b]=p.bot?PACE[ui.cfg.pace]||PACE.slow:[2,3];
+  clearTimeout(ui.wait);ui.go=()=>{clearTimeout(ui.wait);ui.go=null;f()};ui.wait=setTimeout(ui.go,1000*(a+Math.random()*(b-a)));
+}
+function showSkip(){
+  const p=S.players[S.cur],alone=!S.players.some((q,i)=>i!==ME&&!q.bot&&!q.off&&!q.away);
+  const on=!S.over&&ME>=0&&auto(p)&&!me().away&&(online()?alone:ui.cfg.pace!=='fast');
+  $('skipBtn').hidden=!on;$('skipBtn').disabled=ui.skipped===S.turnId;return on;
+}
+$('skipBtn').onclick=()=>{ui.skipped=S.turnId;$('skipBtn').disabled=true;if(online()){if(typeof tell==='function')tell({t:'skip',turnId:S.turnId})}else if(ui.go)ui.go()};
+
+let drag=null,drag0={};
+const tilesIn=e=>[...e.querySelectorAll('.t')];
+// between which of these tiles would something dropped here go? Says what it would lie in front of
+function slot(els,x,y,ids){
+  let at=els.length,d=1e9;
+  els.forEach((e,i)=>{const r=e.getBoundingClientRect(),mx=r.x+r.width/2,q=Math.hypot(x-mx,(y-r.y-r.height/2)*3);if(q<d){d=q;at=i+(x>mx?1:0)}});
+  const b=els.slice(at).find(e=>!ids.includes(+e.dataset.id)),a=els.slice(0,at).reverse().find(e=>!ids.includes(+e.dataset.id));
+  return{before:b?+b.dataset.id:null,next:b,prev:a};
+}
+function targetAt(x,y,ids=[]){
+  const o=elsewhere(x,y);if(o)return o;
+  const rack=$('rack'),r=rack.getBoundingClientRect(),b=$('board').getBoundingClientRect();
+  if(y>=r.top-12)return y>r.bottom+12?null:{k:'rack',el:rack,...slot(tilesIn(rack),x,y,ids)};
+  if(y<b.top||y>b.bottom)return null;
+  for(const e of $('sets').querySelectorAll('.set')){
+    const q=e.getBoundingClientRect(),ts=tilesIn(e);
+    if(x<q.left-8||x>q.right+8||y<q.top-2||y>q.bottom+4||ts.every(t=>ids.includes(+t.dataset.id)))continue;
+    return{k:'set',i:+e.dataset.set,el:e,left:x<q.left+q.width/2,...slot(ts,x,y,ids)};
+  }
+  return{k:'new',x,y};
+}
+function hover(t){
+  document.querySelectorAll('.drop').forEach(e=>e.classList.remove('drop'));t?.el?.classList.add('drop');
+  let m=$('mark');const n=t&&(t.next||t.prev);
+  if(!n||t.k==='row'){if(m)m.remove();return}
+  if(!m){m=document.createElement('div');m.id='mark';document.body.append(m)}
+  const r=n.getBoundingClientRect();m.style.cssText=`left:${t.next?r.left-5:r.right-1}px;top:${r.top}px;height:${r.height}px`;
+}
 function startDrag(){
-  const ids=ui.sel.has(drag.id)?[...ui.sel]:[drag.id];
+  let ids=ui.sel.has(drag.id)?[...ui.sel]:[drag.id];
+  ids=ids.filter(i=>me().rack.includes(i)||myTurn()&&liftable(i));
+  if(!ids.length){drag=null;return}
   drag.on=true;drag.ids=ids;SFX.pick();
   const g=document.createElement('div');g.className='ghost';g.innerHTML=ids.map(i=>tileHTML(i)).join('');
   document.body.appendChild(g);drag.g=g;
-  ids.forEach(i=>document.querySelector(`#board .t[data-id="${i}"],#rack .t[data-id="${i}"]`)?.classList.add('lift'));
+  ids.forEach(i=>document.querySelector(`#sets .t[data-id="${i}"],#rack .t[data-id="${i}"]`)?.classList.add('lift'));
 }
+// the order of the rack is the player's own business, also while the others play
+function reorder(ids,before){
+  const mv=new Set(ids),rack=me().rack.filter(i=>!mv.has(i)),k=before==null?-1:rack.indexOf(before);
+  rack.splice(k<0?rack.length:k,0,...ids);me().rack=rack;ui.own=true;ui.sel.clear();ui.drawn=null;
+  if(S.start&&S.cur===ME)S.start.rack=keepOrder(rack,S.start.rack);
+  SFX.back();render();
+}
+const setOf=id=>document.querySelector(`#sets .t[data-id="${id}"]`)?.closest('.set');
+function edgeScroll(){ // holding a tile at the edge of a full table scrolls it
+  if(!drag||!drag.on)return;
+  const b=$('board'),r=b.getBoundingClientRect(),y=drag.py,d=y>r.top-10&&y<r.top+40?-7:y>r.bottom-40&&y<r.bottom?7:0;
+  if(!d)drag.edge=0;else if(!drag.edge)drag.edge=Date.now();else if(Date.now()-drag.edge>400){b.scrollTop+=d;if(drag.ids)hover(targetAt(drag.px,drag.py,drag.ids))}
+  requestAnimationFrame(edgeScroll);
+}
+document.addEventListener('pointerdown',e=>{
+  if(!S||S.lobby||S.over||ui.view||ME<0||e.button>0||drag&&drag.on||!$('modal').hidden)return;
+  const el=e.target.closest('#rack .t[data-id],#sets .t[data-id]'),set=e.target.closest('#sets .set');if(!el&&!set)return;
+  const id=el?+el.dataset.id:null,r=set&&set.getBoundingClientRect();drag0={left:!!r&&e.clientX<r.x+r.width/2};
+  drag={id,x:e.clientX,y:e.clientY,on:false};
+  // a set moves as a whole when it is taken by its bar, or when its tiles may not be moved one by one
+  if(set&&(!el||!myTurn()||ui.busy||!liftable(id)))drag.set=+set.querySelector('.t').dataset.id;
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  drag.px=e.clientX;drag.py=e.clientY;
+  if(!drag.on){
+    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+    if(drag.set!=null){const s=setOf(drag.set);if(!s){drag=null;return}drag.on=true;const r=s.getBoundingClientRect();drag.dx=drag.x-r.left;drag.dy=drag.y-r.top;SFX.pick()}
+    else startDrag();
+    if(!drag)return;edgeScroll();
+  }
+  e.preventDefault();
+  if(drag.set!=null){
+    const s=setOf(drag.set);if(!s)return;const b=$('sets').getBoundingClientRect();
+    s.classList.add('held');s.style.left=e.clientX-drag.dx-b.left+'px';s.style.top=e.clientY-drag.dy-b.top+'px';return;
+  }
+  drag.g.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-55%)`;
+  hover(targetAt(e.clientX,e.clientY,drag.ids));
+},{passive:false});
+document.addEventListener('pointerup',e=>{
+  if(!drag)return;const d=drag;drag=null;
+  if(!d.on){if(d.id!=null&&myTurn()&&!ui.busy)tapTile(d.id);return}
+  ui.lastDrag=Date.now();
+  if(d.set!=null){
+    const s=setOf(d.set);if(!s)return;const b=$('sets').getBoundingClientRect(),u=unit(),step=1+3/u;
+    tilesIn(s).forEach((t,k)=>ui.pos[t.dataset.id]=[(e.clientX-d.dx-b.left-b.width/2)/u+k*step,(e.clientY-d.dy-b.top)/u]);
+    ui.first=d.set;ui.moved=true;SFX.place(1);return render();
+  }
+  d.g.remove();hover(null);
+  const t=targetAt(e.clientX,e.clientY,d.ids);
+  if(t&&t.k==='rack'&&d.ids.every(i=>me().rack.includes(i)))return reorder(d.ids,t.before);
+  if(myTurn())move(d.ids,t);else render();
+});
+document.addEventListener('pointercancel',()=>{if(drag?.on){drag.g?.remove();hover(null);render()}drag=null});
+
 function tapTile(id){
   const k=S.table.findIndex(s=>s.includes(id)),inRack=ui.sel.size&&[...ui.sel].every(i=>me().rack.includes(i));
   if(k>=0&&!ui.sel.has(id)&&ui.sel.size&&(k<base(S)||inRack))return move([...ui.sel],{k:'set',i:k,left:drag0.left});
   if(!movable(id))return flash(me().melded?'Sets on the table stay where they are. You can add tiles to them.':'These sets stay where they are.');
   ui.sel.has(id)?ui.sel.delete(id):ui.sel.add(id);SFX.pick();ui.drawn=null;ui.msg='';render();
 }
-let drag0={};
-document.addEventListener('pointerdown',e=>{
-  const el=e.target.closest('.t[data-id]');
-  if(!el||!myTurn()||ui.busy||e.button>0||el.closest('.ghost,.card,#mid'))return;
-  const s=el.closest('[data-set]'),r=s&&s.getBoundingClientRect();
-  drag0={left:!!r&&e.clientX<r.x+r.width/2};
-  drag={id:+el.dataset.id,x:e.clientX,y:e.clientY,on:false};
-});
-document.addEventListener('pointermove',e=>{
-  if(!drag)return;
-  if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6||!movable(drag.id))return;startDrag()}
-  e.preventDefault();
-  drag.g.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-55%)`;
-  hover(targetAt(e.clientX,e.clientY));
-},{passive:false});
-document.addEventListener('pointerup',e=>{
-  if(!drag)return;const d=drag;drag=null;
-  if(d.on){d.g.remove();hover(null);ui.lastDrag=Date.now();move(d.ids,targetAt(e.clientX,e.clientY))}
-  else if(myTurn())tapTile(d.id);
-});
-document.addEventListener('pointercancel',()=>{if(drag?.on){drag.g.remove();hover(null);render()}drag=null});
 document.addEventListener('click',e=>{
   if(!myTurn()||Date.now()-ui.lastDrag<300)return;
   const r=e.target.closest('#row .t');
@@ -1029,11 +1172,10 @@ function render(){
     $('players').innerHTML=S.players.map((p,i)=>`<div class="pl ${i===S.cur&&!S.over?'on':''}"><span class="av" translate="no">${esc(FX.say(pname(i))[0])}</span><span><b>${esc(pname(i))}${i===ME?badge(PROF.pts):''}</b><small>${p.away?'away, computer playing':`${online()&&p.bot?'computer · ':p.off?'reconnecting · ':''}${p.rack.length} tile${p.rack.length===1?'':'s'} · ${p.score} pts`}</small></span></div>`).join('');
     $('sets').innerHTML=S.table.map((s,i)=>{const a=read(s),mine=mt&&i>=b;
       return`<div class="set ${a.ok?'':'bad'} ${!a.ok&&ui.loud?'loud':''}" data-set="${i}">${s.map(id=>tileHTML(id,cls(id)+(mine?' mine':recent.has(id)?' fresh':''))).join('')}</div>`}).join('')
-      +(mt&&S.phase==='play'?`<div class="newset" data-new>${S.table.length?'+ New set':'Drag tiles here to start a set'}</div>`:'')
-      +(!S.table.length&&!(mt&&S.phase==='play')?'<p class="empty">Nobody has laid down a set yet.</p>':'');
+      +(S.table.length?'':`<p class="empty">${mt&&S.phase==='play'?'Lay your tiles anywhere on the table.':'Nobody has laid down a set yet.'}</p>`);
     $('row').innerHTML=S.row.length?S.row.map((id,k)=>tileHTML(id,cls(id)+(drawing&&me().melded&&!noTake(S,k)?' can':'')).replace('data-id',`data-k="${k}" data-id`)).join(''):'<p>Discarded tiles go here</p>';
     const rk=S.row.join();if(rk!==ui.row){ui.row=rk;$('row').scrollLeft=1e6}
-    $('pile').firstElementChild.textContent=S.pool.length;$('pile').disabled=!drawing;$('pile').classList.toggle('go',drawing);
+    place();$('pile').firstElementChild.textContent=S.pool.length;$('pile').disabled=!drawing;$('pile').classList.toggle('go',drawing);
     $('up').innerHTML=S.up!=null?tileHTML(S.up)+'<span>Bonus</span>':'';
     $('rack').innerHTML=ME>=0?rackParts(me().rack).map(p=>{const h=p.map(id=>tileHTML(id,cls(id))).join('');return p.length>1?`<div class="bind">${h}</div>`:h}).join(''):'';
     const others=(S.log||[]).filter(e=>e.i!==ME).map(logText),first=S.phase==='play'&&!S.row.length&&!S.table.length;
@@ -1047,13 +1189,14 @@ function render(){
     $('hintBtn').disabled=!mt||ui.busy;
     $('drawBtn').hidden=mt&&S.phase==='play';$('drawBtn').disabled=!drawing;
     $('discBtn').hidden=!(mt&&S.phase==='play');$('discBtn').disabled=ui.busy;
+    if(showSkip())$('drawBtn').hidden=$('discBtn').hidden=true;
     $('backBtn').hidden=!(ME>=0&&me().away&&!S.over);
     $('sortN').disabled=$('sortC').disabled=ME<0;
   }else{
     for(const i of['players','sets','rack','row','up'])$(i).innerHTML='';
     $('pile').firstElementChild.textContent='';$('pile').disabled=true;$('pile').classList.remove('go');
     $('meld').textContent='';$('msg').textContent=ON.err||(online()?'Connecting…':'Deal a game to start.');
-    ['undoBtn','hintBtn','drawBtn','sortN','sortC'].forEach(b=>$(b).disabled=true);$('backBtn').hidden=$('discBtn').hidden=true;
+    ['undoBtn','hintBtn','drawBtn','sortN','sortC'].forEach(b=>$(b).disabled=true);$('backBtn').hidden=$('discBtn').hidden=$('skipBtn').hidden=true;place();
   }
   try{
     const sv=JSON.stringify({S,cfg:ui.cfg}),pf=JSON.stringify({cfg:ui.cfg,size:ui.size,sortMode:ui.sortMode});
@@ -1070,6 +1213,7 @@ const RULES=`<details><summary>How to play</summary><ul>
 <li><b>Group</b>: 3 or 4 tiles with the same number, each a different colour.</li>
 <li><b>First play</b>: at least ${FIRST} points in one turn, with at least one run. Tiles 2 to 9 count 5 and tiles 10 to 13 count 10. A 1 counts 25 in a group, 5 before a 2, and 10 after a 13.</li>
 <li>From your next turn you can also add tiles to any set on the table. Sets are never broken up or rearranged.</li>
+<li>Lay tiles anywhere on the table while you think. Drag the bar above a set to move the whole set. On your rack, drag the tiles into any order you like, even while the others play.</li>
 <li><b>Star</b>: stands in for any tile. If you have the tile it stands for, swap them and play the star in another set in the same turn.</li>
 <li><b>Discard row</b>: after your first play you can take a tile from the row instead of drawing. You must play it at once, and you also pick up every tile after it.</li>
 <li><b>Going out</b>: lay down everything but one tile, then discard that one. The round also ends when the pile is empty.</li>
@@ -1095,7 +1239,7 @@ ${online()?`<h3>Online game</h3><p>${midRound()?`The round is still going. Leavi
 <h3>Play the computer</h3>
 <div class="lbl">Opponents</div>${seg('bots',[[1,'1'],[2,'2'],[3,'3']],ui.cfg.bots)}
 <div class="lbl">Computer skill</div>${seg('diff',[['easy','Easy'],['normal','Normal'],['hard','Hard']],ui.cfg.diff)}
-<div class="lbl">Turn timer</div>${seg('timer',[[0,'Off'],...TIMERS],ui.cfg.timer)}
+${paceHTML()}<div class="lbl">Turn timer</div>${seg('timer',[[0,'Off'],...TIMERS],ui.cfg.timer)}
 <div class="lbl">Bonus tile</div>${seg('atu',ATU,ui.cfg.atu)}
 <div class="row"><button type="button" class="primary" data-act="go">Deal new game</button>${S&&!S.over&&!online()?'<button type="button" data-act="resume">Resume game</button>':''}</div>`}
 ${RULES}
@@ -1165,7 +1309,7 @@ $('card').addEventListener('click',e=>{
     if(g==='rtimer')return lobbyEdit({t:'opt',timer:+v});
     if(g==='ratu')return lobbyEdit({t:'opt',atu:v==='1'});
     if(g==='rdiff')return lobbyEdit({t:'opt',diff:v});
-    ui.cfg[g]=g==='diff'?v:+v;return renderModal();
+    ui.cfg[g]=g==='diff'||g==='pace'?v:+v;return renderModal();
   }
   const a=b.dataset.act;
   if(a==='go')newLocalGame();

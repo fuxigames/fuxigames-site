@@ -579,5 +579,16 @@ text:{
 "{} gave up after your double.":"$1 se rindió cuando doblaste.",
 "You gave up after the double.":"Te rendiste cuando el otro dobló.",
 "The cube was at {#}.":"El cubo estaba en $1.",
-"One point from victory: the next game is played without doubling.":"A un punto de la victoria: la próxima partida se juega sin doblar."
+"One point from victory: the next game is played without doubling.":"A un punto de la victoria: la próxima partida se juega sin doblar.",
+"Tidy the table":"Ordenar la mesa",
+"Don’t wait":"No esperar",
+"Lay your tiles anywhere on the table.":"Pon tus fichas en cualquier lugar de la mesa.",
+"Computer speed":"Velocidad del ordenador",
+"Relaxed":"Tranquila",
+"Quick":"Rápida",
+"Relaxed: the computer takes 20 to 30 seconds for a turn, so you can study the table. You can always skip the wait.":"Tranquila: el ordenador tarda entre 20 y 30 segundos por turno, para que puedas estudiar la mesa. Siempre puedes saltarte la espera.",
+"Lay tiles anywhere on the table while you think. Drag the bar above a set to move the whole set. On your rack, drag the tiles into any order you like, even while the others play.":"Pon fichas en cualquier lugar de la mesa mientras piensas. Arrastra la barra que hay sobre una combinación para moverla entera. En tu atril, ordena las fichas como quieras, incluso mientras juegan los demás.",
+"Tap the table whenever you want to move on sooner.":"Toca la mesa cuando quieras seguir más rápido.",
+"Large pieces and clear colours. Free, with no account needed.":"Piezas grandes y colores claros. Gratis y sin cuenta.",
+"Which game would you like to see here next?":"¿Qué juego te gustaría ver aquí próximamente?"
 }};

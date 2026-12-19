@@ -567,5 +567,16 @@ text:{
 "{} gave up after your double.":"$1 hat nach deiner Verdopplung aufgegeben.",
 "You gave up after the double.":"Du hast nach der Verdopplung aufgegeben.",
 "The cube was at {#}.":"Der Dopplerwürfel stand auf $1.",
-"One point from victory: the next game is played without doubling.":"Nur noch ein Punkt bis zum Sieg: Das nächste Spiel wird ohne Verdoppeln gespielt."
+"One point from victory: the next game is played without doubling.":"Nur noch ein Punkt bis zum Sieg: Das nächste Spiel wird ohne Verdoppeln gespielt.",
+"Tidy the table":"Tisch aufräumen",
+"Don’t wait":"Nicht warten",
+"Lay your tiles anywhere on the table.":"Lege deine Steine irgendwo auf den Tisch.",
+"Computer speed":"Tempo des Computers",
+"Relaxed":"Gemütlich",
+"Quick":"Schnell",
+"Relaxed: the computer takes 20 to 30 seconds for a turn, so you can study the table. You can always skip the wait.":"Gemütlich: Der Computer braucht 20 bis 30 Sekunden für einen Zug, damit du dir den Tisch in Ruhe ansehen kannst. Du kannst das Warten jederzeit überspringen.",
+"Lay tiles anywhere on the table while you think. Drag the bar above a set to move the whole set. On your rack, drag the tiles into any order you like, even while the others play.":"Lege Steine beim Überlegen irgendwo auf den Tisch. Ziehe am Balken über einer Kombination, um sie ganz zu verschieben. Auf deiner Bank kannst du die Steine beliebig ordnen, auch während die anderen spielen.",
+"Tap the table whenever you want to move on sooner.":"Tippe auf den Tisch, wenn es schneller weitergehen soll.",
+"Large pieces and clear colours. Free, with no account needed.":"Große Steine und klare Farben. Kostenlos und ohne Konto.",
+"Which game would you like to see here next?":"Welches Spiel möchtest du hier als Nächstes sehen?"
 }};

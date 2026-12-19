@@ -19,6 +19,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/backgammon.svg" type="image/svg+xml">
 <style>
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
 @font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--cloth:#1f4d46;--deep:#12322d;--cream:#fbf1dd;--gold:#ffc94a;--ink:#2a130b;--act:#1f5c50}
 *{box-sizing:border-box;min-width:0}
@@ -52,12 +56,13 @@ h1{margin:0;font-size:27px;font-weight:800;line-height:1}
 #ask{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:41;background:var(--cream);color:var(--ink);border-radius:16px;padding:18px;width:min(400px,calc(100% - 16px));box-shadow:0 10px 30px rgba(0,0,0,.5)}#ask h2{margin:0 0 4px;font-size:25px;line-height:1.15}#ask p{margin:0 0 12px}#ask div{display:flex;gap:8px}#ask button{flex:1;min-height:56px}#ask .go{background:var(--act);color:#fff}
 footer{padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
 #bar{display:flex;align-items:center;gap:10px 12px;min-height:58px;max-width:1100px;margin:0 auto}
+header,#bar,#ask,#card{zoom:var(--z,1)}#say{font-size:clamp(22px,3dvh,44px)}
 #dice{display:flex;gap:7px;flex:none}.die{width:54px;height:54px;display:block;transition:opacity .2s}.die.used{opacity:.32}#dice.roll .die{animation:tumble .5s ease-out}@keyframes tumble{from{rotate:-200deg;translate:0 -26px}}
 #msg{flex:1;margin:0;font-weight:600;line-height:1.25}
 #acts{display:flex;gap:8px;flex:none}#acts button{min-height:54px}#bar .gold{background:var(--gold);padding:0 26px}
 #clock{flex:none;min-width:62px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px}#clock.low{background:var(--gold);color:var(--ink)}
 #modal{position:fixed;inset:0;background:rgba(6,26,22,.76);display:grid;place-items:center;padding:12px;z-index:10}
-#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(580px,100%);max-height:calc(100dvh - 24px);overflow:auto}
+#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(580px,100%);max-height:calc((100dvh - 24px)/var(--z,1));overflow:auto}
 #card:focus{outline:none}
 #card h2{margin:0 0 8px;font-size:32px;line-height:1.1}#card h3{margin:22px 0 4px;font-size:21px}#card p{margin:0 0 10px}#card li{margin:7px 0}#card ul{padding-left:22px;margin:6px 0}
 .lbl{font-weight:700;margin:14px 0 6px}
@@ -95,7 +100,7 @@ input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;pa
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'59caa130',es:'88fa116d',fr:'f956a650',id:'3b4b7fb6',it:'aff7908a',ro:'0e03c95d',zh:'b2d379c2'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'9979e258',es:'19d1a7a4',fr:'2226c072',id:'6cffa810',it:'ba8b5291',ro:'02480088',zh:'ab013da9'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -364,7 +369,7 @@ function botAct(S,level){
    On a wide screen along runs to the right; on an upright phone the whole board is turned, so that the checkers can be much larger. */
 const LONG=14.5;
 function layout(W,H){
-  const tall=H>W*1.02,long=tall?H:W,wide=tall?W:H,u=Math.max(16,Math.min(long/LONG,wide/6.9,66)),D=Math.min(wide/u,12.4),half=D/2,gap=Math.min(1,(half-1.5)/4);
+  const tall=H>W*1.02,long=tall?H:W,wide=tall?W:H,u=Math.max(16,Math.min(long/LONG,wide/6.9,150)),D=Math.min(wide/u,12.4),half=D/2,gap=Math.min(1,(half-1.5)/4);
   const w=tall?D*u:LONG*u,h=tall?LONG*u:D*u;
   return{u,D,half,gap,tall,w,h,x0:(W-w)/2,y0:(H-h)/2,len:Math.min(half-.62,4.9)};
 }
@@ -487,7 +492,7 @@ setInterval(()=>{
 </script>
 <script>
 const $=i=>document.getElementById(i),SAVE='fuxi-backgammon';
-const cfg={target:1,level:'normal',col:'light',mute:false,wins:0,games:0,nick:''};
+const cfg={target:1,level:'normal',pace:'slow',col:'light',mute:false,wins:0,games:0,nick:''};
 let S=null,held={S:null,counted:false},view='menu',run=0,sel=0,tip=null,hover=0,note='',counted=false,drag=null,sent=false,show=null,L=null;
 const NAMES=()=>N&&N.players.length>1?['You',N.players[1].name||'Player '+(N.players[1].seat+1)]:['You','Mira'];
 const away=()=>!!N&&N.players[0]&&N.players[0].away;
@@ -589,12 +594,15 @@ function tellMove(){
 }
 
 /* ---------- playing ---------- */
-const nap=ms=>new Promise(r=>setTimeout(r,ms));
+// how long the computer thinks and finished tricks stay. A tap on the table moves on sooner
+const SLOW={slow:3,mid:1.7,fast:1};let hurry=null;
+const nap=(ms,own=SLOW)=>new Promise(r=>{const t0=Date.now(),id=setTimeout(r,ms*(own[cfg.pace]||own.slow));hurry=()=>{if(Date.now()-t0>250){clearTimeout(id);r()}}});
+$('table').addEventListener('click',()=>hurry&&hurry());
 // shows a whole turn, checker by checker
 async function playback(base,p,list,stop){
   show=copyB(base);render();
-  for(const m of list){await nap(430);if(stop()){show=null;return}const hit=put(show,p,m.from,m.d);hit?SFX.hit():SFX.put();render()}
-  await nap(380);if(!stop())show=null;
+  for(const m of list){await nap(430,{slow:1.9,mid:1.4,fast:1});if(stop()){show=null;return}const hit=put(show,p,m.from,m.d);hit?SFX.hit():SFX.put();render()}
+  await nap(380,{slow:1.9,mid:1.4,fast:1});if(!stop())show=null;
 }
 // against the computer: moves the game on until the player has to decide. A new run stops the older one
 async function go(){
@@ -602,8 +610,8 @@ async function go(){
   if(N||!S){render();return}
   for(;;){
     render();keep();if(stop())return;
-    if(S.phase==='over'){await nap(900);if(stop())return;return endHand()}
-    if(S.phase==='move'&&(!steps(S).length&&!S.hist.length||S.b[S.turn][0]===15)){await nap(S.hist.length?300:1700);if(stop())return;const w=S.turn;commit(S);note=w?`${NAMES()[1]} cannot move.`:'';if(S.phase==='over')note='';continue}
+    if(S.phase==='over'){await nap(900,{slow:1.5});if(stop())return;return endHand()}
+    if(S.phase==='move'&&(!steps(S).length&&!S.hist.length||S.b[S.turn][0]===15)){await nap(S.hist.length?100:1200);if(stop())return;const w=S.turn;commit(S);note=w?`${NAMES()[1]} cannot move.`:'';if(S.phase==='over')note='';continue}
     if(actor(S)===0)return;
     if(S.phase==='move'){
       await nap(S.last?750:1500);if(stop())return;const list=choosePlay(S,cfg.level),base=copyB(S.b);playTurn(S,list);note='';
@@ -670,6 +678,7 @@ const VIEWS={
 :`${act?`<div class="row">${btn('back','Resume game','go')}</div>`:''}
 <h3>Choose a game</h3>${modes()}
 <h3>Play the computer</h3><div class="lbl">Computer skill</div>${seg('level',LEVELS)}
+<div class="lbl">Computer speed</div>${seg('pace',[['slow','Relaxed'],['mid','Normal'],['fast','Quick']])}<p>Tap the table whenever you want to move on sooner.</p>
 <div class="row">${btn('new',act?'New game':'Start game',act?'alt':'go')}</div>
 ${canOnline?`<h3>Play other people</h3><p>Find a game in seconds, or invite a friend.</p><div class="row">${btn('online','Play online','go')}</div>`:''}`)+`
 <h3>Settings</h3><div class="lbl">Your checkers</div>${seg('col',[['light','Light'],['dark','Dark']])}

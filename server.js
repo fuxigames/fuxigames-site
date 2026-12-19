@@ -178,8 +178,9 @@ function dealState(st){
   st.round=(st.round||0)+1;st.cur=(st.round-1)%st.players.length;
   startTurn(st);
 }
+const LOOK=8000; // a player's clock starts this much later, so there is time to look at the table first
 function startTurn(st){
-  st.turnId=(st.turnId||0)+1;st.turnStart=Date.now();
+  const p=st.players[st.cur];st.turnId=(st.turnId||0)+1;st.turnStart=Date.now()+(p.bot||p.away?0:LOOK);
   st.start={table:clone(st.table),rack:[...st.players[st.cur].rack]};
 }
 function note(st,e,ids){
@@ -293,8 +294,9 @@ function deal(st){
   st.pool=pool;st.row=[];st.table=[];st.over=null;st.log=[];st.recent=[];st.last=null;st.lobby=false;
   begin(st,'play'); // the first player has 15 tiles and starts by discarding
 }
+const LOOK=8000; // a player's clock starts this much later, so there is time to look at the table first
 function begin(st,phase){
-  st.turnId=(st.turnId||0)+1;st.turnStart=Date.now();st.phase=phase;st.take=null;st.drew=false;mark(st);
+  const p=st.players[st.cur];st.turnId=(st.turnId||0)+1;st.turnStart=Date.now()+(p.bot||p.away?0:LOOK);st.phase=phase;st.take=null;st.drew=false;mark(st);
 }
 function mark(st){st.start={table:clone(st.table),rack:[...st.players[st.cur].rack],row:[...st.row],phase:st.phase}}
 function back(st){const s=clone(st.start);st.table=s.table;st.players[st.cur].rack=s.rack;st.row=s.row;st.phase=s.phase;st.take=null}
@@ -947,7 +949,7 @@ function botAct(S,level){
 }
 return{use:f=>{die=f},NAMES:['Mira','Otto'],newGame,nextHand,roll,offer,answer,playTurn,commit,botAct,steps,actor};
 })();
-const HOLD=1900;            // how long a finished trick (Cruce) or a roll that cannot be played (Backgammon) stays on the table
+const HOLD=3200;            // how long a finished trick (Cruce) or a roll that cannot be played (Backgammon) stays on the table
 shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 REMI.use(shuffle);CRUCE.use(shuffle);DOMI.use(shuffle);
 // fair dice: numbers that would make some sides more likely are thrown away
@@ -1092,13 +1094,20 @@ export class Room extends DurableObject{
     if(st.quick&&st.lobby)due=st.startBy;
     else if(!anyone)due=st.emptyAt+EMPTY;
     else if(own(st.game)&&st.holdAt)due=st.holdAt;
-    else if(!st.lobby&&!st.over)due=isAuto(st.players[st.cur])?Date.now()+900+Math.random()*600:st.turnStart+st.timer*1000+GRACE;
+    else if(!st.lobby&&!st.over)due=isAuto(st.players[st.cur])?this.think():st.turnStart+st.timer*1000+GRACE;
     await this.ctx.storage.put('st',st);
     if(due)await this.ctx.storage.setAlarm(Math.max(due,Date.now()+50));else await this.ctx.storage.deleteAlarm();
     for(const ws of this.ctx.getWebSockets()){
       const k=this.keyOf(ws),seat=k?st.players.findIndex(p=>p.key===k):-1;
       if(seat>=0)this.send(ws,{...this.view(seat,here),...(extra&&extra.seat===seat?extra.o:{}),...(extra&&extra.all&&extra.not!==seat?{say:extra.all}:{})});
     }
+  }
+  // the computer takes its time: 20 to 30 seconds in the tile rummy games, where there is a table to study, and a moment in the others
+  think(){
+    const st=this.st,p=st.players[st.cur],now=Date.now();
+    if(this.env.FAST||st.hurry===st.turnId)return now+500+Math.random()*300;
+    if(own(st.game)||!p.bot)return now+2000+Math.random()*1000;
+    return Math.max(now+500,st.turnStart+20e3+st.turnId*7919%1e4);
   }
   async close(){
     for(const ws of this.ctx.getWebSockets())try{ws.close(4004,'closed')}catch(e){}
@@ -1177,6 +1186,8 @@ export class Room extends DurableObject{
       if(m.t==='start')return this.deal();
       return;
     }
+    // someone who is alone with the computer need not wait for it
+    if(m.t==='skip'){if(!st.lobby&&!st.over&&m.turnId===st.turnId&&isAuto(st.players[st.cur])&&!st.players.some((q,k)=>k!==i&&!q.bot&&!q.away&&this.present().has(q.key))){st.hurry=st.turnId;return this.save()}return}
     if(st.game==='remi'){
       const late='Your time ran out before the move arrived.',refuse=no=>this.send(ws,{...this.view(i,this.present()),no});
       if(m.t==='draw'){if(!mine)return refuse(late);if(st.phase!=='draw')return refuse('You already have your tile for this turn.');const d=REMI.drawTile(st);return this.save({seat:i,o:{drew:d}})}

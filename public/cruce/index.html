@@ -19,8 +19,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/cruce.svg" type="image/svg+xml">
 <style>
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
 @font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--cloth:#173a4c;--deep:#0d2633;--cream:#f9f0dd;--gold:#ffc94a;--ink:#24160f;--cw:clamp(74px,min(21vw,13.5dvh),124px);--tw:clamp(62px,min(18vw,11.5dvh),104px)}
+:root{color-scheme:dark;--cloth:#173a4c;--deep:#0d2633;--cream:#f9f0dd;--gold:#ffc94a;--ink:#24160f;--cw:clamp(74px,min(21vw,15dvh),240px);--tw:clamp(62px,min(18vw,13dvh),210px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--cloth);color:var(--cream);font:18px/1.4 Outfit,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
@@ -28,7 +32,7 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;m
 button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 button:disabled{opacity:.4;cursor:default}
 .gold{background:var(--gold)}
-#app{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:1180px;margin:0 auto}
+#app{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:max(1180px,min(150dvh,94vw));margin:0 auto}
 header{display:flex;align-items:center;gap:8px 14px;padding:10px 14px;flex-wrap:wrap}
 h1{margin:0;font-size:27px;font-weight:800;line-height:1}
 #scores{display:flex;gap:8px;margin-left:auto;order:2}
@@ -37,24 +41,24 @@ h1{margin:0;font-size:27px;font-weight:800;line-height:1}
 #table{position:relative;min-height:0;border-block:44px solid transparent;border-image:none;background:radial-gradient(ellipse at 50% 50%,#23536a,transparent 70%)}
 #table::before,#table::after{content:"";position:absolute;left:0;right:0;height:33px;background:var(--band) 50% 0/45px 33px repeat-x;pointer-events:none}
 #table::before{top:-38px}#table::after{bottom:-38px}
-.seat{position:absolute;display:grid;justify-items:center;gap:4px;font-weight:700;text-align:center;line-height:1.15;z-index:1}
-.seat .nm{background:var(--deep);border:3px solid transparent;border-radius:999px;padding:4px 13px;white-space:nowrap}
+.seat{font-size:clamp(17px,2.5dvh,36px);position:absolute;display:grid;justify-items:center;gap:4px;font-weight:700;text-align:center;line-height:1.15;z-index:1}
+.seat .nm{background:var(--deep);border:3px solid transparent;border-radius:999px;padding:.22em .75em;white-space:nowrap}
 .seat.on .nm{background:var(--gold);color:var(--ink)}
-.seat small{display:block;font-size:15px;font-weight:600}
-.bk{display:flex;justify-content:center}.bk>svg{width:24px;display:block}.bk>svg+svg{margin-left:-14px}
+.seat small{display:block;font-size:max(15px,.78em);font-weight:600}
+.bk{display:flex;justify-content:center}.bk>svg{width:clamp(24px,4.4dvh,62px);display:block}.bk>svg+svg{margin-left:clamp(-36px,-2.6dvh,-14px)}
 .s0{display:none}.s1{left:10px;top:50%;translate:0 -50%}.s2{top:0;left:50%;translate:-50% 0}.s3{right:10px;top:50%;translate:0 -50%}
 #felt{position:absolute;inset:0}
 .pc{position:absolute;left:50%;top:50%;width:var(--tw);margin:calc(var(--tw)*-.73) 0 0 calc(var(--tw)/-2);transition:translate .28s ease-out,opacity .28s,scale .28s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 .pc>svg{display:block;width:100%}
 .pc.p0{translate:0 46%}.pc.p1{translate:-82% 4%}.pc.p2{translate:0 -42%}.pc.p3{translate:82% 4%}
 .duo .pc.p0{translate:56% 8%}.duo .pc.p2{translate:-56% -8%}
-.pc.in0{translate:0 190%;opacity:0}.pc.in1{translate:-260% 0;opacity:0}.pc.in2{translate:0 -190%;opacity:0}.pc.in3{translate:260% 0;opacity:0}
+#felt .pc.in0{translate:0 190%;opacity:0}#felt .pc.in1{translate:-260% 0;opacity:0}#felt .pc.in2{translate:0 -190%;opacity:0}#felt .pc.in3{translate:260% 0;opacity:0}
 .pc.win>svg{border-radius:11%/7.500%;outline:5px solid var(--gold);outline-offset:-1px}
 .duo .s2{top:0}
 #stock{position:absolute;left:14px;top:50%;translate:0 -50%;width:calc(var(--tw)*.72);text-align:center;font-weight:700}#stock>svg{display:block;width:100%}
-#info{position:absolute;right:12px;top:2px;display:grid;gap:2px;justify-items:end;font-weight:700;font-size:16px;line-height:1.2;z-index:1;text-align:right}
-#info .suit{width:34px;height:34px;padding:3px;background:#fffdf7;border-radius:8px;vertical-align:middle;margin-left:6px}
-#say{position:absolute;left:50%;bottom:6px;translate:-50% 0;background:var(--gold);color:var(--ink);font-weight:800;font-size:23px;line-height:1.2;padding:10px 20px;border-radius:14px;text-align:center;z-index:5;pointer-events:none;width:max-content;max-width:88%}
+#info{position:absolute;right:12px;top:2px;display:grid;gap:2px;justify-items:end;font-weight:700;font-size:clamp(16px,2.2dvh,32px);line-height:1.2;z-index:1;text-align:right}
+#info .suit{width:2.1em;height:2.1em;padding:3px;background:#fffdf7;border-radius:8px;vertical-align:middle;margin-left:6px}
+#say{position:absolute;left:50%;bottom:6px;translate:-50% 0;background:var(--gold);color:var(--ink);font-weight:800;font-size:clamp(23px,3.2dvh,46px);line-height:1.2;padding:10px 20px;border-radius:14px;text-align:center;z-index:5;pointer-events:none;width:max-content;max-width:88%}
 #bid{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:4;background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;width:min(400px,calc(100% - 20px));box-shadow:0 10px 30px rgba(0,0,0,.45)}
 #bid h2{margin:0 0 2px;font-size:23px;line-height:1.15}#bid p{margin:0 0 12px;font-size:17px}
 #bid .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#bid .g button{display:grid;place-content:center;min-height:58px;line-height:1.1;font-size:23px;padding:0}#bid .g small{font-size:15px;font-weight:600}
@@ -74,7 +78,7 @@ footer{padding:6px 10px calc(12px + env(safe-area-inset-bottom))}
 #hand button.tip>svg{border-radius:11px;outline:5px solid #a97bff;outline-offset:-2px}
 #modal{position:fixed;inset:0;background:rgba(5,16,22,.72);display:grid;place-items:center;padding:12px;z-index:10}
 #modal[hidden],#bid[hidden],#say[hidden]{display:none}
-#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(560px,100%);max-height:calc(100dvh - 24px);overflow:auto}
+#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(560px,100%);max-height:calc((100dvh - 24px)/var(--z,1));overflow:auto}
 #card h2{margin:0 0 8px;font-size:32px;line-height:1.1}#card h3{margin:22px 0 4px;font-size:21px}#card p{margin:0 0 10px}#card li{margin:5px 0}#card ul{padding-left:22px;margin:6px 0}
 .lbl{font-weight:700;margin:14px 0 6px}
 .seg,.row{display:flex;flex-wrap:wrap;gap:8px}.row{margin-top:16px}
@@ -93,8 +97,10 @@ table{border-collapse:collapse;width:100%;font-size:18px;margin:12px 0}th,td{tex
 input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;padding:0 14px;border:2px solid #b99a66;border-radius:10px;background:#fff;color:var(--ink)}#codeIn{width:130px;text-transform:uppercase;letter-spacing:4px}input:focus-visible{outline:4px solid #7b3fe4;outline-offset:1px}
 .err{background:#8d1826;color:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pairs div{background:#efe0c0;border-radius:12px;padding:10px 14px}.pairs b{display:block;font-size:16px}
+header,#bar,#bid,#card{zoom:var(--z,1)}
 @media(max-width:700px){#langBox{display:none}}
-@media(max-width:600px){.s1{left:6px}.s3{right:6px}.seat .nm{padding:3px 10px;font-size:16px}.sc{padding:4px 9px;font-size:15px}.sc b{font-size:21px}header{padding:8px 10px;gap:8px}h1{font-size:21px}.sc{min-width:48px}.house{width:42px}#menuBtn{padding:0 12px}#table{border-block-width:34px}#table::before,#table::after{height:26px;background-size:36px 26px}#table::before{top:-30px}#table::after{bottom:-30px}.bk>svg{width:19px}.bk>svg+svg{margin-left:-12px}
+@media(min-width:701px){.s2{grid-auto-flow:column;align-items:center;gap:10px}.pc.p0{translate:0 55%}.pc.p1{translate:-104% 12%}.pc.p2{translate:0 -31%}.pc.p3{translate:104% 12%}.duo .pc.p0{translate:56% 8%}.duo .pc.p2{translate:-56% -8%}}
+@media(max-width:600px){.s1{left:6px}.s3{right:6px}.seat{font-size:16px}.seat .nm{padding:3px 10px}.sc{padding:4px 9px;font-size:15px}.sc b{font-size:21px}header{padding:8px 10px;gap:8px}h1{font-size:21px}.sc{min-width:48px}.house{width:42px}#menuBtn{padding:0 12px}#table{border-block-width:34px}#table::before,#table::after{height:26px;background-size:36px 26px}#table::before{top:-30px}#table::after{bottom:-30px}.bk>svg{width:19px}.bk>svg+svg{margin-left:-12px}
  #info{top:auto;bottom:2px;right:10px}#say{bottom:74px}:root{--tw:clamp(62px,min(21.5vw,12dvh),104px)}
  .seat.s1,.seat.s3{top:16%}.pc.p1{translate:-92% 14%}.pc.p3{translate:92% 14%}}
 @media(max-height:560px){#table{border-block-width:6px}#table::before,#table::after{display:none}:root{--cw:clamp(62px,19dvh,90px);--tw:clamp(52px,17dvh,80px)}#bar{min-height:40px;margin-bottom:0}header{padding:4px 10px}#bid .g{grid-template-columns:repeat(6,1fr)}#bid{width:min(620px,96%);padding:10px}#bid p{margin-bottom:6px}}
@@ -439,7 +445,7 @@ en:{
   pair:(p,n,a)=>`${p?`${n} announces`:'You announce'} ${a}!`,isTrump:s=>`Trumps: ${s}`,again:c=>`Tap the ${c} again to play it.`,
   tipBid:b=>b?`With these cards, ${b} looks right.`:'With these cards, passing looks best.',tipCard:(c,a)=>`Try the ${c}.${a?` It announces a pair for ${a} points.`:''}`,
   intro:'The trick-taking card game with partners, bids and trumps.',resume:'Back to the game',others:'Play other people',othersText:'Find a game in seconds, or invite friends.',online:'Play online',
-  vsComputer:'Play the computer',players:'Players',four:'4, in pairs',two:'2',skill:'Computer skill',easy:'Easy',normal:'Normal',hard:'Hard',target:'Play to',beat:'Must beat',offW:'Off',on:'On',deal:'Deal the cards',
+  vsComputer:'Play the computer',players:'Players',four:'4, in pairs',two:'2',skill:'Computer skill',easy:'Easy',normal:'Normal',hard:'Hard',speed:'Computer speed',relaxed:'Relaxed',quickly:'Quick',speedText:'Tap the table whenever you want to move on sooner.',target:'Play to',beat:'Must beat',offW:'Off',on:'On',deal:'Deal the cards',
   look:'Cards and sound',deck:'Deck',hung:'Hungarian',simple:'Simple',intl:'Hearts and spades',tapWith:'Play a card with',tap1:'One tap',tap2:'Two taps',sound:'Sound',won:(w,g)=>`Games won: ${w} of ${g}`,
   winGame:(s,one)=>`${s} ${one?'wins':'win'} the game`,side:(a,b)=>`${a} and ${b}`,made:'Bid made',missed:'Bid missed',
   endBid:(s,b,x,ok)=>`${s} bid ${b}, so ${b*33} points were needed. ${ok?`That worked with ${x}.`:`With ${x}, that was not enough.`}`,
@@ -480,7 +486,7 @@ ro:{
   pair:(p,n,a)=>p?`${n} anunță ${a}!`:`Anunți ${a}!`,isTrump:s=>`Tromf: ${s}`,again:c=>`Atinge din nou cartea (${c}) ca s-o joci.`,
   tipBid:b=>b?`Cu aceste cărți, ${b} pare potrivit.`:'Cu aceste cărți, cel mai bine e să spui pas.',tipCard:(c,a)=>`Încearcă ${c}.${a?` Anunți ${a} de puncte.`:''}`,
   intro:'Jocul de cărți cu parteneri, licitație și tromf.',resume:'Înapoi la joc',others:'Joacă cu alți oameni',othersText:'Găsești un joc în câteva secunde sau îți inviți prietenii.',online:'Joacă online',
-  vsComputer:'Joacă împotriva calculatorului',players:'Jucători',four:'4, pe echipe',two:'2',skill:'Nivelul calculatorului',easy:'Ușor',normal:'Mediu',hard:'Greu',target:'Se joacă până la',beat:'Obligatoriu mai mare',offW:'Nu',on:'Da',deal:'Împarte cărțile',
+  vsComputer:'Joacă împotriva calculatorului',players:'Jucători',four:'4, pe echipe',two:'2',skill:'Nivelul calculatorului',easy:'Ușor',normal:'Mediu',hard:'Greu',speed:'Viteza calculatorului',relaxed:'Relaxat',quickly:'Rapid',speedText:'Atinge masa oricând vrei să mergi mai repede mai departe.',target:'Se joacă până la',beat:'Obligatoriu mai mare',offW:'Nu',on:'Da',deal:'Împarte cărțile',
   look:'Cărți și sunet',deck:'Pachet',hung:'Ungurești',simple:'Simple',intl:'Franțuzești',tapWith:'Joacă o carte cu',tap1:'O atingere',tap2:'Două atingeri',sound:'Sunet',won:(w,g)=>`Jocuri câștigate: ${w} din ${g}`,
   winGame:(s,one,me)=>me?'Ați câștigat jocul':`${s} ${one?'a':'au'} câștigat jocul`,side:(a,b)=>`${a} și ${b}`,made:'Licitație reușită',missed:'Licitație pierdută',
   endBid:(s,b,x,ok)=>`Licitație: ${s}, ${b}. Era nevoie de ${ptRo(b*33)}. ${ok?`A reușit, cu ${ptRo(x)}.`:`Cu ${ptRo(x)} nu a fost de ajuns.`}`,
@@ -609,7 +615,7 @@ setInterval(()=>{
 </script>
 <script>
 const $=i=>document.getElementById(i),SAVE='fuxi-cruce';
-const cfg={n:4,level:'normal',target:11,beat:false,deck:'hung',taps:1,mute:false,wins:0,games:0,nick:''};
+const cfg={n:4,level:'normal',target:11,beat:false,deck:'hung',taps:1,pace:'slow',mute:false,wins:0,games:0,nick:''};
 let S=null,held={S:null,counted:false},view='menu',run=0,sel=-1,tip=null,note='',counted=false;
 const NAMES=()=>N&&N.players.length?N.players.map((p,i)=>i?p.name||t.player(p.seat+1):t.you):S&&S.n===2?[t.you,'Ana']:[t.you,'Radu','Ana','Ilinca'];
 const seatOf=p=>S&&S.n===2?p*2:p; // in a duel the other player sits opposite
@@ -686,7 +692,10 @@ function callOut(p,a,first){
 }
 
 /* ---------- playing ---------- */
-const nap=ms=>new Promise(r=>setTimeout(r,ms));
+// how long the computer thinks and finished tricks stay. A tap on the table moves on sooner
+const FIX={slow:1},SLOW={slow:3,mid:1.7,fast:1};let hurry=null;
+const nap=(ms,own=SLOW)=>new Promise(r=>{const t0=Date.now(),id=setTimeout(r,ms*(own[cfg.pace]||own.slow));hurry=()=>{if(Date.now()-t0>250){clearTimeout(id);r()}}});
+$('table').addEventListener('click',()=>hurry&&hurry());
 // against the computer: moves the game on until it is the player's turn. A new run stops the older one
 async function go(){
   const me=++run,stop=()=>me!==run||!$('modal').hidden;
@@ -694,7 +703,7 @@ async function go(){
   for(;;){
     render();keep();if(stop())return;
     if(S.phase==='passed'){note=t.passed;say(t.passed,1600);render();await nap(1700);if(stop())return;note='';nextHand(S);SFX.deal();continue}
-    if(S.phase==='over'){await nap(500);if(stop())return;return endHand()}
+    if(S.phase==='over'){await nap(500,FIX);if(stop())return;return endHand()}
     if(S.phase==='bid'){
       if(S.turn===0)return;
       await nap(850);if(stop())return;note='';bid(S,chooseBid(S,cfg.level));if(S.phase==='play')await won(stop);if(stop())return;continue;
@@ -702,7 +711,7 @@ async function go(){
     if(S.won>=0){
       await nap(1250);if(stop())return;const w=S.won,p=S.trick.reduce((a,x)=>a+PTS[rank(x.c)],0);
       for(const e of $('felt').children){e.classList.remove('win');e.classList.add('in'+seatOf(w))}
-      SFX.take();await nap(260);if(stop())return;$('felt').innerHTML='';collect(S);
+      SFX.take();await nap(260,FIX);if(stop())return;$('felt').innerHTML='';collect(S);
       note=S.phase==='play'?t.takes(w,NAMES()[w],p):'';continue;
     }
     if(S.turn===0){SFX.turn();return}
@@ -755,6 +764,7 @@ const VIEWS={
 ${canOnline?`<h3>${t.others}</h3><p>${t.othersText}</p><div class="row">${btn('online',t.online,'go')}</div>`:''}
 <h3>${t.vsComputer}</h3><div class="lbl">${t.players}</div>${seg('n',[[4,t.four],[2,t.two]])}
 <div class="lbl">${t.skill}</div>${seg('level',levels())}
+<div class="lbl">${t.speed}</div>${seg('pace',[['slow',t.relaxed],['mid',t.normal],['fast',t.quickly]])}<p>${t.speedText}</p>
 <div class="lbl">${t.target}</div>${seg('target',[[6,'6'],[11,'11'],[21,'21']])}
 <div class="lbl">${t.beat}</div>${seg('beat',[[false,t.offW],[true,t.on]])}
 <div class="row">${btn('new',t.deal,'go')}</div>`)+looks()+(cfg.games?`<p style="margin-top:16px">${t.won(cfg.wins,cfg.games)}</p>`:'')+rulesHTML()+(canOnline?`<p class="foot">${t.links.map(([u,x])=>`<a href="${u}">${x}</a>`).join(' ')}</p>`:'');

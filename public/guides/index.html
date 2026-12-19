@@ -19,12 +19,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/fuxi.svg" type="image/svg+xml">
 <style>
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
 @font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--marble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='turbulence' baseFrequency='.009 .024' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .47 0 0 0 0 .42 -4 0 0 0 .9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");--wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .11' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .1 0 0 0 0 .03 1.8 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");--planks:repeating-linear-gradient(to bottom,transparent 0 126px,rgba(45,20,6,.6) 126px 128px,rgba(255,225,180,.18) 128px 129px,transparent 129px 130px),var(--wood) 0 0/1800px 400px,radial-gradient(ellipse at 50% 30%,#a8723f,#70431f 85%) #70431f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;min-height:100dvh;display:flex;flex-direction:column;font:19px/1.5 Outfit,system-ui,sans-serif;color:#f6f3e6}
-header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding:14px max(20px,calc(50vw - 540px))}
+header,footer,main{zoom:var(--z,1)}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding:14px max(20px,calc(50vw/var(--z,1) - 540px))}
 header a,footer a{color:inherit;min-height:44px;display:inline-flex;align-items:center}
 .brand{gap:12px;font-size:24px;font-weight:800;text-decoration:none}.brand svg{width:34px;height:34px}
 footer{font-size:17px}
@@ -48,28 +53,22 @@ a:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .doc .art{--tw:clamp(44px,11vw,58px);justify-content:start;margin:6px 0 20px}.doc .karts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}.doc .karts span{width:clamp(50px,13vw,84px);filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}.doc .karts svg{display:block;width:100%}
 .bones{display:flex;flex-wrap:wrap;align-items:center}.bones>span{flex:none;display:grid;place-items:center;width:var(--b);height:calc(var(--b)*2);filter:drop-shadow(0 3px 0 #a98d5c) drop-shadow(0 3px 4px rgba(0,0,0,.4))}.bones>.f{width:calc(var(--b)*2)}.bones svg{display:block;width:var(--b);height:calc(var(--b)*2)}.bones .f svg{rotate:-90deg}.bones.set{gap:8px}.bgb,.bga{display:block}.bgb svg,.bga svg{display:block;width:100%;height:auto}.bgb{max-width:620px}.bga{width:min(440px,100%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}.doc .start{margin:0 0 22px}.also a{color:#7a2d10}.also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
 .doc .bones{--b:clamp(38px,10.500vw,50px);width:max-content;max-width:100%;padding:8px 16px;margin:6px 0 20px;border-radius:14px;background:#74301f}
-.play{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:34px 0 0;padding:22px 24px;border-radius:16px;background:#f1dfbd}.play p{margin:0;font-weight:600;font-size:20px}.list{display:grid;gap:14px;padding:0!important;list-style:none}.list li{margin:0;max-width:none}.list a{display:block;padding:18px 22px;border-radius:14px;background:#f1dfbd;text-decoration:none;color:#2a1a0e!important}.list b{display:block;font-size:21px;color:#7a2d10}.list a:hover{background:#ecd5a9}
+.play{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:34px 0 0;padding:22px 24px;border-radius:16px;background:#f1dfbd}.play p{margin:0;font-weight:600;font-size:20px}.doc:has(.shelf){max-width:1120px}.shelf{columns:2 400px;column-gap:18px;margin-top:22px}.shelf section{break-inside:avoid;margin:0 0 18px;padding:16px 22px 10px;border-radius:16px;background:#f1dfbd}.doc .shelf h2{margin:0 0 4px;font-size:26px}.doc .shelf ul{list-style:none;padding:0;margin:0}.doc .shelf li{margin:0;max-width:none}.doc .shelf li+li{border-top:1px solid #dcc8a6}.shelf a{display:flex;align-items:center;min-height:50px;padding:8px 0;line-height:1.3;font-weight:600}
 </style>
 </head>
 <body>
 <header><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffc94a"/><g fill="#123f33"><rect x="14" y="15" width="36" height="8" rx="2"/><rect x="14" y="28" width="15" height="8" rx="2"/><rect x="35" y="28" width="15" height="8" rx="2"/><rect x="14" y="41" width="36" height="8" rx="2"/></g></svg>Fuxi Games</a><span class="nav"><a href="/guides/">Guides</a></span><div class="fxlang" role="group" aria-label="Language"><a lang="ro" href="/ro/ghiduri/" data-set="ro">Română</a><a lang="en" aria-current="true">English</a></div></header>
 <main class="doc">
 <h1>Rules and strategy</h1>
-<p>Short guides to all our games. Pick the one you need.</p>
-<ul class="list"><li><a href="/guides/tessera-classic-rules/"><b>How to play Tessera Classic</b>The rules of Tessera Classic, a tile rummy where you can rearrange the whole table: runs, groups, the first 30 points, stars and scoring.</a></li>
-<li><a href="/guides/tessera-classic-strategy/"><b>Tessera Classic strategy: 8 tips to win more rounds</b>Practical tips for tile rummy: when to make your first play, how to rearrange the table, what to keep and when to use a star.</a></li>
-<li><a href="/guides/remi-rules/"><b>Remi with tiles: the rules</b>How to play remi with tiles: drawing and discarding, runs and groups, the first 45 points, the discard row, stars, the bonus tile and scoring.</a></li>
-<li><a href="/guides/how-to-play-remi-online/"><b>How to play Remi online</b>Play remi with tiles online for free: find a game in seconds, invite friends with a link, or practise against the computer. Nothing to install, no account.</a></li>
-<li><a href="/guides/remi-strategy/"><b>Remi strategy: what to keep and what to discard</b>Tips for remi with tiles: how to reach 45 points, which tiles to keep, how to read the discard row and when to hold back.</a></li>
-<li><a href="/guides/cruce-rules/"><b>Cruce: the rules of the card game</b>How to play Cruce, the card game with partners, bids and trumps: the cards and their points, bidding, following suit, pairs of 20 and 40, and scoring.</a></li>
-<li><a href="/guides/cruce-strategy/"><b>Cruce strategy: bidding, trumps and playing with a partner</b>Tips for the card game Cruce: how to judge a bid, which suit to make trumps, how to feed points to your partner and when to play a pair.</a></li>
-<li><a href="/guides/dominoes-rules/"><b>Dominoes: the rules of Draw and Block</b>How to play dominoes with a double-six set: laying tiles, doubles, drawing from the boneyard, blocked games and scoring to 100.</a></li>
-<li><a href="/guides/dominoes-strategy/"><b>Dominoes strategy: counting, doubles and blocking</b>Simple dominoes tips that win more rounds: keep different numbers, play heavy tiles early, count the sevens and close the ends your opponent needs.</a></li>
-<li><a href="/guides/backgammon-rules/"><b>Backgammon rules: setup, moves, hitting and bearing off</b>How to play backgammon in plain English: the starting position, moving with two dice, the bar, bearing off, gammons and the doubling cube.</a></li>
-<li><a href="/guides/backgammon-strategy/"><b>Backgammon strategy: simple tips that win more games</b>Easy backgammon tips for beginners: make the right points, count the risky rolls, free your back checkers and know when to double.</a></li>
-<li><a href="/guides/daily-tile-puzzle-tips/"><b>How to solve the Tessera Daily tile puzzle</b>Tips for the daily tile puzzle: where to start, how to split runs and borrow tiles, and what the hints do.</a></li>
-<li><a href="/guides/play-online-with-friends/"><b>How to play our games online with friends</b>Create a room, send the link and play tile rummy, Cruce or dominoes together in the browser. How rooms, quick matches, the turn timer and the computer player work.</a></li>
-</ul>
+<p>Pick your game.</p>
+<div class="shelf"><section><h2>Tessera Classic</h2><ul><li><a href="/guides/tessera-classic-rules/">How to play Tessera Classic</a></li><li><a href="/guides/tessera-classic-strategy/">Tessera Classic strategy: 8 tips to win more rounds</a></li></ul></section>
+<section><h2>Tessera Remi</h2><ul><li><a href="/guides/remi-rules/">Remi with tiles: the rules</a></li><li><a href="/guides/how-to-play-remi-online/">How to play Remi online</a></li><li><a href="/guides/remi-strategy/">Remi strategy: what to keep and what to discard</a></li></ul></section>
+<section><h2>Tessera Daily</h2><ul><li><a href="/guides/daily-tile-puzzle-tips/">How to solve the Tessera Daily tile puzzle</a></li></ul></section>
+<section><h2>Cruce</h2><ul><li><a href="/guides/cruce-rules/">Cruce: the rules of the card game</a></li><li><a href="/guides/cruce-strategy/">Cruce strategy: bidding, trumps and playing with a partner</a></li></ul></section>
+<section><h2>Dominoes</h2><ul><li><a href="/guides/dominoes-rules/">Dominoes: the rules of Draw and Block</a></li><li><a href="/guides/dominoes-strategy/">Dominoes strategy: counting, doubles and blocking</a></li></ul></section>
+<section><h2>Backgammon</h2><ul><li><a href="/guides/backgammon-rules/">Backgammon rules: setup, moves, hitting and bearing off</a></li><li><a href="/guides/backgammon-strategy/">Backgammon strategy: simple tips that win more games</a></li></ul></section>
+<section><h2>Playing with friends</h2><ul><li><a href="/guides/play-online-with-friends/">How to play our games online with friends</a></li></ul></section>
+</div>
 </main>
 <footer><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a><a href="mailto:fuxigames.studio@gmail.com" translate="no">fuxigames.studio@gmail.com</a></footer>
 <script>

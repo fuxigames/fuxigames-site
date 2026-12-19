@@ -223,5 +223,16 @@ text:{
 "{} gave up after your double.":"$1 a renunțat după ce ai dublat.",
 "You gave up after the double.":"Ai renunțat după dublare.",
 "The cube was at {#}.":"Cubul era la $1.",
-"One point from victory: the next game is played without doubling.":"Mai este un punct până la victorie: jocul următor se joacă fără dublare."
+"One point from victory: the next game is played without doubling.":"Mai este un punct până la victorie: jocul următor se joacă fără dublare.",
+"Tidy the table":"Aranjează masa",
+"Don’t wait":"Nu mai aștepta",
+"Lay your tiles anywhere on the table.":"Pune piesele oriunde pe masă.",
+"Computer speed":"Viteza calculatorului",
+"Relaxed":"Relaxat",
+"Quick":"Rapid",
+"Relaxed: the computer takes 20 to 30 seconds for a turn, so you can study the table. You can always skip the wait.":"Relaxat: calculatorul are nevoie de 20 până la 30 de secunde pentru o tură, ca să poți studia masa. Poți sări oricând peste așteptare.",
+"Lay tiles anywhere on the table while you think. Drag the bar above a set to move the whole set. On your rack, drag the tiles into any order you like, even while the others play.":"Pune piesele oriunde pe masă cât te gândești. Trage de bara de deasupra unei formații ca să o muți cu totul. Pe tabla ta, așază piesele în ce ordine vrei, chiar și când joacă ceilalți.",
+"Tap the table whenever you want to move on sooner.":"Atinge masa oricând vrei să mergi mai repede mai departe.",
+"Large pieces and clear colours. Free, with no account needed.":"Piese mari și culori clare. Gratuit, fără cont.",
+"Which game would you like to see here next?":"Ce joc ai vrea să vezi aici în continuare?"
 }};

@@ -19,6 +19,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/dominoes.svg" type="image/svg+xml">
 <style>
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
 @font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--cloth:#74301f;--deep:#45190f;--cream:#fbf1dd;--gold:#ffc94a;--ink:#2a130b;--act:#74301f;--wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .11' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .1 0 0 0 0 .03 1.8 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");}
 *{box-sizing:border-box;min-width:0}
@@ -37,6 +41,7 @@ h1{margin:0;font-size:27px;font-weight:800;line-height:1}
 .sc{background:var(--deep);border:3px solid transparent;border-radius:12px;padding:3px 13px;font-size:16px;line-height:1.2;text-align:center;max-width:150px}.sc span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc b{font-size:23px;font-weight:800;display:block;font-variant-numeric:tabular-nums}.sc.on{border-color:var(--gold)}
 #strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 16px 8px;font-weight:600;font-size:17px;min-height:46px}
 #strip>div{display:flex;align-items:center;gap:8px}#strip small{display:block;font-size:15px;line-height:1.15}
+header,#strip,#bar,#card{zoom:var(--z,1)}
 .bk{display:flex;flex:none}.bk>svg{width:17px;display:block}.bk>svg+svg{margin-left:2px}.bk.many>svg+svg{margin-left:-9px}
 #table{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#96452f,transparent 75%);border-block:3px solid rgba(0,0,0,.22)}
 #felt{position:absolute;inset:8px}
@@ -54,7 +59,7 @@ footer{padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(
 #msg{flex:1;margin:0;font-weight:600;line-height:1.25}
 #bar .gold{background:var(--gold);padding:0 24px}
 #clock{flex:none;min-width:62px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px}#clock.low{background:var(--gold);color:var(--ink)}
-#hand{min-height:calc(var(--h,60px)*2 + 18px);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px;margin:0 auto;padding:9px 8px;max-width:940px;border-radius:12px;background:var(--wood) -300px -60px/1800px 400px,linear-gradient(#6b3a1a,#552c12);box-shadow:inset 0 3px 8px rgba(0,0,0,.35)}
+#hand{min-height:calc(var(--h,60px)*2 + 18px);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px;margin:0 auto;padding:9px 8px;max-width:max(940px,62vw);border-radius:12px;background:var(--wood) -300px -60px/1800px 400px,linear-gradient(#6b3a1a,#552c12);box-shadow:inset 0 3px 8px rgba(0,0,0,.35)}
 #hand button{width:var(--h);height:calc(var(--h)*2);min-height:0;padding:0;background:none;border-radius:calc(var(--h)*.15);transition:translate .14s;touch-action:none;filter:drop-shadow(0 3px 0 #a98d5c) drop-shadow(0 3px 3px rgba(20,5,0,.5))}
 #hand svg{display:block;width:100%;height:100%;pointer-events:none}
 #hand.mine button.no>svg{filter:brightness(.6) saturate(.7)}
@@ -62,7 +67,7 @@ footer{padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(
 #hand button.tip>svg{border-radius:15%/7.500%;outline:5px solid #b78bff}
 #ghost{position:fixed;left:0;top:0;width:var(--h);height:calc(var(--h)*2);pointer-events:none;z-index:9;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
 #modal{position:fixed;inset:0;background:rgba(30,9,4,.74);display:grid;place-items:center;padding:12px;z-index:10}
-#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(580px,100%);max-height:calc(100dvh - 24px);overflow:auto}
+#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(580px,100%);max-height:calc((100dvh - 24px)/var(--z,1));overflow:auto}
 #card:focus{outline:none}
 #card h2{margin:0 0 8px;font-size:32px;line-height:1.1}#card h3{margin:22px 0 4px;font-size:21px}#card p{margin:0 0 10px}#card li{margin:7px 0}#card ul{padding-left:22px;margin:6px 0}
 .lbl{font-weight:700;margin:14px 0 6px}
@@ -101,7 +106,7 @@ input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;pa
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'59caa130',es:'88fa116d',fr:'f956a650',id:'3b4b7fb6',it:'aff7908a',ro:'0e03c95d',zh:'b2d379c2'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'9979e258',es:'19d1a7a4',fr:'2226c072',id:'6cffa810',it:'ba8b5291',ro:'02480088',zh:'ab013da9'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -406,7 +411,7 @@ setInterval(()=>{
 </script>
 <script>
 const $=i=>document.getElementById(i),SAVE='fuxi-dominoes';
-const cfg={mode:'draw',level:'normal',target:100,col:true,taps:2,mute:false,wins:0,games:0,nick:''};
+const cfg={mode:'draw',level:'normal',pace:'slow',target:100,col:true,taps:2,mute:false,wins:0,games:0,nick:''};
 let S=null,held={S:null,counted:false},view='menu',run=0,sel=-1,tip=-1,hover=-1,note='',counted=false,drag=null;
 const NAMES=()=>N&&N.players.length>1?['You',N.players[1].name||'Player '+(N.players[1].seat+1)]:['You','Mira'];
 const away=()=>!!N&&N.players[0]&&N.players[0].away;
@@ -434,8 +439,8 @@ const tilesN=n=>n+(n===1?' tile':' tiles');
 function status(i){const q=N&&N.players[i];return !q?'':q.away?'away, computer playing':q.off?'reconnecting':q.bot?'computer':''}
 // size of the tiles in the rack: one row if they stay easy to hit, otherwise two or three
 function handSize(n){
-  const box=$('hand').parentElement,short=innerHeight<=560&&innerWidth>innerHeight,w=Math.min(short?innerWidth-Math.min(300,Math.max(190,innerWidth*.3))-50:box.clientWidth-20,940)-18,H=short?innerHeight*.27:Math.min(innerHeight*.29,260);let best=0;
-  for(const r of[1,2,3]){const k=Math.ceil(n/r),s=Math.min((w-(k-1)*6)/k,(H-(r-1)*6)/2/r,r===1?74:56);if(s>=44)return s;best=Math.max(best,s)}
+  const box=$('hand').parentElement,short=innerHeight<=560&&innerWidth>innerHeight,w=Math.min(short?innerWidth-Math.min(300,Math.max(190,innerWidth*.3))-50:box.clientWidth-20,Math.max(940,innerWidth*.62))-18,H=short?innerHeight*.27:innerHeight*.29;let best=0;
+  for(const r of[1,2,3]){const k=Math.ceil(n/r),s=Math.min((w-(k-1)*6)/k,(H-(r-1)*6)/2/r,Math.max(r===1?74:56,innerHeight*.085));if(s>=44)return s;best=Math.max(best,s)}
   return best;
 }
 let shownHand=-1;
@@ -443,7 +448,7 @@ function drawTable(){
   const felt=$('felt'),W=felt.clientWidth,H=felt.clientHeight;if(!W||H<40)return;
   if(!S){felt.innerHTML='';return}
   if(shownHand!==S.hand+':'+S.opened+!!N){felt.innerHTML='';shownHand=S.hand+':'+S.opened+!!N}
-  const big=Math.min(54,Math.max(40,innerWidth/22)),f=fit(S.line,S.left,W,H,Math.round(big),18),P=snake(S.line,S.left,f.wide),at=p=>`${W/2+(p.x-f.cx)*f.u}px ${H/2+(p.y-f.cy)*f.u}px`;
+  const big=Math.max(40,Math.min(innerWidth/22,Math.max(54,H/7),130)),f=fit(S.line,S.left,W,H,Math.round(big),18),P=snake(S.line,S.left,f.wide),at=p=>`${W/2+(p.x-f.cx)*f.u}px ${H/2+(p.y-f.cy)*f.u}px`;
   felt.style.setProperty('--u',f.u+'px');
   for(const e of[...felt.querySelectorAll('.dm')])if(!S.line.some(x=>x.t===+e.dataset.t))e.remove();
   S.line.forEach((x,i)=>{
@@ -500,14 +505,17 @@ function tellMove(){
 }
 
 /* ---------- playing ---------- */
-const nap=ms=>new Promise(r=>setTimeout(r,ms));
+// how long the computer thinks and finished tricks stay. A tap on the table moves on sooner
+const SLOW={slow:3,mid:1.7,fast:1};let hurry=null;
+const nap=(ms,own=SLOW)=>new Promise(r=>{const t0=Date.now(),id=setTimeout(r,ms*(own[cfg.pace]||own.slow));hurry=()=>{if(Date.now()-t0>250){clearTimeout(id);r()}}});
+$('table').addEventListener('click',()=>hurry&&hurry());
 // against the computer: moves the game on until it is the player's turn. A new run stops the older one
 async function go(){
   const me=++run,stop=()=>me!==run||!$('modal').hidden;
   if(N||!S){render();return}
   for(;;){
     render();keep();if(stop())return;
-    if(S.phase==='over'){await nap(1300);if(stop())return;return endHand()}
+    if(S.phase==='over'){await nap(1300,{slow:1.6});if(stop())return;return endHand()}
     if(S.turn===0)return;
     await nap(S.last&&S.last.k==='draw'?1300:1100);if(stop())return;note='';autoMove(S,cfg.level);tellMove();
     if(S.turn===0&&S.phase==='play')SFX.turn();
@@ -568,6 +576,7 @@ const VIEWS={
 :`${act?`<div class="row">${btn('back','Resume game','go')}</div>`:''}
 <h3>Choose a game</h3>${modes()}
 <h3>Play the computer</h3><div class="lbl">Computer skill</div>${seg('level',LEVELS)}
+<div class="lbl">Computer speed</div>${seg('pace',[['slow','Relaxed'],['mid','Normal'],['fast','Quick']])}<p>Tap the table whenever you want to move on sooner.</p>
 <div class="lbl">Points to win</div>${seg('target',GOALS)}
 <div class="row">${btn('new',act?'New game':'Start game',act?'alt':'go')}</div>
 ${canOnline?`<h3>Play other people</h3><p>Find a game in seconds, or invite a friend.</p><div class="row">${btn('online','Play online','go')}</div>`:''}`)+`

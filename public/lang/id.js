@@ -567,5 +567,16 @@ text:{
 "{} gave up after your double.":"$1 menyerah setelah kamu menggandakan.",
 "You gave up after the double.":"Kamu menyerah setelah penggandaan.",
 "The cube was at {#}.":"Dadu pengganda di angka $1.",
-"One point from victory: the next game is played without doubling.":"Tinggal satu poin lagi: permainan berikutnya tanpa penggandaan."
+"One point from victory: the next game is played without doubling.":"Tinggal satu poin lagi: permainan berikutnya tanpa penggandaan.",
+"Tidy the table":"Rapikan meja",
+"Don’t wait":"Jangan tunggu",
+"Lay your tiles anywhere on the table.":"Letakkan ubinmu di mana saja di meja.",
+"Computer speed":"Kecepatan komputer",
+"Relaxed":"Santai",
+"Quick":"Cepat",
+"Relaxed: the computer takes 20 to 30 seconds for a turn, so you can study the table. You can always skip the wait.":"Santai: komputer memakai 20 sampai 30 detik per giliran agar kamu bisa mengamati meja. Kamu selalu bisa melewati waktu tunggu.",
+"Lay tiles anywhere on the table while you think. Drag the bar above a set to move the whole set. On your rack, drag the tiles into any order you like, even while the others play.":"Letakkan ubin di mana saja di meja sambil berpikir. Seret batang di atas sebuah set untuk memindahkan seluruh set. Di rakmu, susun ubin sesuka hati, bahkan saat pemain lain bermain.",
+"Tap the table whenever you want to move on sooner.":"Ketuk meja kapan saja untuk lanjut lebih cepat.",
+"Large pieces and clear colours. Free, with no account needed.":"Keping besar dan warna jelas. Gratis, tanpa akun.",
+"Which game would you like to see here next?":"Permainan apa yang ingin kamu lihat di sini berikutnya?"
 }};

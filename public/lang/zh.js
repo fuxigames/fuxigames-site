@@ -567,5 +567,16 @@ text:{
 "{} gave up after your double.":"你加倍后，$1放弃了。",
 "You gave up after the double.":"对方加倍后，你放弃了。",
 "The cube was at {#}.":"加倍骰子为$1。",
-"One point from victory: the next game is played without doubling.":"离胜利只差1分：下一局不能加倍。"
+"One point from victory: the next game is played without doubling.":"离胜利只差1分：下一局不能加倍。",
+"Tidy the table":"整理桌面",
+"Don’t wait":"不等了",
+"Lay your tiles anywhere on the table.":"可以把牌放在桌面上的任何位置。",
+"Computer speed":"电脑速度",
+"Relaxed":"从容",
+"Quick":"快速",
+"Relaxed: the computer takes 20 to 30 seconds for a turn, so you can study the table. You can always skip the wait.":"从容：电脑每回合用 20 到 30 秒，让你有时间看清桌面。你随时可以跳过等待。",
+"Lay tiles anywhere on the table while you think. Drag the bar above a set to move the whole set. On your rack, drag the tiles into any order you like, even while the others play.":"思考时可以把牌放在桌面上的任何位置。拖动牌组上方的横条可以移动整组。在自己的牌架上，可以随意排列牌的顺序，其他人出牌时也可以。",
+"Tap the table whenever you want to move on sooner.":"想快点继续时，点一下桌面即可。",
+"Large pieces and clear colours. Free, with no account needed.":"棋牌大，颜色清晰。免费，无需账号。",
+"Which game would you like to see here next?":"接下来你想在这里看到什么游戏？"
 }};
