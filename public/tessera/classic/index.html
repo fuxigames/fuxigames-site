@@ -128,6 +128,26 @@ html.xl .pl b{font-size:16px}html.xl .pl small{font-size:14px}
 .card .who li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ead9bf;min-height:44px}
 @media(max-width:600px){h1{font-size:22px}.pl{padding-inline-end:8px}.pl small{font-size:12px}#board{padding:10px}button{padding:0 12px}}
 @media(min-width:1000px){.pl b{font-size:17px}.pl small{font-size:15px}}
+/* phones: one line of players, a short message, and the buttons always on the screen (fitRack keeps room for the table) */
+@media(max-width:600px),(max-height:500px){
+header{padding:6px 10px!important;gap:6px 8px!important}
+#players{flex-wrap:nowrap;gap:5px}.pl{overflow:hidden;padding-block:4px}.pl>span:last-child{overflow:hidden}.pl b,.pl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl .rk{margin-inline-start:4px;padding:2px 5px}
+#pool{font-size:13px;line-height:1.2}
+#dock{padding:5px 10px max(6px,env(safe-area-inset-bottom))}
+html #dock #info{flex-wrap:nowrap;font-size:16px;line-height:1.3;min-height:2.6em;margin-bottom:5px}#msg{flex:1}#meld{flex:0 1 auto;max-width:min(42%,8.6em);text-align:end}
+#ctrls{gap:6px;margin-top:6px}
+}
+@media(max-width:600px) and (min-height:501px){header #players{order:1;flex:1 0 100%}.pl{flex:1 1 0}.pl.on{flex-grow:1.25}#pool{order:-2;text-align:end;max-width:40%}}
+@media(max-width:345px){html #dock #info{font-size:14px}html #dock #ctrls{gap:5px 4px}html #dock #ctrls button{padding:0 6px!important;font-size:14px!important;min-height:44px}html #dock #ctrls #undoBtn,html #dock #ctrls #resetBtn{font-size:0!important;flex:0 0 44px!important;padding:0!important}#undoBtn::before,#resetBtn::before{content:'\21B6';font-size:24px;line-height:1}#resetBtn::before{content:'\21BA'}#rack{row-gap:6px!important;background-size:100% calc(var(--th) + 6px),1800px 400px,auto!important}.bind{row-gap:6px!important}html #dock #ctrls button.primary{font-size:16px!important}#ctrls .sp{display:none}#ctrls button{flex:1 1 auto}h1{font-size:20px}#board{padding:6px}#pool{font-size:12px;max-width:82px!important}header .pl{padding:4px 6px}html .pl small{font-size:12px}}
+@media(max-height:500px) and (min-width:520px){
+h1{font-size:22px}#sizeBtn,#soundBtn,header .wide{display:none}#board{padding:8px 10px}
+html header #house,html header button{min-height:44px;height:44px}#players{flex:0 1 auto}header{flex-wrap:nowrap!important}html header #menuBtn{order:5;flex:none}h1{white-space:nowrap;flex:none}#meld{max-width:none!important;white-space:nowrap}
+#dock{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,34vw,330px);column-gap:10px;align-items:start}#info,#timer{grid-column:1/-1;width:100%}
+html #dock #info{min-height:1.3em;margin-bottom:4px}#rack{width:100%}
+html #dock #ctrls{margin:0;width:100%}html #dock #ctrls button{flex:1 1 30%;min-height:44px;padding:0 6px;font-size:15px;line-height:1.1}#ctrls .sp{display:none}
+}
+@media(max-height:500px) and (min-width:520px) and (max-width:780px){.pl .av{display:none}.pl{padding-inline-start:12px}#pool{display:none}html #dock #ctrls button{flex:1 1 auto!important;font-size:14px!important;padding:0 6px!important;white-space:nowrap}html #dock #ctrls button.primary{flex:1 0 60%!important;font-size:17px!important}html #dock #ctrls #undoBtn,html #dock #ctrls #resetBtn{font-size:0!important;flex:0 0 44px!important;padding:0!important}#undoBtn::before,#resetBtn::before{content:'\21B6';font-size:24px;line-height:1}#resetBtn::before{content:'\21BA'}html #dock #info{font-size:15px}html .pl small{font-size:12px}}
+@media(max-height:500px) and (min-width:520px) and (max-width:620px){html h1{font-size:18px}html .pl{padding:4px 7px}}
 header,#info,#ctrls,#timer,.card{zoom:var(--z,1)}.card{max-height:calc((100dvh - 32px)/var(--z,1))}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .foot a{color:#6b3818}
@@ -957,7 +977,18 @@ function putAt(ids,x,y){
   ui.first=ids[0];ui.moved=true;
 }
 $('tidyBtn').onclick=()=>{ui.pos={};ui.moved=false;ui.first=null;SFX.sort();render()};
-addEventListener('resize',()=>{if(S)place()});
+// On a phone a big rack must never push the buttons off the screen or hide the table: the tiles give way, only as far as
+// needed, and within a turn they never grow back, so nothing jumps while the player is laying tiles
+const phone=matchMedia('(max-width:600px),(max-height:500px)');
+function fitRack(){
+  const st=document.documentElement.style,was=st.getPropertyValue('--tw'),k=!S||S.lobby||!phone.matches?'':[S.turnId,S.round,ui.size,innerWidth,innerHeight].join();
+  if(k!==ui.fitKey||!k){ui.fitKey=k;st.removeProperty('--tw')}
+  const t=k&&$('rack').querySelector('.t');
+  if(t)for(let w=t.offsetWidth;w>30&&$('board').clientHeight<w*1.36+40;)st.setProperty('--tw',--w+'px');
+  if(t)for(let w=t.offsetWidth;w>24&&$('dock').getBoundingClientRect().bottom>innerHeight+1;)st.setProperty('--tw',--w+'px'); // a huge hand on a tiny phone
+  if(st.getPropertyValue('--tw')!==was)place();
+}
+addEventListener('resize',()=>{if(S){fitRack();place()}});
 
 // the computer takes its time, so that everyone can look at the table; "Don't wait" moves on at once
 const PACE={slow:[20,30],mid:[7,11],fast:[1,2]};
@@ -1134,7 +1165,7 @@ function render(){
     if(S&&!online()&&sv!==ui.saved){ui.saved=sv;store.set('tessera',sv)}
     if(pf!==ui.savedP){ui.savedP=pf;store.set('tessera-prefs',pf)}
   }catch(e){}
-  renderModal();tickTimer();
+  renderModal();tickTimer();fitRack();
   const playing=!!S&&!S.over&&!S.lobby&&!ui.view;
   if(playing!==ui.gp){ui.gp=playing;cgCall(c=>playing?c.game.gameplayStart():c.game.gameplayStop())}
 }
