@@ -343,7 +343,7 @@ html[data-theme=light] .around .pl{background:#fff;box-shadow:0 0 0 1.5px rgba(4
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'54484a8a',es:'e061034f',fr:'c666b0ce',id:'20845bfe',it:'b7e6332d',ro:'56d268c9',zh:'2a0157fa'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'dfcb9043',es:'f71769b9',fr:'aa086b49',id:'83b08544',it:'dc9d5808',ro:'266e3912',zh:'891d6b75'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -1136,7 +1136,7 @@ function connect(){
     let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;applyRemote(m)}
     else if(m.t==='live'){if(S&&!S.over&&m.turnId===S.turnId&&S.cur!==ME){ui.live=m.table;marble(0,1,.5);render()}}
-    else if(m.t==='other'){dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+code} // the code belongs to another game
+    else if(m.t==='other'){dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades','whist'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+code} // the code belongs to another game
     else if(m.t==='gone'){const why=m.why||'That room no longer exists.',asked=!!S||!ON.auto;dropRoom();ui.view=asked?'online':'start';ON.err=asked?why:'';render()}
   };
   w.onclose=e=>{
@@ -1727,7 +1727,7 @@ initOnline();
 #more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
 </style>
 <section id="about" translate="no"><div lang="en"><h2>About Tessera Remi and quick rules</h2><p>Tessera Remi is remi played with large, clear tiles, free in your browser. Play the computer, friends or other people online.</p><p>The rules are close to classic rummy with cards. On each turn you draw a tile, lay down runs and groups if you can, and discard one tile. Your first sets need 45 points together and must include a run. Sets on the table stay as they are, but you can add tiles to them. Whoever runs out of tiles first ends the round.</p><p><a href="/guides/remi-rules/">Full rules</a><a href="/guides/remi-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre Tessera Remi și regulile pe scurt</h2><p>Tessera Remi este remi pe tablă cu piese mari și clare, gratuit în browser. Joci cu calculatorul, cu prietenii sau cu alți oameni online.</p><p>Regulile seamănă cu cele de la remi cu cărți. La fiecare rând tragi o piesă, etalezi suite și grupuri dacă poți și arunci o piesă. Prima etalare are nevoie de 45 de puncte și de cel puțin o suită. Formațiile de pe masă rămân cum sunt, dar poți adăuga piese la ele. Cine rămâne primul fără piese încheie runda.</p><p><a href="/ro/ghiduri/remi-reguli/">Toate regulile</a><a href="/ro/ghiduri/remi-strategie/">Sfaturi de strategie</a></p></div></section>
-<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <a href="/tessera/">Tessera</a> <span aria-hidden="true">›</span> <span aria-current="page">Tessera Remi</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/checkers/">Checkers</a><a href="/spades/">Spades</a><a href="/bramble-walk/">Bramble Walk</a><a href="/#games">All games</a></p></nav>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <a href="/tessera/">Tessera</a> <span aria-hidden="true">›</span> <span aria-current="page">Tessera Remi</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/checkers/">Checkers</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/bramble-walk/">Bramble Walk</a><a href="/#games">All games</a></p></nav>
 <script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-act=go]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
 </body>
 </html>
