@@ -85,7 +85,7 @@ h1+p{font-size:21px;margin:8px 0 28px}
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'8b15384b',es:'2c024883',fr:'25ceeb5c',id:'7b6cbb37',it:'f5273447',ro:'a9c84c13',zh:'e4fae867'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'7ee89660',es:'592af6d4',fr:'6ab34611',id:'6c9a96c0',it:'f395a882',ro:'03e138a2',zh:'1a562521'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');

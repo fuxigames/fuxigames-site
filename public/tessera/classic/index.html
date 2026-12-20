@@ -164,7 +164,7 @@ header,#info,#ctrls,#timer,.card{zoom:var(--z,1)}.card{max-height:calc((100dvh -
 .card .top{margin-bottom:12px}@media(max-width:600px){#house{order:-3}header h1{order:-2}#menuBtn{order:-1}}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.home svg{width:22px;height:22px;margin-right:7px;flex:none}.top .home{flex:none;white-space:nowrap}.house{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff6e8}.house svg{width:26px;height:26px}.house:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .home{display:inline-flex;align-items:center;min-height:50px;padding:0 12px;border-radius:10px;background:#efe0c8;color:#2a0f18;font-weight:600;font-size:17px;text-decoration:none}.home:focus-visible{outline:3px solid #6b3818;outline-offset:2px}
-.find{height:12px;margin:10px 0 14px;border-radius:6px;background:#e6d3b3;overflow:hidden}.find i{display:block;height:100%;width:100%;background:#6b3818;transform-origin:left;animation:find 4s linear forwards}@keyframes find{from{transform:scaleX(0)}}
+
 #nickIn{width:100%;max-width:280px;letter-spacing:normal;text-transform:none}
 @media(max-width:1180px){.wide{display:none}}@media(max-width:600px){.pl .av{display:none}.pl{padding-inline-start:12px}#ctrls button:not(.primary):not(#drawBtn):not(#discBtn){padding:0 9px;font-size:15px}}
 @media(max-width:1400px){.wide{display:none}}
@@ -190,6 +190,7 @@ header #dispBtn{display:inline-flex;align-items:center;justify-content:center;ga
 @media(max-width:600px){header:has(#players) #dispBtn,header:has(#players) #menuBtn{order:-1}header:has(#players) #dispBtn{margin-left:auto}}
 @media(max-width:345px),(min-width:601px) and (max-width:900px){header:has(#players) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header:has(#players) #dispBtn{margin-left:auto}}
 @media(min-width:601px) and (max-width:900px){header:has(#players){gap:7px}header:has(#players) #pool{max-width:78px;line-height:1.1;text-align:end}}
+fx-globe{display:block;width:min(230px,56vw,34dvh);aspect-ratio:1;margin:10px auto 14px}@media(max-height:600px){fx-globe{width:112px;margin:6px auto 8px}:has(>fx-globe)>h2{font-size:1.3em!important;margin:0 0 4px!important}:has(>fx-globe)>p{margin:6px 0!important}}@media(max-height:500px){fx-globe{width:80px;margin:2px auto}}fx-globe canvas{width:100%;height:100%;display:block}
 /* end Display & Audio */
 .fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
 .also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
@@ -229,7 +230,7 @@ header #dispBtn{display:inline-flex;align-items:center;justify-content:center;ga
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'8b15384b',es:'2c024883',fr:'25ceeb5c',id:'7b6cbb37',it:'f5273447',ro:'a9c84c13',zh:'e4fae867'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'7ee89660',es:'592af6d4',fr:'6ab34611',id:'6c9a96c0',it:'f395a882',ro:'03e138a2',zh:'1a562521'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -353,6 +354,41 @@ function fxPanel(o){
   let was='';addEventListener('resize',()=>{const n=innerWidth+'x'+innerHeight;if(n!==was){was=n;grow()}},true);
   follow();
 }
+</script>
+<script>
+/* Looking for players: a turning globe inside a ring that runs down. Used by every game with online play as <fx-globe></fx-globe>.
+   The land is a rough outline drawn for this site: a list of longitude, latitude pairs for each piece. */
+{
+const LAND=['-168 66 -156 71 -125 70 -95 72 -82 68 -94 60 -82 55 -78 62 -65 60 -56 52 -66 45 -70 42 -76 35 -81 31 -80 25 -84 30 -97 27 -97 20 -88 21 -87 16 -83 10 -78 8 -85 11 -95 16 -105 20 -113 30 -118 34 -124 41 -124 48 -135 58 -152 59 -165 55 -158 60','-72 78 -60 82 -30 83 -20 75 -25 69 -42 60 -52 65 -56 73','-78 8 -72 12 -60 9 -50 1 -35 -6 -39 -16 -48 -27 -57 -36 -65 -42 -68 -53 -74 -50 -72 -35 -70 -19 -80 -5 -80 1','-6 35 10 37 20 32 32 31 37 21 43 12 51 11 40 -4 40 -15 33 -26 26 -34 18 -34 12 -17 13 -5 9 4 -5 5 -13 9 -17 15 -13 26','-9 37 -1 37 3 42 9 44 16 39 13 45 20 41 23 37 27 41 36 36 34 31 43 13 52 16 59 23 51 28 57 26 67 25 73 17 77 8 80 14 88 22 94 17 98 8 103 2 101 13 106 10 109 13 106 20 117 24 122 31 119 37 126 38 128 35 129 41 140 49 142 59 155 60 156 51 163 58 178 63 179 69 140 73 105 77 70 73 45 68 30 70 15 68 5 61 8 57 12 56 18 60 22 65 24 60 20 55 9 54 -1 49 -2 44 -9 43','-5 50 1 52 -3 58 -6 57','131 32 140 36 142 44 139 38','44 -24 50 -16 47 -25','96 5 105 -5 103 -4','109 1 117 6 116 -3 111 -3','132 -2 147 -6 150 -10 138 -8','114 -22 122 -17 131 -12 136 -12 140 -17 143 -11 150 -23 153 -30 149 -38 140 -37 131 -31 118 -35 115 -33','173 -35 178 -38 168 -46','-24 65 -14 65 -19 63','-180 -74 -120 -74 -60 -66 0 -70 60 -67 120 -67 180 -74 180 -89 -180 -89'].map(s=>{
+  const a=s.split(' ').map(Number),p=[],q=[];for(let i=0;i<a.length;i+=2)p.push([a[i],a[i+1]]);
+  p.forEach((u,i)=>{const v=p[(i+1)%p.length],n=Math.max(1,Math.ceil(Math.hypot(v[0]-u[0],v[1]-u[1])/6));for(let k=0;k<n;k++)q.push([(u[0]+(v[0]-u[0])*k/n)*Math.PI/180,(u[1]+(v[1]-u[1])*k/n)*Math.PI/180])});return q});
+const SECS=25,TILT=.35;
+customElements.define('fx-globe',class extends HTMLElement{
+  connectedCallback(){
+    this.setAttribute('aria-hidden','true');this.innerHTML='<canvas></canvas>';const t0=performance.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const step=t=>{if(!this.isConnected)return;this.draw(Math.max(0,t-t0)/1000,still);this.f=requestAnimationFrame(step)};step(t0);
+  }
+  disconnectedCallback(){cancelAnimationFrame(this.f)}
+  draw(t,still){
+    const c=this.firstChild,w=this.clientWidth,d=Math.min(3,devicePixelRatio||1);if(!w)return;if(c.width!==Math.round(w*d))c.width=c.height=Math.round(w*d);
+    const g=c.getContext('2d'),m=w/2,R=m*.8,turn=still?.3:t*.55,TAU=Math.PI*2;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,w);
+    g.lineWidth=m*.07;g.lineCap='round';g.strokeStyle='rgba(60,40,20,.18)';g.beginPath();g.arc(m,m,m*.94,0,TAU);g.stroke();
+    const left=Math.max(0,1-t/SECS);if(left){g.strokeStyle='#d98200';g.beginPath();g.arc(m,m,m*.94,-Math.PI/2,-Math.PI/2+TAU*left);g.stroke()}
+    const sea=g.createRadialGradient(m-R*.35,m-R*.4,R*.1,m,m,R);sea.addColorStop(0,'#7cc4e8');sea.addColorStop(.6,'#2f7fb8');sea.addColorStop(1,'#134a78');
+    g.fillStyle=sea;g.beginPath();g.arc(m,m,R,0,TAU);g.fill();g.save();g.clip();
+    const at=(lo,la)=>{const l=lo+turn,y=Math.sin(la),q=Math.cos(la),z=q*Math.cos(l);return[q*Math.sin(l),y*Math.cos(TILT)-z*Math.sin(TILT),y*Math.sin(TILT)+z*Math.cos(TILT)]};
+    g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.22)';
+    for(let k=0;k<12;k++){g.beginPath();let on=0;for(let a=-80;a<=80;a+=8){const[x,y,z]=at(k*TAU/12,a*Math.PI/180);if(z<0){on=0;continue}g[on?'lineTo':'moveTo'](m+x*R,m-y*R);on=1}g.stroke()}
+    for(let a=-60;a<=60;a+=30){g.beginPath();let on=0;for(let k=0;k<=48;k++){const[x,y,z]=at(k*TAU/48,a*Math.PI/180);if(z<0){on=0;continue}g[on?'lineTo':'moveTo'](m+x*R,m-y*R);on=1}g.stroke()}
+    g.fillStyle='#69a84f';g.strokeStyle='#e9f5d0';g.lineWidth=Math.max(1,m*.012);
+    for(const p of LAND){let seen=0;g.beginPath();p.forEach(([lo,la],i)=>{let[x,y,z]=at(lo,la);if(z<0){const h=Math.hypot(x,y)||1;x/=h;y/=h}else seen=1;g[i?'lineTo':'moveTo'](m+x*R,m-y*R)});if(seen){g.closePath();g.fill();g.stroke()}}
+    const sh=g.createRadialGradient(m-R*.4,m-R*.45,R*.2,m,m,R*1.05);sh.addColorStop(0,'rgba(255,255,255,.28)');sh.addColorStop(.5,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(0,15,40,.5)');g.fillStyle=sh;g.fillRect(0,0,w,w);g.restore();
+  }
+});
+}
+// who stops looking leaves the waiting line at once, so that nobody is matched with someone who is gone
+const fxTag=()=>Math.random().toString(36).slice(2,12);
+function fxLeave(key,tag){const b=new Blob([JSON.stringify({key,leave:tag})],{type:'application/json'});try{if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/match',b)))throw 0}catch(e){fetch('/api/match',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key,leave:tag}),keepalive:true}).catch(()=>{})}}
 </script>
 <script>
 {
@@ -889,19 +925,21 @@ function act(o){ // sends my move and waits for the server's answer
   render();
 }
 async function quickMatch(){
-  const seats=ui.cfg.seats||2,stop=new AbortController();
+  const seats=ui.cfg.seats||2,stop=new AbortController(),tag=fxTag();stop.tag=tag;stop.signal.addEventListener('abort',()=>fxLeave(myKey(),tag));
   if(findStop)findStop.abort();findStop=stop;
   ui.view='search';ui.findAt=Date.now();ON.err='';renderModal();
   let code=null;
-  const late=setTimeout(()=>stop.abort(),7000); // never leave anyone waiting, even when the connection is poor
-  try{code=(await post('/api/match',{key:myKey(),seats,game:GAME},stop.signal)).code}catch(e){}
+  const late=setTimeout(()=>stop.abort(),30000); // never leave anyone waiting, even when the connection is poor
+  try{code=(await post('/api/match',{key:myKey(),tag,seats,game:GAME},stop.signal)).code}catch(e){}
   clearTimeout(late);
   if(findStop!==stop)return; // canceled, or started again
   findStop=null;
   if(code)return enterRoom(code);
   const bots=ui.cfg.bots;ui.cfg.bots=seats-1;newLocalGame();ui.cfg.bots=bots;
-  flash('Nobody else was free just now, so you are playing the computer. Your turn.');
+  if(!stop.now)flash('Nobody else was free just now, so you are playing the computer. Your turn.');
 }
+function skipFind(){if(findStop){findStop.now=true;findStop.abort()}}
+addEventListener('pagehide',()=>{if(findStop)fxLeave(myKey(),findStop.tag)});
 function stopFinding(){const s=findStop;findStop=null;if(s)s.abort();ui.view='online';renderModal()}
 async function createRoom(){
   ON.err='';ui.busy=true;renderModal();let code=null;
@@ -998,12 +1036,12 @@ const POSKEY='tessera-table',elsewhere=()=>null,liftable=id=>movable(id,played()
 // Shared by Classic and Remi (build-site.py copies this part): the free table, the player's own rack order, and dragging.
 // ui.pos holds where each tile on the table lies, in tile widths from the middle of the table, so it fits any screen
 const unit=()=>{const t=document.querySelector('#rack .t,#sets .t');return t?t.offsetWidth:50};
-function freshTable(){ui.pos={};ui.moved=false;ui.own=false;ui.first=null}
+function freshTable(){ui.line=null;ui.home={};ui.pos={};ui.moved=false;ui.own=false;ui.first=null}
 function place(){
   const board=$('board'),box=$('sets'),W=box.clientWidth,u=unit(),who=online()?ON.code:'local',els=[...box.querySelectorAll('.set')];
   if(S&&ui.posFor!==who){
     freshTable();
-    if(who==='local')try{const[p,own,moved]=JSON.parse(store.get(POSKEY));ui.pos=p||{};ui.own=!!own;ui.moved=!!moved}catch(e){}
+    if(who==='local')try{const[p,own,moved,line,cols]=JSON.parse(store.get(POSKEY));ui.pos=p||{};ui.own=!!own;ui.moved=!!moved;ui.line=line||null;ui.cols=cols||0}catch(e){}
     ui.posFor=who;
   }
   if(!ui.moved&&ui.fit!==W+':'+u)ui.pos={};
@@ -1012,7 +1050,7 @@ function place(){
     box.style.height='';if(S&&!S.lobby&&!S.table.length&&!ui.hist.length){ui.pos={};ui.moved=false}
     $('tidyBtn').hidden=true;return keepPlaces();
   }
-  const H=board.clientHeight-2*parseFloat(getComputedStyle(board).paddingTop),g=Math.max(6,Math.round(u*.2)),step=1+3/u,done=[];
+  const bs=getComputedStyle(board),H=board.clientHeight-parseFloat(bs.paddingTop)-parseFloat(bs.paddingBottom),g=Math.max(6,Math.round(u*.2)),step=1+3/u,done=[];
   const all=els.map(e=>{
     const ids=[...e.children].map(t=>+t.dataset.id),k=ids.findIndex(i=>ui.pos[i]),p=ui.pos[ids[k]];
     return{e,ids,w:e.offsetWidth,h:e.offsetHeight,at:p?[(p[0]-k*step)*u+W/2,p[1]*u]:null,rank:ids.includes(ui.first)?0:p?1:2};
@@ -1046,7 +1084,7 @@ function place(){
 }
 function keepPlaces(){
   if(!S||online())return;
-  const v=JSON.stringify([ui.pos,ui.own?1:0,ui.moved?1:0]);if(v!==ui.kept){ui.kept=v;store.set(POSKEY,v)}
+  const v=JSON.stringify([ui.pos,ui.own?1:0,ui.moved?1:0,ui.line||0,ui.cols||0]);if(v!==ui.kept){ui.kept=v;store.set(POSKEY,v)}
 }
 // remembers where the player laid these tiles; x and y are the pointer
 function putAt(ids,x,y){
@@ -1068,11 +1106,12 @@ function seatTag(q,w=['Computer','Player','away, computer playing','reconnecting
 /* end seat labels */
 const phone=matchMedia('(max-width:600px),(max-height:500px)');
 function fitRack(){
-  const st=document.documentElement.style,was=st.getPropertyValue('--tw'),k=!S||S.lobby||!phone.matches?'':[S.turnId,S.round,ui.size,innerWidth,innerHeight].join();
-  if(k!==ui.fitKey||!k){ui.fitKey=k;st.removeProperty('--tw')}
+  // Remi's rack is a grid of free places; it is laid again whenever the tiles change their size
+  const lay=()=>{if(typeof layRack==='function'){seatUp();layRack()}},st=document.documentElement.style,was=st.getPropertyValue('--tw'),k=!S||S.lobby||!(phone.matches||typeof layRack==='function'&&innerHeight<900)?'':[S.turnId,S.round,ui.size,innerWidth,innerHeight].join();
+  if(k!==ui.fitKey||!k){ui.fitKey=k;st.removeProperty('--tw');lay()}
   const t=k&&$('rack').querySelector('.t');
-  if(t)for(let w=t.offsetWidth;w>30&&$('board').clientHeight<w*1.36+40;)st.setProperty('--tw',--w+'px');
-  if(t)for(let w=t.offsetWidth;w>24&&$('dock').getBoundingClientRect().bottom>innerHeight+1;)st.setProperty('--tw',--w+'px'); // a huge hand on a tiny phone
+  if(t)for(let w=t.offsetWidth;w>30&&$('board').clientHeight<w*1.36+40;){st.setProperty('--tw',--w+'px');lay()}
+  if(t)for(let w=t.offsetWidth;w>24&&$('dock').getBoundingClientRect().bottom>innerHeight+1;){st.setProperty('--tw',--w+'px');lay()} // a huge hand on a tiny phone
   if(st.getPropertyValue('--tw')!==was)place();
 }
 addEventListener('resize',()=>{if(S){fitRack();place()}});
@@ -1103,7 +1142,7 @@ function slot(els,x,y,ids){
 function targetAt(x,y,ids=[]){
   const o=elsewhere(x,y);if(o)return o;
   const rack=$('rack'),r=rack.getBoundingClientRect(),b=$('board').getBoundingClientRect();
-  if(y>=r.top-12)return y>r.bottom+12?null:{k:'rack',el:rack,...slot(tilesIn(rack),x,y,ids)};
+  if(y>=r.top-12)return y>r.bottom+12?null:{k:'rack',el:rack,...(typeof rackSpot==='function'?rackSpot(x,y,ids):slot(tilesIn(rack),x,y,ids))};
   if(y<b.top||y>b.bottom)return null;
   for(const e of $('sets').querySelectorAll('.set')){
     const q=e.getBoundingClientRect(),ts=tilesIn(e);
@@ -1114,13 +1153,14 @@ function targetAt(x,y,ids=[]){
 }
 function hover(t){
   document.querySelectorAll('.drop').forEach(e=>e.classList.remove('drop'));t?.el?.classList.add('drop');
-  let m=$('mark');const n=t&&(t.next||t.prev);
+  let m=$('mark');const n=t&&(t.next||t.prev||t.box);
   if(!n||t.k==='row'){if(m)m.remove();return}
   if(!m){m=document.createElement('div');m.id='mark';document.body.append(m)}
+  if(t.box){m.className=t.free?'spot':'';m.style.cssText=t.box;return}m.className='';
   const r=n.getBoundingClientRect();m.style.cssText=`left:${t.next?r.left-5:r.right-1}px;top:${r.top}px;height:${r.height}px`;
 }
 function startDrag(){
-  let ids=ui.sel.has(drag.id)?[...ui.sel]:[drag.id];
+  let ids=drag.grp||(ui.sel.has(drag.id)?[...ui.sel]:[drag.id]);
   ids=ids.filter(i=>me().rack.includes(i)||myTurn()&&liftable(i));
   if(!ids.length){drag=null;return}
   drag.on=true;drag.ids=ids;SFX.pick();
@@ -1129,7 +1169,8 @@ function startDrag(){
   ids.forEach(i=>document.querySelector(`#sets .t[data-id="${i}"],#rack .t[data-id="${i}"]`)?.classList.add('lift'));
 }
 // the order of the rack is the player's own business, also while the others play
-function reorder(ids,before){
+function reorder(ids,before,t){
+  if(t&&t.cell!=null)putCells(ids,t.cell);
   const mv=new Set(ids),rack=me().rack.filter(i=>!mv.has(i)),k=before==null?-1:rack.indexOf(before);
   rack.splice(k<0?rack.length:k,0,...ids);me().rack=rack;ui.own=true;ui.sel.clear();ui.drawn=null;
   if(S.start&&S.cur===ME)S.start.rack=keepOrder(rack,S.start.rack);
@@ -1144,9 +1185,9 @@ function edgeScroll(){ // holding a tile at the edge of a full table scrolls it
 }
 document.addEventListener('pointerdown',e=>{
   if(!S||S.lobby||S.over||ui.view||ME<0||e.button>0||drag&&drag.on||!$('modal').hidden)return;
-  const el=e.target.closest('#rack .t[data-id],#sets .t[data-id]'),set=e.target.closest('#sets .set');if(!el&&!set)return;
+  const el=e.target.closest('#rack .t[data-id],#sets .t[data-id]'),set=e.target.closest('#sets .set'),grp=!el&&e.target.closest('#rack .grp');if(!el&&!set&&!grp)return;
   const id=el?+el.dataset.id:null,r=set&&set.getBoundingClientRect();drag0={left:!!r&&e.clientX<r.x+r.width/2};
-  drag={id,x:e.clientX,y:e.clientY,on:false};
+  drag={id,x:e.clientX,y:e.clientY,on:false};if(grp)drag.grp=tilesIn(grp).map(t=>+t.dataset.id);
   // a set moves as a whole when it is taken by its bar, or when its tiles may not be moved one by one
   if(set&&(!el||!myTurn()||ui.busy||!liftable(id)))drag.set=+set.querySelector('.t').dataset.id;
 });
@@ -1169,7 +1210,7 @@ document.addEventListener('pointermove',e=>{
 },{passive:false});
 document.addEventListener('pointerup',e=>{
   if(!drag)return;const d=drag;drag=null;
-  if(!d.on){if(d.id!=null&&myTurn()&&!ui.busy)tapTile(d.id);return}
+  if(!d.on){if(d.grp){if(myTurn()&&!ui.busy)tapGroup(d.grp);return}if(d.id!=null&&myTurn()&&!ui.busy)tapTile(d.id);return}
   ui.lastDrag=Date.now();
   if(d.set!=null){
     const s=setOf(d.set);if(!s)return;const b=$('sets').getBoundingClientRect(),u=unit(),step=1+3/u;
@@ -1178,7 +1219,7 @@ document.addEventListener('pointerup',e=>{
   }
   d.g.remove();hover(null);
   const t=targetAt(e.clientX,e.clientY,d.ids);
-  if(t&&t.k==='rack'&&d.ids.every(i=>me().rack.includes(i)))return reorder(d.ids,t.before);
+  if(t&&t.k==='rack'&&d.ids.every(i=>me().rack.includes(i)))return reorder(d.ids,t.before,t);
   if(myTurn())move(d.ids,t);else render();
 });
 document.addEventListener('pointercancel',()=>{if(drag?.on){drag.g?.remove();hover(null);render()}drag=null});
@@ -1291,7 +1332,7 @@ ${paceHTML()}<div class="lbl">Turn timer</div>${seg('timer',[[0,'Off'],...TIMERS
 ${RULES}<p class="foot"><a href="/guides/tessera-classic-rules/" data-en="/guides/tessera-classic-rules/" data-ro="/ro/ghiduri/tessera-classic-reguli/">Rules and tips</a> &nbsp; <a href="/tessera/">Tessera games</a> &nbsp; <a href="/">Fuxi Games</a> &nbsp; <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`;
   }else if(ui.view==='online'){
     h=`<div class="top"><h2>Play online</h2><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg>Home</a></div>${err}
-<h3>Quick match</h3><p>We look for other players for 4 seconds. If nobody is free, the computer takes the empty seats.</p>
+<h3>Quick match</h3><p>We look for other players for 25 seconds. If nobody is free, the computer takes the empty seats.</p>
 <div class="lbl">Players</div>${seg('seats',[[2,'2'],[3,'3'],[4,'4']],ui.cfg.seats||2)}
 <div class="row"><button type="button" class="primary" data-act="quick" ${ui.busy?'disabled':''}>Find a game</button></div>
 <h3>Play with friends</h3><p>Create a room and send the link to up to three friends, or join with a 4-letter code.</p>
@@ -1300,8 +1341,8 @@ ${RULES}<p class="foot"><a href="/guides/tessera-classic-rules/" data-en="/guide
 <div class="row"><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(ui.code)}" placeholder="ABCD"><button type="button" data-act="join" ${ui.busy?'disabled':''}>Join</button></div>
 <div class="row"><button type="button" data-act="back">Back</button></div>`;
   }else if(ui.view==='search'){
-    h=`<h2>Looking for players…</h2><div class="bar find"><i style="animation-delay:-${Math.min(4000,Date.now()-ui.findAt)}ms"></i></div>
-<p>If nobody is free in a few seconds, you play the computer.</p><div class="row"><button type="button" data-act="stopfind">Cancel</button></div>`;
+    h=`<h2>Looking for players around the world…</h2><fx-globe></fx-globe>
+<p>If nobody joins within 25 seconds, you play the computer.</p><div class="row"><button type="button" data-act="skipfind">Play the computer now</button><button type="button" data-act="stopfind">Cancel</button></div>`;
   }else if(S&&S.lobby&&ON.quick){
     h=`<h2>Players found</h2><p>Dealing the tiles…</p>`;
   }else if(S&&S.lobby&&online()){
@@ -1354,6 +1395,7 @@ $('card').addEventListener('click',e=>{
   else if(a==='back'){ui.view='start';ON.err='';renderModal()}
   else if(a==='quick')quickMatch();
   else if(a==='stopfind')stopFinding();
+  else if(a==='skipfind')skipFind();
   else if(a==='create')createRoom();
   else if(a==='join')joinRoom();
   else if(a==='leave')leaveRoom();

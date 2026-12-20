@@ -2,7 +2,7 @@
 // Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce), dominoes/rules.js (Dominoes), backgammon/rules.js (Backgammon), hearts/rules.js (Hearts), cribbage/rules.js (Cribbage), septica/rules.js (Șeptică) and checkers/rules.js (Checkers). Edit those, not the built copy.
 import {DurableObject} from 'cloudflare:workers';
 
-const WAIT=4000;            // quick match: the longest anyone waits for other players
+const WAIT=25000;           // quick match: the longest anyone waits for other players (4 seconds in the tests)
 const GONE=20e3;            // without a connection for this long: the computer plays until the player is back
 const GRACE=1500;           // extra time for a move that is already on its way
 const EMPTY=30*60e3;        // a room nobody is connected to is deleted after this
@@ -1826,13 +1826,15 @@ export class Lobby extends DurableObject{
     const now=Date.now();this.lately=this.lately.filter(t=>now-t<6e4);if(this.lately.length>=60)return null; // a flood of votes is not from people
     this.lately.push(now);v[game]=(v[game]||0)+1;await this.ctx.storage.put('votes',v);return v;
   }
-  async find(key,seats,game,mode){
+  // someone canceled or closed the page
+  leave(key,tag){for(const id in this.queues){const q=this.queues[id],k=q.wait.findIndex(w=>w.key===key&&w.tag===tag);if(k<0)continue;q.wait.splice(k,1)[0].done(null);if(!q.wait.length)clearTimeout(q.timer)}}
+  async find(key,seats,game,mode,tag){
     const id=okGame(game)+seats+(pair(okGame(game))?kindFor(game,mode):''),q=this.queues[id]||(this.queues[id]={wait:[],timer:0,seats,game:okGame(game),mode:kindFor(game,mode)});
     const twin=q.wait.findIndex(w=>w.key===key);if(twin>=0)q.wait.splice(twin,1)[0].done(null);
     return new Promise(done=>{
-      q.wait.push({key,done});
+      q.wait.push({key,done,tag});
       if(q.wait.length>=seats)this.seat(id);
-      else if(q.wait.length===1){clearTimeout(q.timer);q.timer=setTimeout(()=>this.seat(id),WAIT)}
+      else if(q.wait.length===1){clearTimeout(q.timer);q.timer=setTimeout(()=>this.seat(id),this.env.FAST?4000:WAIT)}
     });
   }
   async seat(id){
@@ -1865,9 +1867,10 @@ export default{
     if(req.method==='POST'&&url.pathname==='/api/vote'){let b={};try{b=await req.json()}catch(e){}if(!POLL.includes(b&&b.game))return say({error:'bad request'},400);return await lobby().votes(b.game)?say({ok:true}):say({error:'too many'},429)}
     if(req.method==='POST'&&url.pathname==='/api/match'){
       let b={};try{b=await req.json()}catch(e){}
+      if(okKey(b.key)&&typeof b.leave==='string'){await env.LOBBY.get(env.LOBBY.idFromName('main')).leave(b.key,b.leave);return say({ok:true})}
       if(!okKey(b.key)||![2,3,4].includes(b.seats)||['cruce','septica'].includes(okGame(b.game))&&b.seats===3||okGame(b.game)==='hearts'&&b.seats!==4||pair(okGame(b.game))&&b.seats!==2)return say({error:'bad request'},400);
       return say({code:await env.LOBBY.get(env.LOBBY.idFromName('main'))
-        .find(b.key,b.seats,b.game,b.mode)});
+        .find(b.key,b.seats,b.game,b.mode,typeof b.tag==='string'?b.tag.slice(0,16):'')});
     }
     return say({error:'not found'},404);
   }

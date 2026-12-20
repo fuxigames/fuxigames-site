@@ -100,7 +100,7 @@ table{border-collapse:collapse;width:100%;font-size:18px;margin:12px 0}th,td{tex
 .lang{display:inline-flex;border-radius:10px;overflow:hidden;flex:none}.lang button{border-radius:0;background:rgba(255,255,255,.14);color:var(--cream);padding:0 13px}.lang button[aria-pressed=true]{background:var(--cream);color:var(--ink)}#langBox{order:2}
 #card .lang{margin:2px 0 14px}#card .lang button{background:#eadbbd;color:var(--ink);padding:0 18px}#card .lang button[aria-pressed=true]{background:#8d1826;color:#fff}
 #clock{flex:none;min-width:62px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;background:var(--deep);border-radius:10px;padding:8px 10px}#clock.low{background:var(--gold);color:var(--ink)}
-.find{height:12px;border-radius:6px;background:#e2cfa8;overflow:hidden;margin:12px 0}.find i{display:block;height:100%;background:#8d1826;transform-origin:left;animation:find 4s linear forwards}@keyframes find{from{transform:scaleX(0)}}
+
 input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;padding:0 14px;border:2px solid #b99a66;border-radius:10px;background:#fff;color:var(--ink)}#codeIn{width:130px;text-transform:uppercase;letter-spacing:4px}input:focus-visible{outline:4px solid #7b3fe4;outline-offset:1px}
 .err{background:#8d1826;color:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pairs div{background:#efe0c0;border-radius:12px;padding:10px 14px}.pairs b{display:block;font-size:16px}
@@ -144,6 +144,7 @@ header #dispBtn{display:inline-flex;align-items:center;justify-content:center;ga
 @media(max-width:600px){header:has(#players) #dispBtn,header:has(#players) #menuBtn{order:-1}header:has(#players) #dispBtn{margin-left:auto}}
 @media(max-width:345px),(min-width:601px) and (max-width:900px){header:has(#players) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header:has(#players) #dispBtn{margin-left:auto}}
 @media(min-width:601px) and (max-width:900px){header:has(#players){gap:7px}header:has(#players) #pool{max-width:78px;line-height:1.1;text-align:end}}
+fx-globe{display:block;width:min(230px,56vw,34dvh);aspect-ratio:1;margin:10px auto 14px}@media(max-height:600px){fx-globe{width:112px;margin:6px auto 8px}:has(>fx-globe)>h2{font-size:1.3em!important;margin:0 0 4px!important}:has(>fx-globe)>p{margin:6px 0!important}}@media(max-height:500px){fx-globe{width:80px;margin:2px auto}}fx-globe canvas{width:100%;height:100%;display:block}
 /* end Display & Audio */
 @media(max-width:480px){header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}header #dispBtn{order:3}header #menuBtn{order:4}header #langBox{order:3}</style>
 </head>
@@ -200,6 +201,41 @@ function fxPanel(o){
   let was='';addEventListener('resize',()=>{const n=innerWidth+'x'+innerHeight;if(n!==was){was=n;grow()}},true);
   follow();
 }
+</script>
+<script>
+/* Looking for players: a turning globe inside a ring that runs down. Used by every game with online play as <fx-globe></fx-globe>.
+   The land is a rough outline drawn for this site: a list of longitude, latitude pairs for each piece. */
+{
+const LAND=['-168 66 -156 71 -125 70 -95 72 -82 68 -94 60 -82 55 -78 62 -65 60 -56 52 -66 45 -70 42 -76 35 -81 31 -80 25 -84 30 -97 27 -97 20 -88 21 -87 16 -83 10 -78 8 -85 11 -95 16 -105 20 -113 30 -118 34 -124 41 -124 48 -135 58 -152 59 -165 55 -158 60','-72 78 -60 82 -30 83 -20 75 -25 69 -42 60 -52 65 -56 73','-78 8 -72 12 -60 9 -50 1 -35 -6 -39 -16 -48 -27 -57 -36 -65 -42 -68 -53 -74 -50 -72 -35 -70 -19 -80 -5 -80 1','-6 35 10 37 20 32 32 31 37 21 43 12 51 11 40 -4 40 -15 33 -26 26 -34 18 -34 12 -17 13 -5 9 4 -5 5 -13 9 -17 15 -13 26','-9 37 -1 37 3 42 9 44 16 39 13 45 20 41 23 37 27 41 36 36 34 31 43 13 52 16 59 23 51 28 57 26 67 25 73 17 77 8 80 14 88 22 94 17 98 8 103 2 101 13 106 10 109 13 106 20 117 24 122 31 119 37 126 38 128 35 129 41 140 49 142 59 155 60 156 51 163 58 178 63 179 69 140 73 105 77 70 73 45 68 30 70 15 68 5 61 8 57 12 56 18 60 22 65 24 60 20 55 9 54 -1 49 -2 44 -9 43','-5 50 1 52 -3 58 -6 57','131 32 140 36 142 44 139 38','44 -24 50 -16 47 -25','96 5 105 -5 103 -4','109 1 117 6 116 -3 111 -3','132 -2 147 -6 150 -10 138 -8','114 -22 122 -17 131 -12 136 -12 140 -17 143 -11 150 -23 153 -30 149 -38 140 -37 131 -31 118 -35 115 -33','173 -35 178 -38 168 -46','-24 65 -14 65 -19 63','-180 -74 -120 -74 -60 -66 0 -70 60 -67 120 -67 180 -74 180 -89 -180 -89'].map(s=>{
+  const a=s.split(' ').map(Number),p=[],q=[];for(let i=0;i<a.length;i+=2)p.push([a[i],a[i+1]]);
+  p.forEach((u,i)=>{const v=p[(i+1)%p.length],n=Math.max(1,Math.ceil(Math.hypot(v[0]-u[0],v[1]-u[1])/6));for(let k=0;k<n;k++)q.push([(u[0]+(v[0]-u[0])*k/n)*Math.PI/180,(u[1]+(v[1]-u[1])*k/n)*Math.PI/180])});return q});
+const SECS=25,TILT=.35;
+customElements.define('fx-globe',class extends HTMLElement{
+  connectedCallback(){
+    this.setAttribute('aria-hidden','true');this.innerHTML='<canvas></canvas>';const t0=performance.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const step=t=>{if(!this.isConnected)return;this.draw(Math.max(0,t-t0)/1000,still);this.f=requestAnimationFrame(step)};step(t0);
+  }
+  disconnectedCallback(){cancelAnimationFrame(this.f)}
+  draw(t,still){
+    const c=this.firstChild,w=this.clientWidth,d=Math.min(3,devicePixelRatio||1);if(!w)return;if(c.width!==Math.round(w*d))c.width=c.height=Math.round(w*d);
+    const g=c.getContext('2d'),m=w/2,R=m*.8,turn=still?.3:t*.55,TAU=Math.PI*2;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,w);
+    g.lineWidth=m*.07;g.lineCap='round';g.strokeStyle='rgba(60,40,20,.18)';g.beginPath();g.arc(m,m,m*.94,0,TAU);g.stroke();
+    const left=Math.max(0,1-t/SECS);if(left){g.strokeStyle='#d98200';g.beginPath();g.arc(m,m,m*.94,-Math.PI/2,-Math.PI/2+TAU*left);g.stroke()}
+    const sea=g.createRadialGradient(m-R*.35,m-R*.4,R*.1,m,m,R);sea.addColorStop(0,'#7cc4e8');sea.addColorStop(.6,'#2f7fb8');sea.addColorStop(1,'#134a78');
+    g.fillStyle=sea;g.beginPath();g.arc(m,m,R,0,TAU);g.fill();g.save();g.clip();
+    const at=(lo,la)=>{const l=lo+turn,y=Math.sin(la),q=Math.cos(la),z=q*Math.cos(l);return[q*Math.sin(l),y*Math.cos(TILT)-z*Math.sin(TILT),y*Math.sin(TILT)+z*Math.cos(TILT)]};
+    g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.22)';
+    for(let k=0;k<12;k++){g.beginPath();let on=0;for(let a=-80;a<=80;a+=8){const[x,y,z]=at(k*TAU/12,a*Math.PI/180);if(z<0){on=0;continue}g[on?'lineTo':'moveTo'](m+x*R,m-y*R);on=1}g.stroke()}
+    for(let a=-60;a<=60;a+=30){g.beginPath();let on=0;for(let k=0;k<=48;k++){const[x,y,z]=at(k*TAU/48,a*Math.PI/180);if(z<0){on=0;continue}g[on?'lineTo':'moveTo'](m+x*R,m-y*R);on=1}g.stroke()}
+    g.fillStyle='#69a84f';g.strokeStyle='#e9f5d0';g.lineWidth=Math.max(1,m*.012);
+    for(const p of LAND){let seen=0;g.beginPath();p.forEach(([lo,la],i)=>{let[x,y,z]=at(lo,la);if(z<0){const h=Math.hypot(x,y)||1;x/=h;y/=h}else seen=1;g[i?'lineTo':'moveTo'](m+x*R,m-y*R)});if(seen){g.closePath();g.fill();g.stroke()}}
+    const sh=g.createRadialGradient(m-R*.4,m-R*.45,R*.2,m,m,R*1.05);sh.addColorStop(0,'rgba(255,255,255,.28)');sh.addColorStop(.5,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(0,15,40,.5)');g.fillStyle=sh;g.fillRect(0,0,w,w);g.restore();
+  }
+});
+}
+// who stops looking leaves the waiting line at once, so that nobody is matched with someone who is gone
+const fxTag=()=>Math.random().toString(36).slice(2,12);
+function fxLeave(key,tag){const b=new Blob([JSON.stringify({key,leave:tag})],{type:'application/json'});try{if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/match',b)))throw 0}catch(e){fetch('/api/match',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key,leave:tag}),keepalive:true}).catch(()=>{})}}
 </script>
 <script>
 /* seat labels: who sits there, a person or the computer? A sign and a word, so that color alone never tells. The build copies this into every game */
@@ -500,8 +536,8 @@ en:{
   winGame:(s,one)=>`${s} ${one?'wins':'win'} the game`,side:(a,b)=>`${a} and ${b}`,made:'Bid made',missed:'Bid missed',
   endBid:(s,b,x,ok)=>`${s} bid ${b}, so ${b*33} points were needed. ${ok?`That worked with ${x}.`:`With ${x}, that was not enough.`}`,
   rows:['Cards taken','Pairs','Together','This hand',n=>`Score (to ${n})`],next:'Next hand',newGame:'New game',rematch:'Play again',leave:'Leave the game',
-  quick:'Quick match',quickText:'We look for other players for 4 seconds. If nobody is free, the computer takes the empty seats. Quick matches go to 6.',find:'Find a game',friends:'Play with friends',friendsText:'Create a room and send the link to your friends, or join with a 4-letter code.',create:'Create a room',code:'Room code',join:'Join',back:'Back',
-  looking:'Looking for players…',lookingText:'If nobody is free in a few seconds, you play the computer.',cancel:'Cancel',found:'Players found',foundText:'Dealing the cards…',nobody:'Nobody else was free just now, so you are playing the computer.',
+  quick:'Quick match',quickText:'We look for other players for 25 seconds. If nobody is free, the computer takes the empty seats. Quick matches go to 6.',find:'Find a game',friends:'Play with friends',friendsText:'Create a room and send the link to your friends, or join with a 4-letter code.',create:'Create a room',code:'Room code',join:'Join',back:'Back',
+  looking:'Looking for players around the world…',skipFind:'Play the computer now',lookingText:'If nobody joins within 25 seconds, you play the computer.',cancel:'Cancel',found:'Players found',foundText:'Dealing the cards…',nobody:'Nobody else was free just now, so you are playing the computer.',
   room:c=>`Room ${c}`,roomText:'Send the link to your friends, or tell them the code. The computer plays on the empty seats.',copy:'Copy link',copied:'Link copied',yourName:'Your name (friends in this room see it)',team:n=>`Pair ${n}`,host:'host',swap:'Change the pairs',timer:'Turn timer',sec:n=>n===60?'1 min':`${n} s`,start:'Start the game',waitHost:'The host starts the game.',
   onGame:'Online game',onText:'The game is still going. If you leave, the computer plays on for you. If you only go Home, you can come back, but your turns keep running.',
   connecting:'Connecting…',lost:'Connection lost. Reconnecting…',noConn:'No connection right now. Trying again…',noRoom:'Could not create a room. Check your connection and try again.',need4:'Enter the 4-letter room code.',gone:'That room no longer exists.',started:'That game has already started.',full:'That room is full.',elsewhere:'This game is now open in another tab.',
@@ -541,8 +577,8 @@ ro:{
   winGame:(s,one,me)=>me?'Ați câștigat jocul':`${s} ${one?'a':'au'} câștigat jocul`,side:(a,b)=>`${a} și ${b}`,made:'Licitație reușită',missed:'Licitație pierdută',
   endBid:(s,b,x,ok)=>`Licitație: ${s}, ${b}. Era nevoie de ${ptRo(b*33)}. ${ok?`A reușit, cu ${ptRo(x)}.`:`Cu ${ptRo(x)} nu a fost de ajuns.`}`,
   rows:['Cărți luate','Anunțuri','În total','Mâna aceasta',n=>`Scor (până la ${n})`],next:'Următoarea împărțire',newGame:'Joc nou',rematch:'Încă un joc',leave:'Ieși din joc',
-  quick:'Joc rapid',quickText:'Căutăm alți jucători timp de 4 secunde. Dacă nu e nimeni liber, calculatorul ocupă locurile goale. Jocul rapid merge până la 6.',find:'Găsește un joc',friends:'Joacă cu prietenii',friendsText:'Creează o cameră și trimite linkul prietenilor sau intră cu un cod de 4 litere.',create:'Creează o cameră',code:'Codul camerei',join:'Intră',back:'Înapoi',
-  looking:'Căutăm jucători…',lookingText:'Dacă nu e nimeni liber în câteva secunde, joci cu calculatorul.',cancel:'Renunță',found:'Am găsit jucători',foundText:'Se împart cărțile…',nobody:'Nu era nimeni liber acum, așa că joci cu calculatorul.',
+  quick:'Joc rapid',quickText:'Căutăm alți jucători timp de 25 de secunde. Dacă nu e nimeni liber, calculatorul ocupă locurile goale. Jocul rapid merge până la 6.',find:'Găsește un joc',friends:'Joacă cu prietenii',friendsText:'Creează o cameră și trimite linkul prietenilor sau intră cu un cod de 4 litere.',create:'Creează o cameră',code:'Codul camerei',join:'Intră',back:'Înapoi',
+  looking:'Căutăm jucători din toată lumea…',skipFind:'Joacă acum cu calculatorul',lookingText:'Dacă nu vine nimeni în 25 de secunde, joci cu calculatorul.',cancel:'Renunță',found:'Am găsit jucători',foundText:'Se împart cărțile…',nobody:'Nu era nimeni liber acum, așa că joci cu calculatorul.',
   room:c=>`Camera ${c}`,roomText:'Trimite linkul prietenilor sau spune-le codul. Pe locurile goale joacă și calculatorul.',copy:'Copiază linkul',copied:'Link copiat',yourName:'Numele tău (îl văd prietenii din cameră)',team:n=>`Echipa ${n}`,host:'gazdă',swap:'Schimbă echipele',timer:'Timp pentru o mutare',sec:n=>n===60?'1 min':`${n} s`,start:'Începe jocul',waitHost:'Gazda pornește jocul.',
   onGame:'Joc online',onText:'Jocul continuă. Dacă ieși, calculatorul joacă în locul tău. Dacă mergi doar la pagina principală, poți reveni, dar timpul tău curge în continuare.',
   connecting:'Se conectează…',lost:'Conexiune pierdută. Se reconectează…',noConn:'Nu există conexiune acum. Mai încercăm…',noRoom:'Camera nu a putut fi creată. Verifică conexiunea și încearcă din nou.',need4:'Scrie codul de 4 litere al camerei.',gone:'Camera nu mai există.',started:'Jocul a început deja.',full:'Camera este plină.',elsewhere:'Jocul este deschis acum în altă filă.',
@@ -578,13 +614,15 @@ function myKey(){let k=mem.get('tessera-key');if(!/^[a-z0-9]{32}$/.test(k||'')){
 const post=(p,b,signal)=>fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{}),signal}).then(r=>{if(!r.ok)throw 0;return r.json()});
 const tell=o=>ws&&ws.readyState===1?(ws.send(JSON.stringify(o)),true):false;
 async function quickMatch(){
-  const stop=new AbortController();if(finding)finding.abort();finding=stop;netErr='';showView('search');
-  let code=null;const late=setTimeout(()=>stop.abort(),7000);
-  try{code=(await post('/api/match',{key:myKey(),seats:cfg.n,game:'cruce'},stop.signal)).code}catch(e){}
+  const stop=new AbortController(),tag=fxTag();stop.signal.addEventListener('abort',()=>fxLeave(myKey(),tag));stop.tag=tag;if(finding)finding.abort();finding=stop;netErr='';showView('search');
+  let code=null;const late=setTimeout(()=>stop.abort(),30000);
+  try{code=(await post('/api/match',{key:myKey(),tag,seats:cfg.n,game:'cruce'},stop.signal)).code}catch(e){}
   clearTimeout(late);if(finding!==stop)return;finding=null;
   if(code)return enterRoom(code);
-  startLocal();note=t.nobody;render();
+  startLocal();note=stop.now?'':t.nobody;render();
 }
+function skipFind(){if(finding){finding.now=true;finding.abort()}}
+addEventListener('pagehide',()=>{if(finding)fxLeave(myKey(),finding.tag)});
 function stopFinding(){const f=finding;finding=null;if(f)f.abort();showView('online')}
 async function createRoom(){
   netErr='';let code=null;try{code=(await post('/api/room',{game:'cruce'})).code}catch(e){}
@@ -834,7 +872,7 @@ ${canOnline?`<h3>${t.others}</h3><p>${t.othersText}</p><div class="row">${btn('o
 <div class="row">${btn('quick',t.find,'go')}</div><h3>${t.friends}</h3><p>${t.friendsText}</p><div class="row">${btn('create',t.create)}</div>
 <div class="lbl"><label for="codeIn">${t.code}</label></div><div class="row" style="margin-top:0"><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(codeIn)}" placeholder="ABCD">${btn('join',t.join)}</div>
 <div class="row">${btn('menu',t.back)}</div>`,
-  search:()=>`<h2>${t.looking}</h2><div class="find"><i></i></div><p>${t.lookingText}</p><div class="row">${btn('stop',t.cancel)}</div>`,
+  search:()=>`<h2>${t.looking}</h2><fx-globe></fx-globe><p>${t.lookingText}</p><div class="row">${btn('skipfind',t.skipFind)}${btn('stop',t.cancel)}</div>`,
   room(){
     if(!N)return VIEWS.online();
     if(!N.seen||N.lost)return `<h2>${t.room(N.code)}</h2><p>${N.lost?t.lost:t.connecting}</p><div class="row">${btn('leave',t.cancel)}</div>`;
@@ -881,6 +919,7 @@ document.addEventListener('click',e=>{
   else if(a==='online'){netErr='';showView('online')}
   else if(a==='quick')quickMatch();
   else if(a==='stop')stopFinding();
+  else if(a==='skipfind')skipFind();
   else if(a==='create')createRoom();
   else if(a==='join'){const c=codeIn.toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4){netErr=t.need4;showView('online')}else enterRoom(c)}
   else if(a==='copy'){const u=`${location.origin}/cruce/?room=${N.code}`;Promise.resolve().then(()=>navigator.clipboard.writeText(u)).then(()=>{b.textContent=t.copied},()=>{$('linkOut').innerHTML=`<p>${esc(u)}</p>`})}
