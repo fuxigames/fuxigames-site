@@ -2,7 +2,7 @@
 FXT.de={
 tile:x=>{if(x==='star')return'den Stern';const[c,n]=x.split(' ');return'die '+{red:'rote',blue:'blaue',amber:'orange',teal:'türkise'}[c]+' '+n},
 name:x=>({"Gentle": "leicht", "Steady": "mittel", "Tricky": "knifflig", "Tough": "schwer", "You": "Du", "Bronze": "Bronze", "Silver": "Silber", "Gold": "Gold", "Platinum": "Platin", "Diamond": "Diamant", "Master": "Meister"})[x]||x.replace(/^Player (\d)/,"Spieler $1").replace(/^You(?= \()/,"Du").replace(/^Someone/,"Jemand").replace("(computer playing)","(Computer spielt)"),
-text:{
+text:{"Display & Audio":"Anzeige & Ton","Size":"Größe","Standard":"Standard","These choices apply to all Fuxi Games on this device.":"Die Auswahl gilt für alle Fuxi Games auf diesem Gerät.",
 "{#} s":"$1 s",
 "1 min":"1 Min.",
 "{t}":"$1",

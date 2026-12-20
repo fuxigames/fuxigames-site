@@ -88,12 +88,35 @@ textarea{width:100%;height:92px;margin-top:10px;font:16px Outfit,sans-serif;back
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.home svg{width:22px;height:22px;margin-right:7px;flex:none}.top .home{flex:none;white-space:nowrap}.house{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff6e8}.house svg{width:26px;height:26px}.house:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .home{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;background:#efe0c8;color:#2a0f18;font-weight:600;font-size:16px;text-decoration:none}.home:focus-visible{outline:3px solid #6b3818;outline-offset:2px}
 .foot a{color:#6b3818}@media(max-width:640px){.wide{display:none}}
-.fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
+/* Display & Audio */
+header{zoom:var(--zh,var(--z,1))}
+header #dispBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;width:44px;min-width:0;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:inherit;font:600 16px/1 Outfit,system-ui,sans-serif;cursor:pointer}
+#dispBtn svg,[data-panel] svg{width:24px;height:24px;flex:none;display:block}#dispBtn span{display:none}
+.panelBtn{display:inline-flex!important;align-items:center;justify-content:center;gap:9px}
+@media(min-width:1300px){header #dispBtn{width:auto;padding:0 14px}#dispBtn span{display:inline}}
+#dispBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#fxp{position:fixed;inset:0;margin:auto auto 0;width:min(460px,100vw);max-width:none;max-height:100dvh;padding:0;border:0;border-radius:20px 20px 0 0;background:#fff8ec;color:#22140c;box-shadow:0 10px 50px rgba(0,0,0,.6);overflow:auto;overscroll-behavior:contain;font:500 18px/1.4 Outfit,system-ui,sans-serif}
+#fxp::backdrop{background:rgba(0,0,0,.35)}
+#fxp .in{padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px}
+#fxp h2{margin:0;font-size:25px;line-height:1.15;font-weight:800;color:inherit}#fxp p{margin:0;font-size:16px;color:#4d3a2e}
+#fxp .r b{display:block;font-size:18px;font-weight:700;margin-bottom:6px}#fxp .r>div{display:flex;gap:8px}
+#fxp button{flex:1 1 0;min-width:0;min-height:54px;margin:0;padding:4px 6px;border:2px solid #8a745f;border-radius:12px;background:#fff;color:#22140c;font:600 17px/1.15 Outfit,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+#fxp button[aria-pressed=true]{background:#1f3347;border-color:#1f3347;color:#fff}#fxp button[aria-pressed=true]::before{content:'✓ ';font-weight:800}
+#fxp #fxpX{background:#22140c;border-color:#22140c;color:#fff;font-size:19px}
+#fxp button:focus-visible{outline:4px solid #d98200;outline-offset:2px}
+@media(min-width:700px){#fxp{margin:auto;border-radius:20px;zoom:var(--zh,var(--z,1))}}
+@media(max-height:500px){#fxp{width:min(640px,100vw);margin:auto;border-radius:16px}#fxp .in{gap:8px;padding:12px 16px}#fxp h2{font-size:21px}#fxp .r{display:grid;grid-template-columns:150px 1fr;align-items:center}#fxp .r b{margin:0}#fxp button{min-height:46px}#fxp p{font-size:15px}}
+/* Tessera Classic and Remi: the players need the room, so the name of the game gives way on narrow screens */
+@media(max-width:600px){header:has(#players) #dispBtn,header:has(#players) #menuBtn{order:-1}header:has(#players) #dispBtn{margin-left:auto}}
+@media(max-width:345px),(min-width:601px) and (max-width:900px){header:has(#players) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header:has(#players) #dispBtn{margin-left:auto}}
+@media(min-width:601px) and (max-width:900px){header:has(#players){gap:7px}header:has(#players) #pool{max-width:78px;line-height:1.1;text-align:end}}
+/* end Display & Audio */
+@media(max-width:345px){header #menu{padding:0 7px;flex:none}#ctl button{padding:0 3px}}.fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
 .also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
 </style>
 </head>
 <body>
-<header><a class="house" id="house" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><div><h1>Tessera Daily</h1><p id="sub"></p></div><span class="wide"><div class="fxlang"></div></span><button id="menu" type="button">Menu</button></header>
+<header><a class="house" id="house" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><div><h1>Tessera Daily</h1><p id="sub"></p></div><span class="wide"><div class="fxlang"></div></span><button id="dispBtn" type="button" data-panel aria-label="Display &amp; Audio" title="Display &amp; Audio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button><button id="menu" type="button">Menu</button></header>
 <main id="board"><div id="sets"></div></main>
 <section id="dock" aria-label="Your rack and controls">
   <p id="msg" role="status"></p>
@@ -106,7 +129,7 @@ textarea{width:100%;height:92px;margin-top:10px;font:16px Outfit,sans-serif;back
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'3c04c9e4',es:'eff7bcaa',fr:'1c751bf1',id:'c17cb50c',it:'409018c1',ro:'8ea5eefc',zh:'f6d737ff'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'8b15384b',es:'2c024883',fr:'25ceeb5c',id:'7b6cbb37',it:'f5273447',ro:'a9c84c13',zh:'e4fae867'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -183,6 +206,53 @@ new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedN
 const follow=()=>{const l=FXL.saved();if(l&&l!==lang)change(l)}; // chosen in another tab, or on a page the player comes back from
 addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
 })();
+</script>
+<script>
+/* Display & Audio: one panel for every game. The build puts it into each page (see panel() in build-site.py).
+   A choice made here is kept in "fuxi-display" and then counts in all games. Nothing is written there before the
+   player chooses something, so until then every game keeps the settings it had. */
+function fxPanel(o){
+  // o.get(k), o.set(k,v,byPlayer) reach the game's own settings: mute, pace, and size where the game has its own sizes
+  const KEY='fuxi-display',ALL={size:[0,1,2],pace:['slow','mid','fast'],mute:[false,true]},root=document.documentElement;
+  const w=o.words||{title:'Display & Audio',size:'Size',sizes:['Standard','Large','Extra large'],pace:'Computer speed',paces:['Relaxed','Normal','Quick'],mute:'Sound',mutes:['On','Off'],note:'These choices apply to all Fuxi Games on this device.',done:'Done'};
+  const read=()=>{let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}const r={};if(s&&typeof s==='object')for(const k in ALL)if(ALL[k].includes(s[k]))r[k]=s[k];return r};
+  const write=(k,v)=>{try{localStorage.setItem(KEY,JSON.stringify({...read(),[k]:v}))}catch(e){}};
+  // games without sizes of their own: texts, buttons and menus grow; the board already fills the screen
+  let size=0;
+  function grow(){
+    if(o.sizes)return;root.style.removeProperty('--z');root.style.removeProperty('--zh');
+    const z=parseFloat(getComputedStyle(root).getPropertyValue('--z'))||1;
+    if(size){root.style.setProperty('--z',String(z*(innerWidth>345?[1,1.12,1.25]:[1,1.04,1.08])[size]));root.style.setProperty('--zh',String(z))}
+  }
+  const get=k=>k==='size'&&!o.sizes?size:o.get(k);
+  function set(k,v,by){
+    if(k==='size'&&!o.sizes){size=v;grow();dispatchEvent(new Event('resize'))}else o.set(k,v,by);
+  }
+  const follow=()=>{const s=read();for(const k in s)if((k!=='pace'||o.pace)&&get(k)!==s[k])set(k,s[k],false);if(box.open)draw()};
+  const box=document.createElement('dialog');box.id='fxp';box.setAttribute('aria-labelledby','fxpT');
+  const row=(k,label,vals,names)=>`<div class="r" role="group" aria-label="${label}"><b>${label}</b><div>${vals.map((v,i)=>`<button type="button" data-p="${k}" data-v="${i}" aria-pressed="${get(k)===v}">${names[i]}</button>`).join('')}</div></div>`;
+  function draw(){
+    const a=document.activeElement,f=a&&box.contains(a)?a.id?'#'+a.id:`[data-p=${a.dataset.p}][data-v="${a.dataset.v}"]`:null,sz=o.sizes||ALL.size;
+    box.innerHTML=`<div class="in"><h2 id="fxpT">${w.title.replace('&','&amp;')}</h2>${row('size',w.size,sz,sz.map(i=>w.sizes[i]))}${o.pace&&o.pace()?row('pace',w.pace,ALL.pace,w.paces):''}${row('mute',w.mute,ALL.mute,w.mutes)}<p>${w.note}</p><button type="button" id="fxpX">${w.done}</button></div>`;
+    if(f){const e=box.querySelector(f);if(e)e.focus({preventScroll:true})}
+  }
+  box.addEventListener('click',e=>{
+    e.stopPropagation();const b=e.target.closest('button');
+    if(e.target===box||b&&b.id==='fxpX')return box.close();
+    if(!b)return;const k=b.dataset.p,v=(k==='size'&&o.sizes||ALL[k])[+b.dataset.v];
+    if(get(k)!==v)set(k,v,true);write(k,v);draw();
+  });
+  // the game under the panel must not take these for its own
+  for(const e of['pointerdown','pointerup','pointermove','keydown','keyup'])box.addEventListener(e,x=>x.stopPropagation());
+  document.body.append(box);
+  function open(){if(box.open)return;if(o.open)o.open();draw();box.showModal?box.showModal():box.setAttribute('open','');const e=box.querySelector('[aria-pressed=true]');if(e)e.focus({preventScroll:true})}
+  addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-panel]');if(b){e.preventDefault();e.stopPropagation();open()}},true);
+  // the computer speed can also be chosen when starting a game
+  addEventListener('click',e=>{if(o.pace&&e.target.closest&&e.target.closest('[data-k=pace],[data-g=pace]'))write('pace',get('pace'))});
+  addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+  let was='';addEventListener('resize',()=>{const n=innerWidth+'x'+innerHeight;if(n!==was){was=n;grow()}},true);
+  follow();
+}
 </script>
 <script>
 {
@@ -473,7 +543,7 @@ function menu(){
 <div class="row"><button type="button" class="primary" data-act="load" data-k="d${t}">Today’s puzzle</button><button type="button" data-act="help">How to play</button></div>
 <h3>Practice</h3><div class="row">${[1,2,3,4].map(l=>`<button type="button" data-act="practice" data-k="${l}">${LV[l]}</button>`).join('')}</div>
 ${past.length?`<h3>Earlier days</h3><div class="row">${past.map(n=>`<button type="button" data-act="load" data-k="d${n}">${name(n)}${db.prog['d'+n]?.done?', '+FX.say('Solved').toLowerCase():''}</button>`).join('')}</div>`:''}
-<h3>Settings</h3><div class="row"><button type="button" data-act="size">Tiles: ${db.size?'extra large':'large'}</button><button type="button" data-act="mute">Sound: ${db.mute?'off':'on'}</button></div>
+<h3>Settings</h3><div class="row"><button type="button" class="panelBtn" data-panel><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button></div>
 <h3>Your record</h3><div class="nums">${nums([[db.solved,'puzzles solved'],[streakNow(),'days in a row'],[db.best,'best streak']])}</div>
 <button type="button" data-act="close">Back to the puzzle</button><p class="foot"><a href="/guides/daily-tile-puzzle-tips/" data-en="/guides/daily-tile-puzzle-tips/" data-ro="/ro/ghiduri/puzzle-zilnic-sfaturi/">Rules and tips</a> &nbsp; <a href="/tessera/">Tessera games</a> &nbsp; <a href="/">Fuxi Games</a> &nbsp; <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`);
 }
@@ -509,6 +579,7 @@ function start(d){
   load(d&&d.key||'d'+today());if(!db.seen)help();
 }
 start();
+fxPanel({sizes:[1,2],get:k=>k==='mute'?!!db.mute:db.size?2:1,set(k,v){if(k==='mute')db.mute=v;else db.size=v===2?1:0;save();render()}});
 }
 </script>
 <style>

@@ -2,7 +2,7 @@
 FXT.fr={
 tile:x=>{if(x==='star')return'l’étoile';const[c,n]=x.split(' ');return'le '+n+' '+{red:'rouge',blue:'bleu',amber:'orange',teal:'turquoise'}[c]},
 name:x=>({"Gentle": "facile", "Steady": "moyen", "Tricky": "délicat", "Tough": "difficile", "You": "Toi", "Bronze": "Bronze", "Silver": "Argent", "Gold": "Or", "Platinum": "Platine", "Diamond": "Diamant", "Master": "Maître"})[x]||x.replace(/^Player (\d)/,"Joueur $1").replace(/^You(?= \()/,"Toi").replace(/^Someone/,"Quelqu’un").replace("(computer playing)","(l’ordinateur joue)"),
-text:{
+text:{"Display & Audio":"Affichage et son","Size":"Taille","Standard":"Standard","These choices apply to all Fuxi Games on this device.":"Ces choix valent pour tous les jeux Fuxi Games sur cet appareil.",
 "You played {#} tiles":"Tu as joué «$1|# tuile|# tuiles»",
 "You played {#} tile":"Tu as joué «$1|# tuile|# tuiles»",
 "You drew a tile":"Tu as pioché une tuile",

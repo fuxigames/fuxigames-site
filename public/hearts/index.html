@@ -104,14 +104,37 @@ input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;pa
 @media(max-width:400px){.seat .kind{font-size:13px;padding-inline:.3em .4em;gap:.2em}}
 @media(max-width:700px){.sc .isoff,#opp .isoff,#strip .isoff,.seat .isoff{padding:.2em}.sc .isoff>span,#opp .isoff>span,#strip .isoff>span,.seat .isoff>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}}
 @media(max-width:345px){.seat .kind,.sc .kind{padding:.2em}.seat .kind>span,.sc .kind>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}}
-.fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
+/* Display & Audio */
+header{zoom:var(--zh,var(--z,1))}
+header #dispBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;width:44px;min-width:0;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:inherit;font:600 16px/1 Outfit,system-ui,sans-serif;cursor:pointer}
+#dispBtn svg,[data-panel] svg{width:24px;height:24px;flex:none;display:block}#dispBtn span{display:none}
+.panelBtn{display:inline-flex!important;align-items:center;justify-content:center;gap:9px}
+@media(min-width:1300px){header #dispBtn{width:auto;padding:0 14px}#dispBtn span{display:inline}}
+#dispBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#fxp{position:fixed;inset:0;margin:auto auto 0;width:min(460px,100vw);max-width:none;max-height:100dvh;padding:0;border:0;border-radius:20px 20px 0 0;background:#fff8ec;color:#22140c;box-shadow:0 10px 50px rgba(0,0,0,.6);overflow:auto;overscroll-behavior:contain;font:500 18px/1.4 Outfit,system-ui,sans-serif}
+#fxp::backdrop{background:rgba(0,0,0,.35)}
+#fxp .in{padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px}
+#fxp h2{margin:0;font-size:25px;line-height:1.15;font-weight:800;color:inherit}#fxp p{margin:0;font-size:16px;color:#4d3a2e}
+#fxp .r b{display:block;font-size:18px;font-weight:700;margin-bottom:6px}#fxp .r>div{display:flex;gap:8px}
+#fxp button{flex:1 1 0;min-width:0;min-height:54px;margin:0;padding:4px 6px;border:2px solid #8a745f;border-radius:12px;background:#fff;color:#22140c;font:600 17px/1.15 Outfit,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+#fxp button[aria-pressed=true]{background:#1f3347;border-color:#1f3347;color:#fff}#fxp button[aria-pressed=true]::before{content:'✓ ';font-weight:800}
+#fxp #fxpX{background:#22140c;border-color:#22140c;color:#fff;font-size:19px}
+#fxp button:focus-visible{outline:4px solid #d98200;outline-offset:2px}
+@media(min-width:700px){#fxp{margin:auto;border-radius:20px;zoom:var(--zh,var(--z,1))}}
+@media(max-height:500px){#fxp{width:min(640px,100vw);margin:auto;border-radius:16px}#fxp .in{gap:8px;padding:12px 16px}#fxp h2{font-size:21px}#fxp .r{display:grid;grid-template-columns:150px 1fr;align-items:center}#fxp .r b{margin:0}#fxp button{min-height:46px}#fxp p{font-size:15px}}
+/* Tessera Classic and Remi: the players need the room, so the name of the game gives way on narrow screens */
+@media(max-width:600px){header:has(#players) #dispBtn,header:has(#players) #menuBtn{order:-1}header:has(#players) #dispBtn{margin-left:auto}}
+@media(max-width:345px),(min-width:601px) and (max-width:900px){header:has(#players) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header:has(#players) #dispBtn{margin-left:auto}}
+@media(min-width:601px) and (max-width:900px){header:has(#players){gap:7px}header:has(#players) #pool{max-width:78px;line-height:1.1;text-align:end}}
+/* end Display & Audio */
+@media(max-width:480px){header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}#mid{zoom:var(--zh,var(--z,1))}#mid.tight{font-size:17px;line-height:1.15}#mid.tight .arrow{display:none}@media(max-width:480px){header #dispBtn{margin-left:auto}}.fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
 .also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
 #backBtn small{display:block;font-size:14px;font-weight:600;line-height:1.15}#backBtn{line-height:1.15;flex-wrap:wrap;align-content:center}
 </style>
 </head>
 <body>
 <div id="app">
-<header><a class="house" id="house" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200 2.800 11h2.700v9.300h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><h1>Hearts</h1><span class="wide"><div class="fxlang"></div></span><button type="button" id="helpBtn" aria-label="How to play" title="How to play"><span translate="no">?</span></button><button type="button" id="scoreBtn">Scores</button><button type="button" id="menuBtn">Menu</button></header>
+<header><a class="house" id="house" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200 2.800 11h2.700v9.300h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><h1>Hearts</h1><span class="wide"><div class="fxlang"></div></span><button type="button" id="helpBtn" aria-label="How to play" title="How to play"><span translate="no">?</span></button><button type="button" id="scoreBtn">Scores</button><button id="dispBtn" type="button" data-panel aria-label="Display &amp; Audio" title="Display &amp; Audio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button><button type="button" id="menuBtn">Menu</button></header>
 <main id="table"><div id="seats"></div><div id="mid" hidden></div><div id="felt"></div><div id="say" hidden></div></main>
 <footer><div id="bar"><div id="me"></div><p id="msg" role="status" aria-live="polite"></p><span id="clock" hidden></span><button type="button" id="backBtn" class="gold" hidden>I'm back<small>Take over from the computer</small></button><button type="button" id="passBtn" class="gold" hidden>Pass cards</button><button type="button" id="hintBtn">Hint</button></div><div id="hand" role="group" aria-label="Your cards"></div></footer>
 </div>
@@ -121,7 +144,7 @@ input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;pa
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'3c04c9e4',es:'eff7bcaa',fr:'1c751bf1',id:'c17cb50c',it:'409018c1',ro:'8ea5eefc',zh:'f6d737ff'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'8b15384b',es:'2c024883',fr:'25ceeb5c',id:'7b6cbb37',it:'f5273447',ro:'a9c84c13',zh:'e4fae867'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -198,6 +221,53 @@ new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedN
 const follow=()=>{const l=FXL.saved();if(l&&l!==lang)change(l)}; // chosen in another tab, or on a page the player comes back from
 addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
 })();
+</script>
+<script>
+/* Display & Audio: one panel for every game. The build puts it into each page (see panel() in build-site.py).
+   A choice made here is kept in "fuxi-display" and then counts in all games. Nothing is written there before the
+   player chooses something, so until then every game keeps the settings it had. */
+function fxPanel(o){
+  // o.get(k), o.set(k,v,byPlayer) reach the game's own settings: mute, pace, and size where the game has its own sizes
+  const KEY='fuxi-display',ALL={size:[0,1,2],pace:['slow','mid','fast'],mute:[false,true]},root=document.documentElement;
+  const w=o.words||{title:'Display & Audio',size:'Size',sizes:['Standard','Large','Extra large'],pace:'Computer speed',paces:['Relaxed','Normal','Quick'],mute:'Sound',mutes:['On','Off'],note:'These choices apply to all Fuxi Games on this device.',done:'Done'};
+  const read=()=>{let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}const r={};if(s&&typeof s==='object')for(const k in ALL)if(ALL[k].includes(s[k]))r[k]=s[k];return r};
+  const write=(k,v)=>{try{localStorage.setItem(KEY,JSON.stringify({...read(),[k]:v}))}catch(e){}};
+  // games without sizes of their own: texts, buttons and menus grow; the board already fills the screen
+  let size=0;
+  function grow(){
+    if(o.sizes)return;root.style.removeProperty('--z');root.style.removeProperty('--zh');
+    const z=parseFloat(getComputedStyle(root).getPropertyValue('--z'))||1;
+    if(size){root.style.setProperty('--z',String(z*(innerWidth>345?[1,1.12,1.25]:[1,1.04,1.08])[size]));root.style.setProperty('--zh',String(z))}
+  }
+  const get=k=>k==='size'&&!o.sizes?size:o.get(k);
+  function set(k,v,by){
+    if(k==='size'&&!o.sizes){size=v;grow();dispatchEvent(new Event('resize'))}else o.set(k,v,by);
+  }
+  const follow=()=>{const s=read();for(const k in s)if((k!=='pace'||o.pace)&&get(k)!==s[k])set(k,s[k],false);if(box.open)draw()};
+  const box=document.createElement('dialog');box.id='fxp';box.setAttribute('aria-labelledby','fxpT');
+  const row=(k,label,vals,names)=>`<div class="r" role="group" aria-label="${label}"><b>${label}</b><div>${vals.map((v,i)=>`<button type="button" data-p="${k}" data-v="${i}" aria-pressed="${get(k)===v}">${names[i]}</button>`).join('')}</div></div>`;
+  function draw(){
+    const a=document.activeElement,f=a&&box.contains(a)?a.id?'#'+a.id:`[data-p=${a.dataset.p}][data-v="${a.dataset.v}"]`:null,sz=o.sizes||ALL.size;
+    box.innerHTML=`<div class="in"><h2 id="fxpT">${w.title.replace('&','&amp;')}</h2>${row('size',w.size,sz,sz.map(i=>w.sizes[i]))}${o.pace&&o.pace()?row('pace',w.pace,ALL.pace,w.paces):''}${row('mute',w.mute,ALL.mute,w.mutes)}<p>${w.note}</p><button type="button" id="fxpX">${w.done}</button></div>`;
+    if(f){const e=box.querySelector(f);if(e)e.focus({preventScroll:true})}
+  }
+  box.addEventListener('click',e=>{
+    e.stopPropagation();const b=e.target.closest('button');
+    if(e.target===box||b&&b.id==='fxpX')return box.close();
+    if(!b)return;const k=b.dataset.p,v=(k==='size'&&o.sizes||ALL[k])[+b.dataset.v];
+    if(get(k)!==v)set(k,v,true);write(k,v);draw();
+  });
+  // the game under the panel must not take these for its own
+  for(const e of['pointerdown','pointerup','pointermove','keydown','keyup'])box.addEventListener(e,x=>x.stopPropagation());
+  document.body.append(box);
+  function open(){if(box.open)return;if(o.open)o.open();draw();box.showModal?box.showModal():box.setAttribute('open','');const e=box.querySelector('[aria-pressed=true]');if(e)e.focus({preventScroll:true})}
+  addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-panel]');if(b){e.preventDefault();e.stopPropagation();open()}},true);
+  // the computer speed can also be chosen when starting a game
+  addEventListener('click',e=>{if(o.pace&&e.target.closest&&e.target.closest('[data-k=pace],[data-g=pace]'))write('pace',get('pace'))});
+  addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+  let was='';addEventListener('resize',()=>{const n=innerWidth+'x'+innerHeight;if(n!==was){was=n;grow()}},true);
+  follow();
+}
 </script>
 <script>
 /* seat labels: who sits there, a person or the computer? A sign and a word, so that color alone never tells. The build copies this into every game */
@@ -537,6 +607,7 @@ const plate=i=>`<div class="nm${!i&&turnOf(0)?' on':''}"><span${i?' translate="n
 const turnOf=i=>S.phase==='pass'?!S.sent[i]&&!(i===0&&sent):S.phase!=='over'&&S.won<0&&S.turn===i;
 // places for the seats and the cards, worked out from the room there is
 let spot=[];const Z=()=>+getComputedStyle(document.documentElement).getPropertyValue('--z')||1;
+let midAt=()=>{};
 function layout(){
   const T=$('table'),W=T.clientWidth,H=T.clientHeight,s=i=>$('seats').querySelector('.s'+i);if(!S||H<40||!s(1))return;
   const flat=H<250;T.classList.toggle('roomy',W>860&&H>430);
@@ -552,7 +623,13 @@ function layout(){
     const e=s(i),w=e.offsetWidth,h=e.offsetHeight,x=level&&!choosing?Math.max(8,room-w-Math.max(12,tw*.18)):6,y=level?at[1][1]-h/2:Math.max(4,at[1][1]-tw*.7275-h-6);
     e.style.left=(i===1?x:W-x-w)+'px';e.style.top=y+'px';
   }
-  const m=$('mid'),low=s(1).offsetTop+s(1).offsetHeight;m.style.width=Math.min(420,(level?W-2*wide-32:W*.9)/Z())+'px';m.style.top=(level?at[1][1]:low+(H-low)/2)+'px'; // where to pass: between the two players, or below them
+  const m=$('mid'),low=s(1).offsetTop+s(1).offsetHeight;
+  midAt=()=>{
+    const zm=parseFloat(getComputedStyle(m).zoom)||1,H=$('table').clientHeight,low=s(1).offsetTop+s(1).offsetHeight;let y=level?at[1][1]:low+(H-low)/2; // measured again: the translated texts can take more room
+    m.className='';m.style.width=Math.min(420,(level?W-2*wide-32:W*.9)/zm)+'px';
+    if(!level&&!m.hidden&&m.offsetHeight*zm>H-low-6){const up=s(2).offsetTop+s(2).offsetHeight;m.className='tight';m.style.width=(W-2*Math.max(s(1).offsetWidth,s(3).offsetWidth)-24)/zm+'px';y=up+(H-up)/2}
+    m.style.top=y/zm+'px';
+  };midAt(); // where to pass: between the two players, or below them
   for(const e of $('felt').children)if(!e.dataset.gone)place(e,+e.dataset.p);
 }
 const place=(e,p)=>{if(spot[p])e.style.translate=`${spot[p][0]}px ${spot[p][1]}px`};
@@ -602,6 +679,7 @@ function render(){
   });$('bar').classList.toggle('pass',ps);
   $('passBtn').hidden=!ps;$('passBtn').disabled=pick.length!==3;$('hintBtn').hidden=!(mine||ps);
   $('msg').textContent=N&&N.lost?'Connection lost. Reconnecting…':[note,nowText()].filter(Boolean).join(' ');
+  queueMicrotask(()=>midAt());
 }
 function nowText(){
   if(S.phase==='over')return'Hand over.';
@@ -700,7 +778,7 @@ const VIEWS={
 <div class="row">${btn('new',act?'New game':'Start game',act?'alt':'go')}</div>
 ${canOnline?`<h3>Play other people</h3><p>Find a game in seconds, or invite up to three friends.</p><div class="row">${btn('online','Play online','go')}</div>`:''}`)+`
 <h3>Settings</h3><div class="lbl">Playing a card</div>${seg('taps',[[1,'One tap'],[2,'Select it first']])}
-<div class="lbl">Sound</div>${seg('mute',[[false,'On'],[true,'Off']])}
+<div class="row"><button type="button" class="panelBtn" data-panel><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button></div>
 <div class="row">${btn('help','How to play')}</div>${cfg.games?`<p style="margin-top:16px">Games won: ${cfg.wins} of ${cfg.games}</p>`:''}
 <p class="foot"><a href="/guides/hearts-rules/" data-en="/guides/hearts-rules/" data-ro="/ro/ghiduri/hearts-reguli/">Rules and tips</a> <a href="/">Fuxi Games</a> <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`;
   },
@@ -791,6 +869,9 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('modal'
 addEventListener('fxlang',()=>{render()});
 let sizeT=0;new ResizeObserver(()=>{cancelAnimationFrame(sizeT);sizeT=requestAnimationFrame(()=>S&&render())}).observe($('table'));addEventListener('resize',()=>S&&render());
 load();render();if(!initOnline()||!N){if(S&&S.phase==='over')showView('end');else showView('menu')}else if(N.quiet){hide();render()}
+</script>
+<script>
+fxPanel({pace:()=>!N,get:k=>cfg[k],set(k,v,by){cfg[k]=v;keep();if(k==='mute'&&!v&&by)SFX.card();if(!$('modal').hidden&&view==='menu')showView(view)}});
 </script>
 <style>
 #about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}

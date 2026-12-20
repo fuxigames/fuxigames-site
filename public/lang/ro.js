@@ -2,7 +2,7 @@
 FXT.ro={
 tile:x=>{if(x==='star')return'joker';const[c,n]=x.split(' ');return n+' '+{red:'roșu',blue:'albastru',amber:'portocaliu',teal:'turcoaz'}[c]},
 name:x=>({Gentle:'ușor',Steady:'mediu',Tricky:'dificil',Tough:'greu',You:'Tu',Bronze:'Bronz',Silver:'Argint',Gold:'Aur',Platinum:'Platină',Diamond:'Diamant',Master:'Maestru'})[x]||x.replace(/^Player (\d)/,'Jucătorul $1').replace(/^You(?= \()/,'Tu').replace(/^Someone/,'Cineva').replace('(computer playing)','(joacă calculatorul)'),
-text:{
+text:{"Display & Audio":"Afișare și sunet","Size":"Mărime","Standard":"Standard","These choices apply to all Fuxi Games on this device.":"Alegerile sunt valabile pentru toate jocurile Fuxi Games de pe acest dispozitiv.",
 // ----- the player’s own moves (before the same texts with a name) -----
 "You played {#} tiles":"Ai pus «$1|o piesă|# piese|# de piese»","You played {#} tile":"Ai pus «$1|o piesă|# piese|# de piese»","You drew a tile":"Ai tras o piesă","You ran out of time and drew":"Ți-a expirat timpul și ai tras o piesă","You passed":"Ai zis pas","You ran out of time":"Ți-a expirat timpul","You took from the row, laid down {#} tiles, discarded {t}":"Ai luat din șir, ai etalat «$1|o piesă|# piese|# de piese» și ai aruncat $2","You took from the row, laid down {#} tile, discarded {t}":"Ai luat din șir, ai etalat «$1|o piesă|# piese|# de piese» și ai aruncat $2","You took from the row, discarded {t}":"Ai luat din șir și ai aruncat $1","You laid down {#} tiles, discarded {t}":"Ai etalat «$1|o piesă|# piese|# de piese» și ai aruncat $2","You laid down {#} tile, discarded {t}":"Ai etalat «$1|o piesă|# piese|# de piese» și ai aruncat $2","You discarded {t}":"Ai aruncat $1",
 // ----- buttons and labels -----

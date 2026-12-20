@@ -2,7 +2,7 @@
 FXT.zh={
 tile:x=>{if(x==='star')return'星星';const[c,n]=x.split(' ');return{red:'红',blue:'蓝',amber:'橙',teal:'青'}[c]+n},
 name:x=>({"Gentle": "轻松", "Steady": "适中", "Tricky": "棘手", "Tough": "困难", "You": "你", "Bronze": "青铜", "Silver": "白银", "Gold": "黄金", "Platinum": "铂金", "Diamond": "钻石", "Master": "大师"})[x]||x.replace(/^Player (\d)/,"玩家$1").replace(/^You(?= \()/,"你").replace(/^Someone/,"某人").replace(" (computer playing)","（电脑代打）"),
-text:{
+text:{"Display & Audio":"显示和声音","Size":"大小","Standard":"标准","These choices apply to all Fuxi Games on this device.":"这些选择适用于此设备上的所有 Fuxi Games 游戏。",
 "{#} s":"$1秒",
 "1 min":"1分钟",
 "{t}":"$1",

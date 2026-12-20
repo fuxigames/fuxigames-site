@@ -2,7 +2,7 @@
 FXT.id={
 tile:x=>{if(x==='star')return'bintang';const[c,n]=x.split(' ');return n+' '+{red:'merah',blue:'biru',amber:'oranye',teal:'toska'}[c]},
 name:x=>({"Gentle": "mudah", "Steady": "sedang", "Tricky": "rumit", "Tough": "sulit", "You": "Kamu", "Bronze": "Perunggu", "Silver": "Perak", "Gold": "Emas", "Platinum": "Platinum", "Diamond": "Berlian", "Master": "Master"})[x]||x.replace(/^Player (\d)/,"Pemain $1").replace(/^You(?= \()/,"Kamu").replace(/^Someone/,"Seseorang").replace("(computer playing)","(komputer bermain)"),
-text:{
+text:{"Display & Audio":"Tampilan & Suara","Size":"Ukuran","Standard":"Standar","These choices apply to all Fuxi Games on this device.":"Pilihan ini berlaku untuk semua game Fuxi Games di perangkat ini.",
 "{#} s":"$1 dtk",
 "1 min":"1 mnt",
 "{t}":"$1",
