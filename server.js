@@ -1,5 +1,5 @@
-// Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera, Cruce, Dominoes, Backgammon, Hearts, Cribbage, Șeptică and Checkers.
-// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce), dominoes/rules.js (Dominoes), backgammon/rules.js (Backgammon), hearts/rules.js (Hearts), cribbage/rules.js (Cribbage), septica/rules.js (Șeptică) and checkers/rules.js (Checkers). Edit those, not the built copy.
+// Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera, Cruce, Dominoes, Backgammon, Hearts, Cribbage, Șeptică, Checkers and Spades.
+// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce), dominoes/rules.js (Dominoes), backgammon/rules.js (Backgammon), hearts/rules.js (Hearts), cribbage/rules.js (Cribbage), septica/rules.js (Șeptică), checkers/rules.js (Checkers) and spades/rules.js (Spades). Edit those, not the built copy.
 import {DurableObject} from 'cloudflare:workers';
 
 const WAIT=25000;           // quick match: the longest anyone waits for other players (4 seconds in the tests)
@@ -1445,21 +1445,166 @@ function choose(S,level='normal'){
 function autoMove(S,level){const m=choose(S,level);return!!m&&play(S,m.path)}
 return{use:f=>{rnd=f},NAMES:BOTS,newGame,nextHand,play,autoMove};
 })();
+/* ---------- Spades ---------- */
+const SPADE=(()=>{
+/* Spades: rules and computer players. A card is a number 0-51: suit = c/13|0, rank = c%13.
+   Suits: 0 clubs, 1 diamonds, 2 spades, 3 hearts. Ranks, low to high: two … ten, jack, queen, king, ace.
+   Players 0 and 2 are partners, and so are 1 and 3. Pair = player%2. */
+const TR=2,suit=c=>c/13|0,rank=c=>c%13;
+const mix=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let shuffleDeck=mix; // the game server puts a stronger shuffle here
+const SHOW=[0,1,3,2],sortHand=h=>h.sort((a,b)=>SHOW[suit(a)]-SHOW[suit(b)]||a-b); // spades at the right end
+const NIL=100,BAGS=10,FLOOR=-200;
+
+const newGame=o=>deal({target:o&&o.target||500,score:[0,0],bags:[0,0],hist:[],hand:0,dealer:Math.random()*4|0});
+function deal(S){
+  const d=shuffleDeck([...Array(52).keys()]);S.hand++;S.dealer=(S.dealer+1)%4;
+  S.hands=[0,1,2,3].map(()=>sortHand(d.splice(0,13)));
+  Object.assign(S,{phase:'bid',turn:(S.dealer+1)%4,bids:[null,null,null,null],tricks:[0,0,0,0],trick:[],won:-1,count:0,broken:false,seen:[],voids:[0,1,2,3].map(()=>[0,0,0,0]),last:null,lastBy:-1,result:null});
+  return S;
+}
+const nextHand=S=>deal(S);
+// the player after the dealer bids first and leads to the first trick
+function bid(S,n){
+  if(S.phase!=='bid'||!Number.isInteger(n)||n<0||n>13)return false;
+  S.bids[S.turn]=n;S.turn=(S.turn+1)%4;if(S.bids.every(x=>x!=null))S.phase='play';return true;
+}
+function legal(S,p){
+  const h=S.hands[p];
+  if(!S.trick.length){const q=h.filter(c=>suit(c)!==TR);return S.broken||!q.length?h:q}
+  const same=h.filter(c=>suit(c)===suit(S.trick[0].c));return same.length?same:h;
+}
+const beats=(a,b)=>suit(a)===suit(b)?a>b:suit(a)===TR; // a is played after b
+function best(S){let b=S.trick[0];for(const x of S.trick)if(x!==b&&beats(x.c,b.c))b=x;return b}
+function play(S,c){
+  const p=S.turn,h=S.hands[p],i=h.indexOf(c);
+  if(S.phase!=='play'||S.won>=0||i<0||!legal(S,p).includes(c))return false;
+  if(S.trick.length&&suit(c)!==suit(S.trick[0].c))S.voids[p][suit(S.trick[0].c)]=1;
+  h.splice(i,1);S.trick.push({p,c});S.seen.push(c);if(suit(c)===TR)S.broken=true;
+  if(S.trick.length===4)S.won=best(S).p;else S.turn=(p+1)%4;
+  return true;
+}
+function collect(S){
+  const w=S.won;if(w<0)return;
+  S.tricks[w]++;S.last=S.trick;S.lastBy=w;S.trick=[];S.won=-1;S.turn=w;S.count++;
+  if(!S.hands[w].length)finish(S);
+}
+// what a pair gets for the hand, before the bags are counted
+function pairResult(bids,tricks,t){
+  const a=[t,t+2],bid=bids[a[0]]+bids[a[1]],took=tricks[a[0]]+tricks[a[1]],over=Math.max(0,took-bid);
+  let nil=0;for(const p of a)if(bids[p]===0)nil+=tricks[p]?-NIL:NIL;
+  return{bid,took,nil,made:took>=bid,over:took>=bid?over:0,pts:bid?took>=bid?bid*10+over:-bid*10:over};
+}
+function finish(S){
+  S.phase='over';
+  const r=[0,1].map(t=>{const x=pairResult(S.bids,S.tricks,t);S.bags[t]+=x.over;x.fine=0;while(S.bags[t]>=BAGS){S.bags[t]-=BAGS;x.fine-=100}x.sum=x.pts+x.nil+x.fine;S.score[t]+=x.sum;return x});
+  S.hist.push(r.map(x=>x.sum));
+  const end=Math.max(...S.score)>=S.target||Math.min(...S.score)<=FLOOR;
+  S.result={r,win:end&&S.score[0]!==S.score[1]?S.score[0]>S.score[1]?0:1:-1}; // an equal score means one more hand
+}
+
+/* ---------- computer players: they only use what a person at the table could know ---------- */
+// how many tricks a hand is worth, card by card
+function worth(h){
+  const by=[0,1,2,3].map(s=>h.filter(c=>suit(c)===s).map(rank)),T=by[TR],n=T.length;let v=0;
+  const has=r=>T.includes(r);
+  if(has(12))v+=1;if(has(11))v+=n>1?.95:.6;if(has(10))v+=n>2?.75:.25;if(has(9))v+=n>3?.5:.1;v+=Math.max(0,n-4)*.8+(n===4?.15:0);
+  let ruff=Math.min(n,3)-T.filter(r=>r>9).length;
+  for(const s of[0,1,3]){
+    const q=by[s],l=q.length,a=q.includes(12),k=q.includes(11),d=q.includes(10);
+    if(a)v+=l>6?.6:.92;if(k)v+=l<2?.2:l>5?.35:a?.85:.62;if(d)v+=l<3?.08:a||k?.4:.22;
+    if(l<3&&ruff>0){v+=[.85,.5,.15][l];ruff--}
+  }
+  return v;
+}
+// the chance that a hand can go through without a trick; only rough
+function nilRisk(h){
+  let risk=0;
+  for(const s of[0,1,2,3]){const q=h.filter(c=>suit(c)===s).map(rank).sort((a,b)=>a-b);if(s===TR){if(q.some(r=>r>10)||q.length>3)return 9;q.forEach((r,i)=>risk+=Math.max(0,r-3-i)*.13)}else q.slice(0,3).forEach((r,i)=>risk+=Math.max(0,r-3-i*2.3)*.085)}
+  return risk;
+}
+function chooseBid(S,level){
+  const p=S.turn,h=S.hands[p],q=(p+2)%4,mate=S.bids[q],t=p%2;let v=worth(h);
+  if(level==='easy')return Math.max(1,Math.round(v+(Math.random()-.5)*1.6));
+  const risk=nilRisk(h),need=S.score[1-t]-S.score[t]>150?.15:0;
+  if(mate!==0&&v<2.2&&risk<(mate>=4?.95:.62)+need)return 0;
+  const others=S.bids.reduce((a,b)=>a+(b||0),0),left=S.bids.filter(b=>b==null).length;
+  if(left===1&&others+v>13)v=Math.max(1,13-others); // there are only 13 tricks
+  return Math.max(1,Math.min(13,Math.floor(v+(level==='hard'?.62:.55))));
+}
+const nilAlive=(S,p)=>S.bids[p]===0&&!S.tricks[p];
+function quick(S){
+  const p=S.turn,L=legal(S,p);if(L.length===1)return L[0];
+  const h=S.hands[p],gone=S.gone||(S.gone=new Set(S.seen)),mate=(p+2)%4,t=p%2,low=a=>a.reduce((x,c)=>rank(c)+(suit(c)===TR?13:0)<rank(x)+(suit(x)===TR?13:0)?c:x),high=a=>a.reduce((x,c)=>rank(c)>rank(x)?c:x);
+  const top=c=>{for(let x=c+1;x<suit(c)*13+13;x++)if(!gone.has(x)&&!h.includes(x))return false;return true};
+  const b=S.trick.length?best(S):null,wins=b?L.filter(c=>beats(c,b.c)):L,loses=b?L.filter(c=>!beats(c,b.c)):[];
+  const last=S.trick.length===3,need=S.bids[t]+S.bids[t+2]-S.tricks[t]-S.tricks[t+2],foe=S.bids[1-t]+S.bids[3-t]-S.tricks[1-t]-S.tricks[3-t],left=h.length;
+  if(nilAlive(S,p)){if(!b)return low(L);return loses.length?loses.reduce((x,c)=>rank(c)+(suit(c)===TR?20:0)>rank(x)+(suit(x)===TR?20:0)?c:x):low(wins)}
+  const cover=nilAlive(S,mate),hunt=nilAlive(S,(p+1)%4)||nilAlive(S,(p+3)%4),want=need>0||foe>0&&foe>=left-1;
+  if(!b){
+    if(cover){const a=L.filter(top);return a.length?high(a):high(L)}
+    if(hunt)return low(L);
+    if(want){const a=L.filter(c=>suit(c)!==TR&&top(c));if(a.length)return a.reduce((x,c)=>h.filter(y=>suit(y)===suit(c)).length<h.filter(y=>suit(y)===suit(x)).length?c:x);const s=L.filter(c=>suit(c)===TR&&top(c));if(s.length&&h.filter(c=>suit(c)===TR).length>2)return s[0]}
+    return low(L);
+  }
+  if(cover&&b.p===mate)return wins.length?last?low(wins):high(wins.filter(c=>suit(c)===suit(wins[0]))):low(L);
+  if(!want&&!cover)return loses.length?high(loses.filter(c=>suit(c)!==TR).length?loses.filter(c=>suit(c)!==TR):loses):last?high(wins):low(wins);
+  if(!wins.length)return low(L);
+  const ours=b.p===mate;
+  if(ours&&(last||top(b.c)&&suit(b.c)===suit(S.trick[0].c)))return loses.length?low(loses):low(L);
+  if(last)return low(wins);
+  const sure=wins.filter(top);if(suit(wins[0])===suit(S.trick[0].c)){if(sure.length)return low(sure);if(S.trick.length===1)return loses.length?low(loses):low(L);return ours&&rank(b.c)>8?low(L):high(wins)}
+  return ours&&rank(b.c)>9?(loses.length?low(loses):low(L)):low(wins);
+}
+// deal the cards p cannot see at random, respecting what the others have shown
+function imagine(S,p){
+  const un=[];for(let c=0;c<52;c++)if(!S.seen.includes(c)&&!S.hands[p].includes(c))un.push(c);
+  for(let go=0;;go++){
+    const h=S.hands.map((x,i)=>i===p?[...x]:[]),need=S.hands.map((x,i)=>i===p?0:x.length);
+    const can=c=>[0,1,2,3].filter(i=>i!==p&&need[i]>0&&(go>30||!S.voids[i][suit(c)]&&!(go<12&&S.bids[i]===0&&c>=TR*13+11&&c<TR*13+13))),open=[0,1,2,3].map(s=>can(s*13).length);let ok=true;
+    for(const c of mix([...un]).sort((a,b)=>open[suit(a)]-open[suit(b)])){
+      const o=can(c);if(!o.length){ok=false;break}
+      let r=Math.random()*o.reduce((a,i)=>a+need[i],0),to=o[0];for(const i of o)if((r-=need[i])<0){to=i;break}
+      h[to].push(c);need[to]--;
+    }
+    if(ok)return{...S,hands:h,gone:null};
+  }
+}
+const copy=T=>({...T,hands:T.hands.map(h=>[...h]),trick:[...T.trick],seen:[...T.seen],tricks:[...T.tricks],voids:T.voids.map(v=>[...v]),score:[0,0],bags:[0,0],hist:[],gone:null});
+// play an imagined hand to its end and count what it brings the pair of p
+function playOut(T,p){
+  T.gone=new Set(T.seen);
+  while(T.phase==='play'){if(T.won>=0)collect(T);else{const c=quick(T);play(T,c);T.gone.add(c)}}
+  const v=t=>{const x=pairResult(T.bids,T.tricks,t);return x.pts+x.nil-x.over*7};return v(p%2)-v(1-p%2);
+}
+const DEALS={easy:0,normal:8,hard:30};
+function chooseCard(S,level){
+  const p=S.turn,L=legal(S,p);if(L.length===1)return L[0];
+  const n=DEALS[level]??8;
+  if(!n)return Math.random()<.2?L[Math.random()*L.length|0]:quick({...S,gone:null});
+  const sum=L.map(()=>0),first=quick({...S,gone:null});
+  for(let k=0;k<n;k++){const T=imagine(S,p);L.forEach((c,i)=>{const U=copy(T);play(U,c);sum[i]+=playOut(U,p)})}
+  sum[L.indexOf(first)]+=n*2; // between equals, the natural card
+  return L[sum.indexOf(Math.max(...sum))];
+}
+function autoMove(S,level){if(S.phase==='bid')bid(S,chooseBid(S,level));else if(S.phase==='play'&&S.won<0)play(S,chooseCard(S,level))}
+return{use:f=>{shuffleDeck=f},NAMES:['Mira','Otto','Nora','Leo'],newGame,nextHand,bid,play,collect,autoMove};
+})();
 const COUNTING=9000;        // Cribbage: how long each counted hand stays on the table, unless everybody is ready sooner
 const HOLD=3200;            // how long a finished trick (Cruce) or a roll that cannot be played (Backgammon) stays on the table
 shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-REMI.use(shuffle);CRUCE.use(shuffle);DOMI.use(shuffle);HEARTS.use(shuffle);CRIBB.use(shuffle);SEPT.use(shuffle);
+REMI.use(shuffle);CRUCE.use(shuffle);DOMI.use(shuffle);HEARTS.use(shuffle);CRIBB.use(shuffle);SEPT.use(shuffle);SPADE.use(shuffle);
 CHECK.use(()=>crypto.getRandomValues(new Uint32Array(1))[0]/2**32);
 // fair dice: numbers that would make some sides more likely are thrown away
 BACK.use(()=>{for(;;){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<252)return 1+x%6}});
 
 const okKey=k=>typeof k==='string'&&/^[a-z0-9]{16,40}$/.test(k);
-const okGame=g=>['remi','cruce','dominoes','backgammon','hearts','cribbage','septica','checkers'].includes(g)?g:'classic';
+const okGame=g=>['remi','cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades'].includes(g)?g:'classic';
 const okMode=m=>m==='block'?m:'draw';
 // Dominoes: the version; Backgammon: the points a match goes to; Checkers: how far kings move
 const kindFor=(g,m)=>g==='backgammon'?([3,5].includes(m)?m:1):g==='checkers'?(m==='fly'?m:'short'):okMode(m);
 const pair=g=>['dominoes','backgammon','cribbage','checkers'].includes(g); // always two players
-const own=g=>g==='cruce'||g==='hearts'||g==='septica'||pair(g); // games with fixed seats, where free seats belong to the computer
+const own=g=>g==='cruce'||g==='hearts'||g==='septica'||g==='spades'||pair(g); // games with fixed seats, where free seats belong to the computer
 const okTimer=t=>[30,45,60].includes(t)?t:30;
 // seconds for the move that is due. After a missed turn nobody has to wait longer than 30 seconds for the same person
 const limit=st=>{const p=st.players[st.cur],c=st.cr;return!st.lobby&&p&&p.strikes&&!(c&&(c.phase==='pass'||c.phase==='discard'))?Math.min(st.timer,30):st.timer};
@@ -1469,7 +1614,7 @@ const okTiles=a=>Array.isArray(a)&&a.length<=106&&a.every(x=>Number.isInteger(x)
 const isAuto=p=>p.bot||p.away;
 const person=(key,name='')=>({key,name,bot:false,score:0,rack:[],melded:false});
 function addBot(players,game){
-  const name=(game==='cruce'?CRUCE.NAMES:game==='dominoes'?DOMI.NAMES:game==='backgammon'?BACK.NAMES:game==='hearts'?HEARTS.NAMES:game==='cribbage'?CRIBB.NAMES:game==='septica'?SEPT.NAMES:game==='checkers'?CHECK.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
+  const name=(game==='cruce'?CRUCE.NAMES:game==='dominoes'?DOMI.NAMES:game==='backgammon'?BACK.NAMES:game==='hearts'?HEARTS.NAMES:game==='cribbage'?CRIBB.NAMES:game==='septica'?SEPT.NAMES:game==='checkers'?CHECK.NAMES:game==='spades'?SPADE.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
   return{key:null,name,bot:true,score:0,rack:[],melded:false};
 }
 const newRoom=o=>({lobby:true,round:0,turnId:0,table:[],pool:[],cur:0,over:null,recent:[],log:[],timer:30,diff:'normal',emptyAt:Date.now(),...o});
@@ -1529,7 +1674,7 @@ export class Room extends DurableObject{
     while(o.quick&&players.length<o.seats)players.push(addBot(players,o.game));
     const game=okGame(o.game),seats=pair(game)?2:o.seats||4,mode=kindFor(game,o.mode);
     if(own(game))while(players.length<seats)players.push(addBot(players,game));
-    this.st=newRoom({game,seats,target:game==='backgammon'?mode:game==='dominoes'?100:game==='hearts'?(o.quick?50:100):game==='cribbage'?(o.quick?61:121):game==='septica'?(o.quick?2:3):o.quick?6:11,mode,players,quick:!!o.quick,startBy:o.quick?Date.now()+5000:0});
+    this.st=newRoom({game,seats,target:game==='backgammon'?mode:game==='dominoes'?100:game==='hearts'?(o.quick?50:100):game==='cribbage'?(o.quick?61:121):game==='septica'?(o.quick?2:3):game==='spades'?(o.quick?250:500):o.quick?6:11,mode,players,quick:!!o.quick,startBy:o.quick?Date.now()+5000:0});
     await this.save();return true;
   }
   async fetch(){
@@ -1553,10 +1698,10 @@ export class Room extends DurableObject{
         off:!p.bot&&!here.has(p.key),rack:i===seat?p.rack:p.rack.length}))}};
   }
   cardView(seat,here){ // only your own cards or tiles, and only the number of all others. Backgammon and Checkers hide nothing
-    const st=this.st,c=st.cr,key=st.game==='dominoes'?'dm':st.game==='backgammon'?'bg':st.game==='hearts'?'ht':st.game==='cribbage'?'cb':st.game==='checkers'?'ck':'cr';
+    const st=this.st,c=st.cr,key=st.game==='dominoes'?'dm':st.game==='backgammon'?'bg':st.game==='hearts'?'ht':st.game==='cribbage'?'cb':st.game==='checkers'?'ck':st.game==='spades'?'sd':'cr';
     return{t:'st',you:seat,now:Date.now(),quick:st.quick,s:{lobby:st.lobby,turnId:st.turnId,turnStart:st.turnStart,timer:limit(st),diff:st.diff,seats:st.seats,target:st.target,beat:!!st.beat,mode:st.mode,ready:st.ready||[],
       host:st.players.findIndex(p=>!p.bot),players:st.players.map(p=>({name:p.name,bot:p.bot,away:!!p.away,off:!p.bot&&!here.has(p.key)})),
-      [key]:c?key==='bg'||key==='ck'?c:key==='cb'?this.cribView(c,seat):key==='ht'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),sent:c.sent.map((x,i)=>i===seat?x:x&&true),gave:c.gave.map((x,i)=>i===seat?x:null),got:c.got.map((x,i)=>i===seat?x:null)}:{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
+      [key]:c?key==='bg'||key==='ck'?c:key==='sd'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length)}:key==='cb'?this.cribView(c,seat):key==='ht'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),sent:c.sent.map((x,i)=>i===seat?x:x&&true),gave:c.gave.map((x,i)=>i===seat?x:null),got:c.got.map((x,i)=>i===seat?x:null)}:{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
   }
   // Cribbage: the crib and the other hand stay hidden until they are counted
   cribView(c,seat){const at=c.show?c.show.at:-1;return{...c,stock:c.stock.length,hands:c.hands.map((h,i)=>i===seat?h:h.length),crib:at>1?c.crib:c.crib.length,kept:c.kept.map((h,i)=>i===seat||!h||at>=(i===c.dealer?1:0)?h:h.length)}}
@@ -1572,12 +1717,13 @@ export class Room extends DurableObject{
     if(this.st.game==='hearts')return HEARTS.autoMove(c,level||'normal');
     if(this.st.game==='checkers')return CHECK.autoMove(c,level||'normal');
     if(this.st.game==='septica')return SEPT.autoMove(c,level||'normal');
+    if(this.st.game==='spades')return SPADE.autoMove(c,level||'normal');
     if(c.phase==='bid')CRUCE.bid(c,level?CRUCE.chooseBid(c,level):0);else CRUCE.play(c,CRUCE.chooseCard(c,level||'normal'))}
   cardAlarm(now){
     const st=this.st,c=st.cr,p=st.players[st.cur];
     if(st.holdAt){
       if(now<st.holdAt-100)return this.save();
-      st.game==='backgammon'?BACK.commit(c):st.game==='hearts'?HEARTS.collect(c):st.game==='septica'?SEPT.collect(c):st.game==='cribbage'?this.count(c):c.phase==='passed'?CRUCE.nextHand(c):CRUCE.collect(c);this.cardStep();return this.save();
+      st.game==='backgammon'?BACK.commit(c):st.game==='hearts'?HEARTS.collect(c):st.game==='septica'?SEPT.collect(c):st.game==='spades'?SPADE.collect(c):st.game==='cribbage'?this.count(c):c.phase==='passed'?CRUCE.nextHand(c):CRUCE.collect(c);this.cardStep();return this.save();
     }
     const passing=st.game==='hearts'&&c.phase==='pass'||st.game==='cribbage'&&c.phase==='discard';
     if(passing&&this.passAll()){this.cardStep();return this.save()}
@@ -1597,6 +1743,7 @@ export class Room extends DurableObject{
     else if(st.game==='dominoes'){if(!c||c.result&&c.result.win>=0)st.cr=DOMI.newGame({mode:st.mode,target:st.target});else DOMI.nextHand(c)}
     else if(st.game==='hearts'){if(!c||c.result&&c.result.win>=0)st.cr=HEARTS.newGame({target:st.target});else HEARTS.nextHand(c)}
     else if(st.game==='septica'){if(!c||c.result&&c.result.win>=0)st.cr=SEPT.newGame({n:st.seats,target:st.target});else SEPT.nextHand(c)}
+    else if(st.game==='spades'){if(!c||c.result&&c.result.win>=0)st.cr=SPADE.newGame({target:st.target});else SPADE.nextHand(c)}
     else if(st.game==='checkers'){if(!c)st.cr=CHECK.newGame({fly:st.mode==='fly'});else CHECK.nextHand(c)}
     else if(st.game==='cribbage'){if(!c||c.result)st.cr=CRIBB.newGame({target:st.target})}
     else if(!c||c.result&&c.result.win>=0)st.cr=CRUCE.newGame({n:st.seats,target:st.target,beat:st.beat});else CRUCE.nextHand(c);
@@ -1674,7 +1821,7 @@ export class Room extends DurableObject{
     const p=st.players[i],host=i===st.players.findIndex(p=>!p.bot),mine=!st.lobby&&!st.over&&st.cur===i&&m.turnId===st.turnId&&!p.away;
     if(m.t==='leave')return this.leave(ws,i);
     if(own(st.game)){
-      const dom=st.game==='dominoes',bg=st.game==='backgammon',ht=st.game==='hearts',cb=st.game==='cribbage',sp=st.game==='septica',ck=st.game==='checkers',c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
+      const dom=st.game==='dominoes',bg=st.game==='backgammon',ht=st.game==='hearts',cb=st.game==='cribbage',sp=st.game==='septica',ck=st.game==='checkers',sd=st.game==='spades',c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
       if(dom&&(m.t==='tile'||m.t==='draw'||m.t==='pass')){
         if(!mine)return no('late');
         if(m.t==='tile'?!Number.isInteger(m.c)||!DOMI.play(c,m.c,m.end):m.t==='draw'?!DOMI.draw(c):!DOMI.pass(c))return no('bad');
@@ -1721,7 +1868,12 @@ export class Room extends DurableObject{
         if(m.t==='card'?!Number.isInteger(m.c)||!SEPT.play(c,m.c):!SEPT.stop(c))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
       }
-      if(!dom&&!bg&&!ht&&!cb&&!sp&&!ck&&(m.t==='bid'||m.t==='card')){
+      if(sd&&(m.t==='bid'||m.t==='card')){
+        if(!mine||st.holdAt)return no('late');
+        if(m.t==='bid'?!SPADE.bid(c,m.b):!Number.isInteger(m.c)||!SPADE.play(c,m.c))return no('bad');
+        p.strikes=0;this.cardStep();return this.save();
+      }
+      if(!dom&&!bg&&!ht&&!cb&&!sp&&!ck&&!sd&&(m.t==='bid'||m.t==='card')){
         if(!mine||st.holdAt)return no('late');
         if(m.t==='bid'?!Number.isInteger(m.b)||!CRUCE.bid(c,m.b):!Number.isInteger(m.c)||!CRUCE.play(c,m.c))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
@@ -1732,7 +1884,7 @@ export class Room extends DurableObject{
       if(m.t==='name'){p.name=cleanName(m.name);return this.save()}
       if(!host)return;
       if(m.t==='opt'){
-        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if(ck){if(m.mode!=null)st.mode=kindFor('checkers',m.mode);return this.save()}if((bg?[1,3,5]:dom?[50,100,150]:ht?[50,100]:cb?[61,121]:sp?[2,3,5]:[6,11,21]).includes(m.target))st.target=m.target;if(bg||ht||cb)return this.save();if(dom){if(m.mode!=null)st.mode=okMode(m.mode);return this.save()}
+        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if(ck){if(m.mode!=null)st.mode=kindFor('checkers',m.mode);return this.save()}if((bg?[1,3,5]:dom?[50,100,150]:ht?[50,100]:cb?[61,121]:sp?[2,3,5]:sd?[250,500]:[6,11,21]).includes(m.target))st.target=m.target;if(bg||ht||cb||sd)return this.save();if(dom){if(m.mode!=null)st.mode=okMode(m.mode);return this.save()}
         if(m.beat!=null)st.beat=!!m.beat;
         const folk=st.players.filter(p=>!p.bot);
         if((m.seats===2||m.seats===4)&&m.seats!==st.seats&&folk.length<=m.seats){
@@ -1817,7 +1969,7 @@ export class Room extends DurableObject{
 
 /* ---------- quick match: groups people who press the button within a few seconds of each other ---------- */
 // the games people can vote for on the home page. Only the counts are kept, never who voted
-const POLL=['solitaire','spades','reversi','morris','checkers']; // Checkers has been built; pages opened earlier may still send it
+const POLL=['solitaire','spades','reversi','morris','checkers']; // Checkers and Spades have been built; pages opened earlier may still send them
 export class Lobby extends DurableObject{
   queues={};
   lately=[];
@@ -1868,7 +2020,7 @@ export default{
     if(req.method==='POST'&&url.pathname==='/api/match'){
       let b={};try{b=await req.json()}catch(e){}
       if(okKey(b.key)&&typeof b.leave==='string'){await env.LOBBY.get(env.LOBBY.idFromName('main')).leave(b.key,b.leave);return say({ok:true})}
-      if(!okKey(b.key)||![2,3,4].includes(b.seats)||['cruce','septica'].includes(okGame(b.game))&&b.seats===3||okGame(b.game)==='hearts'&&b.seats!==4||pair(okGame(b.game))&&b.seats!==2)return say({error:'bad request'},400);
+      if(!okKey(b.key)||![2,3,4].includes(b.seats)||['cruce','septica'].includes(okGame(b.game))&&b.seats===3||['hearts','spades'].includes(okGame(b.game))&&b.seats!==4||pair(okGame(b.game))&&b.seats!==2)return say({error:'bad request'},400);
       return say({code:await env.LOBBY.get(env.LOBBY.idFromName('main'))
         .find(b.key,b.seats,b.game,b.mode,typeof b.tag==='string'?b.tag.slice(0,16):'')});
     }

@@ -207,7 +207,7 @@ html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-the
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'0a578c48',es:'062167a2',fr:'8396322e',id:'6e674e38',it:'ccd6cdec',ro:'b709c759',zh:'a596db7c'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'54484a8a',es:'e061034f',fr:'c666b0ce',id:'20845bfe',it:'b7e6332d',ro:'56d268c9',zh:'2a0157fa'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -617,7 +617,7 @@ function connect(){
   w.onmessage=e=>{
     if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;n.seen=true;take(m)}
-    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage','septica','checkers'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
+    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
     else if(m.t==='gone'){const q=n.quiet&&!n.seen;dropRoom();netErr=q?'':m.why||'That room no longer exists.';showView(q?'menu':'online')}
   };
   w.onclose=e=>{
@@ -922,7 +922,7 @@ ${N.hostMe?`${modes(N.target,'o')}<div class="lbl">Turn timer</div>${seg('timer'
     const why=m<0?'':r.got[m]<0?m?`${nm[m]} took all 26 points and takes 26 off their score.`:'You took all 26 points and take 26 off your score.':m?`${nm[m]} took all 26 points, so everyone else gets 26.`:'You took all 26 points, so everyone else gets 26.';
     const tie=w<0&&Math.max(...S.score)>=S.target?'The lowest score is shared, so you play another hand.':'';
     return `<h2>${head}</h2>${why?`<p>${esc(why)}</p>`:''}${tie?`<p>${tie}</p>`:''}${handTable()}${S.hist.length>1?`<div class="lbl">All hands</div>${allHands()}`:''}
-<div class="row">${w<0?btn('next','Next hand','go'):btn(N?'next':'new','New game','go')}${N?btn('leave','Leave game'):btn('menu','Menu')}${homeBtn()}</div>${w>=0&&canOnline?`<p class="foot also"><span>You might also like</span> <a href="/cribbage/">Cribbage</a> <a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a></p>`:''}`;
+<div class="row">${w<0?btn('next','Next hand','go'):btn(N?'next':'new','New game','go')}${N?btn('leave','Leave game'):btn('menu','Menu')}${homeBtn()}</div>${w>=0&&canOnline?`<p class="foot also"><span>You might also like</span> <a href="/spades/">Spades</a> <a href="/cribbage/">Cribbage</a></p>`:''}`;
   }
 };
 let from='';
@@ -983,7 +983,7 @@ fxPanel({pace:()=>!N,get:k=>cfg[k],set(k,v,by){cfg[k]=v;keep();if(k==='mute'&&!v
 #more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
 </style>
 <section id="about" translate="no"><div lang="en"><h2>About Hearts and quick rules</h2><p>Play the card game Hearts free in your browser, with large cards and clear colors. Play three computer players, invite friends, or find other people online.</p><p>Four players get 13 cards each and pass three of them on. Follow suit if you can. The highest card of the suit that was led takes the trick. Every heart costs 1 point and the Queen of Spades 13, and the lowest score wins. Take all 26 points and the others pay instead.</p><p><a href="/guides/hearts-rules/">Full rules</a><a href="/guides/hearts-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre Hearts și regulile pe scurt</h2><p>Joacă Hearts gratuit în browser, cu cărți mari și culori clare. Joci cu calculatorul, cu prietenii sau cu alți oameni online.</p><p>Patru jucători primesc câte 13 cărți și dau trei mai departe. Joci aceeași culoare dacă poți. Cea mai mare carte din culoarea cerută ia levata. Fiecare inimă costă 1 punct, iar dama de pică 13. Câștigă scorul cel mai mic. Dacă iei toate cele 26 de puncte, plătesc ceilalți.</p><p><a href="/ro/ghiduri/hearts-reguli/">Toate regulile</a><a href="/ro/ghiduri/hearts-strategie/">Sfaturi de strategie</a></p></div></section>
-<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Hearts</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/checkers/">Checkers</a><a href="/bramble-walk/">Bramble Walk</a><a href="/#games">All games</a></p></nav>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Hearts</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/checkers/">Checkers</a><a href="/spades/">Spades</a><a href="/bramble-walk/">Bramble Walk</a><a href="/#games">All games</a></p></nav>
 <script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=pace]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
 </body>
 </html>
