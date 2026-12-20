@@ -77,7 +77,7 @@ h1+p{font-size:21px;margin:8px 0 28px}
 #more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
 </style>
 <section id="about" translate="no"><div lang="en"><h2>About the Tessera games</h2><p>Tessera is a family of free tile games that run in your browser. The tiles are large, the colors are clear, and you do not need an account.</p><p>In Tessera Classic you lay down runs and groups and may rearrange the whole table. In Tessera Remi you draw, lay down sets and discard one tile each turn. Tessera Daily is a puzzle for one player, with a new board every day.</p><p><a href="/guides/tessera-classic-rules/">Classic rules</a><a href="/guides/remi-rules/">Remi rules</a><a href="/guides/daily-tile-puzzle-tips/">Daily puzzle tips</a></p></div><div lang="ro"><h2>Despre jocurile Tessera</h2><p>Tessera este o familie de jocuri gratuite cu piese, direct în browser. Piesele sunt mari, culorile sunt clare și nu ai nevoie de cont.</p><p>La Tessera Classic pui suite și grupuri și poți rearanja toată masa. La Tessera Remi tragi, etalezi și arunci o piesă la fiecare rând. Tessera Daily este un puzzle pentru un singur jucător, cu o masă nouă în fiecare zi.</p><p><a href="/ro/ghiduri/tessera-classic-reguli/">Reguli Classic</a><a href="/ro/ghiduri/remi-reguli/">Reguli Remi</a><a href="/ro/ghiduri/puzzle-zilnic-sfaturi/">Sfaturi pentru puzzle</a></p></div></section>
-<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Tessera</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/checkers/">Checkers</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/bramble-walk/">Bramble Walk</a><a href="/#games">All games</a></p></nav>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Tessera</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/checkers/">Checkers</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/rentz/">Rentz</a><a href="/canasta/" data-en="/canasta/" data-ro="/ro/canasta/">Canasta</a><a href="/reversi/">Reversi</a><a href="/nine-mens-morris/">Nine Men’s Morris</a><a href="/macao/">Macao</a><a href="/tabinet/">Tabinet</a><a href="/bramble-walk/">Bramble Walk</a><a href="/#games">All games</a></p></nav>
 </main>
 <footer><a href="/guides/" data-en="/guides/" data-ro="/ro/ghiduri/">Guides</a><a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a><a href="mailto:fuxigames.studio@gmail.com" translate="no">fuxigames.studio@gmail.com</a></footer>
 <script>
@@ -85,9 +85,9 @@ h1+p{font-size:21px;margin:8px 0 28px}
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'dfcb9043',es:'f71769b9',fr:'aa086b49',id:'83b08544',it:'dc9d5808',ro:'266e3912',zh:'891d6b75'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'31a34cb5',es:'038c2b51',fr:'18fb03df',id:'a07311c9',it:'9c00a024',ro:'3c8aa112',zh:'94843e3b'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
-first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
+first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
 </script>
 <script>
@@ -102,7 +102,7 @@ let lang=FXL.first();if(lang!=='en'&&!FXT[lang])lang='en'; // the dictionary did
 const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1},made={},miss=new Set();
 const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
 function book(l){
-  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name};
+  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name,cards:d.cards};
   for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1])]):b.x.set(k,d.text[k]);
   return made[l]=b;
 }
@@ -113,9 +113,15 @@ function one(s,b){
 function find(s,b){
   if(b.x.has(s))return b.x.get(s);
   for(const[r,v,kind]of b.p){const m=r.exec(s);if(!m)continue;
-    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:b.name(x));
+    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:window.FXCARDS?inner(x,b,v.startsWith('$'+(i+1))):b.name(x));
     return v.replace(/\$(\d)/g,(_,i)=>a[i-1]).replace(/«(\d+)\|([^»]*)»/g,(_,n,f)=>f.split('|')[many[lang]?many[lang](+n):+n===1?0:1].replace(/#/g,n))}
   return null;
+}
+// Canasta: what stands inside a sentence can be a card, a rank or a sentence of its own. "kings" and "Ace of Spades" get small letters there, where the language writes them so
+const CARD=/^(?:(?:two|three|four|five|six|seven|eight|nine|ten|jack|queen|king|ace) of [a-z]+|joker|fours|fives|sixes|sevens|eights|nines|tens|jacks|queens|kings|aces)$/i;
+function inner(x,b,first){
+  const up=x[0].toUpperCase()+x.slice(1),card=CARD.test(x),r=b.cards&&b.cards[x]||(card?find(up,b):one(x,b));
+  return r==null?b.name(x):card&&!first&&lang!=='de'&&lang!=='zh'?r.toLocaleLowerCase(lang):r;
 }
 // whole text first, then its parts (several messages are often joined in one line)
 function say(s){
@@ -150,6 +156,7 @@ function apply(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;docume
 const load=l=>l==='en'||FXT[l]?Promise.resolve():new Promise((yes,no)=>{const f=document.createElement('script');f.src=FXL.file(l);f.onload=()=>FXT[l]?yes():no();f.onerror=()=>{f.remove();no()};document.head.append(f)});
 let want=lang;
 async function change(l,save){
+  if(window.FXPAGE){if(l===lang)return;if(save)try{localStorage.setItem(KEY,l)}catch(e){}location.href=FXPAGE.all+location.search;return} // this address is only in one language
   want=l;try{await load(l)}catch(e){if(want===l){want=lang;buttons()}return} // no connection: stay with the language there is
   if(want!==l)return;lang=l;if(save)try{localStorage.setItem(KEY,l)}catch(e){}
   apply();dispatchEvent(new Event('fxlang'));
@@ -159,7 +166,7 @@ window.FX={say,miss,get lang(){return lang}};
 apply();
 new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else if(!m.target.closest('[translate=no]'))attrs(m.target)})
   .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
-const follow=()=>{const l=FXL.saved();if(l&&l!==lang)change(l)}; // chosen in another tab, or on a page the player comes back from
+const follow=()=>{const l=FXL.saved();if(l&&l!==lang&&!window.FXPAGE)change(l)}; // chosen in another tab, or on a page the player comes back from
 addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
 })();
 </script>

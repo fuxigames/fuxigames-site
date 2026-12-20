@@ -9,10 +9,17 @@
   <url><loc>https://fuxi.games/dominoes/</loc></url>
   <url><loc>https://fuxi.games/backgammon/</loc></url>
   <url><loc>https://fuxi.games/hearts/</loc></url>
+  <url><loc>https://fuxi.games/macao/</loc></url>
+  <url><loc>https://fuxi.games/tabinet/</loc></url>
+  <url><loc>https://fuxi.games/canasta/</loc></url>
+  <url><loc>https://fuxi.games/ro/canasta/</loc></url>
+  <url><loc>https://fuxi.games/rentz/</loc></url>
   <url><loc>https://fuxi.games/whist/</loc></url>
   <url><loc>https://fuxi.games/spades/</loc></url>
   <url><loc>https://fuxi.games/septica/</loc></url>
   <url><loc>https://fuxi.games/cribbage/</loc></url>
+  <url><loc>https://fuxi.games/reversi/</loc></url>
+  <url><loc>https://fuxi.games/nine-mens-morris/</loc></url>
   <url><loc>https://fuxi.games/checkers/</loc></url>
   <url><loc>https://fuxi.games/bramble-walk/</loc></url>
   <url><loc>https://fuxi.games/mahjong-solitaire/</loc></url>
@@ -41,6 +48,22 @@
   <url><loc>https://fuxi.games/ro/ghiduri/table-reguli/</loc></url>
   <url><loc>https://fuxi.games/guides/backgammon-strategy/</loc></url>
   <url><loc>https://fuxi.games/ro/ghiduri/table-strategie/</loc></url>
+  <url><loc>https://fuxi.games/guides/macao-rules/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/macao-reguli/</loc></url>
+  <url><loc>https://fuxi.games/guides/macao-strategy/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/macao-strategie/</loc></url>
+  <url><loc>https://fuxi.games/guides/tabinet-rules/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/tabinet-reguli/</loc></url>
+  <url><loc>https://fuxi.games/guides/tabinet-strategy/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/tabinet-strategie/</loc></url>
+  <url><loc>https://fuxi.games/guides/canasta-rules/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/canasta-reguli/</loc></url>
+  <url><loc>https://fuxi.games/guides/canasta-strategy/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/canasta-strategie/</loc></url>
+  <url><loc>https://fuxi.games/guides/rentz-rules/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/rentz-reguli/</loc></url>
+  <url><loc>https://fuxi.games/guides/rentz-strategy/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/rentz-strategie/</loc></url>
   <url><loc>https://fuxi.games/guides/whist-rules/</loc></url>
   <url><loc>https://fuxi.games/ro/ghiduri/whist-reguli/</loc></url>
   <url><loc>https://fuxi.games/guides/whist-strategy/</loc></url>
@@ -67,6 +90,14 @@
   <url><loc>https://fuxi.games/ro/ghiduri/septica-reguli/</loc></url>
   <url><loc>https://fuxi.games/guides/septica-strategy/</loc></url>
   <url><loc>https://fuxi.games/ro/ghiduri/septica-strategie/</loc></url>
+  <url><loc>https://fuxi.games/guides/reversi-rules/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/reversi-reguli/</loc></url>
+  <url><loc>https://fuxi.games/guides/reversi-strategy/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/reversi-strategie/</loc></url>
+  <url><loc>https://fuxi.games/guides/nine-mens-morris-rules/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/tintar-reguli/</loc></url>
+  <url><loc>https://fuxi.games/guides/nine-mens-morris-strategy/</loc></url>
+  <url><loc>https://fuxi.games/ro/ghiduri/tintar-strategie/</loc></url>
   <url><loc>https://fuxi.games/guides/checkers-rules/</loc></url>
   <url><loc>https://fuxi.games/ro/ghiduri/dame-reguli/</loc></url>
   <url><loc>https://fuxi.games/guides/checkers-strategy/</loc></url>

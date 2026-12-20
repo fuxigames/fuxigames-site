@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Canasta gratuit online: cărți mari, doi contra doi</title>
+<script>window.FXPAGE={lang:'ro',all:'/canasta/'}</script>
+<meta name="description" content="Joacă Canasta gratuit în browser, doi contra doi, cu cărți mari și clare. Faci canaste cu partenerul, online sau cu calculatorul, fără cont.">
+<link rel="canonical" href="https://fuxi.games/ro/canasta/">
+<link rel="apple-touch-icon" href="/canasta.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fuxi Games">
+<meta property="og:title" content="Canasta gratuit online: cărți mari, doi contra doi">
+<meta property="og:description" content="Joacă Canasta gratuit în browser, doi contra doi, cu cărți mari și clare. Faci canaste cu partenerul, online sau cu calculatorul, fără cont.">
+<meta property="og:url" content="https://fuxi.games/ro/canasta/">
+<meta property="og:image" content="https://fuxi.games/share/canasta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Canasta, with playing cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://fuxi.games/canasta/">
+<link rel="alternate" hreflang="ro" href="https://fuxi.games/ro/canasta/">
+<link rel="alternate" hreflang="x-default" href="https://fuxi.games/canasta/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Canasta", "url": "https://fuxi.games/ro/canasta/", "description": "Joacă Canasta gratuit în browser, doi contra doi, cu cărți mari și clare. Faci canaste cu partenerul, online sau cu calculatorul, fără cont.", "image": "https://fuxi.games/share/canasta.jpg", "inLanguage": ["ro"], "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "GameApplication", "playMode": ["https://schema.org/SinglePlayer", "https://schema.org/MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Fuxi Games", "url": "https://fuxi.games/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuxi Games", "item": "https://fuxi.games/"}, {"@type": "ListItem", "position": 2, "name": "Canasta", "item": "https://fuxi.games/ro/canasta/"}]}</script>
+<link rel="icon" href="/canasta.svg" type="image/svg+xml">
+<style>
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--z:1;--cloth:#14532d;--deep:#0b3520;--cream:#fbf4e2;--gold:#ffc94a;--ink:#1d2b22;--act:#166534;--cw:92px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cloth);color:var(--cream);font:18px/1.4 Outfit,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;min-height:48px;padding:0 16px;background:#f0e2c6;color:var(--ink)}
+button:disabled{background:#8d7a86;color:#fff;cursor:default}
+button:focus-visible,.house:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#app{height:100dvh;overflow:clip;display:grid;grid-template-rows:auto auto 1fr auto;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px}
+h1{margin:0 auto 0 0;font-size:27px;font-weight:800;line-height:1}
+.house{display:grid;place-items:center;flex:none;width:46px;height:48px;border-radius:10px;background:rgba(255,255,255,.14);color:var(--cream)}
+.house svg{width:27px}
+#helpBtn{width:48px;padding:0;font-size:24px;background:rgba(255,255,255,.14);color:var(--cream);flex:none}
+#strip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px 9px;min-height:60px;max-width:1180px;width:100%;margin:0 auto;font-weight:700;line-height:1.15}
+#stockInfo{display:flex;align-items:center;gap:8px;flex:1}
+#stockInfo svg{width:32px;display:block;flex:none}
+#need{white-space:nowrap;background:var(--cream);color:var(--ink);border-radius:12px;padding:6px 14px;text-align:center;font-size:19px;font-weight:800}
+#need small{display:block;font-size:14px;font-weight:600}
+#scores{display:flex;gap:8px;flex:1;justify-content:flex-end}
+.sc{background:var(--deep);border-radius:12px;padding:4px 12px;text-align:center;font-size:15px;min-width:76px}
+.sc>span{display:block;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc b{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.sc.on{box-shadow:inset 0 0 0 3px var(--gold)}
+#table{position:relative;min-height:0;overflow-y:auto;background:radial-gradient(ellipse at 50% 42%,#1f7a45,transparent 74%);border-block:3px solid rgba(0,0,0,.22);padding:10px 14px 14px}
+#seats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.seat{display:grid;justify-items:center;gap:4px}
+.nm{background:var(--deep);border:3px solid transparent;border-radius:14px;padding:.18em .7em .25em;text-align:center;font-size:19px;font-weight:700;line-height:1.15}
+.nm small{display:block;font-size:14px;font-weight:600;opacity:.9}
+.seat.on .nm{background:var(--gold);color:var(--ink);border-color:#fff3cf}
+.bk{display:flex}.bk>svg{width:30px;display:block}.bk>svg+svg{margin-left:-20px}
+#melds{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1180px;margin:0 auto}
+.panel{background:rgba(0,0,0,.24);border:2px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 12px;min-height:118px}
+.panel h2{margin:0 0 4px;font-size:19px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel .meta{font-size:14px;font-weight:600;opacity:.92;margin-bottom:8px}
+.badge{background:var(--gold);color:var(--ink);border-radius:99px;padding:1px 10px;font-size:14px;font-weight:800}
+.badge.red{background:#c20f28;color:#fff}
+.badge.frozen{background:#bfe3ff;color:#0b2a4a}
+.meldRow{display:flex;flex-wrap:wrap;gap:10px}
+.meld{background:rgba(251,244,226,.1);border-radius:12px;padding:6px 8px}
+.meld .cards{display:flex}
+.meld .cards svg{width:42px;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.meld .cards svg+svg{margin-left:-24px}
+.meld .lbl{font-size:14px;font-weight:700;text-align:center;margin-top:3px}
+.empty{opacity:.85;font-weight:600}
+#center{display:flex;justify-content:center;align-items:flex-end;gap:26px;margin:14px auto 2px;max-width:640px}
+.pileBox{display:grid;justify-items:center;gap:5px;background:none;color:var(--cream);padding:6px;min-height:0}
+.pileBox svg{width:84px;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.pileBox .cap{font-weight:800;font-size:16px;background:var(--deep);border-radius:99px;padding:2px 12px}
+.pileBox:disabled{background:none;color:var(--cream);opacity:.75;cursor:default}
+#say{position:sticky;bottom:6px;margin:10px auto 0;width:max-content;max-width:92%;background:var(--gold);color:var(--ink);font-weight:800;font-size:20px;line-height:1.2;padding:8px 16px;border-radius:14px;text-align:center}
+footer{padding:8px 8px calc(10px + env(safe-area-inset-bottom));background:var(--deep)}
+#bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:58px;max-width:1080px;margin:0 auto 4px}
+#msg{flex:1 1 220px;margin:0;font-weight:600;line-height:1.25}
+#bar .gold{background:var(--gold);padding:0 20px}
+#bar .gold:disabled{background:#8d7a86;color:#fff}
+#bar button.tip{outline:5px solid #b78bff;outline-offset:1px}
+#hand{position:relative;margin:0 auto;height:var(--hh,150px)}
+#hand button{position:absolute;left:0;top:0;width:var(--cw);padding:0;background:none;border-radius:calc(var(--cw)*.1);min-height:0;transition:translate .16s}
+#hand button svg{display:block;width:100%;pointer-events:none;filter:drop-shadow(-2px 1px 2px rgba(0,0,0,.4))}
+#hand button.sel>svg{border-radius:10%/6.9%;outline:5px solid var(--gold);outline-offset:-2px}
+#hand button.hint>svg{border-radius:10%/6.9%;outline:5px solid #b78bff;outline-offset:-2px}
+#hand button:focus-visible{outline:4px solid #fff;outline-offset:-1px;z-index:3}
+#modal{position:fixed;inset:0;background:rgba(6,24,14,.78);display:grid;place-items:center;padding:12px;z-index:10}
+#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(620px,100%);max-height:calc(100dvh - 24px);overflow:auto}
+#card:focus{outline:none}
+#card h2{margin:0 0 8px;font-size:32px;line-height:1.1}
+#card h3{margin:20px 0 4px;font-size:21px}
+#card p{margin:0 0 10px}#card li{margin:7px 0}#card ul{padding-left:22px;margin:6px 0}
+#card .lbl{font-weight:700;margin:14px 0 6px}
+.seg,.row{display:flex;flex-wrap:wrap;gap:8px}.row{margin-top:16px}
+.seg button,#card .alt{background:#ecdcbc}
+.seg button[aria-pressed=true]{background:var(--act);color:#fff}
+.row .go{background:var(--act);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:17px;margin:12px 0}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid #d9c7a2;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+tr.sum td{font-weight:800;border-bottom:0}
+@media(max-width:700px){
+  header{padding:8px 10px;gap:7px}h1{font-size:22px}.house{width:42px}#helpBtn{width:42px}
+  #menuBtn,#scoreBtn{padding:0 11px}
+  #strip{padding:0 8px 7px;gap:6px}#stockInfo{font-size:15px;flex:none}#stockInfo svg{width:26px}
+  #need{padding:5px 9px;font-size:16px}.sc{padding:4px 8px;min-width:64px;font-size:14px}.sc b{font-size:21px}
+  #melds{grid-template-columns:1fr}
+  .panel{min-height:0}
+  .pileBox svg{width:68px}
+  #bar button{padding:0 12px}
+  #card{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){#hand button{transition:none}}
+.homeBtn{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;background:#ecdcbc;color:var(--ink);font-weight:700;text-decoration:none}
+.foot a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:#7a2d10}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.top .homeBtn{flex:none}
+
+input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;padding:0 14px;border:2px solid #b99a66;border-radius:10px;background:#fff;color:var(--ink)}#codeIn{width:130px;text-transform:uppercase;letter-spacing:4px}input:focus-visible{outline:4px solid #7b3fe4;outline-offset:1px}
+.err{background:#9c1226;color:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pairs div{background:#efe0c0;border-radius:12px;padding:10px 14px}
+.scroll{overflow-x:auto}.me td{background:#f1dfc4}tr.sum td{font-weight:800;border-bottom:0}.hands td:last-child{font-weight:400}.hands .sum td:last-child{font-weight:800}.hands td,.hands th{padding:7px 4px}.hands{table-layout:fixed}.hands th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hands th:first-child{width:3.200em}
+#clock{flex:none;min-width:62px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px}#clock.low{background:var(--gold);color:var(--ink)}
+#app>*,.panel{min-width:0}
+@media(max-width:860px){.wide{display:none}}
+#table{container:table/size;overflow:clip;padding:0}
+#field{position:relative;height:100%;padding:8px 12px;display:grid;grid-template:auto minmax(0,1fr)/auto minmax(0,1fr);gap:8px 16px;max-width:1500px;margin:0 auto}
+#seats{grid-column:1/3;margin:0;gap:12px;flex-wrap:nowrap}#center{grid-column:1;grid-row:2;--pw:clamp(48px,calc((100cqh - 150px)/1.455),calc(104px*var(--z)));margin:0;gap:14px;align-items:flex-start;max-width:none}
+#melds{grid-column:2;grid-row:2;width:100%;max-width:none;margin:0;overflow-y:auto;grid-auto-rows:max-content;align-content:start;align-items:start;gap:10px;border-radius:14px;scrollbar-width:thin}
+.pileBox{position:relative;padding:2px;gap:4px;justify-content:center}.pileBox svg{width:var(--pw)}.pileBox .cap{white-space:nowrap;padding:1px 10px}.pileBox .badge{position:absolute;top:calc(var(--pw)*.9);left:50%;translate:-50% 0;padding:2px 9px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.panel{min-height:0;padding:8px 11px}.panel .meta{margin-bottom:6px}.panel .meta:empty{display:none}
+.meld{padding:5px 7px}.meld{--mw:clamp(42px*var(--z),9cqh,62px*var(--z))}.meld .cards svg{width:var(--mw)}.meld .cards svg+svg{margin-left:calc(var(--mw)*-.57)}
+.seat .nm{max-width:26em;display:flex;align-items:center;gap:2px 10px;padding:4px 13px 5px}.nm>span{min-width:2.2em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.seat .bk{display:none}.seat.s2 .nm{box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}.seat .nm small{white-space:nowrap}
+#strip,#seats,#melds .panel>h2,.panel .meta,.meld .lbl,.pileBox .cap,.pileBox .badge,#say,#bar{zoom:var(--z)}#strip{max-width:calc(1180px/var(--z))}#bar{max-width:calc(1080px/var(--z))}
+#say{position:absolute;left:50%;bottom:10px;translate:-50% 0;margin:0;z-index:4;pointer-events:none}
+#bar button{flex:none}#msg{min-height:2.5em;display:flex;align-items:center}
+#card .hands td,#card .hands th{overflow-wrap:anywhere}.duo td:last-child{font-weight:400}.duo .sum td{font-weight:800!important}
+@media(max-width:860px) and (min-height:561px){#seats{flex-wrap:wrap}#center{--pw:clamp(40px,calc((100cqh - 150px)/2.91),calc(80px*var(--z)));flex-direction:column;justify-content:flex-start;align-items:center;gap:8px}}
+@media(max-width:700px){#field{padding:6px 7px;gap:6px 8px}#seats{gap:6px}.seat{flex:1 1 0}.seat .nm{width:100%;font-size:16px;padding:3px 5px 4px;flex-wrap:wrap;justify-content:center;gap:0 6px;border-radius:11px;border-width:2px}.seat .nm .mate{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.seat .kind{padding:.2em}.seat .kind>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}
+.pileBox .cap{font-size:14px;padding:0 7px}.pileBox .badge{font-size:13px;padding:1px 7px}.panel{padding:6px 8px;border-radius:12px}.panel h2{font-size:16.500px;margin:0 0 1px}.panel .meta{margin-bottom:4px;line-height:1.25}.meldRow{gap:6px}.meld{padding:4px 5px}.meld .cards svg{width:34px}.meld .cards svg+svg{margin-left:-20px}
+#stockInfo{display:none}#strip{min-height:50px}#need{flex:1 1 0;white-space:normal;line-height:1.1;font-size:16px}#need small{font-size:14px}#scores{flex:none;gap:6px}.sc{min-width:72px;padding:4px 7px}.sc>span{max-width:6.700em}.sc .of{display:none}.sc b{display:block}
+#bar{gap:6px}#msg{flex:1 0 100%;min-height:2.4em;font-size:17px;line-height:1.2}#clock{order:1;padding:8px 4px;min-width:50px}#bar button{flex:1 1 min-content;padding:2px 8px;font-size:16.500px;line-height:1.1}}
+@media(max-width:700px){@container table (max-height:262px){#center{--pw:42px;flex-direction:row;align-items:flex-start;gap:4px}#center .pileBox{padding:2px 0}#center .badge{left:auto;right:0;translate:0 0;font-size:12.500px;padding:1px 5px}}}
+@media(max-width:345px){header{gap:4px!important;padding-inline:5px!important}#menuBtn,#scoreBtn{padding:0 7px!important;font-size:16px}#strip{gap:4px;padding-inline:5px}.sc{font-size:13px;padding:4px 5px;min-width:64px}#need{font-size:14px;padding:4px 6px}#need small{font-size:13px}}
+@media(max-height:560px) and (orientation:landscape){header{padding:3px 12px}button{min-height:44px}.house,#helpBtn{height:44px}#app{grid-template-rows:auto 1fr auto}#strip{position:absolute;visibility:hidden;min-height:0;height:0;padding:0}
+#field{padding:4px 8px;gap:0 10px;grid-template:minmax(0,1fr)/auto auto minmax(0,1fr)}#center{--pw:clamp(40px,calc((100cqh - 40px)/1.455),60px);grid-row:1;gap:6px;flex-direction:row}.pileBox{padding:0;gap:2px}.pileBox .cap{font-size:14px;padding:0 7px}.pileBox .badge{font-size:13px;padding:0 6px}
+#seats{grid-column:2;grid-row:1;display:grid;gap:3px;align-content:start}.seat{display:block}.seat .nm{font-size:15px;padding:1px 9px 2px;gap:7px;border-width:2px;border-radius:10px;max-width:11em}.seat .nm small{font-size:14px}.seat .nm .mate{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.seat .kind{padding:.1em .2em}.seat .kind>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}
+#melds{grid-column:3;grid-row:1;gap:6px}.panel{padding:4px 8px}.panel h2{font-size:15.500px;margin:0}.panel .meta{margin-bottom:2px;line-height:1.2}.meldRow{gap:6px}.meld{padding:3px 5px}.meld .cards svg{width:34px}.meld .cards svg+svg{margin-left:-20px}
+footer{padding:3px 8px calc(4px + env(safe-area-inset-bottom))}#bar{min-height:46px;margin-bottom:2px;flex-wrap:nowrap}#msg{flex:1 1 0;min-height:0;font-size:16px;line-height:1.15}#bar button{padding:0 9px;font-size:15.500px;line-height:1.1;flex:0 1 auto;max-width:7.800em}#msg{min-width:132px}#say{font-size:17px;padding:5px 12px;bottom:5px}}
+/* high contrast and light colors */
+html[data-theme=contrast] .panel{background:#000;border-color:#fff}html[data-theme=contrast] .meld{background:#000;box-shadow:inset 0 0 0 2px #8f8f8f}html[data-theme=contrast] .pileBox{background:none;color:#fff}html[data-theme=contrast] .pileBox .cap{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] #need{background:#fff;color:#000}html[data-theme=contrast] .badge{background:#ffe000;color:#000}html[data-theme=contrast] .pileBox:disabled,html[data-theme=contrast] .empty,html[data-theme=contrast] .panel .meta{opacity:1}html[data-theme=contrast] #table{background:#000}
+html[data-theme=light] .panel{background:rgba(255,255,255,.8);border-color:rgba(40,25,10,.3);color:var(--ink)}html[data-theme=light] .meld{background:#f1ece1}html[data-theme=light] .pileBox{background:none;color:var(--ink)}html[data-theme=light] .pileBox .cap{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px rgba(40,25,10,.35)}html[data-theme=light] .pileBox:disabled,html[data-theme=light] .empty,html[data-theme=light] .panel .meta{opacity:1}
+/* seat labels */
+.kind{position:relative;display:inline-flex!important;align-items:center;gap:.3em;flex:none;padding:.12em .55em .12em .4em;border-radius:12px;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;vertical-align:middle;background:#24364a;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+.kind.isman{background:#fff;color:#14532d;box-shadow:0 0 0 1px rgba(20,83,45,.5)}
+.kind svg{width:1.15em!important;height:1.15em;flex:none;display:block;margin:0!important}.kind span{display:inline!important;font:inherit!important;white-space:nowrap!important;overflow:visible!important}
+.kind.isoff{background:#ffd98a;color:#3b2500}.pl:has(.kind) .av{display:none}.pl:has(.kind){padding-inline-start:12px}
+@media(max-width:400px){.seat .kind{font-size:13px;padding-inline:.3em .4em;gap:.2em}}
+@media(max-width:700px){.sc .isoff,#opp .isoff,#strip .isoff,.seat .isoff{padding:.2em}.sc .isoff>span,#opp .isoff>span,#strip .isoff>span,.seat .isoff>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}}
+@media(max-width:345px){.seat .kind,.sc .kind{padding:.2em}.seat .kind>span,.sc .kind>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}}
+/* Display & Audio */
+header{zoom:var(--zh,var(--z,1))}
+header #dispBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;width:44px;min-width:0;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:inherit;font:600 16px/1 Outfit,system-ui,sans-serif;cursor:pointer}
+#dispBtn svg,[data-panel] svg{width:24px;height:24px;flex:none;display:block}#dispBtn span{display:none}
+.panelBtn{display:inline-flex!important;align-items:center;justify-content:center;gap:9px}
+@media(min-width:1300px){header #dispBtn{width:auto;padding:0 14px}#dispBtn span{display:inline}}
+#dispBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#fxp{position:fixed;inset:0;margin:auto auto 0;width:min(460px,100vw);max-width:none;max-height:100dvh;padding:0;border:0;border-radius:20px 20px 0 0;background:#fff8ec;color:#22140c;box-shadow:0 10px 50px rgba(0,0,0,.6);overflow:auto;overscroll-behavior:contain;font:500 18px/1.4 Outfit,system-ui,sans-serif}
+#fxp::backdrop{background:rgba(0,0,0,.35)}
+#fxp .in{padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px}
+#fxp h2{margin:0;font-size:25px;line-height:1.15;font-weight:800;color:inherit}#fxp p{margin:0;font-size:16px;color:#4d3a2e}
+#fxp .r b{display:block;font-size:18px;font-weight:700;margin-bottom:6px}#fxp .r>div{display:flex;gap:8px}
+#fxp button{flex:1 1 0;min-width:0;min-height:54px;margin:0;padding:4px 6px;border:2px solid #8a745f;border-radius:12px;background:#fff;color:#22140c;font:600 17px/1.15 Outfit,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+#fxp button[aria-pressed=true]{background:#1f3347;border-color:#1f3347;color:#fff}#fxp button[aria-pressed=true]::before{content:'✓ ';font-weight:800}
+#fxp #fxpX{background:#22140c;border-color:#22140c;color:#fff;font-size:19px}
+#fxp button:focus-visible{outline:4px solid #d98200;outline-offset:2px}
+@media(max-width:699px) and (max-height:740px){#fxp .in{gap:9px;padding-block:14px}#fxp h2{font-size:23px}#fxp .r b{font-size:17px;margin-bottom:3px}#fxp button{min-height:47px;font-size:16px}#fxp p{font-size:15px;line-height:1.25}}
+@media(min-width:700px){#fxp{margin:auto;border-radius:20px;zoom:var(--zh,var(--z,1))}}
+@media(max-width:345px){#fxp .r>div{gap:6px}#fxp .r button{font-size:15px;padding:3px 2px}}
+@media(max-height:500px){#fxp{width:min(640px,100vw);margin:auto;border-radius:16px}#fxp .in{gap:6px 12px;padding:10px 16px;grid-template-columns:1fr auto;align-items:center}#fxp .in>*{grid-column:1/3}#fxp #fxpT{grid-area:1/1}#fxp #fxpX{grid-area:1/2;padding-inline:22px}#fxp h2{font-size:21px}#fxp .r{display:grid;grid-template-columns:150px 1fr;align-items:center}#fxp .r b{margin:0}#fxp button{min-height:46px}#fxp p{font-size:15px}}
+/* Tessera Classic and Remi: the players need the room, so the name of the game gives way on narrow screens */
+@media(max-width:600px){header:has(#players) #dispBtn,header:has(#players) #menuBtn{order:-1}header:has(#players) #dispBtn{margin-left:auto}}
+@media(max-width:345px),(min-width:601px) and (max-width:900px){header:has(#players) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header:has(#players) #dispBtn{margin-left:auto}}
+@media(min-width:601px) and (max-width:900px){header:has(#players){gap:7px}header:has(#players) #pool{max-width:78px;line-height:1.1;text-align:end}}
+fx-globe{display:block;width:min(230px,56vw,34dvh);aspect-ratio:1;margin:10px auto 14px}@media(max-height:600px){fx-globe{width:112px;margin:6px auto 8px}:has(>fx-globe)>h2{font-size:1.3em!important;margin:0 0 4px!important}:has(>fx-globe)>p{margin:6px 0!important}}@media(max-height:500px){fx-globe{width:80px;margin:2px auto}}fx-globe canvas{width:100%;height:100%;display:block}
+/* end Display & Audio */
+@media(max-width:480px){header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}@media(max-width:480px){header #dispBtn{margin-left:auto}}/* Themes: high contrast and light. The choice is made in Display & Audio and stands on <html data-theme>; without it every game keeps its own look */
+[data-theme=contrast] #fxp{background:#fff;color:#000;border:3px solid #000;box-shadow:0 0 0 3px #fff}[data-theme=contrast] #fxp p{color:#000}
+[data-theme=contrast] #fxp button{border:3px solid #000;color:#000}[data-theme=contrast] #fxp button[aria-pressed=true],[data-theme=contrast] #fxp #fxpX{background:#000;color:#fff}
+[data-theme=contrast] #fxp button:focus-visible{outline:4px solid #0037d6}
+html[data-theme=contrast] .kind{background:#000;color:#fff;box-shadow:0 0 0 2px #fff}html[data-theme=contrast] .kind.isman{background:#fff;color:#000;box-shadow:0 0 0 2px #000}html[data-theme=contrast] .kind.isoff{background:#ffe000;color:#000}
+html[data-theme=contrast] header .fxlang select,html[data-theme=contrast] header #dispBtn{background-color:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+html[data-theme=contrast] #card .fxlang select{background-color:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+html[data-theme=contrast] #card,html[data-theme=contrast] .card{background:#fff;color:#000;box-shadow:0 0 0 3px #fff,0 0 0 6px #000}
+html[data-theme=contrast] :is(#card,.card) :is(button,.homeBtn,.home,.seg button,.alt):not(.t){background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+html[data-theme=contrast] :is(#card,.card) :is(button[aria-pressed=true],button.on,button.primary,button.go):not(.t){background:#000;color:#fff}
+html[data-theme=contrast] :is(#card,.card) :is(button,.homeBtn,.home,a,input,select,summary):focus-visible{outline:4px solid #0037d6;outline-offset:2px}
+html[data-theme=contrast] :is(#card,.card) a:not(.homeBtn):not(.home){color:#0000c8;text-decoration:underline}
+html[data-theme=contrast] :is(#card,.card) :is(th,td){border-color:#000}html[data-theme=contrast] :is(#card,.card) input{border-color:#000;color:#000}html[data-theme=contrast] :is(#card,.card) .note{opacity:1}
+html[data-theme=contrast] #modal{background:rgba(0,0,0,.86)}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=light] header #dispBtn{background:rgba(40,25,10,.1);color:inherit}html[data-theme=light] #dispBtn:focus-visible{outline-color:#6a2fd0}
+html[data-theme=light] header .fxlang select{color:#2a160a;background-color:rgba(40,25,10,.1);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a160a%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a160a%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}
+html[data-theme=light] .kind{box-shadow:none}html[data-theme=light] .kind.isman{box-shadow:0 0 0 1.5px #14532d}
+/* card and board games: high contrast */
+html[data-theme=contrast]{--cloth:#000;--deep:#000;--cream:#fff;--gold:#ffe000;--ink:#000;--act:#000}
+html[data-theme=contrast] :is(body,#app,#table,footer){background:#000}html[data-theme=contrast] #table{border-color:#fff}html[data-theme=contrast] footer{border-top:2px solid #fff}html[data-theme=contrast] #table+footer{border-top:0}
+html[data-theme=contrast] .game-cruce #table{border-color:transparent}html[data-theme=contrast] .game-cruce #table::before,html[data-theme=contrast] .game-cruce #table::after{height:2px;background:#fff}html[data-theme=contrast] .lang{box-shadow:0 0 0 2px #fff}html[data-theme=contrast] #card .lang{box-shadow:none}
+html[data-theme=contrast] :is(.house,#helpBtn,#clock){background:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] #clock.low{background:#ffe000;color:#000}
+html[data-theme=contrast] :is(#menuBtn,#scoreBtn,#bar button:not(.gold)){background:#fff;color:#000}
+html[data-theme=contrast] #bar button:disabled{background:#000;color:#c4c4c4;opacity:1;box-shadow:inset 0 0 0 2px #8f8f8f}
+html[data-theme=contrast] .nm,html[data-theme=contrast] #me .nm,html[data-theme=contrast] .seat .nm{background:#000;color:#fff;border:3px solid #fff}
+html[data-theme=contrast] :is(.nm.on,.on>.nm),html[data-theme=contrast] #me .nm.on,html[data-theme=contrast] .seat.on .nm{background:#ffe000;color:#000;border-color:#ffe000}
+html[data-theme=contrast] .nm i{background:#fff;color:#000}html[data-theme=contrast] :is(.nm.on,.on>.nm) i{background:#000;color:#fff}
+html[data-theme=contrast] .sc{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .sc.on{border-color:transparent;box-shadow:inset 0 0 0 5px #ffe000}
+html[data-theme=contrast] .items{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .items li span+span{color:#fff}
+html[data-theme=contrast] :is(#bid,#ask){background:#fff;color:#000;box-shadow:0 0 0 3px #fff,0 0 0 6px #000}html[data-theme=contrast] :is(#bid,#ask) button{background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}html[data-theme=contrast] #ask .go{background:#000;color:#fff}
+html[data-theme=contrast] .err{background:#000;color:#fff}html[data-theme=contrast] .pairs>*{background:#fff;box-shadow:inset 0 0 0 2px #000}html[data-theme=contrast] .me td{background:#ededed}html[data-theme=contrast] .day{background:#fff;border-color:#000}
+html[data-theme=contrast] .fam,html[data-theme=contrast] .mini{filter:none}
+html[data-theme=contrast] [fill="#fffdf7"],html[data-theme=contrast] #table [fill="#fffaf0"]{fill:#fff}
+html[data-theme=contrast] #hand button.tip>svg,html[data-theme=contrast] .tl.tip>svg{outline-color:#00d5ff}html[data-theme=contrast] #hand button.got>svg{outline-color:#00d5ff}
+/* the pieces and boards: light pieces get a black edge, dark pieces a white one */
+html[data-theme=contrast] .game-dominoes #hand{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .game-dominoes .slot{background:#000;border:4px dashed #ffe000}
+html[data-theme=contrast] .game-backgammon #board [fill="#4a2310"]{fill:#555}html[data-theme=contrast] .game-backgammon #board [fill="#c98f55"]{fill:#c9c9c9}html[data-theme=contrast] .game-backgammon #board [fill="#2c1408"]{fill:#000}
+html[data-theme=contrast] .game-backgammon #board polygon{stroke:#000;stroke-width:2}html[data-theme=contrast] .game-backgammon #board [fill="#6b2417"]{fill:#303030}html[data-theme=contrast] .game-backgammon #board [fill="#f3dcb0"]{fill:#fff}html[data-theme=contrast] .game-backgammon #board path[fill=none]{display:none}
+html[data-theme=contrast] .game-backgammon circle[fill="#000"]{fill:#fff}html[data-theme=contrast] .game-backgammon circle[fill="#2b2725"]{fill:#000}html[data-theme=contrast] .game-backgammon circle[stroke="#8d8177"]{stroke:#fff}html[data-theme=contrast] .game-backgammon circle[fill="#6b4420"]{fill:#000}html[data-theme=contrast] .game-backgammon circle[stroke="#b98d57"]{stroke:#000}
+html[data-theme=contrast] .game-checkers #wood [fill="#f2dcb0"]{fill:#fff}html[data-theme=contrast] .game-checkers #wood [fill="#a4693a"]{fill:#757575}html[data-theme=contrast] .game-checkers #wood [fill="#4f2a12"]{fill:#fff}html[data-theme=contrast] .game-checkers #wood [fill="#2f1708"]{fill:#000}html[data-theme=contrast] .game-checkers #wood path{display:none}
+html[data-theme=contrast] .game-checkers :is([fill="#fff6df"],[fill="#e2c48d"]){fill:#fff}html[data-theme=contrast] .game-checkers [fill="#7a5423"]{fill:#000}html[data-theme=contrast] .game-checkers :is([stroke="#7a5423"],[stroke="#b98f4e"]){stroke:#000}
+html[data-theme=contrast] .game-checkers :is([fill="#4a4345"],[fill="#231f22"]){fill:#000}html[data-theme=contrast] .game-checkers [fill="#0e0b0d"]{fill:#fff}html[data-theme=contrast] .game-checkers :is([stroke="#0e0b0d"],[stroke="#766c6f"]){stroke:#fff}
+html[data-theme=contrast] .game-cribbage #board :is([fill="url(#wood)"],[fill="#7a4517"]){fill:#fff}html[data-theme=contrast] .game-cribbage #board [fill="#3a1d08"]{fill:#000}html[data-theme=contrast] .game-cribbage #board text{fill:#000}html[data-theme=contrast] .game-cribbage #board [stroke="#b67a38"]{display:none}html[data-theme=contrast] .game-cribbage #board .peg [stroke="#fff"]{stroke:#000}
+html[data-theme=contrast] .game-reversi #wood :is([fill="#3f8794"],[fill="#478f9b"]){fill:#707070}html[data-theme=contrast] .game-reversi #wood [fill="#6b4022"]{fill:#fff}html[data-theme=contrast] .game-reversi #wood [fill="#1f4c56"]{fill:#000}html[data-theme=contrast] .game-reversi :is([fill="#fff8e8"],[fill="#e9d3a6"]){fill:#fff}html[data-theme=contrast] .game-reversi [fill="#8a6230"]{fill:#000}html[data-theme=contrast] .game-reversi :is([stroke="#8a6230"],[stroke="#c19a5c"]){stroke:#000}html[data-theme=contrast] .game-reversi :is([fill="#3b3550"],[fill="#262138"]){fill:#000}html[data-theme=contrast] .game-reversi :is([fill="#100d1c"],[fill="#8f86b4"]){fill:#fff}html[data-theme=contrast] .game-reversi [stroke="#100d1c"]{stroke:#fff}
+html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#5a3216"]{fill:#fff}html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#dcb278"]{fill:#8c8c8c}html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#4a2812"]{fill:#000}html[data-theme=contrast] .game-nine-mens-morris #wood [stroke="#4a2812"]{stroke:#000}html[data-theme=contrast] .game-nine-mens-morris #wood [stroke="#c99b5e"]{display:none}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#fff7e6"],[fill="#ecd4a4"]){fill:#fff}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#7d5522"],[fill="#b0813f"]){fill:#000}html[data-theme=contrast] .game-nine-mens-morris [stroke="#7d5522"]{stroke:#000}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#7c2f26"],[fill="#571c17"]){fill:#000}html[data-theme=contrast] .game-nine-mens-morris [fill="#2a0a08"]{fill:#fff}html[data-theme=contrast] .game-nine-mens-morris :is([stroke="#2a0a08"],[stroke="#e3a48c"]){stroke:#fff}html[data-theme=contrast] .game-nine-mens-morris #stock{color:#000;background:#fff;border-radius:8px}
+html[data-theme=contrast] .game-rentz #kind{background:#000;color:#fff;border:2px solid #fff}html[data-theme=contrast] .game-rentz .slot{border-color:#fff;color:#fff}
+html[data-theme=light] .game-rentz #kind{background:#fff;color:#1b1d3a;border:2px solid #8b8f7a}html[data-theme=light] .game-rentz .slot{border-color:#4d5436;color:#2c3214}
+/* card and board games: light. #dce5e0 is the color of the game itself, mixed with white */
+html[data-theme=light]{--cloth:#dce5e0;--deep:#fff;--cream:#fffdf8}
+html[data-theme=light] body{color:var(--ink);background:var(--cloth)}html[data-theme=light] :is(#table,#app){border-color:rgba(40,25,10,.16)}html[data-theme=light] #table{background-color:var(--cloth);background-image:radial-gradient(ellipse at 50% 50%,#fffefb,transparent 76%)}
+html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris) #app{background:radial-gradient(ellipse at 50% 45%,#fffefb,transparent 76%)}html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris) #table{background:none}html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris) footer{background:none}
+html[data-theme=light] :is(.house,#helpBtn,#clock){background:rgba(40,25,10,.1);color:var(--ink)}html[data-theme=light] #clock.low{background:var(--gold)}
+html[data-theme=light] :is(#menuBtn,#scoreBtn,#bar button:not(.gold)){background:#fff;box-shadow:inset 0 0 0 2px rgba(40,25,10,.4)}
+html[data-theme=light] footer{box-shadow:0 -1px 0 rgba(40,25,10,.16)}
+html[data-theme=light] :is(.nm,.sc,.items,#need),html[data-theme=light] #me .nm{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px rgba(40,25,10,.35)}
+html[data-theme=light] :is(.nm.on,.on>.nm),html[data-theme=light] #me .nm.on,html[data-theme=light] .seat.on .nm{background:var(--gold);border-color:#a85f00;box-shadow:none}html[data-theme=light] .sc.on{border-color:#a85f00}
+html[data-theme=light] .items li span+span{color:#1b4f8f}html[data-theme=light] :is(.items b,.count h2 b,.dots){color:#8a4b00}
+html[data-theme=light] :is(button,.house,.homeBtn,#hand button):focus-visible{outline-color:#6a2fd0}
+html[data-theme=light] .slot{border-color:#a85f00}html[data-theme=light] #bar .gold:disabled{background:#d9d4cb;color:#57504a}
+html[data-theme=light] :is(#hand button.up>svg,.pc.win>svg,.pc.new>svg,.pc.top>svg,.dm.last>svg){outline-color:#e08a00}html[data-theme=light] .five div:last-child>svg{outline-color:#e08a00}html[data-theme=light] #hand button.cut>svg{box-shadow:0 0 0 5px #e08a00}
+html[data-theme=light] #strip>div{color:var(--ink)}
+html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-theme=light] header .lang button{background:rgba(40,25,10,.1);color:var(--ink)}html[data-theme=light] header .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
+#backBtn small{display:block;font-size:14px;font-weight:600;line-height:1.15}#backBtn{line-height:1.15;flex-wrap:wrap;align-content:center}
+</style>
+<script>try{const t=JSON.parse(localStorage.getItem("fuxi-display")).theme;if(t==="contrast"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div id="app">
+<header><a class="house" id="house" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.9v-6h3.2v6h4.9V11h2.7z" fill="currentColor"/></svg></a><h1>Canasta</h1><span class="wide"><div class="fxlang"></div></span><button type="button" id="helpBtn" aria-label="How to play" title="How to play"><span translate="no">?</span></button><button type="button" id="scoreBtn">Scores</button><button id="dispBtn" type="button" data-panel aria-label="Display &amp; Audio" title="Display &amp; Audio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button><button type="button" id="menuBtn">Menu</button></header>
+<div id="strip"><div id="stockInfo"></div><div id="need" hidden></div><div id="scores"></div></div>
+<main id="table"><div id="field">
+  <div id="seats" aria-label="Other players"></div>
+  <div id="melds"></div>
+  <div id="center"></div>
+  <div id="say" hidden></div>
+</div></main>
+<footer>
+  <div id="bar">
+    <p id="msg" role="status" aria-live="polite"></p>
+    <span id="clock" hidden></span><button type="button" id="backBtn" class="gold" hidden>I'm back<small>Take over from the computer</small></button><button type="button" id="drawBtn" class="gold">Draw card</button>
+    <button type="button" id="takeBtn" class="gold">Take pile</button>
+    <button type="button" id="meldBtn" class="gold">Meld selected</button>
+    <button type="button" id="discardBtn" class="gold">Discard selected</button>
+    <button type="button" id="undoBtn" hidden>Undo melds</button>
+    <button type="button" id="hintBtn">Hint</button>
+  </div>
+  <div id="hand" role="group" aria-label="Your cards"></div>
+</footer>
+</div>
+<div id="modal" hidden><div id="card" role="dialog" aria-modal="true" aria-label="Canasta" tabindex="-1"></div></div>
+<script>
+// the chosen language, and its dictionary before anything is drawn
+window.FXT={};
+const FXL={
+names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
+file:l=>'/lang/'+l+'.js?v='+({de:'31a34cb5',es:'038c2b51',fr:'18fb03df',id:'a07311c9',it:'9c00a024',ro:'3c8aa112',zh:'94843e3b'})[l],
+saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
+first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
+if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
+</script>
+<script>
+/* Language choice for the Fuxi Games pages. The pages are written in English; this puts another language over them.
+   FXT holds the dictionaries (lang/ro.js and so on); only the one in use is loaded. boot.js lists the languages. In a dictionary
+     {#} is a number, {t} a tile such as "red 7", {} anything else (a player's name). They come back as $1, $2 …
+     «$1|one|few|many» or «$1|one|many» picks the right form for a number.
+   Cruce has its own texts but remembers the same choice ("fuxi-lang"). */
+(()=>{
+const NAMES=FXL.names,KEY='fuxi-lang';
+let lang=FXL.first();if(lang!=='en'&&!FXT[lang])lang='en'; // the dictionary did not arrive
+const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1},made={},miss=new Set();
+const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+function book(l){
+  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name,cards:d.cards};
+  for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1])]):b.x.set(k,d.text[k]);
+  return made[l]=b;
+}
+function one(s,b){
+  const r=find(s,b);if(r!==null||!/[^.]\.$/.test(s))return r;
+  const q=find(s.slice(0,-1),b);return q===null?null:q+(lang==='zh'?'。':'.'); // the same message with a full stop
+}
+function find(s,b){
+  if(b.x.has(s))return b.x.get(s);
+  for(const[r,v,kind]of b.p){const m=r.exec(s);if(!m)continue;
+    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:window.FXCARDS?inner(x,b,v.startsWith('$'+(i+1))):b.name(x));
+    return v.replace(/\$(\d)/g,(_,i)=>a[i-1]).replace(/«(\d+)\|([^»]*)»/g,(_,n,f)=>f.split('|')[many[lang]?many[lang](+n):+n===1?0:1].replace(/#/g,n))}
+  return null;
+}
+// Canasta: what stands inside a sentence can be a card, a rank or a sentence of its own. "kings" and "Ace of Spades" get small letters there, where the language writes them so
+const CARD=/^(?:(?:two|three|four|five|six|seven|eight|nine|ten|jack|queen|king|ace) of [a-z]+|joker|fours|fives|sixes|sevens|eights|nines|tens|jacks|queens|kings|aces)$/i;
+function inner(x,b,first){
+  const up=x[0].toUpperCase()+x.slice(1),card=CARD.test(x),r=b.cards&&b.cards[x]||(card?find(up,b):one(x,b));
+  return r==null?b.name(x):card&&!first&&lang!=='de'&&lang!=='zh'?r.toLocaleLowerCase(lang):r;
+}
+// whole text first, then its parts (several messages are often joined in one line)
+function say(s){
+  if(lang==='en')return s;const b=book(lang),t=s.replace(/\s+/g,' ').trim();if(!/[A-Za-z]{2}|^\d+ s$/.test(t))return s;
+  const keep=x=>s.match(/^\s*/)[0]+(lang==='zh'?x.replace(/([。！？：，）]) /g,'$1').replace(/ （/g,'（'):x)+s.match(/\s*$/)[0];let r=one(t,b);if(r!==null)return keep(r);
+  return keep(t.split(/( · )/).map(x=>one(x,b)??sentences(x,b)).join(''));
+}
+const sentences=(x,b)=>x.split(/(?<=[.!?…])( )/).map(y=>{const z=one(y,b);if(z===null&&/[A-Za-z]{2}/.test(y))miss.add(y);return z??y}).join('');
+const done=new WeakMap(),ATTR=['aria-label','title','placeholder'];
+function text(n){
+  const d=done.get(n),src=d&&d.out===n.data?d.src:n.data,p=n.parentElement;if(p&&p.closest('script,style,textarea,[translate=no]'))return;
+  const out=say(src);done.set(n,{src,out});if(out!==n.data)n.data=out;
+}
+function attrs(e){
+  if(e.dataset.ro){const h=e.dataset[lang]||e.dataset.en;if(e.getAttribute('href')!==h)e.setAttribute('href',h)}
+  if(e.closest('[translate=no]'))return;let d=done.get(e);if(!d)done.set(e,d={});
+  for(const a of ATTR){const v=e.getAttribute(a);if(v===null)continue;const src=d[a]&&d[a].out===v?d[a].src:v,out=say(src);d[a]={src,out};if(out!==v)e.setAttribute(a,out)}
+}
+function walk(n){
+  if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;
+  if(n.matches('.fxlang')&&!n.firstChild||n.querySelector('.fxlang:empty'))buttons();
+  attrs(n);const w=document.createTreeWalker(n,5);let x;while(x=w.nextNode())x.nodeType===3?text(x):x.attributes.length&&attrs(x);
+}
+const LABEL={ro:'Limba',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua',id:'Bahasa',zh:'语言'};
+function buttons(){
+  for(const e of document.querySelectorAll('.fxlang')){e.setAttribute('translate','no');
+    if(!e.firstChild)e.innerHTML=`<select data-fxlang>${Object.keys(NAMES).map(k=>`<option lang="${k}" value="${k}">${NAMES[k]}</option>`).join('')}</select>`;
+    e.firstChild.value=lang;e.firstChild.setAttribute('aria-label',lang==='en'?'Language':LABEL[lang]+' / Language')}
+}
+const title=document.title;
+function apply(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.title=lang==='en'?title:one(title,book(lang))||title;buttons();walk(document.body)}
+const load=l=>l==='en'||FXT[l]?Promise.resolve():new Promise((yes,no)=>{const f=document.createElement('script');f.src=FXL.file(l);f.onload=()=>FXT[l]?yes():no();f.onerror=()=>{f.remove();no()};document.head.append(f)});
+let want=lang;
+async function change(l,save){
+  if(window.FXPAGE){if(l===lang)return;if(save)try{localStorage.setItem(KEY,l)}catch(e){}location.href=FXPAGE.all+location.search;return} // this address is only in one language
+  want=l;try{await load(l)}catch(e){if(want===l){want=lang;buttons()}return} // no connection: stay with the language there is
+  if(want!==l)return;lang=l;if(save)try{localStorage.setItem(KEY,l)}catch(e){}
+  apply();dispatchEvent(new Event('fxlang'));
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-fxlang]')){e.stopPropagation();change(e.target.value,true)}},true);
+window.FX={say,miss,get lang(){return lang}};
+apply();
+new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else if(!m.target.closest('[translate=no]'))attrs(m.target)})
+  .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+const follow=()=>{const l=FXL.saved();if(l&&l!==lang&&!window.FXPAGE)change(l)}; // chosen in another tab, or on a page the player comes back from
+addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+})();
+</script>
+<script>
+/* Display & Audio: one panel for every game. The build puts it into each page (see panel() in build-site.py).
+   A choice made here is kept in "fuxi-display" and then counts in all games. Nothing is written there before the
+   player chooses something, so until then every game keeps the settings it had. */
+function fxPanel(o){
+  // o.get(k), o.set(k,v,byPlayer) reach the game's own settings: mute, pace, and size where the game has its own sizes
+  const KEY='fuxi-display',ALL={size:[0,1,2],theme:['own','contrast','light'],pace:['slow','mid','fast'],mute:[false,true]},root=document.documentElement;
+  const w=o.words||{title:'Display & Audio',size:'Size',sizes:['Standard','Large','Extra large'],theme:'Theme',themes:['Original','High contrast','Light colors'],pace:'Computer speed',paces:['Relaxed','Normal','Quick'],mute:'Sound',mutes:['On','Off'],note:'These choices apply to all Fuxi Games on this device.',done:'Done'};
+  const read=()=>{let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}const r={};if(s&&typeof s==='object')for(const k in ALL)if(ALL[k].includes(s[k]))r[k]=s[k];return r};
+  const write=(k,v)=>{try{localStorage.setItem(KEY,JSON.stringify({...read(),[k]:v}))}catch(e){}};
+  // games without sizes of their own: texts, buttons and menus grow; the board already fills the screen
+  let size=0;
+  function grow(){
+    if(o.sizes)return;root.style.removeProperty('--z');root.style.removeProperty('--zh');
+    const z=parseFloat(getComputedStyle(root).getPropertyValue('--z'))||1;
+    if(size){root.style.setProperty('--z',String(z*(innerWidth>345?[1,1.12,1.25]:[1,1.04,1.08])[size]));root.style.setProperty('--zh',String(z))}
+  }
+  const get=k=>k==='size'&&!o.sizes?size:k==='theme'?root.dataset.theme||'own':o.get(k);
+  function set(k,v,by){
+    if(k==='size'&&!o.sizes){size=v;grow();dispatchEvent(new Event('resize'))}
+    else if(k==='theme'){if(v==='own')delete root.dataset.theme;else root.dataset.theme=v;dispatchEvent(new Event('resize'))}
+    else o.set(k,v,by);
+  }
+  const follow=()=>{const s=read();for(const k in s)if((k!=='pace'||o.pace)&&get(k)!==s[k])set(k,s[k],false);if(box.open)draw()};
+  const box=document.createElement('dialog');box.id='fxp';box.setAttribute('aria-labelledby','fxpT');
+  const row=(k,label,vals,names)=>`<div class="r" role="group" aria-label="${label}"><b>${label}</b><div>${vals.map((v,i)=>`<button type="button" data-p="${k}" data-v="${i}" aria-pressed="${get(k)===v}">${names[i]}</button>`).join('')}</div></div>`;
+  function draw(){
+    const a=document.activeElement,f=a&&box.contains(a)?a.id?'#'+a.id:`[data-p=${a.dataset.p}][data-v="${a.dataset.v}"]`:null,sz=o.sizes||ALL.size;
+    box.innerHTML=`<div class="in"><h2 id="fxpT">${w.title.replace('&','&amp;')}</h2>${row('size',w.size,sz,sz.map(i=>w.sizes[i]))}${row('theme',w.theme,ALL.theme,w.themes)}${o.pace&&o.pace()?row('pace',w.pace,ALL.pace,w.paces):''}${row('mute',w.mute,ALL.mute,w.mutes)}<p>${w.note}</p><button type="button" id="fxpX">${w.done}</button></div>`;
+    if(f){const e=box.querySelector(f);if(e)e.focus({preventScroll:true})}
+  }
+  box.addEventListener('click',e=>{
+    e.stopPropagation();const b=e.target.closest('button');
+    if(e.target===box||b&&b.id==='fxpX')return box.close();
+    if(!b)return;const k=b.dataset.p,v=(k==='size'&&o.sizes||ALL[k])[+b.dataset.v];
+    if(get(k)!==v)set(k,v,true);write(k,v);draw();
+  });
+  // the game under the panel must not take these for its own
+  for(const e of['pointerdown','pointerup','pointermove','keydown','keyup'])box.addEventListener(e,x=>x.stopPropagation());
+  document.body.append(box);
+  function open(){if(box.open)return;if(o.open)o.open();draw();box.showModal?box.showModal():box.setAttribute('open','');const e=box.querySelector('[aria-pressed=true]');if(e)e.focus({preventScroll:true})}
+  addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-panel]');if(b){e.preventDefault();e.stopPropagation();open()}},true);
+  // the computer speed can also be chosen when starting a game
+  addEventListener('click',e=>{if(o.pace&&e.target.closest&&e.target.closest('[data-k=pace],[data-g=pace]'))write('pace',get('pace'))});
+  addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+  let was='';addEventListener('resize',()=>{const n=innerWidth+'x'+innerHeight;if(n!==was){was=n;grow()}},true);
+  follow();
+}
+</script>
+<script>
+/* Looking for players: a turning globe inside a ring that runs down. Used by every game with online play as <fx-globe></fx-globe>.
+   The land is a rough outline drawn for this site: a list of longitude, latitude pairs for each piece. */
+{
+const LAND=['-168 66 -156 71 -125 70 -95 72 -82 68 -94 60 -82 55 -78 62 -65 60 -56 52 -66 45 -70 42 -76 35 -81 31 -80 25 -84 30 -97 27 -97 20 -88 21 -87 16 -83 10 -78 8 -85 11 -95 16 -105 20 -113 30 -118 34 -124 41 -124 48 -135 58 -152 59 -165 55 -158 60','-72 78 -60 82 -30 83 -20 75 -25 69 -42 60 -52 65 -56 73','-78 8 -72 12 -60 9 -50 1 -35 -6 -39 -16 -48 -27 -57 -36 -65 -42 -68 -53 -74 -50 -72 -35 -70 -19 -80 -5 -80 1','-6 35 10 37 20 32 32 31 37 21 43 12 51 11 40 -4 40 -15 33 -26 26 -34 18 -34 12 -17 13 -5 9 4 -5 5 -13 9 -17 15 -13 26','-9 37 -1 37 3 42 9 44 16 39 13 45 20 41 23 37 27 41 36 36 34 31 43 13 52 16 59 23 51 28 57 26 67 25 73 17 77 8 80 14 88 22 94 17 98 8 103 2 101 13 106 10 109 13 106 20 117 24 122 31 119 37 126 38 128 35 129 41 140 49 142 59 155 60 156 51 163 58 178 63 179 69 140 73 105 77 70 73 45 68 30 70 15 68 5 61 8 57 12 56 18 60 22 65 24 60 20 55 9 54 -1 49 -2 44 -9 43','-5 50 1 52 -3 58 -6 57','131 32 140 36 142 44 139 38','44 -24 50 -16 47 -25','96 5 105 -5 103 -4','109 1 117 6 116 -3 111 -3','132 -2 147 -6 150 -10 138 -8','114 -22 122 -17 131 -12 136 -12 140 -17 143 -11 150 -23 153 -30 149 -38 140 -37 131 -31 118 -35 115 -33','173 -35 178 -38 168 -46','-24 65 -14 65 -19 63','-180 -74 -120 -74 -60 -66 0 -70 60 -67 120 -67 180 -74 180 -89 -180 -89'].map(s=>{
+  const a=s.split(' ').map(Number),p=[],q=[];for(let i=0;i<a.length;i+=2)p.push([a[i],a[i+1]]);
+  p.forEach((u,i)=>{const v=p[(i+1)%p.length],n=Math.max(1,Math.ceil(Math.hypot(v[0]-u[0],v[1]-u[1])/6));for(let k=0;k<n;k++)q.push([(u[0]+(v[0]-u[0])*k/n)*Math.PI/180,(u[1]+(v[1]-u[1])*k/n)*Math.PI/180])});return q});
+const SECS=25,TILT=.35;
+customElements.define('fx-globe',class extends HTMLElement{
+  connectedCallback(){
+    this.setAttribute('aria-hidden','true');this.innerHTML='<canvas></canvas>';const t0=performance.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const step=t=>{if(!this.isConnected)return;this.draw(Math.max(0,t-t0)/1000,still);this.f=requestAnimationFrame(step)};step(t0);
+  }
+  disconnectedCallback(){cancelAnimationFrame(this.f)}
+  draw(t,still){
+    const c=this.firstChild,w=this.clientWidth,d=Math.min(3,devicePixelRatio||1);if(!w)return;if(c.width!==Math.round(w*d))c.width=c.height=Math.round(w*d);
+    const g=c.getContext('2d'),m=w/2,R=m*.8,turn=still?.3:t*.55,TAU=Math.PI*2;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,w);
+    g.lineWidth=m*.07;g.lineCap='round';g.strokeStyle='rgba(60,40,20,.18)';g.beginPath();g.arc(m,m,m*.94,0,TAU);g.stroke();
+    const left=Math.max(0,1-t/SECS);if(left){g.strokeStyle='#d98200';g.beginPath();g.arc(m,m,m*.94,-Math.PI/2,-Math.PI/2+TAU*left);g.stroke()}
+    const sea=g.createRadialGradient(m-R*.35,m-R*.4,R*.1,m,m,R);sea.addColorStop(0,'#7cc4e8');sea.addColorStop(.6,'#2f7fb8');sea.addColorStop(1,'#134a78');
+    g.fillStyle=sea;g.beginPath();g.arc(m,m,R,0,TAU);g.fill();g.save();g.clip();
+    const at=(lo,la)=>{const l=lo+turn,y=Math.sin(la),q=Math.cos(la),z=q*Math.cos(l);return[q*Math.sin(l),y*Math.cos(TILT)-z*Math.sin(TILT),y*Math.sin(TILT)+z*Math.cos(TILT)]};
+    g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.22)';
+    for(let k=0;k<12;k++){g.beginPath();let on=0;for(let a=-80;a<=80;a+=8){const[x,y,z]=at(k*TAU/12,a*Math.PI/180);if(z<0){on=0;continue}g[on?'lineTo':'moveTo'](m+x*R,m-y*R);on=1}g.stroke()}
+    for(let a=-60;a<=60;a+=30){g.beginPath();let on=0;for(let k=0;k<=48;k++){const[x,y,z]=at(k*TAU/48,a*Math.PI/180);if(z<0){on=0;continue}g[on?'lineTo':'moveTo'](m+x*R,m-y*R);on=1}g.stroke()}
+    g.fillStyle='#69a84f';g.strokeStyle='#e9f5d0';g.lineWidth=Math.max(1,m*.012);
+    for(const p of LAND){let seen=0;g.beginPath();p.forEach(([lo,la],i)=>{let[x,y,z]=at(lo,la);if(z<0){const h=Math.hypot(x,y)||1;x/=h;y/=h}else seen=1;g[i?'lineTo':'moveTo'](m+x*R,m-y*R)});if(seen){g.closePath();g.fill();g.stroke()}}
+    const sh=g.createRadialGradient(m-R*.4,m-R*.45,R*.2,m,m,R*1.05);sh.addColorStop(0,'rgba(255,255,255,.28)');sh.addColorStop(.5,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(0,15,40,.5)');g.fillStyle=sh;g.fillRect(0,0,w,w);g.restore();
+  }
+});
+}
+// who stops looking leaves the waiting line at once, so that nobody is matched with someone who is gone
+const fxTag=()=>Math.random().toString(36).slice(2,12);
+function fxLeave(key,tag){const b=new Blob([JSON.stringify({key,leave:tag})],{type:'application/json'});try{if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/match',b)))throw 0}catch(e){fetch('/api/match',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key,leave:tag}),keepalive:true}).catch(()=>{})}}
+</script>
+<script>
+/* seat labels: who sits there, a person or the computer? A sign and a word, so that color alone never tells. The build copies this into every game */
+const SEAT_PC='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11 2h2v3h5a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h5zM8.500 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 15v2h8v-2z" fill-rule="evenodd"/></svg>';
+const SEAT_MAN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="7" r="5"/><path d="M2.500 22c0-5.500 4-8.500 9.500-8.500s9.500 3 9.500 8.500z"/></svg>';
+function seatTag(q,w=['Computer','Player','away, computer playing','reconnecting']){
+  const pc=!q||q.bot||q.away;
+  // someone who is away keeps the place: the sign says who is playing now, the hint says the rest
+  return `<span class="kind ${pc?'isbot':'isman'}${!pc&&q.off?' isoff':''}"${q&&!q.bot&&q.away?` title="${w[2]}"`:''}>${pc?SEAT_PC:SEAT_MAN}<span>${w[pc?0:q.off?3:1]}</span></span>`;
+}
+</script>
+<script>
+/* Canasta rules engine + computer players for Fuxi Games.
+   Pure logic, no DOM: works in the browser (global `Canasta`) and in Node.
+   Card ids 0-103 are two standard decks (id % 52, suit = id/13, rank = id%13
+   with 0=Two .. 12=Ace, suits Clubs/Diamonds/Spades/Hearts as in cards.js);
+   ids 104-107 are the four jokers.
+   Every action leaves S.ev, which says what happened; tell(S.ev, names) puts it into words.
+   Seats: 0 You, 1 Otto, 2 Mira (your partner), 3 Nora. Team = seat % 2. */
+const Canasta = (() => {
+  'use strict';
+  const NAMES = ['You', 'Otto', 'Mira', 'Nora'];
+  const TARGET = 5000;
+  const RANK_NAMES = { 4: 'Fours', 5: 'Fives', 6: 'Sixes', 7: 'Sevens', 8: 'Eights', 9: 'Nines', 10: 'Tens', 11: 'Jacks', 12: 'Queens', 13: 'Kings', 14: 'Aces' };
+  const RANK_ONE = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten', 11: 'Jack', 12: 'Queen', 13: 'King', 14: 'Ace' };
+  const SUITS = ['Clubs', 'Diamonds', 'Spades', 'Hearts'];
+
+  const isJoker = id => id >= 104;
+  const rank = id => isJoker(id) ? 0 : (id % 52) % 13 + 2;        // 2..14, joker 0
+  const suit = id => isJoker(id) ? -1 : Math.floor((id % 52) / 13);
+  const isWild = id => isJoker(id) || rank(id) === 2;
+  const isRed3 = id => rank(id) === 3 && (suit(id) === 1 || suit(id) === 3);
+  const isBlack3 = id => rank(id) === 3 && (suit(id) === 0 || suit(id) === 2);
+  const isNatural = id => !isWild(id) && rank(id) >= 4;
+  function cardValue(id) {
+    if (isJoker(id)) return 50;
+    const r = rank(id);
+    if (r === 14 || r === 2) return 20;
+    if (r >= 8) return 10;
+    if (r >= 4) return 5;
+    if (r === 3) return isBlack3(id) ? 5 : 0; // red threes score as a bonus, not card value
+    return 0;
+  }
+  const cardName = id => isJoker(id) ? 'Joker' : RANK_ONE[rank(id)] + ' of ' + SUITS[suit(id)];
+  const teamOf = seat => seat % 2;
+  // what happened, in whole sentences: names[0] is the person reading it
+  function tell(e, names) {
+    if (!e) return '';
+    if (e.k === 'empty') return 'The stock is empty — the hand ends.';
+    const me = e.p === 0, who = me ? 'You' : (names || NAMES)[e.p], out = e.out ? ' ' + who + ' went out!' : '';
+    if (e.k === 'stuck') return who + ' cannot move — the hand ends.';
+    if (e.k === 'draw') return who + ' drew from the stock.' + (e.reds ? ' A red three was set aside for the bonus.' : '');
+    if (e.k === 'take') return who + ' took the discard pile (' + e.n + (e.n === 1 ? ' card' : ' cards') + ') and melded the ' + cardName(e.c) + '.' + out;
+    if (e.k === 'meld') return who + ' melded ' + RANK_NAMES[e.r].toLowerCase() + ' (' + e.n + ' cards).' + (e.can ? ' That is a canasta!' : '') + out;
+    return who + ' discarded the ' + cardName(e.c) + '.' + (isWild(e.c) ? ' The pile is frozen.' : '') + out + (e.end ? ' The hand ends.' : '');
+  }
+  const done = (S, ev, more) => { S.ev = ev; return Object.assign({ ok: true, msg: tell(ev) }, more); };
+  const sumValues = ids => ids.reduce((a, id) => a + cardValue(id), 0);
+
+  function initialRequirement(matchScore) {
+    if (matchScore < 0) return 15;
+    if (matchScore < 1500) return 50;
+    if (matchScore < 3000) return 90;
+    return 120;
+  }
+
+  function sortHand(hand) {
+    const key = id => isJoker(id) ? -2 : rank(id) === 2 ? -1 : rank(id);
+    return hand.sort((a, b) => key(b) - key(a) || suit(a) - suit(b) || a - b);
+  }
+
+  function shuffle(a, rng) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function newMatch(rng) {
+    const S = {
+      match: [0, 0], handNo: 0, dealer: 3, target: TARGET,
+      stock: [], pile: [], frozen: false, hands: [[], [], [], []],
+      melds: [{}, {}], reds: [[], []], initialDone: [false, false],
+      turn: 0, phase: 'draw', turns: 0, wentOut: -1, lastScore: null,
+      initialThisTurn: 0, drewThisTurn: false
+    };
+    newHand(S, rng || Math.random);
+    return S;
+  }
+
+  function drawReplacement(S, seat) {
+    // Draw one non-red-three card into the hand, setting red threes aside.
+    // Returns the card drawn, or null if the stock ran out.
+    while (S.stock.length) {
+      const c = S.stock.pop();
+      if (isRed3(c)) { S.reds[teamOf(seat)].push(c); continue; }
+      S.hands[seat].push(c);
+      return c;
+    }
+    return null;
+  }
+
+  function newHand(S, rng) {
+    rng = rng || Math.random;
+    S.handNo++;
+    S.dealer = (S.dealer + 1) % 4;
+    const deck = shuffle(Array.from({ length: 108 }, (_, i) => i), rng);
+    S.stock = deck;
+    S.pile = []; S.frozen = false;
+    S.hands = [[], [], [], []];
+    S.melds = [{}, {}]; S.reds = [[], []];
+    S.initialDone = [false, false];
+    S.wentOut = -1; S.turns = 0; S.initialThisTurn = 0; S.drewThisTurn = false;
+    S.ev = null; S.back = null; S.melded = 0;
+    for (let k = 0; k < 11; k++)
+      for (let s = 0; s < 4; s++) S.hands[(S.dealer + 1 + s) % 4].push(S.stock.pop());
+    // Red threes dealt are set aside for the bonus and replaced.
+    for (let s = 0; s < 4; s++) {
+      let guard = 0;
+      while (S.hands[s].some(isRed3) && guard++ < 20) {
+        const i = S.hands[s].findIndex(isRed3);
+        S.reds[teamOf(s)].push(S.hands[s].splice(i, 1)[0]);
+        drawReplacement(S, s);
+      }
+      sortHand(S.hands[s]);
+    }
+    // Upcard starts the discard pile. A red three goes to the bottom of the
+    // stock and we flip again; a wild card freezes the pile from the start.
+    let up = S.stock.pop();
+    let guard = 0;
+    while (isRed3(up) && guard++ < 8) { S.stock.unshift(up); up = S.stock.pop(); }
+    S.pile = [up];
+    S.frozen = isWild(up);
+    S.turn = (S.dealer + 1) % 4;
+    S.phase = 'draw';
+    return S;
+  }
+
+  const meldRanks = (S, team) => Object.keys(S.melds[team]).map(Number).sort((a, b) => b - a);
+  const hasCanasta = (S, team) => meldRanks(S, team).some(r => S.melds[team][r].length >= 7);
+  const teamMelded = (S, team) => meldRanks(S, team).length > 0;
+
+  /* Validate a set of cards as a meld (new, or added to an existing meld of
+     targetRank). Returns {ok, rank, value, reason}. */
+  function validateMeld(S, team, ids, targetRank) {
+    if (!ids || ids.length === 0) return { ok: false, reason: 'Select cards to meld.' };
+    if (new Set(ids).size !== ids.length) return { ok: false, reason: 'Duplicate cards.' };
+    if (ids.some(isRed3)) return { ok: false, reason: 'Red threes are never melded — they score as a bonus.' };
+    if (ids.some(isBlack3)) return { ok: false, reason: 'Black threes cannot be melded in this game. Discard one to block the pile.' };
+    const naturals = ids.filter(isNatural);
+    const wilds = ids.filter(isWild);
+    const existing = targetRank != null ? (S.melds[team][targetRank] || null) : null;
+    if (naturals.length === 0) {
+      if (!existing) return { ok: false, reason: 'A meld needs at least two natural cards of the same rank.' };
+      const exNat = existing.filter(isNatural).length;
+      const exWild = existing.filter(isWild).length;
+      if (exWild + wilds.length > exNat)
+        return { ok: false, reason: 'Wild cards may never outnumber the natural cards in a meld.' };
+      return { ok: true, rank: targetRank, value: sumValues(ids) };
+    }
+    const r = rank(naturals[0]);
+    if (naturals.some(id => rank(id) !== r))
+      return { ok: false, reason: 'All natural cards in a meld must be the same rank.' };
+    if (targetRank != null && targetRank !== r)
+      return { ok: false, reason: 'Those cards do not match that meld.' };
+    const meld = S.melds[team][r] || null;
+    if (!meld) {
+      if (naturals.length < 2) return { ok: false, reason: 'A new meld needs at least two natural cards of the same rank.' };
+      if (ids.length < 3) return { ok: false, reason: 'A meld needs at least three cards.' };
+      if (wilds.length > naturals.length)
+        return { ok: false, reason: 'Wild cards may never outnumber the natural cards in a meld.' };
+    } else {
+      const exNat = meld.filter(isNatural).length;
+      const exWild = meld.filter(isWild).length;
+      if (exWild + wilds.length > exNat + naturals.length)
+        return { ok: false, reason: 'Wild cards may never outnumber the natural cards in a meld.' };
+    }
+    return { ok: true, rank: r, value: sumValues(ids) };
+  }
+
+  function canTake(S, seat) {
+    const team = teamOf(seat);
+    const no = reason => ({ ok: false, reason });
+    if (S.phase !== 'draw') return no('You have already drawn this turn.');
+    if (S.pile.length === 0) return no('The discard pile is empty.');
+    const top = S.pile[S.pile.length - 1];
+    if (isBlack3(top)) return no('A black three on top blocks the pile.');
+    if (isRed3(top)) return no('That pile cannot be taken.');
+    if (isWild(top)) return no('A wild card on top freezes the pile — nobody can take it this turn.');
+    const r = rank(top);
+    const pair = S.hands[seat].filter(id => isNatural(id) && rank(id) === r).slice(0, 2);
+    const hasPair = pair.length === 2;
+    const hasMeld = !!S.melds[team][r];
+    if (S.frozen && !hasPair)
+      return no('The pile is frozen: you need a natural pair of ' + RANK_NAMES[r].toLowerCase() + ' in hand to take it.');
+    if (!S.frozen && !hasPair && !hasMeld)
+      return no('To take the pile, the top card must match a natural pair in your hand or a meld your team already has.');
+    const forcedValue = cardValue(top) + (hasPair ? sumValues(pair) : 0);
+    if (!S.initialDone[team] && forcedValue < initialRequirement(S.match[team]))
+      return no('Your first meld must be worth at least ' + initialRequirement(S.match[team]) +
+        ' points; taking the pile would only meld ' + forcedValue + '.');
+    // after taking the pile there has to be a move: two cards (one is discarded), or a canasta to go out with
+    const left = S.hands[seat].length + S.pile.slice(0, -1).filter(id => !isRed3(id)).length;
+    const room = n => hasCanasta(S, team) || (S.melds[team][r] || []).length + 1 + n >= 7 || left - n >= 2;
+    const use = hasPair && (room(2) || S.frozen || !hasMeld) ? pair : [];
+    if (!room(use.length)) return no('Your team needs a canasta (a meld of seven) before you can go out.');
+    return { ok: true, top, rank: r, pair: use, viaMeld: hasMeld, forcedValue };
+  }
+
+  const fail = reason => ({ ok: false, reason });
+
+  function drawStock(S, seat) {
+    if (S.phase !== 'draw' || S.turn !== seat) return fail('It is not your draw.');
+    if (S.stock.length === 0) { endHand(S, -1); return done(S, { k: 'empty', p: seat }, { ended: true }); }
+    const before = S.reds[teamOf(seat)].length;
+    const c = drawReplacement(S, seat);
+    // the last card was a red three: there is nothing left to replace it with, so the hand ends
+    if (c == null) { endHand(S, -1); return done(S, { k: 'empty', p: seat }, { ended: true }); }
+    sortHand(S.hands[seat]);
+    S.phase = 'play'; S.drewThisTurn = true; S.initialThisTurn = 0;
+    const reds = S.reds[teamOf(seat)].length - before;
+    mark(S);
+    return done(S, { k: 'draw', p: seat, reds }, { card: c });
+  }
+
+  function takePile(S, seat) {
+    if (S.turn !== seat) return fail('It is not your turn.');
+    const chk = canTake(S, seat);
+    if (!chk.ok) return fail(chk.reason);
+    const team = teamOf(seat);
+    const pile = S.pile.slice();
+    const top = pile.pop();
+    // Meld the top card at once, with the natural pair if one was required/used.
+    const meldCards = [top];
+    if (chk.pair.length === 2) {
+      for (const id of chk.pair) S.hands[seat].splice(S.hands[seat].indexOf(id), 1);
+      meldCards.push(...chk.pair);
+    }
+    if (!S.melds[team][chk.rank]) S.melds[team][chk.rank] = [];
+    S.melds[team][chk.rank].push(...meldCards);
+    S.initialDone[team] = true;
+    // The rest of the pile goes into the hand (any red threes score as bonus).
+    for (const id of pile) {
+      if (isRed3(id)) S.reds[team].push(id);
+      else S.hands[seat].push(id);
+    }
+    S.pile = []; S.frozen = false;
+    sortHand(S.hands[seat]);
+    S.phase = 'play'; S.drewThisTurn = true; S.initialThisTurn = 0;
+    const ev = { k: 'take', p: seat, n: pile.length + 1, c: top };
+    if (!S.hands[seat].length) { ev.out = true; endHand(S, team); return done(S, ev, { ended: true }); }
+    mark(S);
+    return done(S, ev);
+  }
+
+  // the state right after drawing, so that the melds of this turn can be taken back
+  function mark(S) {
+    const t = teamOf(S.turn);
+    S.back = JSON.stringify({ hand: S.hands[S.turn], melds: S.melds[t], initialDone: S.initialDone[t] }); S.melded = 0;
+  }
+  function undo(S, seat) {
+    if (S.phase !== 'play' || S.turn !== seat || !S.melded || !S.back) return fail('It is not your turn.');
+    const b = JSON.parse(S.back), t = teamOf(seat);
+    S.hands[seat] = b.hand; S.melds[t] = b.melds; S.initialDone[t] = b.initialDone; S.initialThisTurn = 0; S.melded = 0;
+    S.ev = { k: 'undo', p: seat };
+    return { ok: true, msg: 'Melds undone. Meld again, or discard.' };
+  }
+
+  function meld(S, seat, ids, targetRank) {
+    if (S.phase !== 'play' || S.turn !== seat) return fail('You can meld after drawing, on your turn.');
+    const team = teamOf(seat);
+    if (!ids.every(id => S.hands[seat].includes(id))) return fail('Those cards are not in your hand.');
+    const v = validateMeld(S, team, ids, targetRank);
+    if (!v.ok) return fail(v.reason);
+    const remaining = S.hands[seat].length - ids.length;
+    const meldAfter = (S.melds[team][v.rank] || []).length + ids.length;
+    const canastaAfter = hasCanasta(S, team) || meldAfter >= 7;
+    if (remaining === 0 && !canastaAfter)
+      return fail('Your team needs a canasta (a meld of seven) before you can go out.');
+    if (remaining === 1 && !canastaAfter && S.hands[seat].filter(id => !ids.includes(id)).length === 1) {
+      // Allowed, but the player must keep a discard they can legally make;
+      // discarding the last card without a canasta is rejected at discard time.
+    }
+    for (const id of ids) S.hands[seat].splice(S.hands[seat].indexOf(id), 1);
+    if (!S.melds[team][v.rank]) S.melds[team][v.rank] = [];
+    S.melds[team][v.rank].push(...ids);
+    if (!S.initialDone[team]) {
+      S.initialThisTurn += v.value;
+      if (S.initialThisTurn >= initialRequirement(S.match[team])) S.initialDone[team] = true;
+    }
+    sortHand(S.hands[seat]);
+    const madeCanasta = meldAfter >= 7 && meldAfter - ids.length < 7;
+    S.melded = (S.melded || 0) + 1;
+    const ev = { k: 'meld', p: seat, r: v.rank, n: S.melds[team][v.rank].length, can: madeCanasta };
+    if (remaining === 0) { ev.out = true; endHand(S, team); return done(S, ev, { ended: true }); }
+    return done(S, ev);
+  }
+
+  function discard(S, seat, id) {
+    if (S.phase !== 'play' || S.turn !== seat) return fail('You can discard after drawing, on your turn.');
+    const team = teamOf(seat);
+    if (!S.hands[seat].includes(id)) return fail('That card is not in your hand.');
+    if (!S.initialDone[team] && teamMelded(S, team) && S.initialThisTurn > 0)
+      return fail('Your first melds this turn total ' + S.initialThisTurn + ' points; you need ' +
+        initialRequirement(S.match[team]) + ' before you can discard. Meld more, or undo.');
+    if (S.hands[seat].length === 1 && !hasCanasta(S, team))
+      return fail('Your team needs a canasta before you can go out. Keep a card back, or undo a meld.');
+    S.hands[seat].splice(S.hands[seat].indexOf(id), 1);
+    S.pile.push(id);
+    if (isWild(id)) S.frozen = true;
+    S.turns++;
+    const ev = { k: 'discard', p: seat, c: id }; S.back = null; S.melded = 0;
+    if (S.hands[seat].length === 0) { ev.out = true; endHand(S, team); return done(S, ev, { ended: true }); }
+    if (S.turns > 600) { ev.end = true; endHand(S, -1); return done(S, ev, { ended: true }); }
+    S.turn = (seat + 1) % 4;
+    S.phase = 'draw'; S.drewThisTurn = false; S.initialThisTurn = 0;
+    return done(S, ev);
+  }
+
+  function endHandIfStuck(S, seat) {
+    // Stock empty and the player does not / cannot take the pile.
+    if (S.phase === 'draw' && S.turn === seat && S.stock.length === 0) {
+      endHand(S, -1);
+      return done(S, { k: 'empty', p: seat }, { ended: true });
+    }
+    return fail('The hand is not stuck.');
+  }
+
+  function scoreTeam(S, team, wentOutTeam) {
+    const lines = [];
+    let meldPoints = 0, canastaBonus = 0;
+    for (const r of meldRanks(S, team)) {
+      const cards = S.melds[team][r];
+      meldPoints += sumValues(cards);
+      if (cards.length >= 7) {
+        const natural = cards.every(id => !isWild(id));
+        canastaBonus += natural ? 500 : 300;
+        lines.push({ label: (natural ? 'Natural canasta' : 'Mixed canasta') + ' (' + RANK_NAMES[r].toLowerCase() + ')', points: natural ? 500 : 300 });
+      }
+    }
+    lines.unshift({ label: 'Cards melded', points: meldPoints });
+    const redCount = S.reds[team].length;
+    let redBonus = 0;
+    if (redCount) {
+      const base = redCount === 4 ? 800 : redCount * 100;
+      redBonus = teamMelded(S, team) ? base : -base;
+      lines.push({ label: 'Red threes × ' + redCount + (teamMelded(S, team) ? '' : ' (no meld — counts against you)'), points: redBonus });
+    }
+    let outBonus = 0;
+    if (wentOutTeam === team) { outBonus = 100; lines.push({ label: 'Going out', points: 100 }); }
+    let penalty = 0;
+    for (const seat of [team, team + 2]) penalty += sumValues(S.hands[seat]);
+    if (penalty) lines.push({ label: 'Cards left in hand', points: -penalty });
+    const total = meldPoints + canastaBonus + redBonus + outBonus - penalty;
+    return { lines, total, meldPoints, canastaBonus, redBonus, outBonus, penalty };
+  }
+
+  function endHand(S, wentOutTeam) {
+    S.wentOut = wentOutTeam;
+    const scores = [scoreTeam(S, 0, wentOutTeam), scoreTeam(S, 1, wentOutTeam)];
+    S.match[0] += scores[0].total;
+    S.match[1] += scores[1].total;
+    S.lastScore = { handNo: S.handNo, wentOut: wentOutTeam, teams: scores, match: S.match.slice() };
+    const done = (S.match[0] >= TARGET || S.match[1] >= TARGET) && S.match[0] !== S.match[1];
+    S.phase = done ? 'matchOver' : 'handOver';
+    return S.lastScore;
+  }
+
+  /* ---------------- computer players ---------------- */
+
+  function handCounts(hand) {
+    const m = new Map();
+    for (const id of hand) if (isNatural(id)) {
+      if (!m.has(rank(id))) m.set(rank(id), []);
+      m.get(rank(id)).push(id);
+    }
+    return m;
+  }
+
+  // All melds the AI would like to make right now, best first.
+  function plannedMelds(S, seat) {
+    const team = teamOf(seat);
+    const hand = S.hands[seat].slice();
+    const counts = handCounts(hand);
+    const wilds = hand.filter(isWild).sort((a, b) => cardValue(a) - cardValue(b)); // spend 2s before jokers
+    const plans = [];
+    const used = new Set();
+    // 1. Add naturals to existing melds (completing a canasta first).
+    const ranks = [...counts.keys()].sort((a, b) => {
+      const ma = S.melds[team][a] ? S.melds[team][a].length : 0;
+      const mb = S.melds[team][b] ? S.melds[team][b].length : 0;
+      return mb - ma || b - a;
+    });
+    for (const r of ranks) {
+      if (S.melds[team][r]) {
+        const ids = counts.get(r).slice();
+        plans.push({ ids, rank: r, value: sumValues(ids), why: 'add' });
+        ids.forEach(id => used.add(id));
+      }
+    }
+    // 2. New melds from three or more naturals.
+    for (const r of ranks) {
+      if (S.melds[team][r]) continue;
+      const ids = counts.get(r).filter(id => !used.has(id));
+      if (ids.length >= 3) {
+        plans.push({ ids: ids.slice(), rank: r, value: sumValues(ids), why: 'new' });
+        ids.forEach(id => used.add(id));
+      }
+    }
+    // 3. Pairs completed with a wild card: only for the initial meld, a big
+    //    hand, or high ranks — wild cards are precious.
+    let wi = 0;
+    for (const r of ranks) {
+      if (S.melds[team][r]) continue;
+      const ids = counts.get(r).filter(id => !used.has(id));
+      if (ids.length === 2 && wi < wilds.length) {
+        const want = !S.initialDone[team] || hand.length >= 14 || r >= 13;
+        if (want) {
+          const meldIds = [...ids, wilds[wi++]];
+          plans.push({ ids: meldIds, rank: r, value: sumValues(meldIds), why: 'pair-wild' });
+          meldIds.forEach(id => used.add(id));
+        }
+      }
+    }
+    // 4. A wild card to complete a canasta (meld of six), or to grow a meld
+    //    of five when holding several wilds.
+    for (const r of meldRanks(S, team)) {
+      const size = S.melds[team][r].length +
+        plans.filter(p => p.rank === r).reduce((a, p) => a + p.ids.length, 0);
+      const exWild = S.melds[team][r].filter(isWild).length;
+      const exNat = S.melds[team][r].filter(isNatural).length +
+        plans.filter(p => p.rank === r).reduce((a, p) => a + p.ids.filter(isNatural).length, 0);
+      if (wi < wilds.length && exWild + 1 <= exNat && (size === 6 || (size === 5 && wilds.length - wi >= 2))) {
+        const id = wilds[wi++];
+        plans.push({ ids: [id], rank: r, value: cardValue(id), why: 'wild-canasta' });
+        used.add(id);
+      }
+    }
+    return plans;
+  }
+
+  function aiDiscardChoice(S, seat) {
+    const team = teamOf(seat), opp = 1 - team;
+    const hand = S.hands[seat];
+    const counts = handCounts(hand);
+    let best = null, bestScore = -Infinity;
+    for (const id of hand) {
+      let sc = 0;
+      if (isBlack3(id)) sc += 60;                       // blocks the pile, worth little
+      else if (isWild(id)) sc -= 200;                   // almost never throw a wild
+      else {
+        const r = rank(id);
+        const held = counts.get(r) ? counts.get(r).length : 0;
+        if (held === 1) sc += 30;                       // singleton
+        if (held === 2) sc -= 25;                       // keep pairs
+        if (held >= 3) sc -= 60;                        // keep meld material
+        if (S.melds[team][r]) sc -= 20;                 // partner may add to it / we can next turn
+        if (S.melds[opp][r]) sc -= 45;                  // opponents could take the pile with it
+        sc += (14 - r) * 1.5;                           // prefer shedding low cards
+        sc -= cardValue(id) * 0.4;
+      }
+      if (sc > bestScore) { bestScore = sc; best = id; }
+    }
+    return best;
+  }
+
+  function aiWantsPile(S, seat) {
+    const chk = canTake(S, seat);
+    if (!chk.ok) return false;
+    const team = teamOf(seat);
+    const size = S.pile.length;
+    if (S.stock.length === 0) {
+      // With no stock, only take a pile that plausibly lets us go out.
+      return hasCanasta(S, team) && size <= 3 && S.hands[seat].length <= 6;
+    }
+    const meldSize = S.melds[team][chk.rank] ? S.melds[team][chk.rank].length : 0;
+    if (meldSize >= 6) return true;                     // completes / grows a canasta
+    if (!S.initialDone[team]) return size >= 2;         // gets the first meld down
+    if (size >= 5) return true;
+    if (size >= 3 && chk.pair.length === 2) return true;
+    if (size >= 2 && chk.viaMeld) return true;
+    if (S.hands[seat].length <= 4 && size >= 2) return true;
+    return false;
+  }
+
+  /* One AI action. Returns the action result (with .msg), or null if the
+     hand/match is over. Safe to call for any seat; the UI uses it for the
+     three computer seats and the simulation uses it for all four. */
+  function aiStep(S) {
+    if (S.phase === 'handOver' || S.phase === 'matchOver') return null;
+    const seat = S.turn, team = teamOf(seat);
+    if (S.phase === 'draw') {
+      if (aiWantsPile(S, seat)) return takePile(S, seat);
+      if (S.stock.length === 0) return endHandIfStuck(S, seat);
+      return drawStock(S, seat);
+    }
+    // phase 'play': meld one group at a time, then discard.
+    const plans = possible(S, seat, plannedMelds(S, seat));
+    if (plans.length) {
+      const totalPlanned = plans.reduce((a, p) => a + p.value, 0);
+      const initialOk = S.initialDone[team] ||
+        S.initialThisTurn + totalPlanned >= initialRequirement(S.match[team]);
+      if (initialOk) {
+        for (const p of plans) {
+          const remaining = S.hands[seat].length - p.ids.length;
+          const meldAfter = (S.melds[team][p.rank] || []).length + p.ids.length;
+          const canastaAfter = hasCanasta(S, team) || meldAfter >= 7;
+          if (remaining === 0 && !canastaAfter) continue;
+          if (remaining === 1 && !canastaAfter) continue; // keep a legal discard
+          const res = meld(S, seat, p.ids, p.rank);
+          if (res.ok) return res;
+        }
+      }
+    }
+    // Discard. If the only card left cannot legally be discarded (no
+    // canasta), the AI should not have melded down to it; as a safety net,
+    // end the hand rather than loop forever.
+    const id = aiDiscardChoice(S, seat);
+    const res = discard(S, seat, id);
+    if (!res.ok) {
+      if (undo(S, seat).ok) { const again = discard(S, seat, aiDiscardChoice(S, seat)); if (again.ok) return again; }
+      endHand(S, -1);
+      return done(S, { k: 'stuck', p: seat }, { ended: true });
+    }
+    return res;
+  }
+
+  // the planned melds that can all be laid down and still leave a move
+  function possible(S, seat, plans) {
+    const team = teamOf(seat), size = {}; let left = S.hands[seat].length, can = hasCanasta(S, team); const ok = [];
+    for (const p of plans) {
+      const n = (size[p.rank] ?? (S.melds[team][p.rank] || []).length) + p.ids.length;
+      if (left - p.ids.length < 2 && !can && n < 7) continue;
+      size[p.rank] = n; left -= p.ids.length; can = can || n >= 7; ok.push(p);
+    }
+    return ok;
+  }
+
+  /* One step for the computer, also when it takes over in the middle of a turn. timeUp: the player ran out of
+     time, so the turn is only finished: nothing is melded, and a card that is safe to lose is discarded. */
+  function autoMove(S, timeUp) {
+    if (S.phase !== 'draw' && S.phase !== 'play') return null;
+    const seat = S.turn, team = teamOf(seat);
+    // somebody's first meld that is not enough yet: it stays when the rest is in the hand, otherwise it is taken back
+    if (S.phase === 'play' && !S.initialDone[team] && S.initialThisTurn > 0 && (timeUp || S.initialThisTurn +
+      possible(S, seat, plannedMelds(S, seat)).reduce((a, p) => a + p.value, 0) < initialRequirement(S.match[team]))) undo(S, seat);
+    if (!timeUp) return aiStep(S);
+    if (S.phase === 'draw') { const r = drawStock(S, seat); if (r.ended) return r; }
+    const r = discard(S, seat, aiDiscardChoice(S, seat));
+    return r.ok ? r : aiStep(S);
+  }
+
+  function hint(S, seat) {
+    const team = teamOf(seat);
+    if (S.phase === 'draw') {
+      if (aiWantsPile(S, seat)) {
+        const chk = canTake(S, seat);
+        return { type: 'take', cards: chk.pair, text: 'Take the pile: meld the ' + cardName(chk.top) +
+          (chk.pair.length ? ' with your pair' : ' onto your meld') + ' and pick up ' + S.pile.length + ' cards.' };
+      }
+      return { type: 'draw', cards: [], text: 'Draw from the stock.' };
+    }
+    if (S.phase === 'play') {
+      const plans = possible(S, seat, plannedMelds(S, seat));
+      const totalPlanned = plans.reduce((a, p) => a + p.value, 0);
+      if (plans.length && (S.initialDone[team] || S.initialThisTurn + totalPlanned >= initialRequirement(S.match[team]))) {
+        const p = plans[0];
+        return { type: 'meld', cards: p.ids.slice(), rank: p.rank, text: 'Meld your ' + RANK_NAMES[p.rank].toLowerCase() + '.' };
+      }
+      if (plans.length && !S.initialDone[team])
+        return { type: 'discard', cards: [aiDiscardChoice(S, seat)], text: 'Your melds total ' + totalPlanned +
+          ' points; your first meld needs ' + initialRequirement(S.match[team]) + '. Keep building and discard safely.' };
+      const id = aiDiscardChoice(S, seat);
+      return { type: 'discard', cards: [id], text: 'Discard the ' + cardName(id) + '.' +
+        (isBlack3(id) ? ' A black three blocks the pile for the next player.' : '') };
+    }
+    return { type: 'none', cards: [], text: '' };
+  }
+
+  function allCardIds(S) {
+    const ids = [...S.stock, ...S.pile];
+    for (const h of S.hands) ids.push(...h);
+    for (const t of [0, 1]) {
+      ids.push(...S.reds[t]);
+      for (const r of meldRanks(S, t)) ids.push(...S.melds[t][r]);
+    }
+    return ids;
+  }
+
+  return {
+    NAMES, TARGET, RANK_NAMES, tell, undo, autoMove, rank, suit, isWild, isJoker, isRed3, isBlack3,
+    isNatural, cardValue, cardName, teamOf, initialRequirement, sortHand,
+    newMatch, newHand, meldRanks, hasCanasta, teamMelded, validateMeld,
+    canTake, drawStock, takePile, meld, discard, endHandIfStuck, endHand,
+    scoreTeam, aiStep, aiDiscardChoice, aiWantsPile, plannedMelds, hint, allCardIds
+  };
+})();
+
+</script>
+<script>
+/* Playing cards drawn for Fuxi Games, in code. Nothing is taken from an existing deck.
+   Large print: a big number and suit in the corner, which stay visible when the cards overlap. */
+const SUITN=['Clubs','Diamonds','Spades','Hearts'],COL=['#14662c','#0f4fb8','#17171f','#c20f28'];
+const SIGN=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],RANKN=['Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Jack','Queen','King','Ace'];
+const ART=[
+  `<g fill="#14662c"><circle cx="12" cy="6.500" r="4.800"/><circle cx="6.500" cy="13.500" r="4.800"/><circle cx="17.500" cy="13.500" r="4.800"/><path d="M10.500 10h3c0 5 .6 9 2.600 12.500H7.900C9.900 19 10.500 15 10.500 10z"/></g>`,
+  `<path d="M12 1.200L20.500 12 12 22.800 3.500 12z" fill="#0f4fb8"/>`,
+  `<path d="M12 1.500c5.800 4.600 9.200 8 9.200 11.900 0 2.900-2.100 4.800-4.600 4.800-1.500 0-2.700-.6-3.600-1.700.2 2.300 1 4.300 2.300 6H8.700c1.300-1.700 2.100-3.700 2.300-6-.9 1.100-2.100 1.700-3.600 1.700-2.500 0-4.600-1.900-4.600-4.800C2.800 9.500 6.200 6.100 12 1.500z" fill="#17171f"/>`,
+  `<path d="M12 21.500C5.200 16.200 2 12.600 2 8.200 2 5 4.400 2.700 7.300 2.700c2 0 3.700 1.100 4.700 2.800 1-1.700 2.700-2.800 4.700-2.800C19.600 2.700 22 5 22 8.200c0 4.400-3.200 8-10 13.300z" fill="#c20f28"/>`];
+const pip=(s,x,y,w)=>`<svg x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}" viewBox="0 0 24 24">${ART[s]}</svg>`;
+const suitSVG=s=>`<svg class="suit" viewBox="0 0 24 24" aria-hidden="true">${ART[s]}</svg>`;
+// jack, queen and king, drawn in the color of their suit
+const SKIN='#f2c9a1',INK='#2b1a14';
+const face=(cx,cy)=>`<circle cx="${cx-5}" cy="${cy}" r="1.700" fill="${INK}"/><circle cx="${cx+5}" cy="${cy}" r="1.700" fill="${INK}"/>`;
+const FIG=[
+  c=>`<path d="M16 104c0-25 13-36 34-36s34 11 34 36z" fill="${c}"/><path d="M50 69l-13 8 13 14 13-14z" fill="#fff6e2"/><path d="M50 91v13" stroke="#fff6e2" stroke-width="3"/><rect x="44" y="58" width="12" height="14" fill="#dba97c"/>
+   <path d="M31 42c0 16 8 24 19 24s19-8 19-24c0-9-7-14-19-14s-19 5-19 14z" fill="${SKIN}"/><path d="M30 46c-4-18 6-24 20-24s24 6 20 24c-3-7-9-9-20-9s-17 2-20 9z" fill="#8a4b1f"/>
+   <path d="M27 30c4-14 14-19 25-18 12 1 20 8 21 18-14-5-32-5-46 0z" fill="${c}"/><path d="M27 30c14-5 32-5 46 0v5c-14-5-32-5-46 0z" fill="#ffc94a"/><path d="M68 22C80 18 84 8 81 0c-9 3-15 11-13 22z" fill="#fff6e2" stroke="${INK}" stroke-width="1.500"/>${face(50,47)}<path d="M44 56c4 3 8 3 12 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+  c=>`<path d="M24 62c-4-34 4-50 26-50s30 16 26 50c-2 10-8 14-14 14H38c-6 0-12-4-14-14z" fill="#8a4b1f"/><path d="M14 104c0-24 13-33 36-33s36 9 36 33z" fill="${c}"/><path d="M36 73c3 9 8 13 14 13s11-4 14-13z" fill="#dba97c"/><path d="M34 74c4 12 9 17 16 17s12-5 16-17" fill="none" stroke="#ffc94a" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="94" r="4.500" fill="#ffc94a"/><rect x="44" y="60" width="12" height="15" fill="#dba97c"/>
+   <path d="M32 40c0 18 8 28 18 28s18-10 18-28c0-9-7-13-18-13s-18 4-18 13z" fill="${SKIN}"/><path d="M31 44c1-12 9-18 20-19 10 1 17 7 18 19-8-3-14-7-18-13-5 7-12 11-20 13z" fill="#8a4b1f"/><path d="M32 22L28 3l11 8L50-2l11 13 11-8-4 19c-12-4-24-4-36 0z" fill="#ffc94a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>${face(50,48)}<path d="M45 57c3 3 7 3 10 0" fill="none" stroke="#b3202f" stroke-width="3" stroke-linecap="round"/>`,
+  c=>`<path d="M10 104c0-25 15-35 40-35s40 10 40 35z" fill="${c}"/><path d="M26 72c6 10 14 14 24 14s18-4 24-14l8 6c-7 13-18 19-32 19s-25-6-32-19z" fill="#fff6e2"/><path d="M36 85l2 5M50 88v6M64 85l-2 5" stroke="${INK}" stroke-width="2.500" stroke-linecap="round"/>
+   <path d="M30 36h40v12c0 14-8 22-20 22s-20-8-20-22z" fill="${SKIN}"/><path d="M29 42c5 8 11 11 21 11s16-3 21-11c4 24-4 42-21 42S25 66 29 42z" fill="#6e6259"/><path d="M42 61c5 3 11 3 16 0" fill="none" stroke="${SKIN}" stroke-width="3" stroke-linecap="round"/>
+   <path d="M27 34L22 8l14 11L50 2l14 17L78 8l-5 26c-15-4-31-4-46 0z" fill="#ffc94a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="23" r="4" fill="${c}"/>${face(50,44)}`];
+// Canasta: no single card is special, so no tinting. Card ids 0-103 are two
+// decks (id % 52); ids 104-107 are jokers, drawn here in the same large-print
+// style: a big J in the corner so it stays readable when cards overlap.
+let TINT=false;
+function jokerSVG(){
+  return `<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="#f3e8ff" stroke="#2c211b" stroke-width="2"/><rect x="5" y="5" width="100" height="150" rx="8" fill="none" stroke="#7b3fe4" stroke-width="3"/><text x="9" y="44" font-size="48" font-weight="800" fill="#5b21b6">J</text><g transform="translate(55 102)"><path d="M0-38l9 24 25-3-18 18 7 25-23-14-23 14 7-25-18-18 25 3z" fill="#ffc94a" stroke="#2b1a14" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-8" cy="-4" r="3" fill="#2b1a14"/><circle cx="8" cy="-4" r="3" fill="#2b1a14"/><path d="M-10 8c6 6 14 6 20 0" fill="none" stroke="#2b1a14" stroke-width="3" stroke-linecap="round"/></g><text x="55" y="152" text-anchor="middle" font-size="17" font-weight="800" letter-spacing="3" fill="#5b21b6">JOKER</text></svg>`;
+}
+function cardSVG(id){
+  if(id>=104)return jokerSVG();
+  const c=id%52;
+  const s=c/13|0,r=c%13,col=COL[s],t=SIGN[r],q=TINT&&c===36;
+  const m=r>8&&r<12?`<g transform="translate(27 59) scale(.83)">${FIG[r-9](col)}</g>`:pip(s,69,104,r===12?76:62);
+  return `<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="${q?'#ffe9a8':TINT&&s===3?'#ffe6e6':'#fffdf7'}" stroke="#2c211b" stroke-width="2"/>${q?'<rect x="5" y="5" width="100" height="150" rx="8" fill="none" stroke="#c98a00" stroke-width="4"/>':''}<text x="${t==='10'?4:9}" y="44" font-size="${t==='10'?45:48}" font-weight="800" fill="${col}" letter-spacing="${t==='10'?-4:0}">${t}</text>${pip(s,24,65,31)}${m}</svg>`;
+}
+const BACK=`<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="#fffdf7" stroke="#2c211b" stroke-width="2"/><rect x="8" y="8" width="94" height="144" rx="6" fill="#8d1a3c"/>${[0,1,2,3,4].map(y=>[0,1,2].map(x=>`<svg x="${17+x*27}" y="${16+y*27}" width="22" height="22" viewBox="0 0 24 24"><path d="M12 21.500C5.200 16.200 2 12.600 2 8.200 2 5 4.400 2.700 7.300 2.700c2 0 3.700 1.100 4.700 2.800 1-1.700 2.700-2.800 4.700-2.800C19.600 2.700 22 5 22 8.200c0 4.400-3.200 8-10 13.300z" fill="${(x+y)%2?'#ffd9a0':'#e2889f'}"/></svg>`).join('')).join('')}</svg>`;
+</script>
+<script>
+/* Online play for Canasta. The server deals, checks every card and only sends a player their own hand.
+   N is the online game, seats turned so that this player is number 0. N is null when playing the computer. */
+let N=null,ws=null,wsTry=0,wsBeat=0,wsSeen=0,finding=null,netErr='',codeIn='';
+const canOnline=location.protocol!=='file:',ROOM='fuxi-canasta-room';
+const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function myKey(){let k=mem.get('tessera-key');if(!/^[a-z0-9]{32}$/.test(k||'')){k=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>'abcdefghijklmnopqrstuvwxyz012345'[b&31]).join('');mem.set('tessera-key',k)}return k}
+const post=(p,b,signal)=>fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{}),signal}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const tell=o=>ws&&ws.readyState===1?(ws.send(JSON.stringify(o)),true):false;
+async function quickMatch(){
+  const stop=new AbortController(),tag=fxTag();stop.signal.addEventListener('abort',()=>fxLeave(myKey(),tag));stop.tag=tag;if(finding)finding.abort();finding=stop;netErr='';showView('search');
+  let code=null;const late=setTimeout(()=>stop.abort(),30000);
+  try{code=(await post('/api/match',{key:myKey(),tag,seats:4,game:'canasta'},stop.signal)).code}catch(e){}
+  clearTimeout(late);if(finding!==stop)return;finding=null;
+  if(code)return enterRoom(code);
+  startLocal(stop.now?'':'Nobody else was free just now, so you are playing the computer.');
+}
+function skipFind(){if(finding){finding.now=true;finding.abort()}}
+addEventListener('pagehide',()=>{if(finding)fxLeave(myKey(),finding.tag)});
+function stopFinding(){const f=finding;finding=null;if(f)f.abort();showView('online')}
+async function createRoom(){
+  netErr='';let code=null;try{code=(await post('/api/room',{game:'canasta'})).code}catch(e){}
+  if(code)return enterRoom(code);netErr='Could not create a room. Check your connection and try again.';showView('online');
+}
+function enterRoom(code,quiet){
+  hangUp();if(!N)held={S,counted};
+  N={code,players:[],lobby:true,quiet:!!quiet,seen:false};S=null;clean();netErr='';wsTry=0;run++;mem.set(ROOM,code);
+  quiet?render():showView('room');connect();
+}
+function connect(){
+  const n=N;if(!n)return;const w=ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/api/room/'+n.code);
+  w.onopen=()=>{wsSeen=Date.now();w.send(JSON.stringify({t:'hi',key:myKey(),name:cfg.nick||'',game:'canasta'}))};
+  w.onmessage=e=>{
+    if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
+    if(m.t==='st'){wsTry=0;n.seen=true;take(m)}
+    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades','whist','canasta','macao','tabinet','rentz','reversi','nine-mens-morris'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
+    else if(m.t==='gone'){const q=n.quiet&&!n.seen;dropRoom();netErr=q?'':m.why||'That room no longer exists.';showView(q?'menu':'online')}
+  };
+  w.onclose=e=>{
+    if(w!==ws||N!==n)return;
+    if(e.code===4001){dropRoom();netErr='This game is now open in another tab.';return showView('online')}
+    n.lost=true;render();if(view==='room'&&!$('modal').hidden)showView('room');
+    setTimeout(()=>{if(w===ws&&N===n)connect()},Math.min(8000,400*2**wsTry++));
+  };
+  clearInterval(wsBeat);wsBeat=setInterval(()=>{if(w===ws&&w.readyState===1){if(Date.now()-wsSeen>40e3)w.close();else w.send('ping')}},15e3);
+}
+function hangUp(){clearInterval(wsBeat);const w=ws;ws=null;if(w)try{w.close()}catch(e){}}
+function dropRoom(){hangUp();N=null;mem.set(ROOM,'');run++;S=held.S;counted=held.counted;clean()}
+function leaveRoom(){tell({t:'leave'});dropRoom();showView('menu')}
+// turns the table so that the player who received this is number 0; pair 0 is then always ours
+function turned(c,me){
+  const at=i=>i<0?i:(i-me+4)%4,ro=a=>a.map((_,i)=>a[(i+me)%4]),duo=a=>me%2?[a[1],a[0]]:a,l=c.lastScore,go=x=>x<0?x:(x+me)%2;
+  return{...c,hands:ro(c.hands).map(h=>Array.isArray(h)?h:Array(h).fill(-1)),stock:Array(c.stock).fill(-1),pile:c.pile.n?[...Array(c.pile.n-1).fill(-1),c.pile.top]:[],match:duo(c.match),melds:duo(c.melds),reds:duo(c.reds),initialDone:duo(c.initialDone),
+    turn:at(c.turn),dealer:at(c.dealer),wentOut:go(c.wentOut),ev:c.ev&&{...c.ev,p:at(c.ev.p)},lastScore:l&&{...l,wentOut:go(l.wentOut),teams:duo(l.teams),match:duo(l.match)}};
+}
+function take(m){
+  const d=m.s,old=S,wasLobby=N.lobby,k=d.players.length;
+  const turn=N.turnId;
+  Object.assign(N,{...d,cn:null,quick:m.quick,me:m.you,lost:false,skew:Date.now()-m.now,players:d.players.map((_,i)=>({...d.players[(i+m.you)%k],seat:(i+m.you)%k})),hostMe:d.host===m.you});
+  if(N.lobby){S=null;return view==='menu'&&!$('modal').hidden?0:showView('room')}
+  if(!d.cn)return;
+  S=turned(d.cn,m.you);
+  const fresh=wasLobby||!old||old.handNo!==S.handNo||/Over$/.test(old.phase)&&!over(),moved=fresh||turn!==d.turnId;
+  if(fresh){clean();if(!over()){SFX.deal();note=begin()}counted=over()&&!old;if(!$('modal').hidden&&view!=='menu')hide()}
+  else if(moved){selected.clear();tip=[];tellOf(S.ev)}
+  if(m.late)note=N.players[0].away?'Time ran out twice, so the computer is playing for you. Press I\'m back to take over again.':'Time ran out, so the computer made this move for you. If it happens twice in a row, the computer plays for you.';
+  if(m.no)note=m.no==='late'?'Your time ran out before the move arrived.':'That move was not possible.';
+  if(m.say)note=`${m.say.left||'Player '+(m.say.seat+1)} left, so the computer takes over as ${m.say.as}.`;
+  if(moved&&drawing())setTimeout(()=>SFX.turn(),250);
+  render();
+  if(over()&&(!old||!/Over$/.test(old.phase))){const h=S.handNo;setTimeout(()=>{if(N&&over()&&S.handNo===h&&(view!=='menu'||$('modal').hidden))endHand()},old?1200:0)}
+}
+function initOnline(){
+  if(!canOnline)return false;
+  const q=new URLSearchParams(location.search).get('room');if(q!=null)history.replaceState(null,'',location.pathname);
+  const invited=/^[A-Za-z]{4}$/.test(q||''),code=invited?q.toUpperCase():mem.get(ROOM);
+  if(code)enterRoom(code,!invited);return !!code;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&N&&ws&&(ws.readyState>1||Date.now()-wsSeen>40e3)){ws.onclose=null;connect()}});
+// browsers may keep a page that was left, together with its connection. Hang up, so that the others do not wait for nothing; connect again on return
+addEventListener('pagehide',()=>{if(ws){ws.onclose=null;ws.close()}});addEventListener('pageshow',e=>{if(e.persisted&&N&&ws)connect()});
+// the clock of whoever has to move
+setInterval(()=>{
+  const c=$('clock');if(!N||!S||N.lost||over()||N.players[S.turn].bot||N.players[S.turn].away){c.hidden=true;return}
+  const s=Math.max(0,Math.ceil(N.timer-(Date.now()-N.skew-N.turnStart)/1000));c.hidden=false;c.textContent=s+' s';c.classList.toggle('low',S.turn===0&&s<=10);
+},250);
+
+</script>
+<script>
+const $=i=>document.getElementById(i),SAVE='fuxi-canasta';
+window.FXCARDS=true; // the names of cards inside a sentence are translated too
+const cfg={pace:'slow',mute:false,size:'m',wins:0,games:0,nick:''};
+let S=null,held={S:null,counted:false},view='menu',run=0,selected=new Set(),tip=[],note='',counted=false;
+const over=()=>!!S&&/Over$/.test(S.phase),live0=()=>!!S&&!over();
+// somebody who calls themselves Ace or Queen keeps that name in every language
+const plain=n=>/^(?:Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Jack|Queen|King|Ace|Joker|Clubs|Diamonds|Spades|Hearts|\w+s)$/i.test(n)?n+'\u2060':n;
+const who=i=>N?N.players[i].name?plain(N.players[i].name):'Player '+(N.players[i].seat+1):Canasta.NAMES[i],NAMES=()=>[0,1,2,3].map(i=>i?who(i):'You');
+const team=t=>t?`${who(1)} & ${who(3)}`:`You & ${who(2)}`;
+const away=()=>!!N&&N.players[0]&&N.players[0].away;
+const free=()=>!!S&&!away()&&!(N&&N.lost);
+const myTurn=()=>free()&&!over()&&S.turn===0,drawing=()=>myTurn()&&S.phase==='draw',playing=()=>myTurn()&&S.phase==='play';
+const esc=x=>String(x).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),minus=n=>String(n).replace('-','−');
+function keep(){const h=N?held:{S,counted};mem.set(SAVE,JSON.stringify({cfg,S:h.S,counted:h.counted}))}
+function load(){try{const d=JSON.parse(mem.get(SAVE));if(d&&d.cfg){Object.assign(cfg,d.cfg);S=d.S&&d.S.hands&&d.S.melds?d.S:null;counted=!!d.counted}}catch(e){S=null}}
+
+/* ---------- sound: cards on a cloth ---------- */
+let AC=null,NB=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AC=new C()}catch(e){return}}if(AC.state==='suspended')AC.resume().catch(()=>{})}
+for(const e of['pointerdown','keydown'])document.addEventListener(e,ac,true);
+const live=()=>AC&&!cfg.mute&&AC.state==='running';
+function tone(f,d,v,at=0,type='sine'){if(!live())return;const t0=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.002);g.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d+.03)}
+function hiss(type,f,d,v,at=0,q=1){if(!live())return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.4|0,AC.sampleRate);const b=NB.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}
+  const t0=AC.currentTime+at,s=AC.createBufferSource(),w=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;w.type=type;w.frequency.value=f;w.Q.value=q;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+d);s.connect(w).connect(g).connect(AC.destination);s.start(t0,Math.random()*.1);s.stop(t0+d+.02)}
+const SFX={card(v=1){hiss('bandpass',3000+Math.random()*500,.06,.16*v);hiss('lowpass',420,.09,.5*v,.045);tone(118,.07,.12*v,.045)},meld(){for(let i=0;i<3;i++)hiss('bandpass',2600+i*150,.06,.13,i*.07);tone(523,.16,.04,.05)},take(){for(let i=0;i<5;i++)hiss('bandpass',2300,.08,.1,i*.05)},deal(){for(let i=0;i<9;i++)hiss('bandpass',2700+Math.random()*400,.05,.11,i*.085)},
+  can(){[523,659].forEach((f,i)=>tone(f,.3,.06,i*.1))},bad(){tone(160,.18,.07)},win(){[523,659,784].forEach((f,i)=>tone(f,.4,.08,i*.12))},lose(){[392,330].forEach((f,i)=>tone(f,.4,.07,i*.16))},turn(){tone(660,.16,.04)}};
+
+/* ---------- drawing ---------- */
+const on=i=>live0()&&S.turn===i;
+function seatPlate(i){
+  const n=S.hands[i].length,s=seatTag(N&&N.players[i]);
+  return `<div class="seat s${i}${on(i)?' on':''}"><div class="nm"><span translate="no">${esc(FX.say(who(i)))}</span>${i===2?'<small class="mate">your partner</small>':''}<small>${n+(n===1?' card':' cards')}</small>${s?`<small>${s}</small>`:''}</div><div class="bk" aria-hidden="true">${BACK.repeat(Math.min(n,7))}</div></div>`;
+}
+function meldPanel(t){
+  const ranks=Canasta.meldRanks(S,t),reds=S.reds[t].length,can=ranks.filter(r=>S.melds[t][r].length>=7).length,meta=[],title=t?team(1):'Your team — '+team(0);
+  if(reds)meta.push(`Red threes: ${reds} (${Canasta.teamMelded(S,t)?'+':'±'}${reds===4?800:reds*100})`);
+  if(can)meta.push(can+(can===1?' canasta':' canastas'));
+  if(!S.initialDone[t])meta.push(`First meld needs ${Canasta.initialRequirement(S.match[t])} pts`);
+  const body=ranks.length?`<div class="meldRow">${ranks.map(r=>{
+    const wild=Canasta.isWild,cards=S.melds[t][r].slice().sort((a,b)=>wild(a)-wild(b)),w=cards.filter(wild).length,full=cards.length>=7,pure=full&&!w;
+    return `<div class="meld" data-m="${t}-${r}"><div class="cards" aria-hidden="true">${cards.slice(0,7).map(cardSVG).join('')}</div><div class="lbl">${Canasta.RANK_NAMES[r]} × ${cards.length}${w?` · ${w} wild`:''}</div>${full?`<div class="lbl"><span class="badge${pure?' red':''}">${pure?'Natural canasta 500':'Canasta 300'}</span></div>`:''}</div>`}).join('')}</div>`:'<div class="empty">No melds yet.</div>';
+  return `<section class="panel" aria-label="${esc(title)} melds"><h2>${esc(title)}</h2><div class="meta">${meta.join(' · ')}</div>${body}</section>`;
+}
+// size and places of the cards in the hand. The big number in the corner always stays visible, so a large hand gets more rows
+function handShape(n){
+  const z=+getComputedStyle(document.documentElement).getPropertyValue('--z')||1,W=Math.min(innerWidth-16,Math.max(1080,innerWidth*.8)),flat=innerHeight<=560&&innerWidth>innerHeight;
+  const base=({s:74,m:92,l:112})[cfg.size]||92,cw=flat?Math.min(base*.8,innerHeight*.21):Math.max(54,Math.min(base*z,innerWidth/6,innerHeight*.17)),min=cw*.46,per0=Math.max(2,Math.floor((W-cw)/min)+1);
+  const rows=Math.ceil(n/per0)||1,per=Math.ceil(n/rows),lift=14,step=cw*(flat?.6:.72),xy=[];
+  for(let i=0;i<n;i++){const r=i/per|0,k=Math.min(per,n-r*per),g=k>1?Math.min(cw*.62,(W-cw)/(k-1)):0;xy.push([(W-cw-g*(k-1))/2+g*(i-r*per),lift+r*step])}
+  return{cw,W,xy,hh:lift+(rows-1)*step+cw*(flat?1.02:1.455)+4};
+}
+function drawHand(){
+  const H=$('hand'),h=S.hands[0],q=handShape(h.length);H.style.setProperty('--cw',q.cw+'px');H.style.setProperty('--hh',q.hh+'px');H.style.width=q.W+'px';
+  // the cards keep their elements: a tap is not lost when something changes while the finger is down
+  const old=new Map([...H.children].map(e=>[+e.dataset.c,e]));for(const[c,e]of old)if(!h.includes(c))e.remove();
+  h.forEach((c,i)=>{
+    let e=old.get(c);const up=selected.has(c);
+    if(!e){e=document.createElement('button');e.type='button';e.dataset.c=c;e.setAttribute('aria-label',Canasta.cardName(c)+(Canasta.isWild(c)?', wild':''));e.innerHTML=cardSVG(c)}
+    if(H.children[i]!==e)H.insertBefore(e,H.children[i]||null);
+    e.className=(up?'sel ':'')+(tip.includes(c)?'hint tip':'');e.setAttribute('aria-pressed',up);e.style.translate=`${q.xy[i][0].toFixed(1)}px ${(q.xy[i][1]-(up?12:0)).toFixed(1)}px`;
+  });
+}
+function pileLabel(){const n=S.pile.length,top=S.pile[n-1];return `Discard pile, ${n} ${n===1?'card':'cards'}${top!=null?`, top card ${Canasta.cardName(top)}${S.frozen?', frozen':''}`:''}`}
+// the melds scroll when there are many: whatever was just laid down comes into view, and the own team when the turn begins
+let fresh='';
+function showMeld(){const M=$('melds'),e=fresh&&M.querySelector(`[data-m="${fresh}"]`);if(fresh==='top')M.scrollTop=0;else if(e){const a=M.getBoundingClientRect(),b=e.getBoundingClientRect();if(b.top<a.top)M.scrollTop-=a.top-b.top+30;else if(b.bottom>a.bottom)M.scrollTop+=Math.min(b.bottom-a.bottom+6,b.top-a.top)}fresh=''}
+function render(){
+  $('house').hidden=!canOnline;$('scoreBtn').hidden=!S;
+  for(const i of['backBtn','drawBtn','takeBtn','meldBtn','discardBtn','undoBtn','hintBtn'])$(i).hidden=true;
+  if(!S){for(const i of['seats','melds','center','hand','scores','stockInfo'])$(i).innerHTML='';$('need').hidden=true;$('msg').textContent=N?'Connecting…':'';return}
+  for(const c of selected)if(!S.hands[0].includes(c))selected.delete(c);if(!myTurn()){selected.clear();tip=[]}
+  $('stockInfo').innerHTML=BACK+`<span>Stock<br>${S.stock.length} ${S.stock.length===1?'card':'cards'}</span>`;
+  const need=$('need');need.hidden=over();
+  if(S.frozen&&S.pile.length)need.innerHTML='Pile frozen<small>natural pair needed</small>';
+  else if(!S.initialDone[0])need.innerHTML=`First meld: ${Canasta.initialRequirement(S.match[0])} pts<small>your team</small>`;
+  else need.hidden=true;
+  $('scores').innerHTML=[0,1].map(t=>`<div class="sc${live0()&&S.turn%2===t?' on':''}"><span>${esc(team(t))}</span><b>${minus(S.match[t])}</b><span class="of"> / ${S.target}</span></div>`).join('');
+  $('seats').innerHTML=[1,2,3].map(seatPlate).join('');$('melds').innerHTML=meldPanel(0)+meldPanel(1);showMeld();
+  const top=S.pile[S.pile.length-1],dr=drawing();
+  $('center').innerHTML=`<button type="button" class="pileBox" id="stockPile" ${dr&&S.stock.length?'':'disabled'} aria-label="Draw from the stock, ${S.stock.length} ${S.stock.length===1?'card':'cards'} left">${BACK}<span class="cap">Stock · ${S.stock.length}</span></button><button type="button" class="pileBox" id="discardPile" ${dr&&S.pile.length?'':'disabled'} aria-label="${pileLabel()}">${top!=null?cardSVG(top):BACK.replace('<svg','<svg style="opacity:.25"')}<span class="cap">Pile · ${S.pile.length}</span>${S.frozen&&S.pile.length?'<span class="badge frozen">FROZEN</span>':''}</button>`;
+  drawHand();
+  const pl=playing();$('backBtn').hidden=!(away()&&!over());
+  $('drawBtn').hidden=$('takeBtn').hidden=!dr;$('meldBtn').hidden=$('discardBtn').hidden=!pl;
+  $('drawBtn').textContent=S.stock.length?'Draw card':'End hand (stock empty)';
+  if(dr){const c=Canasta.canTake(S,0);$('takeBtn').title=c.ok?'Take the whole discard pile':c.reason} // it can always be pressed, and then says why it is not possible
+  $('meldBtn').disabled=!selected.size;$('discardBtn').disabled=selected.size!==1;
+  $('undoBtn').hidden=!(pl&&S.melded);$('hintBtn').hidden=!myTurn();
+  $('drawBtn').classList.toggle('tip',tip==='draw');$('takeBtn').classList.toggle('tip',tip==='take');
+  $('msg').textContent=N&&N.lost?'Connection lost. Reconnecting…':note||nowText();
+}
+function nowText(){
+  if(over())return'Hand over.';
+  if(away())return'The computer is playing for you…';
+  if(!S.turn)return S.phase==='draw'?'You start: draw or take the pile.':'';
+  const nm=NAMES();return N&&!N.players[S.turn].bot&&!N.players[S.turn].away?`Waiting for ${nm[S.turn]}…`:`${nm[S.turn]} is thinking…`;
+}
+let sayT=0;
+function say(x,ms=2600){const e=$('say');e.textContent=x;e.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>{e.hidden=true},ms)}
+// sound and words for what just happened
+function tellOf(e){
+  if(!e)return;if(e.k==='meld'||e.k==='take')fresh=e.p%2+'-'+(e.r??Canasta.rank(e.c));else if(e.k==='discard'&&S.turn===0)fresh='top';note=e.k==='undo'?(e.p?'':'Melds undone. Meld again, or discard.'):Canasta.tell(e,NAMES());
+  e.k==='take'?SFX.take():e.k==='meld'?e.can?SFX.can():SFX.meld():SFX.card();
+  if(e.can||e.out||e.k==='empty'||e.k==='take'&&e.p)say(note);
+}
+
+/* ---------- playing ---------- */
+const SLOW={slow:3,mid:1.7,fast:1};let hurry=null;
+const nap=(ms,f=SLOW[cfg.pace]||3)=>new Promise(r=>{const t0=Date.now(),id=setTimeout(r,ms*f);hurry=()=>{if(Date.now()-t0>250){clearTimeout(id);r()}}});
+$('table').addEventListener('click',()=>hurry&&hurry());
+// against the computer: moves the game on until it is the player's turn. A new run stops the older one
+async function go(){
+  const me=++run,stop=()=>me!==run||!$('modal').hidden;
+  if(N||!S){render();return}
+  for(;;){
+    render();keep();if(stop())return;
+    if(over()){await nap(900,1);if(stop())return;return endHand()}
+    if(!S.turn){if(S.phase==='draw')SFX.turn();return}
+    await nap(480);if(stop())return;
+    Canasta.autoMove(S);tip=[];tellOf(S.ev);
+  }
+}
+// something the player does: the same rules check it here and on the server
+function act(m,f){
+  if(!myTurn())return;
+  if(N){
+    if(m.t!=='draw'){const r=f(structuredClone(S));if(!r.ok){note=r.reason;SFX.bad();return render()}}
+    if(!tell({...m,turnId:N.turnId}))note='No connection right now. Trying again…';else{selected.clear();tip=[]}
+    return render();
+  }
+  const r=f(S);if(!r.ok){note=r.reason;SFX.bad();return render()}
+  selected.clear();tip=[];tellOf(S.ev);go();
+}
+const drawOne=()=>act({t:'draw'},s=>Canasta.drawStock(s,0)),takeAll=()=>act({t:'take'},s=>Canasta.takePile(s,0));
+$('hand').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-c]');if(!b||!myTurn())return;const c=+b.dataset.c;
+  if(!playing())note='Draw a card or take the pile first.';else{selected.has(c)?selected.delete(c):selected.add(c);tip=[];SFX.card(.3)}
+  render();const x=$('hand').querySelector(`[data-c="${c}"]`);if(x)x.focus({preventScroll:true});
+});
+$('center').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();b.id==='stockPile'?drawOne():takeAll()});
+$('drawBtn').onclick=drawOne;$('takeBtn').onclick=takeAll;
+$('meldBtn').onclick=()=>{
+  if(!playing()||!selected.size)return;const ids=[...selected];let r=null;
+  if(ids.every(Canasta.isWild)){ // wild cards alone go to the largest meld that has room for them
+    r=Canasta.meldRanks(S,0).sort((a,b)=>S.melds[0][b].length-S.melds[0][a].length).find(x=>Canasta.validateMeld(S,0,ids,x).ok);
+    if(r==null){note='Wild cards alone can only be added to a meld your team already has, and may not outnumber its natural cards.';SFX.bad();return render()}
+  }
+  act({t:'meld',ids,r},s=>Canasta.meld(s,0,ids,r));
+};
+$('discardBtn').onclick=()=>{const c=[...selected][0];if(selected.size===1&&playing())act({t:'discard',c},s=>Canasta.discard(s,0,c))};
+$('undoBtn').onclick=()=>{if(playing())act({t:'undo'},s=>N?{ok:!!s.melded}:Canasta.undo(s,0))};
+$('hintBtn').onclick=()=>{
+  if(!myTurn())return;const h=Canasta.hint(S,0);note=h.text;tip=h.type==='draw'||h.type==='take'?h.type:h.cards;
+  selected=new Set(h.type==='meld'||h.type==='discard'?h.cards:[]);render();if(h.type==='take')for(const c of h.cards)$('hand').querySelector(`[data-c="${c}"]`).classList.add('hint');
+};
+$('backBtn').onclick=()=>{if(tell({t:'back'})){N.players[0].away=false;note='Welcome back.'}else note='No connection right now. Trying again…';render()};
+
+/* ---------- menu, rooms, end of a hand ---------- */
+const seg=(k,o,v0=cfg[k],q='k')=>`<div class="seg">${o.map(([v,x])=>`<button type="button" data-${q}="${k}" data-v="${v}" aria-pressed="${String(v0)===String(v)}">${x}</button>`).join('')}</div>`;
+const btn=(a,x,c='alt')=>`<button type="button" data-a="${a}" class="${c}">${x}</button>`;
+const homeBtn=()=>canOnline?'<a class="homeBtn" href="/">Home</a>':'';
+const errBox=()=>netErr?`<p class="err" role="alert">${esc(netErr)}</p>`:'';
+const LANGS='<div class="fxlang"></div>';
+// the hand that was finished last, line by line
+function scoreTable(){
+  const l=S.lastScore;if(!l)return `<p>No hand finished yet. First team to ${S.target} points wins the match.</p>`;
+  const names=[];for(const t of[0,1])for(const x of l.teams[t].lines)if(!names.includes(x.label))names.push(x.label);
+  const cell=(t,k)=>{const x=l.teams[t].lines.find(x=>x.label===k);return x?minus(x.points):'–'},row=(h,a,b,c='')=>`<tr class="${c}"><td>${h}</td><td>${a}</td><td>${b}</td></tr>`;
+  return `<table class="duo"><tr><th>Hand ${l.handNo}</th><th>${esc(team(0))}</th><th>${esc(team(1))}</th></tr>${names.map(k=>row(k,cell(0,k),cell(1,k))).join('')}${row('Hand total',...l.teams.map(x=>minus(x.total)),'sum')}${row('Match score',...l.match.map(minus),'sum')}</table>`;
+}
+const P=x=>`<p>${x}</p>`,UL=(...a)=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const VIEWS={
+  menu(){
+    const on=live0();
+    return `<div class="top"><h2>Canasta</h2>${homeBtn()}</div>${LANGS}<p>Canasta for four: you and Mira against Otto and Nora. First team to ${Canasta.TARGET} points wins.</p>`+(N?`<h3>Online game</h3><p>You are still connected to the others.</p><div class="row">${btn('back','Back to the game','go')}${btn('leave','Leave the game')}</div>`
+:`${on?`<div class="row">${btn('back','Continue game','go')}</div>`:''}
+<h3>Play the computer</h3><div class="lbl">Computer speed</div>${seg('pace',[['slow','Relaxed'],['mid','Normal'],['fast','Quick']])}<p>Tap the table whenever you want to move on sooner.</p>
+<div class="row">${btn('new','New match',on?'alt':'go')}</div>
+${canOnline?`<h3>Play other people</h3><p>Find a game in seconds, or invite up to three friends.</p><div class="row">${btn('online','Play online','go')}</div>`:''}`)+`
+<h3>Settings</h3><div class="lbl">Card size</div>${seg('size',[['s','Small'],['m','Medium'],['l','Large']])}
+<div class="row"><button type="button" class="panelBtn" data-panel><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button></div>
+<div class="row">${btn('help','How to play')}</div>${cfg.games?`<p style="margin-top:16px">Games won: ${cfg.wins} of ${cfg.games}</p>`:''}
+<p class="foot"><a href="/ro/ghiduri/canasta-reguli/" data-en="/guides/canasta-rules/" data-ro="/ro/ghiduri/canasta-reguli/">Rules and tips</a> <a href="/">Fuxi Games</a> <a href="/ro/confidentialitate/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`;
+  },
+  help:()=>`<h2>How to play Canasta</h2>`+P(`You and Mira play as a team against Otto and Nora. Build melds — sets of cards of the same rank — and try to complete a canasta: a meld of seven cards. First team to ${Canasta.TARGET} points wins the match.`)+`<h3>Your turn</h3>`+UL(`Draw a card from the stock, or take the whole discard pile (see below).`,`Meld as much as you like: select cards in your hand and press Meld selected.`,`Finish by selecting one card and pressing Discard selected.`)+`<h3>Melds</h3>`+UL(`A meld is three or more cards of one rank, from Fours to Aces. Threes are never melded here.`,`Twos and jokers are wild. A meld needs at least two natural cards, and wild cards may never outnumber the naturals.`,`Your team's first meld of a hand must reach a minimum: 50 points, or 90 once your match score passes 1,500, and 120 past 3,000 (15 if your score is negative). Card values: joker 50, ace and two 20, king to eight 10, seven to four 5.`,`A meld of seven is a canasta: 300 points, or 500 with no wild cards. Your team needs one before either of you can go out.`)+`<h3>The discard pile</h3>`+UL(`To take the pile, its top card must match a natural pair in your hand or a meld your team already has. You meld that top card at once and pick up the rest.`,`Discarding a wild card freezes the pile: then only a natural pair in hand can take it. A black three on top blocks the pile completely — a handy defensive discard.`)+`<h3>Red threes and going out</h3>`+UL(`Red threes are set aside when drawn and replaced. Each is worth 100 points at the end of the hand (800 for all four) — but counts against a team that never melded.`,`Go out by melding or discarding your last card, once your team has a canasta: +100 points. Cards left in hand count against their team, so watch your partner's hand size too.`)+`<h3>Summary</h3>`+P(`You play in a team with Mira, against Otto and Nora. On your turn you draw a card or take the whole discard pile, meld sets of cards of the same rank, then discard one card. Twos and jokers are wild, but they may not outnumber the natural cards in a meld. A meld of seven cards is a canasta, worth 300 points, or 500 with no wild cards. Your team's first meld must reach 50 points (90, then 120, as the score grows). Red threes bring 100 points each. The first team to ${Canasta.TARGET} points wins.`)+`<div class="row">${btn('shut',S||N?'Back to the game':'Back','go')}</div>
+<p class="foot"><a href="/ro/ghiduri/canasta-reguli/" data-en="/guides/canasta-rules/" data-ro="/ro/ghiduri/canasta-reguli/">Rules and tips</a> <a href="/">Fuxi Games</a> <a href="/ro/confidentialitate/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`,
+  scores:()=>`<h2>Scores</h2>${scoreTable()}<div class="row">${btn('shut','Back to the game','go')}</div>`,
+  online:()=>`<div class="top"><h2>Play online</h2>${homeBtn()}</div>${errBox()}<h3>Quick match</h3><p>We look for other players for 25 seconds. The computer takes the empty seats. First team to ${Canasta.TARGET} points wins.</p>
+<div class="row">${btn('quick','Find a game','go')}</div><h3>Play with friends</h3><p>Create a room and send the link to up to three friends, or join with a 4-letter code.</p><div class="row">${btn('create','Create a room')}</div>
+<div class="lbl"><label for="codeIn">Room code</label></div><div class="row" style="margin-top:0"><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(codeIn)}" placeholder="ABCD" translate="no">${btn('join','Join')}</div>
+<div class="row">${btn('menu','Back')}</div>`,
+  search:()=>`<h2>Looking for players around the world…</h2><fx-globe></fx-globe><p>If nobody joins within 25 seconds, you play the computer.</p><div class="row">${btn('skipfind','Play the computer now')}${btn('stop','Cancel')}</div>`,
+  room(){
+    if(!N)return VIEWS.online();
+    if(!N.seen||N.lost)return `<h2>Room ${N.code}</h2><p>${N.lost?'Connection lost. Reconnecting…':'Connecting…'}</p><div class="row">${btn('leave','Cancel')}</div>`;
+    if(N.quick)return '<h2>Players found</h2><p>Dealing the cards…</p>';
+    const ps=[...N.players].sort((a,b)=>a.seat-b.seat),kind=p=>p.seat===N.host?'host':p.bot?'computer':p.off?'not connected':'';
+    return `<h2>Room ${N.code}</h2><p>Send the link to your friends, or tell them the code. They join from Play online in Canasta. The computer takes the empty seats.</p><div class="row">${btn('copy','Copy link')}</div><div id="linkOut"></div>
+<div class="lbl"><label for="nickIn">Your name (friends in this room see it)</label></div><input id="nickIn" maxlength="16" autocomplete="off" spellcheck="false" value="${esc(cfg.nick||'')}" placeholder="Player ${N.me+1}">
+<div class="pairs">${ps.map(p=>`<div>${p.seat!==N.me&&p.name?`<b translate="no">${esc(p.name)}</b>`:`<b>${p.seat===N.me?'You':'Player '+(p.seat+1)}</b>`}${kind(p)?`<br><span>${kind(p)}</span>`:''}</div>`).join('')}</div><p>Players above and below each other are partners.</p>
+${N.hostMe?`<div class="lbl">Turn timer</div>${seg('timer',[30,45,60].map(x=>[x,x===60?'1 min':x+' s']),N.timer,'o')}`:`<p>Waiting for the host to start the game.</p>`}
+<div class="row">${N.hostMe?btn('start','Start game','go')+btn('swap','Change partners'):''}${btn('leave','Leave room')}</div>`;
+  },
+  end(){
+    const won=S.phase==='matchOver',w=S.match[0]>S.match[1],o=S.lastScore.wentOut;
+    const head=won?N?w?'Your team wins the match!':'The other team wins the match.':w?'You & Mira win the match!':'Otto & Nora win the match.':'Hand over';
+    return `<h2>${esc(head)}</h2>${o>=0?`<p>${o?N?'The other team':'Otto & Nora':'Your team'} went out.</p>`:'<p>Nobody went out.</p>'}${scoreTable()}${won?'':`<p>First team to ${S.target} points wins.</p>`}
+<div class="row">${won?btn(N?'next':'new','New match','go'):btn('next','Next hand','go')}${N?btn('leave','Leave game'):btn('menu','Menu')}${homeBtn()}</div>${won&&canOnline?`<p class="foot also"><span>You might also like</span> <a href="/tessera/remi/">Tessera Remi</a> <a href="/spades/">Spades</a></p>`:''}`;
+  }
+};
+let from='';
+function showView(v){
+  const top=view===v&&!$('modal').hidden?$('card').scrollTop:0,f=document.activeElement,id=f&&['codeIn','nickIn'].includes(f.id)&&{id:f.id,at:f.selectionStart};
+  view=v;$('card').innerHTML=VIEWS[v]();render();$('modal').hidden=false;$('app').inert=true;$('card').scrollTop=top;
+  if(id&&$(id.id)){$(id.id).focus();$(id.id).setSelectionRange(id.at,id.at)}else if(!$('card').contains(document.activeElement))$('card').focus({preventScroll:true});
+}
+function hide(){$('modal').hidden=true;$('app').inert=false;view=''}
+function closeModal(){hide();go()}
+function endHand(){
+  const won=S.phase==='matchOver',w=S.match[0]>S.match[1];if(won&&!counted){counted=true;cfg.games++;if(w)cfg.wins++;keep()}
+  (won?w:S.lastScore.teams[0].total>=S.lastScore.teams[1].total)?SFX.win():SFX.lose();showView('end');
+}
+function clean(){note='';tip=[];selected.clear()}
+const begin=()=>S.turn?`${who(S.turn)} starts.`:'You start: draw or take the pile.';
+function startLocal(x=''){S=Canasta.newMatch();counted=false;clean();note=x||`New match. First team to ${S.target} points wins. ${begin()}`;SFX.deal();closeModal()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const{k,v,a,o}=b.dataset,val=v==='true'?true:v==='false'?false:isNaN(v)?v:+v,again=q=>{const x=$('card').querySelector(q);x&&x.focus({preventScroll:true})};
+  if(k){cfg[k]=val;keep();if(k==='mute'&&!val)SFX.card();showView(view);again(`[data-k=${k}][data-v="${v}"]`);return}
+  if(o){tell({t:'opt',[o]:val});return}
+  if(a==='back')N&&N.lobby?showView('room'):S&&over()?showView('end'):closeModal();
+  else if(a==='menu')showView('menu');
+  else if(a==='help')openHelp();
+  else if(a==='shut')from==='menu'||!S?showView(N&&N.lobby?'room':'menu'):over()?showView('end'):closeModal();
+  else if(a==='online'){netErr='';showView('online')}
+  else if(a==='quick')quickMatch();
+  else if(a==='stop')stopFinding();
+  else if(a==='skipfind')skipFind();
+  else if(a==='create')createRoom();
+  else if(a==='join'){const c=codeIn.toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4){netErr='Enter the 4-letter room code.';showView('online')}else enterRoom(c)}
+  else if(a==='copy'){const u=`${location.origin}/canasta/?room=${N.code}`;Promise.resolve().then(()=>navigator.clipboard.writeText(u)).then(()=>{b.textContent='Link copied'},()=>{$('linkOut').innerHTML=`<p translate="no">${esc(u)}</p>`})}
+  else if(a==='start'||a==='swap')tell({t:a});
+  else if(a==='leave')leaveRoom();
+  else if(a==='next'){if(N)tell({t:'next',round:S.handNo});else{Canasta.newHand(S);clean();note=`Hand ${S.handNo}. ${begin()}`;SFX.deal();closeModal()}}
+  else if(a==='new')startLocal();
+});
+function openHelp(){from=$('modal').hidden?'':view;showView('help')}
+$('card').addEventListener('input',e=>{if(e.target.id==='codeIn')codeIn=e.target.value;else if(e.target.id==='nickIn')cfg.nick=e.target.value});
+$('card').addEventListener('change',e=>{if(e.target.id==='nickIn'){keep();tell({t:'name',name:e.target.value})}});
+$('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='codeIn')$('card').querySelector('[data-a=join]').click()});
+$('menuBtn').onclick=()=>showView('menu');$('scoreBtn').onclick=()=>{if(!S)return;from='';showView(over()?'end':'scores')};$('helpBtn').onclick=openHelp;
+$('house').onclick=e=>{if(N&&S&&!over()){e.preventDefault();showView('menu')}}; // the menu explains what going away means
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('modal').hidden){if(['menu','help','scores'].includes(view)&&S&&!over())closeModal()}else if(selected.size){selected.clear();render()}});
+addEventListener('fxlang',()=>{render()});
+let sizeT=0;new ResizeObserver(()=>{cancelAnimationFrame(sizeT);sizeT=requestAnimationFrame(()=>S&&render())}).observe($('table'));addEventListener('resize',()=>S&&render());
+load();render();if(!initOnline()||!N){if(over())showView('end');else showView('menu')}else if(N.quiet){hide();render()}
+</script>
+<script>
+fxPanel({pace:()=>!N,get:k=>cfg[k],set(k,v,by){cfg[k]=v;keep();if(k==='mute'&&!v&&by)SFX.card();if(!$('modal').hidden&&view==='menu')showView(view)}});
+</script>
+<style>
+#about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
+#about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
+#more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
+</style>
+<section id="about" translate="no"><div lang="ro"><h2>Canasta online: despre joc și regulile pe scurt</h2><p>Joacă Canasta gratuit în browser, cu cărți mari și culori clare. Tu și partenerul tău jucați împotriva altei echipe, cu calculatorul, cu prietenii sau cu alți oameni online.</p><p>Tragi o carte sau iei grămada aruncată, etalezi cărți de aceeași valoare, apoi arunci una. Doiarii și jokerii sunt cărți libere. Șapte cărți de aceeași valoare fac o canasta: 500 de puncte fără cărți libere, 300 cu ele. Echipa are nevoie de o canasta ca să închidă. Câștigă prima echipă cu 5.000 de puncte.</p><p><a href="/ro/ghiduri/canasta-reguli/">Toate regulile</a><a href="/ro/ghiduri/canasta-strategie/">Sfaturi de strategie</a></p></div></section>
+<nav translate="no" id="more" aria-label="Mai multe jocuri"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Canasta</span></p><h2>Alte jocuri gratuite pe Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/ro/cruce/">Cruce</a><a href="/dominoes/">Domino</a><a href="/backgammon/">Table</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/checkers/">Dame</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/rentz/">Rentz</a><a href="/reversi/">Reversi</a><a href="/nine-mens-morris/">Nine Men’s Morris</a><a href="/macao/">Macao</a><a href="/tabinet/">Tabinet</a><a href="/bramble-walk/">Bramble Walk</a><a href="/#games">Toate jocurile</a></p></nav>
+<script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=pace]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
+</body>
+</html>

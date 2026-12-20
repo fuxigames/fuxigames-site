@@ -170,10 +170,14 @@ html[data-theme=contrast] .game-checkers #wood [fill="#f2dcb0"]{fill:#fff}html[d
 html[data-theme=contrast] .game-checkers :is([fill="#fff6df"],[fill="#e2c48d"]){fill:#fff}html[data-theme=contrast] .game-checkers [fill="#7a5423"]{fill:#000}html[data-theme=contrast] .game-checkers :is([stroke="#7a5423"],[stroke="#b98f4e"]){stroke:#000}
 html[data-theme=contrast] .game-checkers :is([fill="#4a4345"],[fill="#231f22"]){fill:#000}html[data-theme=contrast] .game-checkers [fill="#0e0b0d"]{fill:#fff}html[data-theme=contrast] .game-checkers :is([stroke="#0e0b0d"],[stroke="#766c6f"]){stroke:#fff}
 html[data-theme=contrast] .game-cribbage #board :is([fill="url(#wood)"],[fill="#7a4517"]){fill:#fff}html[data-theme=contrast] .game-cribbage #board [fill="#3a1d08"]{fill:#000}html[data-theme=contrast] .game-cribbage #board text{fill:#000}html[data-theme=contrast] .game-cribbage #board [stroke="#b67a38"]{display:none}html[data-theme=contrast] .game-cribbage #board .peg [stroke="#fff"]{stroke:#000}
+html[data-theme=contrast] .game-reversi #wood :is([fill="#3f8794"],[fill="#478f9b"]){fill:#707070}html[data-theme=contrast] .game-reversi #wood [fill="#6b4022"]{fill:#fff}html[data-theme=contrast] .game-reversi #wood [fill="#1f4c56"]{fill:#000}html[data-theme=contrast] .game-reversi :is([fill="#fff8e8"],[fill="#e9d3a6"]){fill:#fff}html[data-theme=contrast] .game-reversi [fill="#8a6230"]{fill:#000}html[data-theme=contrast] .game-reversi :is([stroke="#8a6230"],[stroke="#c19a5c"]){stroke:#000}html[data-theme=contrast] .game-reversi :is([fill="#3b3550"],[fill="#262138"]){fill:#000}html[data-theme=contrast] .game-reversi :is([fill="#100d1c"],[fill="#8f86b4"]){fill:#fff}html[data-theme=contrast] .game-reversi [stroke="#100d1c"]{stroke:#fff}
+html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#5a3216"]{fill:#fff}html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#dcb278"]{fill:#8c8c8c}html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#4a2812"]{fill:#000}html[data-theme=contrast] .game-nine-mens-morris #wood [stroke="#4a2812"]{stroke:#000}html[data-theme=contrast] .game-nine-mens-morris #wood [stroke="#c99b5e"]{display:none}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#fff7e6"],[fill="#ecd4a4"]){fill:#fff}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#7d5522"],[fill="#b0813f"]){fill:#000}html[data-theme=contrast] .game-nine-mens-morris [stroke="#7d5522"]{stroke:#000}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#7c2f26"],[fill="#571c17"]){fill:#000}html[data-theme=contrast] .game-nine-mens-morris [fill="#2a0a08"]{fill:#fff}html[data-theme=contrast] .game-nine-mens-morris :is([stroke="#2a0a08"],[stroke="#e3a48c"]){stroke:#fff}html[data-theme=contrast] .game-nine-mens-morris #stock{color:#000;background:#fff;border-radius:8px}
+html[data-theme=contrast] .game-rentz #kind{background:#000;color:#fff;border:2px solid #fff}html[data-theme=contrast] .game-rentz .slot{border-color:#fff;color:#fff}
+html[data-theme=light] .game-rentz #kind{background:#fff;color:#1b1d3a;border:2px solid #8b8f7a}html[data-theme=light] .game-rentz .slot{border-color:#4d5436;color:#2c3214}
 /* card and board games: light. #eae0dd is the color of the game itself, mixed with white */
 html[data-theme=light]{--cloth:#eae0dd;--deep:#fff;--cream:#fffdf8}
 html[data-theme=light] body{color:var(--ink);background:var(--cloth)}html[data-theme=light] :is(#table,#app){border-color:rgba(40,25,10,.16)}html[data-theme=light] #table{background-color:var(--cloth);background-image:radial-gradient(ellipse at 50% 50%,#fffefb,transparent 76%)}
-html[data-theme=light] :is(.game-backgammon,.game-checkers) #app{background:radial-gradient(ellipse at 50% 45%,#fffefb,transparent 76%)}html[data-theme=light] :is(.game-backgammon,.game-checkers) #table{background:none}html[data-theme=light] :is(.game-backgammon,.game-checkers) footer{background:none}
+html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris) #app{background:radial-gradient(ellipse at 50% 45%,#fffefb,transparent 76%)}html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris) #table{background:none}html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris) footer{background:none}
 html[data-theme=light] :is(.house,#helpBtn,#clock){background:rgba(40,25,10,.1);color:var(--ink)}html[data-theme=light] #clock.low{background:var(--gold)}
 html[data-theme=light] :is(#menuBtn,#scoreBtn,#bar button:not(.gold)){background:#fff;box-shadow:inset 0 0 0 2px rgba(40,25,10,.4)}
 html[data-theme=light] footer{box-shadow:0 -1px 0 rgba(40,25,10,.16)}
@@ -204,9 +208,9 @@ html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-the
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'dfcb9043',es:'f71769b9',fr:'aa086b49',id:'83b08544',it:'dc9d5808',ro:'266e3912',zh:'891d6b75'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'31a34cb5',es:'038c2b51',fr:'18fb03df',id:'a07311c9',it:'9c00a024',ro:'3c8aa112',zh:'94843e3b'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
-first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
+first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
 </script>
 <script>
@@ -221,7 +225,7 @@ let lang=FXL.first();if(lang!=='en'&&!FXT[lang])lang='en'; // the dictionary did
 const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1},made={},miss=new Set();
 const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
 function book(l){
-  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name};
+  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name,cards:d.cards};
   for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1])]):b.x.set(k,d.text[k]);
   return made[l]=b;
 }
@@ -232,9 +236,15 @@ function one(s,b){
 function find(s,b){
   if(b.x.has(s))return b.x.get(s);
   for(const[r,v,kind]of b.p){const m=r.exec(s);if(!m)continue;
-    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:b.name(x));
+    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:window.FXCARDS?inner(x,b,v.startsWith('$'+(i+1))):b.name(x));
     return v.replace(/\$(\d)/g,(_,i)=>a[i-1]).replace(/«(\d+)\|([^»]*)»/g,(_,n,f)=>f.split('|')[many[lang]?many[lang](+n):+n===1?0:1].replace(/#/g,n))}
   return null;
+}
+// Canasta: what stands inside a sentence can be a card, a rank or a sentence of its own. "kings" and "Ace of Spades" get small letters there, where the language writes them so
+const CARD=/^(?:(?:two|three|four|five|six|seven|eight|nine|ten|jack|queen|king|ace) of [a-z]+|joker|fours|fives|sixes|sevens|eights|nines|tens|jacks|queens|kings|aces)$/i;
+function inner(x,b,first){
+  const up=x[0].toUpperCase()+x.slice(1),card=CARD.test(x),r=b.cards&&b.cards[x]||(card?find(up,b):one(x,b));
+  return r==null?b.name(x):card&&!first&&lang!=='de'&&lang!=='zh'?r.toLocaleLowerCase(lang):r;
 }
 // whole text first, then its parts (several messages are often joined in one line)
 function say(s){
@@ -269,6 +279,7 @@ function apply(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;docume
 const load=l=>l==='en'||FXT[l]?Promise.resolve():new Promise((yes,no)=>{const f=document.createElement('script');f.src=FXL.file(l);f.onload=()=>FXT[l]?yes():no();f.onerror=()=>{f.remove();no()};document.head.append(f)});
 let want=lang;
 async function change(l,save){
+  if(window.FXPAGE){if(l===lang)return;if(save)try{localStorage.setItem(KEY,l)}catch(e){}location.href=FXPAGE.all+location.search;return} // this address is only in one language
   want=l;try{await load(l)}catch(e){if(want===l){want=lang;buttons()}return} // no connection: stay with the language there is
   if(want!==l)return;lang=l;if(save)try{localStorage.setItem(KEY,l)}catch(e){}
   apply();dispatchEvent(new Event('fxlang'));
@@ -278,7 +289,7 @@ window.FX={say,miss,get lang(){return lang}};
 apply();
 new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else if(!m.target.closest('[translate=no]'))attrs(m.target)})
   .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
-const follow=()=>{const l=FXL.saved();if(l&&l!==lang)change(l)}; // chosen in another tab, or on a page the player comes back from
+const follow=()=>{const l=FXL.saved();if(l&&l!==lang&&!window.FXPAGE)change(l)}; // chosen in another tab, or on a page the player comes back from
 addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
 })();
 </script>
@@ -553,7 +564,7 @@ function connect(){
   w.onmessage=e=>{
     if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;n.seen=true;take(m)}
-    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades','whist'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
+    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades','whist','canasta','macao','tabinet','rentz','reversi','nine-mens-morris'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
     else if(m.t==='gone'){const q=n.quiet&&!n.seen;dropRoom();netErr=q?'':m.why||'That room no longer exists.';showView(q?'menu':'online')}
   };
   w.onclose=e=>{
@@ -890,7 +901,7 @@ fxPanel({pace:()=>!N,get:k=>cfg[k],set(k,v,by){cfg[k]=v;keep();if(k==='mute'&&!v
 #more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
 </style>
 <section id="about" translate="no"><div lang="en"><h2>About Dominoes and quick rules</h2><p>Play dominoes free in your browser with a double-six set of 28 large, high-contrast tiles. Choose Draw or Block, and play the computer, a friend or other people online.</p><p>Take turns laying a tile that matches one of the open ends of the line. In Draw you take tiles from the boneyard when you cannot play. In Block you pass. The first player with no tiles left wins the round and scores the dots the other still holds. The first to 100 points wins, or choose 50 or 150. There is no spinner: the line always has two ends.</p><p><a href="/guides/dominoes-rules/">Full rules</a><a href="/guides/dominoes-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre domino și regulile pe scurt</h2><p>Joacă domino gratuit în browser, cu un set de 28 de piese mari și clare. Alegi Draw sau Block și joci cu calculatorul, cu un prieten sau cu alți oameni online.</p><p>Pe rând, puneți câte o piesă care se potrivește la unul dintre capetele șirului. La Draw tragi din grămadă când nu poți muta. La Block spui pas. Primul rămas fără piese câștigă runda și primește punctele rămase la celălalt. Câștigă cine ajunge primul la 100 de puncte, sau alegi 50 ori 150. Șirul are mereu doar două capete.</p><p><a href="/ro/ghiduri/domino-reguli/">Toate regulile</a><a href="/ro/ghiduri/domino-strategie/">Sfaturi de strategie</a></p></div></section>
-<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Dominoes</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/checkers/">Checkers</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/bramble-walk/">Bramble Walk</a><a href="/#games">All games</a></p></nav>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Dominoes</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/checkers/">Checkers</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/rentz/">Rentz</a><a href="/canasta/" data-en="/canasta/" data-ro="/ro/canasta/">Canasta</a><a href="/reversi/">Reversi</a><a href="/nine-mens-morris/">Nine Men’s Morris</a><a href="/macao/">Macao</a><a href="/tabinet/">Tabinet</a><a href="/bramble-walk/">Bramble Walk</a><a href="/#games">All games</a></p></nav>
 <script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=pace]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
 </body>
 </html>

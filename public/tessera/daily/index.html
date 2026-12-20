@@ -30,7 +30,7 @@
 html.xl{--tw:clamp(52px,13.6vw,max(80px,min(6.2vw,9vh)))}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;color:var(--ink);font:17px/1.45 Outfit,system-ui,sans-serif;-webkit-user-select:none;user-select:none;background:repeating-linear-gradient(to bottom,transparent 0 126px,rgba(45,20,6,.6) 126px 128px,rgba(255,225,180,.18) 128px 129px,transparent 129px 130px),var(--wood) 0 0/1800px 400px,radial-gradient(ellipse at 50% 30%,#bd8650,#8a5a31 85%) #8a5a31}
+body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;color:var(--ink);font:17px/1.45 Outfit,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(35,14,3,.78)}
 header div{margin-inline-end:auto}
 h1{margin:0;font-size:26px;font-weight:800;line-height:1.05}
@@ -61,9 +61,7 @@ button.primary{background:var(--acc);color:#2a0a14}
 #ghost{position:fixed;left:0;top:0;z-index:50;display:flex;gap:3px;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
 #dock{padding:8px 12px max(10px,env(safe-area-inset-bottom));border-top:5px solid #c48a52;background:var(--wood) 0 0/1800px 400px,linear-gradient(#a8693b,#7a4522 60%,#68391b)}
 #dock>*{max-width:max(980px,76vw);margin-inline:auto}#ctl,#msg{zoom:var(--z,1);max-width:calc(max(980px,76vw)/var(--z,1))!important}header,#card{zoom:var(--z,1)}.bar{font-size:calc(14px*var(--z,1))}
-#msg{margin-block:0 8px;min-height:25px;text-align:center;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-#rack{display:flex;flex-direction:column;border-radius:10px;padding:8px;box-shadow:inset 0 4px 8px rgba(0,0,0,.6),0 1px 0 rgba(255,220,170,.25);background:var(--wood) -300px -60px/1800px 400px,linear-gradient(#6b3a1a,#552c12)}
-#rack .tiles{min-height:var(--th);flex-wrap:wrap;gap:8px 5px}
+#msg,#backBar{margin-block:0 6px;min-height:34px;line-height:1.25}#msg{display:grid;place-items:center;text-align:center;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 #ctl{display:flex;gap:8px;margin-top:8px}
 #ctl button{flex:1;padding:0 6px}
 #modal{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:14px;background:rgba(25,10,4,.66)}
@@ -83,6 +81,62 @@ button.primary{background:var(--acc);color:#2a0a14}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
 .nums div{font-size:14px;line-height:1.2}.nums b{display:block;font-size:28px;font-weight:800}
 textarea{width:100%;height:92px;margin-top:10px;font:16px Outfit,sans-serif;background:#fff;color:#2a0f18;border:1px solid #b99d75;border-radius:8px;padding:8px}
+/* felt table: start. Used by Classic, Remi and Daily */
+#mid{display:flex;align-items:center;gap:12px;padding:8px 12px 10px;background:rgba(35,14,3,.5);box-shadow:inset 0 2px 6px rgba(0,0,0,.35);--rw:calc(var(--tw)*.8)}
+#pile{flex:none;display:grid;justify-items:center;align-content:center;gap:1px;width:calc(var(--rw)*1.25);min-width:54px;height:calc(var(--rw)*1.36);min-height:58px;padding:0;border-radius:8px;color:#4a2a12;background:var(--marble) 0 0/220px 220px,linear-gradient(#f4eddd,#d8ccb4);box-shadow:inset 0 1px 0 #fff,0 3px 0 #cfc5b2,0 6px 0 #b9ad97,0 7px 0 #8d826e,0 10px 12px rgba(0,0,0,.4);line-height:1.05}
+#pile b{font-size:20px;font-weight:800}#pile span{font-size:13px;font-weight:600}
+#pile:disabled{opacity:1}#pile.go{outline:3px solid var(--acc);outline-offset:2px}
+/* the rack: free places in rows. A bar above tiles that lie side by side moves them together */
+#probe{position:absolute;visibility:hidden;width:var(--tw);height:var(--th)}
+#rack{--rg:17px;display:grid;justify-content:center;align-content:start;gap:var(--rg) 4px;padding:16px 10px 10px;background:linear-gradient(rgba(30,12,3,.6) 0 2px,rgba(255,215,160,.22) 2px 4px,transparent 4px) 0 calc(var(--th) + 18px)/100% calc(var(--th) + var(--rg)),var(--wood) -300px -60px/1800px 400px,linear-gradient(#6b3a1a,#552c12);box-shadow:inset 0 4px 8px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,220,170,.2),0 1px 0 rgba(255,220,170,.25);border-radius:8px;outline:3px solid transparent}
+.grp{position:relative;display:flex;gap:4px;border-radius:calc(var(--tw)*.14);touch-action:none}.grp.many{cursor:grab}
+.grp.many::before{content:'';position:absolute;left:0;right:0;top:-16px;height:17px}
+.grp.many::after{content:'';position:absolute;left:50%;top:-11px;width:min(60%,64px);height:6px;translate:-50% 0;border-radius:3px;background:rgba(255,238,212,.5);pointer-events:none}
+.grp.isset{background:rgba(255,225,170,.4);box-shadow:0 0 0 3px #ffe3ae}.grp.isset::after{background:#ffe3ae;top:-12px}
+#mark.spot{background:rgba(255,201,74,.28);box-shadow:inset 0 0 0 3px var(--acc);border-radius:8px}
+/* a felt table in a wooden frame */
+body{--cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .7' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .02 0 0 0 0 .13 0 0 0 0 .08 0 0 0 1.500 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");background:var(--cloth) 0 0/260px 260px,radial-gradient(ellipse 75% 60% at 50% 32%,#3c8a63,#1d5f42 60%,#124230) #1d5f42}
+header{background:linear-gradient(rgba(30,12,3,.45),rgba(30,12,3,.62)),var(--wood) 0 -120px/1800px 400px,#7a4522}
+#mid{background:rgba(4,34,22,.38);box-shadow:inset 0 2px 0 rgba(255,255,255,.08)}
+.set{background:rgba(3,34,22,.34)}.set::before{background:rgba(235,255,240,.6)}#tidyBtn{background:rgba(8,40,28,.9)}
+.lt{display:none}
+body.around{grid-template-rows:auto minmax(0,1fr) auto auto;position:relative}
+.around>header{grid-area:1/1;position:relative;z-index:4}.around #board{grid-area:2/1;z-index:1}.around #mid{grid-area:3/1;z-index:1}.around #dock{grid-area:4/1;z-index:1}
+.around::before{content:'';grid-area:2/1/4/2;pointer-events:none;z-index:2;border:solid #5d3216;border-width:0 12px;box-shadow:inset 0 10px 22px rgba(0,0,0,.4),inset 14px 0 18px -8px rgba(0,0,0,.45),inset -14px 0 18px -8px rgba(0,0,0,.45)}
+.around::after{content:var(--mark,"Tessera");grid-area:2/1;place-self:center;pointer-events:none;font-weight:800;font-size:clamp(40px,6vw,110px);letter-spacing:.01em;color:#fff;opacity:.07}
+.around #players{display:contents}
+.around #board{padding:var(--top,12px) 24px 12px}.around #mid{padding:10px var(--me,250px) 14px 26px}
+.around .pl{position:absolute;z-index:3;pointer-events:none;zoom:var(--z,1);background:rgba(9,27,21,.88);box-shadow:0 0 0 2px rgba(255,240,215,.28),0 6px 14px rgba(0,0,0,.35);border-radius:16px;padding:7px 14px;white-space:nowrap;margin:0}
+.around .pl .av{display:none}.around .pl.on{background:var(--acc);box-shadow:0 0 0 3px #fff3cf,0 6px 16px rgba(0,0,0,.4)}.around .pl small{font-size:15px;opacity:.95}.around .pl b{font-size:17px;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+.around .pl .kind{margin-inline-start:7px;padding:.12em .55em .12em .4em}.around .pl .kind span{position:static!important;width:auto!important;height:auto!important;clip-path:none!important}
+.around .lt{display:block;--tw:34px;--th:46px}.around .lt .t{cursor:default}
+.around .p-left,.around .p-right{grid-area:2/1/3/2;top:50%;translate:0 -50%;flex-direction:column;text-align:center;gap:9px;width:158px;padding:11px 8px;white-space:normal}.around .p-left{left:24px}.around .p-right{right:24px}
+.around .p-left .kind,.around .p-right .kind{display:flex!important;width:max-content;margin:5px auto 3px}
+.around .p-top{grid-area:2/1/3/2;left:50%;top:10px;translate:-50% 0}
+.around .p-me{grid-area:3/1/4/2;right:24px;top:50%;translate:0 -50%;padding:10px 14px}.around .p-me .lt{display:none}
+.around[data-seats="3"] #board,.around[data-seats="4"] #board{padding-inline:calc(196px*var(--z,1))}
+@media(max-height:899px){.around .p-top{grid-area:1/1/2/2;top:50%;translate:-50% -50%;z-index:5;padding-block:5px}.around .p-top .lt{--tw:29px;--th:39px}}
+.snug .p-left,.snug .p-right{padding:6px;gap:4px}.snug .p-left .kind,.snug .p-right .kind{margin:2px auto}.snug .p-left small,.snug .p-right small{line-height:1.15}.snug .lt{display:none}
+@media(min-width:1000px){
+.sidebtns #dock{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;align-items:stretch;padding-bottom:12px}
+.sidebtns #info,.sidebtns #timer{grid-column:1/-1;width:100%;max-width:none}.sidebtns #ctrls{display:contents}.sidebtns #ctrls .sp{display:none}
+.sidebtns #rack{grid-area:3/2/6/3;width:100%;max-width:none;margin:0}
+.sidebtns #ctrls button{zoom:var(--z,1);min-width:132px;margin:0}
+.sidebtns #sortN{grid-area:3/1}.sidebtns #sortC{grid-area:4/1}.sidebtns #undoBtn{grid-area:5/1}.sidebtns #hintBtn{grid-area:3/3}
+.sidebtns #ctrls #drawBtn,.sidebtns #ctrls #discBtn,.sidebtns #ctrls #skipBtn{grid-area:4/3/6/4;font-size:21px}.sidebtns #ctrls:has(#backBtn:not([hidden])) :is(#drawBtn,#discBtn,#skipBtn){grid-area:4/3}.sidebtns #backBtn{grid-area:5/3}
+.sidebtns #ctrls button:not([hidden]){margin-block:3px}
+}
+@media(max-width:999px){.around .p-left,.around .p-right{width:126px}.around .p-left{left:18px}.around .p-right{right:18px}.around[data-seats="3"] #board,.around[data-seats="4"] #board{padding-inline:152px}.around .p-me{right:18px;max-width:186px}.around .p-me small{white-space:normal}}
+@media(max-width:600px),(max-height:500px){#rack{--rg:13px;padding:13px 8px 8px;background-position:0 calc(var(--th) + 14px),-300px -60px,0 0}.grp.many::before{top:-13px;height:14px}.grp.many::after{top:-9px;height:5px}.grp.isset::after{top:-10px}}
+@media(max-width:345px){#rack{--rg:9px;padding:10px 6px 6px;background-position:0 calc(var(--th) + 11px),-300px -60px,0 0}.grp.many::before{top:-9px;height:10px}.grp.many::after{top:-7px;height:4px}.grp.isset::after{top:-8px}}
+@media(min-width:601px) and (max-width:999px) and (min-height:501px){body:not(.around) header #players{order:9;flex:1 0 100%;flex-wrap:nowrap}body:not(.around) #players .av{display:none}}
+/* felt table: end */
+/* Daily: one player, so the table has no seats. The buttons stand beside the rack on a wide screen */
+body{--mark:"Tessera Daily"}.set::before{content:none}#new{border-color:rgba(235,255,240,.6);background:rgba(3,34,22,.3)}.around #board{padding:14px 26px}
+#backBar{display:block;background:var(--acc);color:#2a0a14;text-shadow:none;font-weight:800;font-size:17px}#backBar[hidden]{display:none}#dock:has(#backBar:not([hidden])) #msg{display:none}#rack.go{outline-color:var(--acc)}
+@media(min-width:1000px){.sidebtns #dock #ctl{display:contents}.sidebtns #dock>*{max-width:none!important}.sidebtns #msg,.sidebtns #backBar{grid-column:1/-1;width:100%}.sidebtns #dock{grid-template-columns:1fr minmax(0,62vw) 1fr}
+.sidebtns #dock #rack{grid-area:3/2/5/3}.sidebtns #ctl button{zoom:var(--z,1);min-width:132px;margin-block:3px;padding:0 14px;justify-self:end}.sidebtns #undo{grid-area:3/1}.sidebtns #restart{grid-area:4/1}.sidebtns #ctl #hint{grid-area:3/3/5/4;justify-self:start;font-size:21px}}
+@media(max-height:500px) and (min-width:520px){:root{--tw:46px}html.xl{--tw:54px}header{padding-block:4px}#board{padding-block:6px}#dock{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;padding-block:4px 8px}#ctl{display:contents}#dock>*{max-width:none!important}#msg,#backBar{grid-column:1/-1;width:100%;min-height:28px;margin-block:0 4px}#dock #rack{grid-area:3/2/5/3;width:100%}#ctl button{min-height:44px;padding:0 10px;margin:0}#undo{grid-area:3/1}#restart{grid-area:4/1}#ctl #hint{grid-area:3/3/5/4;min-width:84px}}
 @media(max-height:700px){.bar{min-height:30px;margin-top:6px}#board{padding-block:8px}}
 @media(prefers-reduced-motion:no-preference){.t{transition:transform .12s}}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.home svg{width:22px;height:22px;margin-right:7px;flex:none}.top .home{flex:none;white-space:nowrap}.house{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff6e8}.house svg{width:26px;height:26px}.house:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -143,13 +197,13 @@ html[data-theme=contrast] :is(header,#dock,#board,#mid) button:not(.primary):not
 html[data-theme=contrast] button:disabled{opacity:.62}html[data-theme=contrast] button.primary:not(:disabled){background:#ffe000;color:#000}
 html[data-theme=contrast] .pl{background:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .pl small,html[data-theme=contrast] #pool{opacity:1}html[data-theme=contrast] .pl.on{background:#ffe000;color:#000;box-shadow:none}html[data-theme=contrast] .rk{background:#fff;color:#000;box-shadow:0 0 0 1.5px #000}
 html[data-theme=contrast] #pile{background:#fff;color:#000}html[data-theme=contrast] #row{border-color:#fff}html[data-theme=contrast] .empty{opacity:1}html[data-theme=contrast] #row p{opacity:1}html[data-theme=contrast] #timer i{background:#555}
-html[data-theme=contrast] .grp.isset,html[data-theme=contrast] .bind{background:#000;box-shadow:0 0 0 3px #ffe000}html[data-theme=contrast] .grp.many::after{background:#fff}html[data-theme=contrast] .grp.isset::after{background:#ffe000}
+html[data-theme=contrast] .grp.isset{background:#000;box-shadow:0 0 0 3px #ffe000}html[data-theme=contrast] .grp.many::after{background:#fff}html[data-theme=contrast] .grp.isset::after{background:#ffe000}
 html[data-theme=contrast] .around::before{border-color:#fff;border-width:0 3px;box-shadow:none}html[data-theme=contrast] .around::after{display:none}
 html[data-theme=contrast] .bar{color:#fff}html[data-theme=contrast] #dock button.go,html[data-theme=contrast] .go .bar:not(:disabled),html[data-theme=contrast] #board #new.go,html[data-theme=contrast] #board .go .bar:not(:disabled){background:#ffe000;color:#000}
 html[data-theme=contrast] .rec{background:#fff;box-shadow:inset 0 0 0 2px #000}html[data-theme=contrast] .rec .medal{background:#000;color:#fff}html[data-theme=contrast] .pos{color:#005a2b}html[data-theme=contrast] .neg{color:#a80018}
 /* Tessera: light */
 html[data-theme=light]{--ink:#2a160a}
-html[data-theme=light] body{background:linear-gradient(rgba(255,249,238,.86),rgba(255,249,238,.86)),var(--wood) 0 0/1800px 400px,#e9d3ae}html[data-theme=light] body:has(#mid){background:radial-gradient(ellipse 75% 60% at 50% 32%,#f3faf2,#d7eadb 70%,#c6dfcd)}
+html[data-theme=light] body{background:radial-gradient(ellipse 75% 60% at 50% 32%,#f3faf2,#d7eadb 70%,#c6dfcd)}
 html[data-theme=light] header{background:#fffaf0;box-shadow:0 1px 0 rgba(40,25,10,.25)}html[data-theme=light] h1 span{color:#9a5200}
 html[data-theme=light] #dock{background:#f4e6cd;border-top-color:#b98a55;box-shadow:none}html[data-theme=light] #meld{color:#7d4300}html[data-theme=light] #mid{background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(20,70,40,.25)}
 html[data-theme=light] .set{background:rgba(60,35,10,.13);box-shadow:none}html[data-theme=light] .set::before{background:rgba(60,35,10,.5)}html[data-theme=light] .set.bad{outline:2px dashed #b3243a}html[data-theme=light] .empty,html[data-theme=light] #msg,html[data-theme=light] .bar{text-shadow:none}html[data-theme=light] .bar{color:#2a160a}
@@ -159,6 +213,7 @@ html[data-theme=light] .pl{background:rgba(40,25,10,.09)}html[data-theme=light] 
 html[data-theme=light] #row{border-color:rgba(20,70,40,.5)}html[data-theme=light] .t.sel,html[data-theme=light] .t.drawn,html[data-theme=light] .t.can{outline-color:#e08a00}html[data-theme=light] .t.hint{outline-color:#7a3fc0}html[data-theme=light] .t.fresh{outline-color:#2f7fb8;filter:none}
 html[data-theme=light] button:focus-visible{outline-color:#6a2fd0}html[data-theme=light] #timer i{background:rgba(40,25,10,.2)}html[data-theme=light] #timer i::after{background:#b86a00}html[data-theme=light] #timer.low i::after{background:#c22a1c}html[data-theme=light] #timer.low #tsec{color:#a3150a}
 html[data-theme=light] .around .pl{background:#fff;box-shadow:0 0 0 1.5px rgba(40,25,10,.4),0 3px 8px rgba(40,25,10,.2)}html[data-theme=light] .around .pl.on{background:var(--acc);box-shadow:0 0 0 3px #a85f00}html[data-theme=light] .around::before{box-shadow:none;border-color:#b98a55}html[data-theme=light] .around::after{color:#14532d}
+html[data-theme=light] .sidebtns #backBar,html[data-theme=light] #backBar{color:#2a0a14}html[data-theme=contrast] #backBar{background:#ffe000!important;color:#000!important}html[data-theme=contrast] #mark.spot{background:#333;box-shadow:inset 0 0 0 3px #ffe000}
 .fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
 .also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
 </style>
@@ -169,7 +224,8 @@ html[data-theme=light] .around .pl{background:#fff;box-shadow:0 0 0 1.5px rgba(4
 <main id="board"><div id="sets"></div></main>
 <section id="dock" aria-label="Your rack and controls">
   <p id="msg" role="status"></p>
-  <div id="rack"></div>
+  <button id="backBar" type="button" class="bar go" data-to="rack" hidden>Put back on the rack</button>
+  <div id="rack" aria-label="Your rack"></div><i id="probe" aria-hidden="true"></i>
   <div id="ctl"><button id="undo" type="button">Undo</button><button id="restart" type="button">Start over</button><button id="hint" type="button">Hint</button></div>
 </section>
 <div id="modal" hidden><div id="card" role="dialog" aria-modal="true" tabindex="-1"></div></div>
@@ -178,9 +234,9 @@ html[data-theme=light] .around .pl{background:#fff;box-shadow:0 0 0 1.5px rgba(4
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'dfcb9043',es:'f71769b9',fr:'aa086b49',id:'83b08544',it:'dc9d5808',ro:'266e3912',zh:'891d6b75'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'31a34cb5',es:'038c2b51',fr:'18fb03df',id:'a07311c9',it:'9c00a024',ro:'3c8aa112',zh:'94843e3b'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
-first(){if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
+first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
 </script>
 <script>
@@ -195,7 +251,7 @@ let lang=FXL.first();if(lang!=='en'&&!FXT[lang])lang='en'; // the dictionary did
 const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1},made={},miss=new Set();
 const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
 function book(l){
-  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name};
+  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name,cards:d.cards};
   for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1])]):b.x.set(k,d.text[k]);
   return made[l]=b;
 }
@@ -206,9 +262,15 @@ function one(s,b){
 function find(s,b){
   if(b.x.has(s))return b.x.get(s);
   for(const[r,v,kind]of b.p){const m=r.exec(s);if(!m)continue;
-    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:b.name(x));
+    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:window.FXCARDS?inner(x,b,v.startsWith('$'+(i+1))):b.name(x));
     return v.replace(/\$(\d)/g,(_,i)=>a[i-1]).replace(/«(\d+)\|([^»]*)»/g,(_,n,f)=>f.split('|')[many[lang]?many[lang](+n):+n===1?0:1].replace(/#/g,n))}
   return null;
+}
+// Canasta: what stands inside a sentence can be a card, a rank or a sentence of its own. "kings" and "Ace of Spades" get small letters there, where the language writes them so
+const CARD=/^(?:(?:two|three|four|five|six|seven|eight|nine|ten|jack|queen|king|ace) of [a-z]+|joker|fours|fives|sixes|sevens|eights|nines|tens|jacks|queens|kings|aces)$/i;
+function inner(x,b,first){
+  const up=x[0].toUpperCase()+x.slice(1),card=CARD.test(x),r=b.cards&&b.cards[x]||(card?find(up,b):one(x,b));
+  return r==null?b.name(x):card&&!first&&lang!=='de'&&lang!=='zh'?r.toLocaleLowerCase(lang):r;
 }
 // whole text first, then its parts (several messages are often joined in one line)
 function say(s){
@@ -243,6 +305,7 @@ function apply(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;docume
 const load=l=>l==='en'||FXT[l]?Promise.resolve():new Promise((yes,no)=>{const f=document.createElement('script');f.src=FXL.file(l);f.onload=()=>FXT[l]?yes():no();f.onerror=()=>{f.remove();no()};document.head.append(f)});
 let want=lang;
 async function change(l,save){
+  if(window.FXPAGE){if(l===lang)return;if(save)try{localStorage.setItem(KEY,l)}catch(e){}location.href=FXPAGE.all+location.search;return} // this address is only in one language
   want=l;try{await load(l)}catch(e){if(want===l){want=lang;buttons()}return} // no connection: stay with the language there is
   if(want!==l)return;lang=l;if(save)try{localStorage.setItem(KEY,l)}catch(e){}
   apply();dispatchEvent(new Event('fxlang'));
@@ -252,7 +315,7 @@ window.FX={say,miss,get lang(){return lang}};
 apply();
 new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else if(!m.target.closest('[translate=no]'))attrs(m.target)})
   .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
-const follow=()=>{const l=FXL.saved();if(l&&l!==lang)change(l)}; // chosen in another tab, or on a page the player comes back from
+const follow=()=>{const l=FXL.saved();if(l&&l!==lang&&!window.FXPAGE)change(l)}; // chosen in another tab, or on a page the player comes back from
 addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
 })();
 </script>
@@ -437,18 +500,19 @@ function load(key){
   let n=0;const sets=table.map(s=>s.map(()=>n++)),fixed=n;
   G={key,daily,level:+raw[0],table,rack0:rack,types:[...table.flat(),...rack],fixed,start:{sets,rack:rack.map(()=>n++)},hints:0,ms:0,done:false};
   Object.assign(G,structuredClone(G.start));
-  const p=db.prog[key];
+  const p=db.prog[key];ui.line=null;ui.home={};
   if(p){
     G.hints=p.hints|0;G.ms=+p.ms||0;G.done=!!p.done;
     if(Array.isArray(p.sets)&&Array.isArray(p.rack)){
       const ids=[...p.sets.flat(),...p.rack].sort((x,y)=>x-y);
-      if(ids.length===n&&ids.every((x,i)=>x===i)){G.sets=p.sets;G.rack=p.rack}
+      if(ids.length===n&&ids.every((x,i)=>x===i)){G.sets=p.sets;G.rack=p.rack;
+        const l=p.line,on=Array.isArray(l)&&l.length<99?l.filter(i=>i!=null):[];if(on.length&&new Set(on).size===on.length&&p.cols>0){ui.line=l.map(i=>G.rack.includes(i)?i:null);ui.cols=p.cols}}
     }
   }
   sel.clear();hint.clear();hist=[];note='';tick=Date.now();db.cur=key;$('modal').hidden=true;render();
 }
 function clock(){const t=Date.now();if(G&&!G.done&&!document.hidden&&$('modal').hidden)G.ms+=Math.min(t-tick,60000);tick=t}
-function keep(){clock();db.prog[G.key]={hints:G.hints,ms:G.ms,done:G.done,sets:G.sets,rack:G.rack};save()}
+function keep(){clock();db.prog[G.key]={hints:G.hints,ms:G.ms,done:G.done,sets:G.sets,rack:G.rack,line:ui.line,cols:ui.cols};save()}
 const order=s=>{const g=s.length>1&&new Set(s.map(i=>type(i)%13)).size===1;return s.sort((a,b)=>g?type(a)-type(b):type(a)%13-type(b)%13||type(a)-type(b))};
 // what a set is, or what it still needs
 function judge(s){
@@ -461,16 +525,98 @@ function judge(s){
   return{text:'Add 2 more'};
 }
 const tile=(id,x='')=>`<button type="button" class="t c${type(id)/13|0} ${mine(id)?'mine':''} ${sel.has(id)?'sel':''} ${hint.has(id)?'hint':''} ${x}" data-id="${id}" aria-pressed="${sel.has(id)}" aria-label="${CN[type(id)/13|0]} ${type(id)%13+1}" style="--c:${COL[type(id)/13|0]};--o:${id*37%200}"><b>${type(id)%13+1}</b><i></i></button>`;
+/* ---------- the rack: the same free places as in the other two games ---------- */
+const ui={line:null,home:{},own:true,cols:0},S={},ME=0,me=()=>G,tileHTML=id=>tile(id),tileCls=()=>'',sortBlocks=r=>[r];
+// the rack keeps its size while it empties. On a phone it has one row where that is enough, so that the table gets the room
+const small=matchMedia('(max-width:600px),(max-height:700px)'),minRows=cols=>Math.max(small.matches?1:2,Math.ceil((G.rack0.length+(small.matches?1:2))/cols));
+function rackParts(r){const out=[];for(let i=0;i<r.length;){let n=0;for(let k=3;i+k<=r.length;k++){if(!judge(r.slice(i,i+k)).ok)break;n=k}out.push(r.slice(i,i+(n||1)));i+=n||1}return out}
+/* rack places: start. Used by Daily too */
+/* ---------- the rack: a grid of free places, so the player can group tiles and leave gaps ---------- */
+// ui.line says what lies in each place, row after row (a tile or null); ui.cols is how many places a row had then.
+// On a screen with other rows the same groups are packed again, without changing what the player arranged
+// within a turn the rack keeps its rows, so that nothing jumps and Undo finds the old places
+const rackRows=(n,cols)=>{if(typeof minRows==='function')return minRows(cols);if(myTurn()&&S.start)n=Math.max(n,S.start.rack.length);return Math.max(2,Math.ceil((n+(n<17?2:0))/cols))};
+function grid(){
+  const r=$('rack'),cs=getComputedStyle(r),p=$('probe'),w=p.offsetWidth||50,g=4,gy=parseFloat(cs.rowGap)||14,W=r.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),cols=Math.max(4,Math.floor((W+g)/(w+g)));
+  return{cols,w,g,gy,h:p.offsetHeight||68,x:parseFloat(cs.paddingLeft)+(W-cols*(w+g)+g)/2,y:parseFloat(cs.paddingTop)};
+}
+function pack(blocks,cols,strict){
+  blocks=blocks.filter(b=>b.length);const all=blocks.flat(),cap=rackRows(all.length,cols)*cols;
+  for(const[gap,whole]of strict?[[1,1],[1,0]]:[[1,1],[1,0],[0,1]]){ // a gap between groups and no group over two rows, as far as there is room
+    const l=[];
+    for(const b of blocks){if(gap&&l.length%cols)l.push(null);if(whole&&b.length<=cols)while(l.length%cols+b.length>cols)l.push(null);l.push(...b)}
+    if(l.length<=cap)return l;
+  }
+  return strict?null:all;
+}
+const blocksOf=l=>{const out=[[]];for(const i of l)i==null?out[out.length-1].length&&out.push([]):out[out.length-1].push(i);return out};
+const trim=l=>{while(l.length&&l[l.length-1]==null)l.pop();return l};
+function tidyLine(cols){
+  const rack=me().rack,on=new Set(rack);
+  if(!ui.line||!ui.own&&ui.cols!==cols){ui.line=pack(sortBlocks(rack),cols,1)||pack(sortBlocks(rack,1),cols);ui.cols=cols;ui.home={};return}
+  let l=ui.line;l.forEach((i,k)=>{if(i!=null&&!on.has(i)){ui.home[i]=k;l[k]=null}});
+  const has=new Set(l),fresh=rack.filter(i=>!has.has(i));let first=true;
+  if(ui.cols!==cols&&fresh.some(i=>ui.home[i]==null||l[ui.home[i]]!=null)){l=ui.line=pack(blocksOf(l),cols);ui.cols=cols;ui.home={}}
+  for(const i of fresh){ // back to where it was, or at the end with a gap before it
+    let k=ui.home[i];
+    if(k==null||l[k]!=null){
+      trim(l);const cap=rackRows(rack.length,ui.cols)*ui.cols;k=l.length;if(first&&k%ui.cols&&k+fresh.length<cap)k++;
+      if(k>=cap){const q=l.lastIndexOf(null);if(q>=0)k=q}
+      first=false;
+    }
+    while(l.length<k)l.push(null);l[k]=i;
+  }
+  trim(l);
+}
+function rackView(cols){const n=me().rack.length;return cols===ui.cols&&ui.line.length<=rackRows(n,cols)*cols?ui.line:pack(blocksOf(ui.line),cols)}
+function layRack(){
+  const el=$('rack');if(!S||S.lobby||ME<0||!me()){el.style.gridTemplate='';el.innerHTML=S&&!S.lobby?'<p class="empty">You are watching this game.</p>':'';return}
+  const{cols}=grid();tidyLine(cols);const l=rackView(cols),rows=rackRows(me().rack.length,cols);let h='';
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;){
+    if(l[r*cols+c]==null){c++;continue}
+    const run=[];while(c+run.length<cols&&l[r*cols+c+run.length]!=null)run.push(l[r*cols+c+run.length]);
+    const parts=[];for(const p of rackParts(run)){const z=parts[parts.length-1];if(p.length===1&&z&&!z.set)z.ids.push(p[0]);else parts.push({ids:[...p],set:p.length>1})}
+    for(const p of parts){h+=`<div class="grp${p.set?' isset':''}${p.ids.length>1?' many':''}" style="grid-area:${r+1}/${c+1}/auto/span ${p.ids.length}">${p.ids.map(i=>tileHTML(i,tileCls(i))).join('')}</div>`;c+=p.ids.length}
+  }
+  el.style.gridTemplate=`repeat(${rows},var(--th))/repeat(${cols},var(--tw))`;el.innerHTML=h;
+}
+// the place under the pointer; several tiles are kept together in one row
+function rackSpot(x,y,ids){
+  const g=grid(),b=$('rack').getBoundingClientRect(),l=rackView(g.cols),n=Math.max(1,ids.length),rows=rackRows(me().rack.length,g.cols),at=(x-b.left-g.x)/(g.w+g.g);
+  const row=Math.max(0,Math.min(rows-1,Math.floor((y-b.top-g.y+g.gy/2)/(g.h+g.gy)))),c=Math.max(0,Math.min(g.cols-Math.min(n,g.cols),n>1?Math.round(at-n/2):Math.floor(at))),cell=row*g.cols+c;
+  const free=Array.from({length:n},(_,k)=>l[cell+k]).every(i=>i==null||ids.includes(i)),left=b.left+g.x+c*(g.w+g.g),top=b.top+g.y+row*(g.h+g.gy);
+  return{cell,free,box:`left:${free?left:left-5}px;top:${top}px;height:${g.h}px;width:${free?n*(g.w+g.g)-g.g:6}px`};
+}
+function putCells(ids,cell){
+  const{cols}=grid(),l=[...rackView(cols)],mv=new Set(ids),cap=Math.max(rackRows(me().rack.length,cols)*cols,cell+ids.length);
+  while(l.length<cap)l.push(null);const order=ids.length>1?[...ids].sort((a,b)=>(l.indexOf(a)+1||1e3)-(l.indexOf(b)+1||1e3)):ids;
+  l.forEach((i,k)=>{if(mv.has(i))l[k]=null});
+  order.forEach((id,j)=>{
+    const k=cell+j,row=Math.floor(k/cols);
+    if(l[k]!=null){ // the others move over to the nearest gap, in the same row if there is one
+      let best=-1,d=1e9;l.forEach((i,q)=>{if(i!=null||q>=cell&&q<k)return;const far=Math.abs(q-k)+(Math.floor(q/cols)===row?0:q<k?200:100)+(q<k?.5:0);if(far<d){d=far;best=q}});
+      if(best<0){l.push(null);best=l.length-1}
+      if(best>k)for(let q=best;q>k;q--)l[q]=l[q-1];
+      else if(Math.floor(best/cols)===row){for(let q=best;q<k-1;q++)l[q]=l[q+1];l[k-1]=id;cell--;return} // always in front of the tile it was dropped on
+      else{const was=l[k];for(let q=best;q<cell-1;q++)l[q]=l[q+1];l[cell-1]=was}
+    }
+    l[k]=id;
+  });
+  ui.line=trim(l);ui.cols=cols;ui.own=true;
+}
+/* rack places: end */
+const frame=()=>{const on=innerWidth>=700&&innerHeight>=560;document.body.classList.toggle('around',on);document.body.classList.toggle('sidebtns',on&&innerWidth>=1000)};
+frame();addEventListener('resize',()=>{frame();if(G)render()});
 function render(move){
   const old={},foc=document.activeElement?.dataset?.id;
   if(move)document.querySelectorAll('#sets .t,#rack .t').forEach(e=>old[e.dataset.id]=e.getBoundingClientRect());
+  document.documentElement.classList.toggle('xl',!!db.size);
   const pick=sel.size>0,all=s=>[...sel].every(i=>s.includes(i));
   $('sets').innerHTML=G.sets.map((s,i)=>{const j=judge(s),go=pick&&!all(s);
     return`<div class="set ${j.ok?'':'bad'} ${go?'go':''}" data-set="${i}"><div class="tiles">${s.map(id=>tile(id)).join('')}</div><button type="button" class="bar" data-to="${i}" ${go?'':'disabled'}>${go?'Move here':j.text}</button></div>`}).join('')
     +(G.done?'':`<button type="button" id="new" data-to="new" class="${pick?'go':''}" ${pick?'':'disabled'}>New set</button>`);
   const back=pick&&[...sel].every(mine)&&!all(G.rack);
-  $('rack').className=back?'go':'';
-  $('rack').innerHTML=`<div class="tiles">${G.rack.map(id=>tile(id)).join('')}</div>${back?'<button type="button" class="bar" data-to="rack">Put back on the rack</button>':''}`;
+  $('rack').className=back?'go':'';$('backBar').hidden=!back;layRack();
   const bad=G.sets.filter(s=>!judge(s).ok).length,r=G.rack.length;
   $('msg').textContent=G.done?'Solved. Well done!':note||(pick?`${sel.size} selected. Tap where ${sel.size>1?'they go':'it goes'}.`:
     !r?`${bad} ${bad>1?'sets still need':'set still needs'} fixing.`:`${r} ${r>1?'tiles':'tile'} left to place${bad?`, ${bad} ${bad>1?'sets':'set'} to fix`:''}.`);
@@ -478,21 +624,21 @@ function render(move){
   $('hint').textContent=G.done?'Result':'Hint';
   const d=dateOf(+G.key.slice(1));
   $('sub').textContent=(G.daily?d.toLocaleDateString(FX.lang,{weekday:'long',day:'numeric',month:'long'}):FX.say('Practice'))+', '+FX.say(LV[G.level]).toLowerCase();
-  document.documentElement.classList.toggle('xl',!!db.size);
   if(foc)document.querySelector(`#sets [data-id="${foc}"],#rack [data-id="${foc}"]`)?.focus({preventScroll:true});
   if(move&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('#sets .t,#rack .t').forEach(e=>{
     const a=old[e.dataset.id],b=e.getBoundingClientRect();if(!a)return;const x=a.left-b.left,y=a.top-b.top;
     if(Math.abs(x)+Math.abs(y)>2)e.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:190,easing:'ease-out'})});
 }
 const snap=()=>structuredClone({sets:G.sets,rack:G.rack});
-function moveTo(ids,to){
+function moveTo(ids,to,cell){
   ids=[...ids];if(!ids.length||G.done)return;
+  if(to==='rack'&&cell!=null&&ids.every(i=>G.rack.includes(i))){putCells(ids,cell);sel.clear();SFX.back();keep();return render(true)} // just arranging the rack
   const target=to==='rack'?G.rack:to==='new'?null:G.sets[to];
   if(to!=='new'&&!target||target&&ids.every(i=>target.includes(i))||to==='rack'&&!ids.every(mine)){sel.clear();render();return}
   hist.push(snap());
   const off=s=>s.filter(i=>!ids.includes(i));
   let sets=G.sets.map((s,i)=>i===+to&&to!=='new'&&to!=='rack'?[...off(s),...ids]:off(s));
-  G.rack=off(G.rack);if(to==='rack')G.rack=[...G.rack,...ids].sort((a,b)=>a-b);
+  G.rack=off(G.rack);if(to==='rack'){G.rack=[...G.rack,...ids].sort((a,b)=>a-b);if(cell!=null)putCells(ids,cell)}
   if(to==='new')sets.push(ids);
   G.sets=sets.filter(s=>s.length).map(order);
   sel.clear();hint.clear();note='';
@@ -536,18 +682,26 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('#sets .t,#rack .t'),b=e.target.closest('[data-to]');
   if(t&&!G.done){const id=+t.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);hint.clear();note='';SFX.pick();render()}
   else if(b)moveTo(sel,b.dataset.to);
+  else if(e.target.closest('#rack')&&!G.done){
+    const g=e.target.closest('.grp.many'); // the bar above a group takes the whole group
+    if(g){const ids=inGrp(g),on=ids.every(i=>sel.has(i));ids.forEach(i=>on?sel.delete(i):sel.add(i));hint.clear();note='';SFX.pick();render()}
+    else if(sel.size)moveTo(sel,'rack',rackSpot(e.clientX,e.clientY,[...sel]).cell);
+  }
 });
+const inGrp=g=>[...g.querySelectorAll('.t')].map(t=>+t.dataset.id);
+// shows the place on the rack where the tiles will land
+function spot(t){let m=$('mark');if(!t){m?.remove();return}if(!m){m=document.createElement('div');m.id='mark';document.body.append(m)}m.className=t.free?'spot':'';m.style.cssText=t.box}
 const under=(x,y)=>{const e=document.elementFromPoint(x,y);if(e?.closest('#new'))return['new',e.closest('#new')];const s=e?.closest('.set');if(s)return[s.dataset.set,s];if(e?.closest('#dock'))return['rack',$('rack')];return e?.closest('#board')?['new',$('new')]:[null,null]};
 document.addEventListener('pointerdown',e=>{
-  skip=false;const t=e.target.closest('#sets .t,#rack .t');
-  if(!t||G.done||e.button||drag)return;
-  drag={id:+t.dataset.id,x:e.clientX,y:e.clientY,p:e.pointerId};
+  skip=false;const t=e.target.closest('#sets .t,#rack .t'),grp=!t&&e.target.closest('#rack .grp.many');
+  if(!t&&!grp||G.done||e.button||drag)return;
+  drag={grp:grp?inGrp(grp):null,id:t?+t.dataset.id:null,x:e.clientX,y:e.clientY,p:e.pointerId};
 });
 document.addEventListener('pointermove',e=>{
   if(!drag||e.pointerId!==drag.p)return;
   if(!drag.on){
     if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
-    drag.on=true;drag.ids=sel.has(drag.id)?[...sel]:[drag.id];
+    drag.on=true;drag.ids=drag.grp||(sel.has(drag.id)?[...sel]:[drag.id]);
     const g=document.createElement('div');g.id='ghost';g.innerHTML=drag.ids.map(i=>tile(i)).join('');document.body.append(g);drag.g=g;
     drag.ids.forEach(i=>document.querySelector(`#sets [data-id="${i}"],#rack [data-id="${i}"]`)?.classList.add('lift'));SFX.pick();
   }
@@ -555,12 +709,13 @@ document.addEventListener('pointermove',e=>{
   const B=$('board'),r=B.getBoundingClientRect();if(e.clientY<r.top+36)B.scrollTop-=9;else if(e.clientY>r.bottom-36&&e.clientY<r.bottom)B.scrollTop+=9;
   document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'));
   const[to,el]=under(e.clientX,e.clientY);if(el&&!(to==='rack'&&!drag.ids.every(mine)))el.classList.add('drop');
+  spot(to==='rack'&&drag.ids.every(mine)?rackSpot(e.clientX,e.clientY,drag.ids):null);
 });
 const endDrag=(e,ok)=>{
   if(!drag||e.pointerId!==drag.p)return;const d=drag;drag=null;if(!d.on)return;
-  d.g.remove();skip=true;setTimeout(()=>skip=false,60);
+  d.g.remove();spot(null);skip=true;setTimeout(()=>skip=false,60);
   const[to]=ok?under(e.clientX,e.clientY):[null];
-  if(to===null){sel.clear();render()}else moveTo(d.ids,to);
+  if(to===null){sel.clear();render()}else moveTo(d.ids,to,to==='rack'?rackSpot(e.clientX,e.clientY,d.ids).cell:null);
 };
 document.addEventListener('pointerup',e=>endDrag(e,true));
 document.addEventListener('pointercancel',e=>endDrag(e,false));
@@ -640,7 +795,7 @@ fxPanel({sizes:[1,2],get:k=>k==='mute'?!!db.mute:db.size?2:1,set(k,v){if(k==='mu
 #more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
 </style>
 <section id="about" translate="no"><div lang="en"><h2>About Tessera Daily and quick rules</h2><p>Tessera Daily is a free logic puzzle with large number tiles. Everybody gets the same puzzle each day, and there are practice puzzles at four levels.</p><p>Place every tile from your rack on the table. You may move and split the sets that are already there, as long as every set is a complete run or group at the end.</p><p><a href="/guides/daily-tile-puzzle-tips/">Tips for the daily puzzle</a></p></div><div lang="ro"><h2>Despre Tessera Daily și regulile pe scurt</h2><p>Tessera Daily este un puzzle logic gratuit cu piese mari numerotate. Toată lumea primește același puzzle în fiecare zi și există puzzle-uri de exersat pe patru niveluri.</p><p>Pune pe masă toate piesele de pe tabla ta. Poți muta și împărți formațiile care sunt deja acolo, dacă la final fiecare este o suită sau un grup complet.</p><p><a href="/ro/ghiduri/puzzle-zilnic-sfaturi/">Sfaturi pentru puzzle-ul zilnic</a></p></div></section>
-<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <a href="/tessera/">Tessera</a> <span aria-hidden="true">›</span> <span aria-current="page">Tessera Daily</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/checkers/">Checkers</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/bramble-walk/">Bramble Walk</a><a href="/#games">All games</a></p></nav>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <a href="/tessera/">Tessera</a> <span aria-hidden="true">›</span> <span aria-current="page">Tessera Daily</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/checkers/">Checkers</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/rentz/">Rentz</a><a href="/canasta/" data-en="/canasta/" data-ro="/ro/canasta/">Canasta</a><a href="/reversi/">Reversi</a><a href="/nine-mens-morris/">Nine Men’s Morris</a><a href="/macao/">Macao</a><a href="/tabinet/">Tabinet</a><a href="/bramble-walk/">Bramble Walk</a><a href="/#games">All games</a></p></nav>
 <script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-act=practice]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
 </body>
 </html>
