@@ -1,8 +1,9 @@
-// Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera, Cruce, Dominoes, Backgammon, Hearts and Cribbage.
-// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce), dominoes/rules.js (Dominoes), backgammon/rules.js (Backgammon), hearts/rules.js (Hearts) and cribbage/rules.js (Cribbage). Edit those, not the built copy.
+// Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera, Cruce, Dominoes, Backgammon, Hearts, Cribbage and Șeptică.
+// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce), dominoes/rules.js (Dominoes), backgammon/rules.js (Backgammon), hearts/rules.js (Hearts), cribbage/rules.js (Cribbage) and septica/rules.js (Șeptică). Edit those, not the built copy.
 import {DurableObject} from 'cloudflare:workers';
 
 const WAIT=4000;            // quick match: the longest anyone waits for other players
+const GONE=20e3;            // without a connection for this long: the computer plays until the player is back
 const GRACE=1500;           // extra time for a move that is already on its way
 const EMPTY=30*60e3;        // a room nobody is connected to is deleted after this
 const CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -1268,31 +1269,116 @@ function autoMove(S,level='normal'){
 }
 return{use:f=>{shuffleDeck=f},NAMES:['Mira','Otto'],newGame,nextHand,discard,play,go,nextShow,chooseDiscard,autoMove};
 })();
+/* ---------- Șeptică ---------- */
+const SEPT=(()=>{
+/* Șeptică: rules and computer players. A card is a number 0-31: suit = c>>3, rank = c&7.
+   Ranks: 0 seven, 1 eight, 2 nine, 3 jack, 4 queen, 5 king, 6 ten, 7 ace. Tens and aces are worth a point each. */
+const suit=c=>c>>3,rank=c=>c&7,worth=c=>rank(c)>5?1:0,team=p=>p%2;
+const mix=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let shuffleDeck=mix; // the game server puts a stronger shuffle here
+const sortHand=h=>h.sort((a,b)=>rank(a)-rank(b)||a-b);
+
+function newGame(o){const n=o.n===4?4:2;return deal({n,target:o.target||3,score:[0,0],dealer:Math.random()*n|0,hand:0,hist:[]})}
+function deal(S){
+  const d=shuffleDeck([...Array(32).keys()]);
+  S.hands=Array.from({length:S.n},()=>sortHand(d.splice(0,4)));S.stock=d;S.hand++;
+  const lead=(S.dealer+1)%S.n;
+  return Object.assign(S,{phase:'play',lead,turn:lead,trick:[],top:-1,more:false,won:-1,pts:[0,0],seen:[],last:null,result:null});
+}
+const nextHand=S=>{S.dealer=(S.dealer+1)%S.n;return deal(S)};
+const led=S=>S.trick.length?rank(S.trick[0].c):-1;
+const cuts=(S,c)=>S.trick.length>0&&(rank(c)===0||rank(c)===led(S)); // a seven, or the rank that was led
+const onTable=S=>S.trick.reduce((a,x)=>a+worth(x.c),0);
+// any card may be played, except when the leader goes on: that takes a card that cuts
+const legal=(S,p)=>S.phase!=='play'||S.won>=0||S.turn!==p?[]:S.more?S.hands[p].filter(c=>cuts(S,c)):S.hands[p];
+function play(S,c){
+  const p=S.turn;if(!legal(S,p).includes(c))return false;
+  const cut=cuts(S,c);S.hands[p].splice(S.hands[p].indexOf(c),1);S.trick.push({p,c,cut});S.seen.push(c);
+  if(S.trick.length===1||cut)S.top=p;
+  S.more=false;
+  if(S.trick.length%S.n)S.turn=(p+1)%S.n;
+  else if(team(S.top)!==team(S.lead)&&S.hands[S.lead].some(x=>cuts(S,x))){S.more=true;S.turn=S.lead}
+  else S.won=S.top;
+  return true;
+}
+// the leader does not go on
+function stop(S){if(!S.more||S.won>=0)return false;S.more=false;S.won=S.top;return true}
+// the winner takes the cards, draws first and leads. Everybody draws back to four while there are cards
+function collect(S){
+  const w=S.won;if(w<0)return false;
+  S.pts[team(w)]+=onTable(S);S.last=S.trick;S.trick=[];S.won=S.top=-1;S.lead=S.turn=w;
+  for(let i=0;S.stock.length&&S.hands.some(h=>h.length<4);i++){const h=S.hands[(w+i)%S.n];if(h.length<4)h.push(S.stock.pop())}
+  S.hands.forEach(sortHand);if(!S.hands[w].length)finish(S);return true;
+}
+function finish(S){
+  const[a,b]=S.pts,got=a>b?0:b>a?1:-1;S.phase='over';if(got>=0)S.score[got]++;S.hist.push([a,b]);
+  S.result={got,win:got>=0&&S.score[got]>=S.target?got:-1};
+}
+
+/* ---------- computer players: they only use what a person at the table could know ---------- */
+// a quick sensible card, used to play imagined hands to the end. -1: leave the cards
+function quick(S){
+  const p=S.turn,h=legal(S,p),mine=S.top>=0&&team(S.top)===team(p),v=onTable(S);
+  const same=c=>S.hands[p].filter(x=>rank(x)===rank(c)).length;
+  const keep=c=>rank(c)===0?9:worth(c)*5; // what it costs to part with a card
+  const least=f=>h.reduce((b,c)=>f(c)<f(b)?c:b);
+  if(S.more){const c=least(keep);return v+worth(c)>0?c:-1}
+  if(!S.trick.length)return least(c=>keep(c)-(rank(c)?same(c)-1:0)*1.5);
+  const end=S.trick.length%S.n===S.n-1,cut=h.filter(c=>cuts(S,c)),other=h.filter(c=>!cuts(S,c));
+  if(mine){ // the partner is taking the cards: add a point when that looks safe
+    const gift=other.find(c=>worth(c));if(gift!=null&&(end||rank(S.trick[S.trick.length-1].c)===0))return gift;
+    return other.length?other.reduce((b,c)=>keep(c)<keep(b)?c:b):least(keep);
+  }
+  if(cut.length){const c=cut.reduce((b,x)=>(rank(x)?0:1)<(rank(b)?0:1)?x:b);if(v>0||worth(c)||rank(c)&&end||!other.length)return c}
+  return other.length?other.reduce((b,c)=>keep(c)<keep(b)?c:b):least(keep);
+}
+const clone=S=>({...S,hands:S.hands.map(h=>[...h]),stock:[...S.stock],trick:[...S.trick],seen:[...S.seen],pts:[...S.pts],score:[0,0],hist:[],target:99});
+// deal the cards p cannot see at random
+function imagine(S,p){
+  const un=[];for(let c=0;c<32;c++)if(!S.seen.includes(c)&&!S.hands[p].includes(c))un.push(c);mix(un);
+  return{n:S.n,target:99,score:[0,0],hist:[],phase:'play',lead:S.lead,turn:S.turn,top:S.top,more:S.more,won:-1,pts:[...S.pts],trick:[...S.trick],seen:[...S.seen],
+    hands:S.hands.map((h,i)=>i===p?[...h]:un.splice(0,h.length)),stock:un.splice(0,S.stock.length)};
+}
+function playOut(T){while(T.phase==='play'){if(T.won>=0)collect(T);else{const c=quick(T);c<0?stop(T):play(T,c)}}return T}
+const DEALS={easy:0,normal:14,hard:90};
+function chooseCard(S,level){
+  const p=S.turn,t=team(p),L=legal(S,p).filter((c,i,a)=>a.findIndex(x=>rank(x)===rank(c))===i),o=S.more?[...L,-1]:L; // suits make no difference
+  if(o.length<2)return o[0];
+  if(!DEALS[level])return Math.random()<.25?o[Math.random()*o.length|0]:quick(S);
+  const sum=o.map(()=>0);
+  for(let k=0;k<DEALS[level];k++){const T=imagine(S,p);o.forEach((c,i)=>{const U=clone(T);c<0?stop(U):play(U,c);playOut(U);const d=U.pts[t]-U.pts[1-t];sum[i]+=d+Math.sign(d)*3-(c>=0&&rank(c)===0?.05:0)})}
+  return o[sum.indexOf(Math.max(...sum))];
+}
+function autoMove(S,level){if(S.phase!=='play')return false;if(S.won>=0)return collect(S);const c=chooseCard(S,level);return c<0?stop(S):play(S,c)}
+return{use:f=>{shuffleDeck=f},NAMES:['Mira','Otto','Nora','Leo'],newGame,nextHand,play,stop,collect,autoMove};
+})();
 const COUNTING=9000;        // Cribbage: how long each counted hand stays on the table, unless everybody is ready sooner
 const HOLD=3200;            // how long a finished trick (Cruce) or a roll that cannot be played (Backgammon) stays on the table
 shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-REMI.use(shuffle);CRUCE.use(shuffle);DOMI.use(shuffle);HEARTS.use(shuffle);CRIBB.use(shuffle);
+REMI.use(shuffle);CRUCE.use(shuffle);DOMI.use(shuffle);HEARTS.use(shuffle);CRIBB.use(shuffle);SEPT.use(shuffle);
 // fair dice: numbers that would make some sides more likely are thrown away
 BACK.use(()=>{for(;;){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<252)return 1+x%6}});
 
 const okKey=k=>typeof k==='string'&&/^[a-z0-9]{16,40}$/.test(k);
-const okGame=g=>['remi','cruce','dominoes','backgammon','hearts','cribbage'].includes(g)?g:'classic';
+const okGame=g=>['remi','cruce','dominoes','backgammon','hearts','cribbage','septica'].includes(g)?g:'classic';
 const okMode=m=>m==='block'?m:'draw';
 // Dominoes: the version; Backgammon: the points a match goes to
 const kindFor=(g,m)=>g==='backgammon'?([3,5].includes(m)?m:1):okMode(m);
 const pair=g=>['dominoes','backgammon','cribbage'].includes(g); // always two players
-const own=g=>g==='cruce'||g==='hearts'||pair(g); // games with fixed seats, where free seats belong to the computer
-const okTimer=t=>[30,45,60].includes(t)?t:45;
+const own=g=>g==='cruce'||g==='hearts'||g==='septica'||pair(g); // games with fixed seats, where free seats belong to the computer
+const okTimer=t=>[30,45,60].includes(t)?t:30;
+// seconds for the move that is due. After a missed turn nobody has to wait longer than 30 seconds for the same person
+const limit=st=>{const p=st.players[st.cur],c=st.cr;return!st.lobby&&p&&p.strikes&&!(c&&(c.phase==='pass'||c.phase==='discard'))?Math.min(st.timer,30):st.timer};
 const okDiff=d=>['easy','normal','hard'].includes(d)?d:'normal';
 const cleanName=n=>String(n??'').replace(/[^\p{L}\p{N} .'_-]/gu,'').replace(/\s+/g,' ').trim().slice(0,16);
 const okTiles=a=>Array.isArray(a)&&a.length<=106&&a.every(x=>Number.isInteger(x)&&x>=0&&x<TILES.length);
 const isAuto=p=>p.bot||p.away;
 const person=(key,name='')=>({key,name,bot:false,score:0,rack:[],melded:false});
 function addBot(players,game){
-  const name=(game==='cruce'?CRUCE.NAMES:game==='dominoes'?DOMI.NAMES:game==='backgammon'?BACK.NAMES:game==='hearts'?HEARTS.NAMES:game==='cribbage'?CRIBB.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
+  const name=(game==='cruce'?CRUCE.NAMES:game==='dominoes'?DOMI.NAMES:game==='backgammon'?BACK.NAMES:game==='hearts'?HEARTS.NAMES:game==='cribbage'?CRIBB.NAMES:game==='septica'?SEPT.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
   return{key:null,name,bot:true,score:0,rack:[],melded:false};
 }
-const newRoom=o=>({lobby:true,round:0,turnId:0,table:[],pool:[],cur:0,over:null,recent:[],log:[],timer:45,diff:'normal',emptyAt:Date.now(),...o});
+const newRoom=o=>({lobby:true,round:0,turnId:0,table:[],pool:[],cur:0,over:null,recent:[],log:[],timer:30,diff:'normal',emptyAt:Date.now(),...o});
 
 // is this table a legal result of the turn? returns an explanation when it is not
 function refuse(st,table){
@@ -1349,7 +1435,7 @@ export class Room extends DurableObject{
     while(o.quick&&players.length<o.seats)players.push(addBot(players,o.game));
     const game=okGame(o.game),seats=pair(game)?2:o.seats||4,mode=kindFor(game,o.mode);
     if(own(game))while(players.length<seats)players.push(addBot(players,game));
-    this.st=newRoom({game,seats,target:game==='backgammon'?mode:game==='dominoes'?100:game==='hearts'?(o.quick?50:100):game==='cribbage'?(o.quick?61:121):o.quick?6:11,mode,players,quick:!!o.quick,startBy:o.quick?Date.now()+5000:0});
+    this.st=newRoom({game,seats,target:game==='backgammon'?mode:game==='dominoes'?100:game==='hearts'?(o.quick?50:100):game==='cribbage'?(o.quick?61:121):game==='septica'?(o.quick?2:3):o.quick?6:11,mode,players,quick:!!o.quick,startBy:o.quick?Date.now()+5000:0});
     await this.save();return true;
   }
   async fetch(){
@@ -1367,14 +1453,14 @@ export class Room extends DurableObject{
     return{t:'st',you:seat,now:Date.now(),quick:st.quick,s:{
       ...(remi?{row:st.row||[],phase:st.phase,take:null,up:st.up??null,atu:!!st.atu}:{}),
       lobby:st.lobby,round:st.round,turnId:st.turnId,turnStart:st.turnStart,table:st.table,pool:st.pool.length,cur:st.cur,over:st.over,
-      recent:st.recent,log:st.log,last:st.last,timer:st.timer,diff:st.diff,host:'p'+st.players.findIndex(p=>!p.bot),
+      recent:st.recent,log:st.log,last:st.last,timer:limit(st),diff:st.diff,host:'p'+st.players.findIndex(p=>!p.bot),
       start:{table:st.start?st.start.table:[],rack:st.start&&st.cur===seat?st.start.rack:[],...(remi&&st.start?{row:st.start.row,phase:st.start.phase}:{})},
       players:st.players.map((p,i)=>({uid:'p'+i,name:p.name,bot:p.bot,score:p.score,melded:p.melded,away:!!p.away,strikes:p.strikes||0,awayCount:p.awayCount||0,...(remi?{bonus:!!p.bonus,laid:p.laid||0}:{}),
         off:!p.bot&&!here.has(p.key),rack:i===seat?p.rack:p.rack.length}))}};
   }
   cardView(seat,here){ // only your own cards or tiles, and only the number of all others. Backgammon hides nothing
     const st=this.st,c=st.cr,key=st.game==='dominoes'?'dm':st.game==='backgammon'?'bg':st.game==='hearts'?'ht':st.game==='cribbage'?'cb':'cr';
-    return{t:'st',you:seat,now:Date.now(),quick:st.quick,s:{lobby:st.lobby,turnId:st.turnId,turnStart:st.turnStart,timer:st.timer,diff:st.diff,seats:st.seats,target:st.target,beat:!!st.beat,mode:st.mode,ready:st.ready||[],
+    return{t:'st',you:seat,now:Date.now(),quick:st.quick,s:{lobby:st.lobby,turnId:st.turnId,turnStart:st.turnStart,timer:limit(st),diff:st.diff,seats:st.seats,target:st.target,beat:!!st.beat,mode:st.mode,ready:st.ready||[],
       host:st.players.findIndex(p=>!p.bot),players:st.players.map(p=>({name:p.name,bot:p.bot,away:!!p.away,off:!p.bot&&!here.has(p.key)})),
       [key]:c?key==='bg'?c:key==='cb'?this.cribView(c,seat):key==='ht'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),sent:c.sent.map((x,i)=>i===seat?x:x&&true),gave:c.gave.map((x,i)=>i===seat?x:null),got:c.got.map((x,i)=>i===seat?x:null)}:{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
   }
@@ -1390,17 +1476,18 @@ export class Room extends DurableObject{
     if(this.st.game==='dominoes'){const i=c.turn;DOMI.autoMove(c,level||'normal');if(!level&&c.phase==='play'&&c.turn===i)DOMI.autoMove(c,'normal');return} // out of time: draw and play in one go
     if(this.st.game==='cribbage')return CRIBB.autoMove(c,level||'normal');
     if(this.st.game==='hearts')return HEARTS.autoMove(c,level||'normal');
+    if(this.st.game==='septica')return SEPT.autoMove(c,level||'normal');
     if(c.phase==='bid')CRUCE.bid(c,level?CRUCE.chooseBid(c,level):0);else CRUCE.play(c,CRUCE.chooseCard(c,level||'normal'))}
   cardAlarm(now){
     const st=this.st,c=st.cr,p=st.players[st.cur];
     if(st.holdAt){
       if(now<st.holdAt-100)return this.save();
-      st.game==='backgammon'?BACK.commit(c):st.game==='hearts'?HEARTS.collect(c):st.game==='cribbage'?this.count(c):c.phase==='passed'?CRUCE.nextHand(c):CRUCE.collect(c);this.cardStep();return this.save();
+      st.game==='backgammon'?BACK.commit(c):st.game==='hearts'?HEARTS.collect(c):st.game==='septica'?SEPT.collect(c):st.game==='cribbage'?this.count(c):c.phase==='passed'?CRUCE.nextHand(c):CRUCE.collect(c);this.cardStep();return this.save();
     }
     const passing=st.game==='hearts'&&c.phase==='pass'||st.game==='cribbage'&&c.phase==='discard';
     if(passing&&this.passAll()){this.cardStep();return this.save()}
     if(!passing&&isAuto(p)){this.cardMove(p,st.diff);this.cardStep();return this.save()}
-    if(now<st.turnStart+st.timer*1000+GRACE-200)return this.save();
+    if(now<st.turnStart+limit(st)*1000+GRACE-200)return this.save();
     if(passing){const late=c.sent.flatMap((x,i)=>x?[]:[i]);for(const i of late){const q=st.players[i];q.strikes=(q.strikes||0)+1;if(q.strikes>=2)q.away=true}this.passAll(true);this.cardStep();return this.save({seat:late,o:{late:true}})}
     // time is up: a pass or a sensible card. Twice in a row, and the computer plays until the player comes back
     const i=st.cur;p.strikes=(p.strikes||0)+1;if(p.strikes>=2)p.away=true;
@@ -1414,21 +1501,25 @@ export class Room extends DurableObject{
     if(st.game==='backgammon'){if(!c||c.result&&c.result.win>=0)st.cr=BACK.newGame({target:st.target});else BACK.nextHand(c)}
     else if(st.game==='dominoes'){if(!c||c.result&&c.result.win>=0)st.cr=DOMI.newGame({mode:st.mode,target:st.target});else DOMI.nextHand(c)}
     else if(st.game==='hearts'){if(!c||c.result&&c.result.win>=0)st.cr=HEARTS.newGame({target:st.target});else HEARTS.nextHand(c)}
+    else if(st.game==='septica'){if(!c||c.result&&c.result.win>=0)st.cr=SEPT.newGame({n:st.seats,target:st.target});else SEPT.nextHand(c)}
     else if(st.game==='cribbage'){if(!c||c.result)st.cr=CRIBB.newGame({target:st.target})}
     else if(!c||c.result&&c.result.win>=0)st.cr=CRUCE.newGame({n:st.seats,target:st.target,beat:st.beat});else CRUCE.nextHand(c);
-    st.lobby=false;st.players.forEach(p=>{p.strikes=0;p.away=!p.bot&&!here.has(p.key)});
+    st.lobby=false;st.players.forEach(p=>{p.strikes=0;p.away=p.gone=!p.bot&&!here.has(p.key)});
     this.cardStep();return this.save();
   }
   // saves, shows everyone the new state, and sets the clock for whatever happens next
   async save(extra){
     const st=this.st,here=this.present();
     const anyone=st.players.some(p=>!p.bot&&here.has(p.key));
+    // who lost the connection, and since when. Whoever was replaced for that reason gets the seat back on returning
+    st.players.forEach((p,i)=>{if(p.bot)return;if(!here.has(p.key)){p.goneAt=p.goneAt||Date.now();return}p.goneAt=0;if(p.gone){p.gone=false;if(p.away){p.away=false;p.strikes=0;if(st.cur===i&&!st.holdAt)st.turnStart=Date.now()}}});
     if(anyone){if(st.emptyAt){st.emptyAt=0;if(!st.lobby&&!st.over)st.turnStart=Date.now()}}else if(!st.emptyAt)st.emptyAt=Date.now();
     let due=0;
     if(st.quick&&st.lobby)due=st.startBy;
     else if(!anyone)due=st.emptyAt+EMPTY;
     else if(own(st.game)&&st.holdAt)due=st.holdAt;
-    else if(!st.lobby&&!st.over)due=isAuto(st.players[st.cur])?this.think():st.turnStart+st.timer*1000+GRACE;
+    else if(!st.lobby&&!st.over)due=isAuto(st.players[st.cur])?this.think():st.turnStart+limit(st)*1000+GRACE;
+    if(anyone&&!st.lobby&&!st.over)for(const p of st.players)if(!p.bot&&!p.away&&p.goneAt)due=Math.min(due,p.goneAt+GONE);
     await this.ctx.storage.put('st',st);
     if(due)await this.ctx.storage.setAlarm(Math.max(due,Date.now()+50));else await this.ctx.storage.deleteAlarm();
     for(const ws of this.ctx.getWebSockets()){
@@ -1454,7 +1545,7 @@ export class Room extends DurableObject{
     if(!st.round)st.players.forEach((p,i)=>{if(!p.bot&&!here.has(p.key)){st.players[i]={...addBot(st.players,st.game),score:p.score}}});
     if(!st.players.some(p=>!p.bot))return this.close();
     st.game==='remi'?REMI.deal(st):dealState(st);
-    st.players.forEach(p=>{if(!p.bot&&!here.has(p.key))p.away=true});
+    st.players.forEach(p=>{if(!p.bot&&!here.has(p.key))p.away=p.gone=true});
     await this.save();
   }
   async alarm(){
@@ -1463,10 +1554,12 @@ export class Room extends DurableObject{
     if(st.quick&&st.lobby)return this.deal();
     if(!st.players.some(p=>!p.bot&&here.has(p.key))){if(st.emptyAt&&now-st.emptyAt>=EMPTY-1000)return this.close();return this.save()}
     if(st.lobby||st.over)return;
+    const lost=st.players.filter(p=>!p.bot&&!p.away&&!here.has(p.key)&&p.goneAt&&now-p.goneAt>=GONE-200);
+    if(lost.length){for(const p of lost)p.away=p.gone=true;if((st.game==='hearts'||st.game==='cribbage')&&st.cr&&this.passAll())this.cardStep();return this.save()}
     if(own(st.game))return this.cardAlarm(now);
     const i=st.cur,p=st.players[i];
     if(isAuto(p)){st.game==='remi'?REMI.botTurn(st):botStep(st);return this.save()}
-    if(now<st.turnStart+st.timer*1000+GRACE-200)return this.save();
+    if(now<st.turnStart+limit(st)*1000+GRACE-200)return this.save();
     if(st.game==='remi'){REMI.timeUp(st);return this.save({seat:i,o:{late:true}})}
     const t=drawTurn(st,i,true);
     return this.save({seat:i,o:{drew:t,late:true}});
@@ -1485,7 +1578,7 @@ export class Room extends DurableObject{
     const p=st.players[i],host=i===st.players.findIndex(p=>!p.bot),mine=!st.lobby&&!st.over&&st.cur===i&&m.turnId===st.turnId&&!p.away;
     if(m.t==='leave')return this.leave(ws,i);
     if(own(st.game)){
-      const dom=st.game==='dominoes',bg=st.game==='backgammon',ht=st.game==='hearts',cb=st.game==='cribbage',c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
+      const dom=st.game==='dominoes',bg=st.game==='backgammon',ht=st.game==='hearts',cb=st.game==='cribbage',sp=st.game==='septica',c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
       if(dom&&(m.t==='tile'||m.t==='draw'||m.t==='pass')){
         if(!mine)return no('late');
         if(m.t==='tile'?!Number.isInteger(m.c)||!DOMI.play(c,m.c,m.end):m.t==='draw'?!DOMI.draw(c):!DOMI.pass(c))return no('bad');
@@ -1522,7 +1615,12 @@ export class Room extends DurableObject{
         if(m.t==='card'?!Number.isInteger(m.c)||!CRIBB.play(c,m.c):!CRIBB.go(c))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
       }
-      if(!dom&&!bg&&!ht&&!cb&&(m.t==='bid'||m.t==='card')){
+      if(sp&&(m.t==='card'||m.t==='stop')){
+        if(!mine||st.holdAt)return no('late');
+        if(m.t==='card'?!Number.isInteger(m.c)||!SEPT.play(c,m.c):!SEPT.stop(c))return no('bad');
+        p.strikes=0;this.cardStep();return this.save();
+      }
+      if(!dom&&!bg&&!ht&&!cb&&!sp&&(m.t==='bid'||m.t==='card')){
         if(!mine||st.holdAt)return no('late');
         if(m.t==='bid'?!Number.isInteger(m.b)||!CRUCE.bid(c,m.b):!Number.isInteger(m.c)||!CRUCE.play(c,m.c))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
@@ -1533,12 +1631,12 @@ export class Room extends DurableObject{
       if(m.t==='name'){p.name=cleanName(m.name);return this.save()}
       if(!host)return;
       if(m.t==='opt'){
-        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if((bg?[1,3,5]:dom?[50,100,150]:ht?[50,100]:cb?[61,121]:[6,11,21]).includes(m.target))st.target=m.target;if(bg||ht||cb)return this.save();if(dom){if(m.mode!=null)st.mode=okMode(m.mode);return this.save()}
+        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if((bg?[1,3,5]:dom?[50,100,150]:ht?[50,100]:cb?[61,121]:sp?[2,3,5]:[6,11,21]).includes(m.target))st.target=m.target;if(bg||ht||cb)return this.save();if(dom){if(m.mode!=null)st.mode=okMode(m.mode);return this.save()}
         if(m.beat!=null)st.beat=!!m.beat;
         const folk=st.players.filter(p=>!p.bot);
         if((m.seats===2||m.seats===4)&&m.seats!==st.seats&&folk.length<=m.seats){
-          st.seats=m.seats;if(m.seats===2)st.players=folk;else if(folk.length===2)st.players=[folk[0],addBot(folk,'cruce'),folk[1]];
-          while(st.players.length<m.seats)st.players.push(addBot(st.players,'cruce'));
+          st.seats=m.seats;if(m.seats===2)st.players=folk;else if(folk.length===2)st.players=[folk[0],addBot(folk,st.game),folk[1]];
+          while(st.players.length<m.seats)st.players.push(addBot(st.players,st.game));
         }
         return this.save();
       }
@@ -1666,7 +1764,7 @@ export default{
     if(req.method==='POST'&&url.pathname==='/api/vote'){let b={};try{b=await req.json()}catch(e){}if(!POLL.includes(b&&b.game))return say({error:'bad request'},400);return await lobby().votes(b.game)?say({ok:true}):say({error:'too many'},429)}
     if(req.method==='POST'&&url.pathname==='/api/match'){
       let b={};try{b=await req.json()}catch(e){}
-      if(!okKey(b.key)||![2,3,4].includes(b.seats)||okGame(b.game)==='cruce'&&b.seats===3||okGame(b.game)==='hearts'&&b.seats!==4||pair(okGame(b.game))&&b.seats!==2)return say({error:'bad request'},400);
+      if(!okKey(b.key)||![2,3,4].includes(b.seats)||['cruce','septica'].includes(okGame(b.game))&&b.seats===3||okGame(b.game)==='hearts'&&b.seats!==4||pair(okGame(b.game))&&b.seats!==2)return say({error:'bad request'},400);
       return say({code:await env.LOBBY.get(env.LOBBY.idFromName('main'))
         .find(b.key,b.seats,b.game,b.mode)});
     }

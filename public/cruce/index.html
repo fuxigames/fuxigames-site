@@ -343,8 +343,8 @@ const BACK=`<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" widt
 
 </script>
 <script>
-/* Hungarian-style deck, newly drawn in code for Fuxi Games. It follows the traditional layout of about 1835
-   (seasons on the aces, mounted kings, characters from the story of William Tell); no existing card was copied or traced. */
+/* Hungarian-style deck of Fuxi Games. The people and the four seasons are pictures made for this deck (cards/*.webp);
+   frames, numbers and suit symbols are drawn here. The upper half is shown twice, turned around, as on the old cards. */
 const HU=(()=>{
 const K='#2b1a14',G='#f2b632',W='#fffaf0',RED='#c4162d',GRN='#2c7d3c',BLU='#2d5f9e',BRN='#7a4a22',SK='#f3cda6',ST='#aeb9c2';
 const COL=[RED,'#b36b00','#1e7034','#74401a'];
@@ -359,72 +359,26 @@ const SUIT=[
   P('M6 11.500h12c.3 5.500-2.200 9.300-6 11.200-3.800-1.900-6.300-5.700-6-11.200z',G,`stroke="${K}" stroke-width="1.100"`)+P('M6 11.500h4c0 4.500.5 8 2 11.200-3.800-1.900-6.300-5.700-6-11.200z',RED,N)+P('M3 11.200C3 7 6.800 4.300 12 4.300S21 7 21 11.200c0 1-.8 1.600-1.800 1.600H4.800c-1 0-1.800-.6-1.800-1.600z',GRN,`stroke="${K}" stroke-width="1.100"`)+L('M12 4.300c0-1.500.5-2.400 1.600-3.200',BRN,1.800)+L('M7 8.500l2 2M11 7l3 3M15.500 7l2 2','#9fd07f',1)];
 const suit=(s,x,y,w)=>`<svg x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}" viewBox="0 0 24 24">${SUIT[s]}</svg>`;
 
-// people: the middle of the head is 0,0 and the card's middle line lies at about y=50
-const body=(c,d='M-25 54c-1-22 5-34 15-37h20c10 3 16 15 15 37z')=>P(d,c);
-const head=(o={})=>(o.long?P('M-11-5c-3 10-3 19 0 24h22c3-6 3-15 0-24z',o.long):'')+P('M-4 8h8v10h-8z','#dba97c',N)+P('M-9-4c0-7 18-7 18 0 0 9-3 16-9 16S-9 5-9-4z',o.skin||SK)
-  +E(-4.200,-.5,1.200,1.400,K,N)+E(3.800,-.5,1.200,1.400,K,N)+L('M-6.300-3.600l3.600-.6M2.200-4.200l3.600.6',o.brow||K,1.200)+L('M-.4 0l-1.200 3.600 1.800.3','#b87648',1)+E(-6,3.500,1.500,1,'#e79a86',N)+E(5.800,3.500,1.500,1,'#e79a86',N);
-const smile=L('M-3 7.300c2 1.500 4 1.500 6 0','#a33',1.300);
-const tache=c=>P('M0 4.700c-2.500-1.200-6-.5-8 2.400 3 .6 6 .3 8-1 2 1.300 5 1.600 8 1-2-2.900-5.500-3.600-8-2.400z',c,N);
-const beard=(c,n=19)=>P(`M-9-1c0 4 2 6 4 6h10c2 0 4-2 4-6 2 9 0 ${n-5}-9 ${n}C-9 ${n-5}-11 8-9-1z`,c)+L('M-2.500 8.300c1.500 1 3.500 1 5 0','#a33',1.300);
-const beret=(c,band=G)=>P('M-14-5c-4-10 4-17 14-17s18 6 15 16c-9-4-20-4-29 1z',c)+P('M-12-4.500c8-4.500 17-4.800 25-1.700v3.200c-8-2.600-17-2.300-25 1.700z',band);
-const plume=(c,x=8,y=-19,k=1)=>at(x,y,P('M0 2C2-9 13-13 20-6c3 3 2 8-1 9-1-5-9-6-19-1z',c)+L('M2 1C6-5 12-7 17-3',K,.8),k);
-const armour=c=>P('M-17 20c6-3 28-3 34 0l1 34h-36z',ST)+L('M0 20v34M-16 36c10 3 22 3 32 0','#6d7b86',1.200)+P('M-25 54c-2-20 1-31 9-35l5 7-3 28zM25 54c2-20-1-31-9-35l-5 7 3 28z',c)+L('M-23 34c4 2 6 2 10 1M23 34c-4 2-6 2-10 1',K,1);
-const ruff=P('M-10 13l3 5 3-3 4 5 4-5 3 3 3-5c-6 4-14 4-20 0z',W);
-const crossbow=P('M-2-24h5v46h-5z',BRN)+P('M-19-12C-12-24 13-24 20-12c-9-6-30-6-39 0z',ST)+L('M-19-12L.5-5 20-12',K,.9);
-const hand=(x,y)=>E(x,y,3.800,3.400,SK);
-
-const THREE=[
-  // hearts: the governor with his falcon
-  ()=>body(RED)+P('M-10 17c3 8 4 20 4 37H6c0-17 1-29 4-37-6 4-14 4-20 0z',W)+L('M-5 27l2 2M3 33l2 2M-4 40l2 2M3 47l2 2',K,1.300)+L('M0 19v35',G,2)+head({long:'#4a2c1a'})+tache('#4a2c1a')+P('M-3 9h6l-3 6z','#4a2c1a',N)+beret('#33243f')+plume(W)
-    +at(-27,30,P('M-6 8c-3-9-1-16 5-19 5 0 7 4 6 9-1 6-3 12-6 18z',BRN)+P('M0-11c-5-1-8 2-7 5l-4 2 5 2','#a56a38')+E(-2.500,-7,1.100,1.100,K,N)+L('M-2-1l4 3M-3 3l4 3','#e6b980',1))+P('M-19 42c-4-5-9-5-12-2 2 4 7 7 13 8z',G),
-  // bells: the huntsman
-  ()=>body('#d98a1d')+P('M-10 17l10 12 10-12-2-1H-8z',W)+L('M-14 20L16 52',BRN,4)+head({long:'#8a4b1f'})+smile+beret(GRN,RED)+plume(RED)
-    +at(-22,40,P('M-9-6c2 11 12 15 21 9l-2-4c-6 4-12 1-13-7z',G)+E(-6,-6.500,3.600,1.600,W))+hand(-13,45),
-  // leaves: the knight
-  ()=>armour(GRN)+ruff+head({long:'#33211a'})+tache('#33211a')+P('M-2 9h4l-2 4z','#33211a',N)+beret(RED)+plume(W)+plume('#8fc1ea',3,-20,.8)+L('M-28 54V22',K,4.500)+L('M-28 54V22',G,2.600)+P('M-28 4l5 12-5 8-5-8z',ST)+hand(-28,42),
-  // acorns: the archer
-  ()=>at(19,18,`<g transform="rotate(24)">${crossbow}</g>`)+body(GRN)+P('M-8 17l8 9 8-9 4 2-3 35H-9l-3-35z',G)+L('M-6 30H6M-7 38H7M-7 46H7',BRN,1.500)+head({long:'#5a3519'})+beard('#5a3519',17)+tache('#5a3519')+beret(BRN,RED)+plume('#e9502e')+hand(-21,44)+L('M-21 44V22',BRN,2)+P('M-21 14l3 8h-6z',ST)];
-const TWO=[
-  // hearts: the shepherd
-  ()=>L('M-28 54V4',K,4.200)+L('M-28 54V4',BRN,2.600)+L('M-28 4c0-9 11-9 11-1 0 4-4 5-6 3',BRN,2.800)+body('#4b6f96')+P('M-16 19c4 10 4 22 2 35h28c-2-13-2-25 2-35l-6-2H-10z',W)+L('M-10 18L14 52',BRN,3.500)+head()+beard('#3a241a',22)+P('M-11-3c-3-13 5-18 12-18s13 6 10 18c-7-4-15-4-22 0z',RED)+L('M-10-5c7-3.500 14-3.500 20 0',W,1.800)+hand(-27,38),
-  // bells: the old captain
-  ()=>body('#6b3f86')+P('M-25 54c0-20 4-31 13-35l3 35zM25 54c0-20-4-31-13-35l-3 35z',G)+head({long:'#b9b1a6',brow:'#8d867c'})+beard('#d8d2c8',24)+tache('#eee9df')+beret(BLU)+plume(W)+L('M-12 54V34',ST,4)+L('M-18 37h12',K,4)+L('M-18 37h12',G,2.400)+hand(-11,32),
-  // leaves: the elder in his fur hat
-  ()=>body('#8d2a2a')+P('M-9 17c-5 10-6 24-5 37h7L-3 24h6l4 30h7c1-13 0-27-5-37z','#9a6b3f')+head({long:'#6b4526'})+beard('#8b5a30',20)+tache('#6b4526')+P('M-13-4c-3-9 1-18 13-18S16-13 13-4c-8-4-18-4-26 0z','#5a3a22')+P('M-14-3c-1-4 1-6 3-6 7-3 15-3 22 0 2 0 4 2 3 6-9-4-19-4-28 0z','#a87645')+at(-18,42,P('M-9-7L3-9l5 13-12 3z',GRN)+L('M-6-4l7-1.500M-5 0l7-1.500',G,1.200))+hand(-11,48),
-  // acorns: the guard
-  ()=>L('M-28 54V2',K,4.200)+L('M-28 54V2',BRN,2.600)+P('M-28-12l4 12-4 5-4-5z',ST)+P('M-25 4c7-3 10 2 9 9-3-3-6-4-9-3zM-31 5l-5 2 5 3z',ST)+armour('#a3561f')+head()+tache('#8a4b1f')+P('M-3 9h6l-3 5z','#8a4b1f',N)+P('M-11-2c-2-14 4-19 11-19S13-16 11-2l-3-4H-8z',ST)+P('M-13-5c9-4 17-4 26 0l-2 4c-7-3-15-3-22 0z','#d3dbe0')+P('M0-20c-1-5 5-8 11-6 6 2 8 7 6 12-4-6-10-8-17-6z',RED)+hand(-28,38)];
-const crown=c=>P('M-12-8l-3-15 8 6 7-9 7 9 8-6-3 15C5-11-5-11-12-8z',G)+P('M-12-8c7-3 17-3 24 0v3.500c-7-2.600-17-2.600-24 0z',c)+E(0,-13,1.800,1.800,c,N);
-const KING=[['#f4efe6','#8a8076',RED,'#5a3519',W],['#b06a33','#4a2a14',BLU,'#c9c2b6',G],['#8f979d','#4b5359',GRN,'#33211a',G],['#4b3a33','#1c1411','#8d3b8a','#8a4b1f',RED]];
-const king=s=>{const[h,m,c,b,tr]=KING[s];return at(78,30,P('M-21 54c-3-21 2-34 11-37h20c11 4 17 17 18 37z',c)+P('M-10 17c-1 9 4 14 10 14s11-5 10-14c5 1 9 4 11 8-3 10-11 15-21 15s-18-5-21-15c2-4 6-7 11-8z',W)+L('M-14 27l1.500 2.500M-6 33l1 2.500M6 33l-1 2.500M14 27l-1.500 2.500',K,1.300)+head({long:b})+beard(b,18)+tache(b)+crown(c)+hand(-15,40)+L('M-18 46L-9 22',G,2.600)+E(-8.500,20.500,2.800,2.800,c))
-  +P('M16 84c1-9-1-12-6-14-4-2-6-6-3-10l13-12c4-5 10-8 17-7 13 2 21 18 24 43z',h)+P('M37 41c12 0 24 16 28 43H51c-1-20-6-33-14-43z',m)+P('M25 46l2-10 8 6z',h)+E(25.500,54,1.900,2.100,K,N)+E(11,65,1.200,1,K,N)+L('M21 46l7 21M12 60l14 5M28 67c8 4 14 4 22 0',tr===W?RED:tr,2.600)+E(27.500,66.500,2.200,2.200,G)};
-
-// aces: one scene for each season
-const SCENE=[
-  ()=>P('M0 80V62c18-9 36-9 55-3s37 4 55-4v25z','#9fd07a',N)+P('M0 80V72c30-7 70-7 110-1v9z','#6fb65a',N)+L('M14 64V50M98 66V50',BRN,2.500)+E(14,46,8,7,'#f6b3c4')+E(98,46,8,7,'#f6b3c4')+L('M11 45h0M16 43h0M15 49h0M95 45h0M101 44h0M98 49h0',W,2.600)
-    +at(55,46,P('M-18 36c1-11 6-18 12-21H6c6 3 11 10 12 21z','#e0566b')+P('M-7 15c2 5 12 5 14 0l3 21h-20z',W)+head({long:'#c98a2e'})+smile+P('M-9-6C-8-15 8-15 9-6z','#f0cf6a')+E(0,-6,17,3.600,'#f7dd8a')+L('M-9-8c6-2 12-2 18 0',RED,2.200)+L('M-13 30l3-9M13 30l-3-9',K,.8))+L('M36 78l5-10M41 79l2-11M46 78l-2-10',GRN,1.600)+E(40,67,3,3,RED)+E(45,65,3,3,G)+E(35,69,3,3,W)+L('M76 76h0M84 72h0M92 77h0M20 76h0M28 72h0','#fff',3),
-  ()=>E(96,50,9,9,'#f7c531')+L('M96 36v-3M83 50h-3M86 40l-2-2M106 40l2-2','#f7c531',2)+P('M0 80V60c36-7 74-7 110 0v20z','#e9bd4a',N)+L('M6 78V60M13 79V58M20 78V60M27 79V59M83 79V59M90 78V60M97 79V58M104 78V60','#b97a14',1.800)+L('M6 60l-2-4M6 60l2-4M13 58l-2-4M13 58l2-4M20 60l-2-4M20 60l2-4M27 59l-2-4M27 59l2-4M83 59l-2-4M83 59l2-4M90 60l-2-4M90 60l2-4M97 58l-2-4M97 58l2-4M104 60l-2-4M104 60l2-4','#b97a14',1.800)
-    +at(55,46,P('M-19 36c0-11 5-18 12-21H7c7 3 12 10 12 21z',W)+L('M-9 17l3 19M9 17l-3 19',RED,3)+head({skin:'#e8b487'})+smile+L('M-8-4c1 3 0 5 1 7M8-4c-1 3 0 5-1 7','#6b3f1c',2)+P('M-9-6C-8-16 8-16 9-6z','#e3b650')+E(0,-6,18,3.800,'#f2d272')+L('M-9-8c6-2 12-2 18 0',GRN,2.200))+P('M74 74c10 0 14-8 10-17-1 8-6 12-12 12z',ST)+L('M73 72l-6 5',BRN,3.500)+hand(68,75),
-  ()=>L('M4 80V44c0-5 14-6 20-4M106 80V44c0-5-14-6-20-4',BRN,2.500)+[[10,52],[18,46],[100,52],[92,46]].map(([x,y])=>at(x-7,y-6,`<g transform="scale(.6)">${SUIT[2]}</g>`)).join('')+[[14,62],[96,62]].map(([x,y])=>[[0,0],[5,0],[-5,0],[2.500,4.500],[-2.500,4.500],[0,9]].map(([a,b])=>E(x+a,y+b,2.900,2.900,'#6d3a8c')).join('')).join('')
-    +at(56,50,P('M-16 34c0-10 3-16 9-19H7c6 3 9 9 9 19z',W)+P('M-8 16h16l1 18H-9z',BLU)+head({long:'#5a3519'})+smile+P('M-10-5c-1-10 4-13 10-13s11 3 10 13c-6-3-14-3-20 0z',RED),.84)+P('M29 66h52l-4 18H33z',BRN)+E(55,66,26,5,'#6d3a8c')+L('M31 73h48',G,2.600)+L('M42 71v12M55 72v12M68 71v12','#4a2a14',1.300)+E(40,64.500,2.600,2.600,'#8d56ad')+E(47,66,2.600,2.600,'#8d56ad')+E(64,66,2.600,2.600,'#8d56ad')+E(71,64.500,2.600,2.600,'#8d56ad'),
-  ()=>P('M0 46c30-9 80-9 110 0v34H0z','#cfe1ee',N)+P('M0 80V66c30-8 80-8 110 0v14z','#fff',N)+L('M97 72V46M97 58l-8-8M97 54l8-8M97 50l-4-5',BRN,2.800)+L('M10 46h0M24 54h0M34 44h0M82 46h0M74 42h0M106 56h0M15 62h0M86 60h0','#fff',3.200)
-    +at(44,55,P('M-19 36c0-12 5-19 12-22H7c7 3 12 10 12 22z','#7a3b2a')+P('M-10 12c6 5 14 5 20 0l1 6c-7 5-15 5-22 0z',GRN)+P('M4 17l5 0 1 13-5 1z',GRN)+head()+beard('#d8d2c8',15)+tache('#eee9df')+P('M-10-5c-2-13 5-15 10-15s12 2 10 15c-6-3-14-3-20 0z',BLU)+P('M-11-3c7-4 15-4 22 0v-4c-7-4-15-4-22 0z',W)+E(0,-20.500,3,3,W),.84)
-    +at(79,74,L('M-9 5L9 0M-9 0L9 5',BRN,3.600)+P('M-7 1c-3-8 3-10 2-17 5 3 5 6 5 9 2-2 2-4 2-5 5 4 6 9 4 13z','#ee6a1f')+P('M-3 1c-1-5 2-6 2-9 3 3 5 6 3 9z',G,N))];
-const T=['9','2','3','4','10','A'];
-function card(c){
-  const s=c/6|0,r=c%6,ink=COL[s];let half='',all='';
-  const num=`<text x="${r===4?5:8}" y="35" font-size="${r===4?35:37}" font-weight="800" fill="${ink}" letter-spacing="${r===4?-2.500:0}" stroke="${W}" stroke-width="4" paint-order="stroke">${T[r]}</text>`;
-  if(r===5)half=SCENE[s]()+suit(s,90,21,29)+suit(s,49,21,23);
-  else if(r===3)half=king(s)+suit(s,45,22,25);
-  else if(r===2)half=at(79,30,THREE[s]())+suit(s,44,22,25);
-  else if(r===1)half=at(78,30,TWO[s]())+suit(s,21,61,28);
+const T=['9','2','3','4','10','A'],KIND=[,'lower','upper','king',,'ace'],NAME=['hearts','bells','leaves','acorns'],LINE=['#b8404a','#b8404a','#4f7a4c','#5a6a86'];
+const PAPER='#f8f0dc',src=(s,r)=>`${typeof HUDIR==='string'?HUDIR:'/cards/'}${NAME[s]}-${KIND[r]}.webp`;
+const frame=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="none" stroke="${c}" stroke-width="1"/>`;
+// all pictures are fetched as soon as the first card of this deck is drawn, so none appears late during the game
+let kept=null;
+const fetchAll=()=>{if(!kept&&typeof Image!=='undefined')kept=NAME.flatMap((_,s)=>[1,2,3,5].map(r=>{const i=new Image();i.src=src(s,r);i.decode&&i.decode().catch(()=>0);return i}))};
+// low: 7 or 8 symbols, for games that use those cards too
+function card(c,low){
+  fetchAll();
+  const s=c/6|0,r=low?0:c%6,ink=COL[s],ten=r===4;let m='';
+  const num=`<text x="${ten?5:7}" y="35" font-size="${ten?34:37}" font-weight="800" fill="${ink}" letter-spacing="${ten?-2.500:0}" stroke="${PAPER}" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${low||T[r]}</text>`;
+  const turn=x=>x+`<g transform="rotate(180 55 80)">${x}</g>`;
+  if(r===5)m=`<image href="${src(s,r)}" x="4" y="4" width="102" height="152" preserveAspectRatio="xMidYMid slice"/>`+turn(E(19,50,13,13,PAPER,'fill-opacity=".85"')+suit(s,19,50,22));
+  else if(r>0&&r<4)m=turn(`<svg x="4" y="4" width="102" height="76" viewBox="0 0 102 76"><image href="${src(s,r)}" x="0" y="0" width="102" height="76.500" preserveAspectRatio="xMidYMax slice"/></svg>`+E(93,17,12.500,12.500,PAPER,N)+suit(s,93,17,20))+`<path d="M4 80h102" stroke="${K}" stroke-width="1.600"/>`;
   else{
-    // nine or ten symbols: a column of four on each side, the rest in the middle
-    const col=[20,44,68,92].map(y=>suit(s,89,y,22)).join('');
-    all=col+`<g transform="rotate(180 55 80)">${col}</g>`+(r===0?suit(s,55,80,26):suit(s,55,56,22)+`<g transform="rotate(180 55 80)">${suit(s,55,56,22)}</g>`);
+    // seven to ten symbols: a column on each side, the rest in the middle
+    const col=(low===7?[22,52,82]:[20,44,68,92]).map(y=>suit(s,88,y,low===7?25:22)).join('');
+    m=turn(col)+(low===8?'':r===0?suit(s,55,80,26):turn(suit(s,55,56,22)));
   }
-  // both ends show the same picture, like the real cards
-  const h=`<svg x="0" y="0" width="110" height="80" viewBox="0 0 110 80"><g stroke="${K}" stroke-width="1.100" stroke-linejoin="round">${half}</g></svg>`;
-  return `<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="#fffaf0"/><g stroke="${K}" stroke-width="1.100">${h}<g transform="rotate(180 55 80)">${h}</g>${all}</g>${r>0&&r!==4?`<path d="M2 80h106" stroke="${K}" stroke-width="3.600"/><path d="M2 80h106" stroke="${G}" stroke-width="1.600"/>`:''}${num}<g transform="rotate(180 55 80)">${num}</g><rect x="1" y="1" width="108" height="158" rx="11" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>`;
+  return `<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="${PAPER}"/>${m}${frame(4,4,102,152,LINE[s])}${turn(num)}<rect x="1" y="1" width="108" height="158" rx="11" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>`;
 }
 return{card,suit:s=>SUIT[s]};
 })();
@@ -559,7 +513,7 @@ function connect(){
   w.onmessage=e=>{
     if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
     if(m.t==='st'){wsTry=0;n.seen=true;take(m)}
-    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
+    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage','septica'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
     else if(m.t==='gone'){const q=n.quiet&&!n.seen;dropRoom();netErr=q?'':/started/.test(m.why)?t.started:/full/.test(m.why)?t.full:t.gone;showView(q?'menu':'online')}
   };
   w.onclose=e=>{
@@ -812,7 +766,7 @@ ${N.hostMe?`${ps.length===4?btn('swap',t.swap):''}<div class="lbl">${t.players}<
     return `<h2>${r.win>=0?(r.win===0&&duo&&lang==='ro'?'Ai câștigat jocul':esc(t.winGame(side(r.win),duo&&r.win===1,r.win===0))):made?t.made:t.missed}</h2>
 <p>${esc(t.endBid(side(b),S.high,tot[b],made))}</p>
 <table><tr><th></th><th>${duo?t.you:t.we}</th><th>${duo?esc(nm[1]):t.they}</th></tr>${tr(R[0],...S.pts)}${tr(R[1],...S.ann)}${tr(R[2],...tot)}${tr(R[3],...r.got.map(sg))}${tr(R[4](S.target),...S.score.map(n))}</table>
-<div class="row">${r.win<0?btn('next',t.next,'go'):N?btn('next',t.rematch,'go'):btn('menu',t.newGame,'go')}${N?btn('leave',t.leave):r.win<0?btn('menu',t.newGame):''}${homeBtn()}</div>${r.win>=0&&canOnline?`<p class="foot also"><span>${t.also}</span> <a href="/hearts/">Hearts</a> <a href="/dominoes/">${t.dominoes}</a></p>`:''}`;
+<div class="row">${r.win<0?btn('next',t.next,'go'):N?btn('next',t.rematch,'go'):btn('menu',t.newGame,'go')}${N?btn('leave',t.leave):r.win<0?btn('menu',t.newGame):''}${homeBtn()}</div>${r.win>=0&&canOnline?`<p class="foot also"><span>${t.also}</span> <a href="/septica/">Șeptică</a> <a href="/hearts/">Hearts</a></p>`:''}`;
   }
 };
 function showView(v){
@@ -860,7 +814,7 @@ load();render();if(!initOnline()||!N){if(S&&S.phase==='over')showView('end');els
 #more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
 </style>
 <section id="about" translate="no"><div lang="en"><h2>About Cruce and quick rules</h2><p>Cruce is a card game of bids, trumps and tricks, usually for four players in two pairs. Play it free in your browser with large, clear cards, against the computer, friends or other people online.</p><p>Players bid how many points their side will make or pass, and the highest bidder chooses trumps by leading the first card. You follow suit when you can. If you hold the three and the four of one suit, leading one of them earns 20 points, or 40 in trumps.</p><p class="vals" aria-label="Card points"><b>Ace<i>11</i></b><b>Ten<i>10</i></b><b>Four<i>4</i></b><b>Three<i>3</i></b><b>Two<i>2</i></b><b>Nine<i>0</i></b></p><p><a href="/guides/cruce-rules/">Full rules</a><a href="/guides/cruce-strategy/">Strategy tips</a></p></div></section>
-<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Cruce</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/#games">All games</a></p></nav>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Cruce</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/bramble-walk/">Bramble Walk</a><a href="/#games">All games</a></p></nav>
 <script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=pace]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
 </body>
 </html>
