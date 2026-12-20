@@ -113,6 +113,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #timer.low i::after{background:#ff5a4a}
 #timer.low #tsec{color:#ffb3a8}
 #tsec{font-weight:800;min-width:3.2ch;text-align:end;font-variant-numeric:tabular-nums}
+/* seat labels */
+.kind{position:relative;display:inline-flex!important;align-items:center;gap:.3em;flex:none;padding:.12em .55em .12em .4em;border-radius:12px;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;vertical-align:middle;background:#24364a;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+.kind.isman{background:#fff;color:#14532d;box-shadow:0 0 0 1px rgba(20,83,45,.5)}
+.kind svg{width:1.15em!important;height:1.15em;flex:none;display:block;margin:0!important}.kind span{display:inline!important;font:inherit!important;white-space:nowrap!important;overflow:visible!important}
+.kind.isoff{background:#ffd98a;color:#3b2500}.pl:has(.kind) .av{display:none}.pl:has(.kind){padding-inline-start:12px}
+@media(max-width:400px){.seat .kind{font-size:13px;padding-inline:.3em .4em;gap:.2em}}
+@media(max-width:700px){.sc .isoff,#opp .isoff,#strip .isoff,.seat .isoff{padding:.2em}.sc .isoff>span,#opp .isoff>span,#strip .isoff>span,.seat .isoff>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}}
+@media(max-width:345px){.seat .kind,.sc .kind{padding:.2em}.seat .kind>span,.sc .kind>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}}
+/* end seat labels */
+.pl .kind{margin-inline-start:6px;font-size:13px}@media(max-width:1100px),(max-height:500px){.pl .kind{padding:.2em;margin-inline-start:4px}.pl .kind span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}#players:has(.pl:nth-child(4)) .kind{padding:.2em;margin-inline-start:4px}#players:has(.pl:nth-child(4)) .kind span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}
 html.lg{--tw:clamp(40px,8.6vw,max(62px,min(5vw,7vh)))}
 html.xl{--tw:clamp(48px,10.6vw,max(80px,min(6.2vw,8.8vh)))}
 html.lg body{font-size:18px}
@@ -137,11 +147,11 @@ header{padding:6px 10px!important;gap:6px 8px!important}
 html #dock #info{flex-wrap:nowrap;font-size:16px;line-height:1.3;min-height:2.6em;margin-bottom:5px}#msg{flex:1}#meld{flex:0 1 auto;max-width:min(42%,8.6em);text-align:end}
 #ctrls{gap:6px;margin-top:6px}
 }
-@media(max-width:600px) and (min-height:501px){header #players{order:1;flex:1 0 100%}.pl{flex:1 1 0}.pl.on{flex-grow:1.25}#pool{order:-2;text-align:end;max-width:40%}}
+@media(max-width:600px) and (min-height:501px){header #players{order:1;flex:1 0 100%}.pl{flex:1 1 0}.pl.on{flex-grow:1.25}#pool{order:-2;text-align:end;flex:1 1 60px;max-width:none}header h1{margin-inline-end:0}}
 @media(max-width:345px){html #dock #info{font-size:14px}html #dock #ctrls{gap:5px 4px}html #dock #ctrls button{padding:0 6px!important;font-size:14px!important;min-height:44px}html #dock #ctrls #undoBtn,html #dock #ctrls #resetBtn{font-size:0!important;flex:0 0 44px!important;padding:0!important}#undoBtn::before,#resetBtn::before{content:'\21B6';font-size:24px;line-height:1}#resetBtn::before{content:'\21BA'}#rack{row-gap:6px!important;background-size:100% calc(var(--th) + 6px),1800px 400px,auto!important}.bind{row-gap:6px!important}html #dock #ctrls button.primary{font-size:16px!important}#ctrls .sp{display:none}#ctrls button{flex:1 1 auto}h1{font-size:20px}#board{padding:6px}#pool{font-size:12px;max-width:82px!important}header .pl{padding:4px 6px}html .pl small{font-size:12px}}
 @media(max-height:500px) and (min-width:520px){
 h1{font-size:22px}#sizeBtn,#soundBtn,header .wide{display:none}#board{padding:8px 10px}
-html header #house,html header button{min-height:44px;height:44px}#players{flex:0 1 auto}header{flex-wrap:nowrap!important}html header #menuBtn{order:5;flex:none}h1{white-space:nowrap;flex:none}#meld{max-width:none!important;white-space:nowrap}
+html .pl .av{display:none}html .pl{padding-inline-start:12px}html header #house,html header button{min-height:44px;height:44px}#players{flex:0 1 auto}header{flex-wrap:nowrap!important}html header #menuBtn{order:5;flex:none}h1{white-space:nowrap;flex:none}#meld{max-width:none!important;white-space:nowrap}
 #dock{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,34vw,330px);column-gap:10px;align-items:start}#info,#timer{grid-column:1/-1;width:100%}
 html #dock #info{min-height:1.3em;margin-bottom:4px}#rack{width:100%}
 html #dock #ctrls{margin:0;width:100%}html #dock #ctrls button{flex:1 1 30%;min-height:44px;padding:0 6px;font-size:15px;line-height:1.1}#ctrls .sp{display:none}
@@ -979,6 +989,15 @@ function putAt(ids,x,y){
 $('tidyBtn').onclick=()=>{ui.pos={};ui.moved=false;ui.first=null;SFX.sort();render()};
 // On a phone a big rack must never push the buttons off the screen or hide the table: the tiles give way, only as far as
 // needed, and within a turn they never grow back, so nothing jumps while the player is laying tiles
+/* seat labels: who sits there, a person or the computer? A sign and a word, so that color alone never tells. The build copies this into every game */
+const SEAT_PC='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11 2h2v3h5a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h5zM8.500 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 15v2h8v-2z" fill-rule="evenodd"/></svg>';
+const SEAT_MAN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="7" r="5"/><path d="M2.500 22c0-5.500 4-8.500 9.500-8.500s9.500 3 9.500 8.500z"/></svg>';
+function seatTag(q,w=['Computer','Player','away, computer playing','reconnecting']){
+  const pc=!q||q.bot||q.away;
+  // someone who is away keeps the place: the sign says who is playing now, the hint says the rest
+  return `<span class="kind ${pc?'isbot':'isman'}${!pc&&q.off?' isoff':''}"${q&&!q.bot&&q.away?` title="${w[2]}"`:''}>${pc?SEAT_PC:SEAT_MAN}<span>${w[pc?0:q.off?3:1]}</span></span>`;
+}
+/* end seat labels */
 const phone=matchMedia('(max-width:600px),(max-height:500px)');
 function fitRack(){
   const st=document.documentElement.style,was=st.getPropertyValue('--tw'),k=!S||S.lobby||!phone.matches?'':[S.turnId,S.round,ui.size,innerWidth,innerHeight].join();
@@ -1132,7 +1151,7 @@ function render(){
     const fresh=new Set((S.recent||[]).flat());
     const view=!mt&&ui.live&&S.cur!==ME?ui.live:S.table;
     const cls=id=>[ui.sel.has(id)&&'sel',ui.hint.has(id)&&'hint',fresh.has(id)&&'fresh',ui.drawn===id&&'drawn',mt&&pl.has(id)&&locOf(id)&&'mine'].filter(Boolean).join(' ');
-    $('players').innerHTML=S.players.map((p,i)=>`<div class="pl ${i===S.cur&&!S.over?'on':''}"><span class="av" translate="no">${esc(FX.say(pname(i))[0])}</span><span><b>${esc(pname(i))}${i===ME?badge(PROF.pts):!p.bot&&online()?badge(ON.ratings[p.uid]):''}</b><small>${p.away?'away, computer playing':`${online()&&p.bot?'computer · ':p.off?'reconnecting · ':''}${p.rack.length} tiles · ${p.score} pts`}</small></span></div>`).join('');
+    $('players').innerHTML=S.players.map((p,i)=>`<div class="pl ${i===S.cur&&!S.over?'on':''}"><span class="av" translate="no">${esc(FX.say(pname(i))[0])}</span><span><b>${esc(pname(i))}${i===ME?badge(PROF.pts):seatTag(p)+(!p.bot&&online()?badge(ON.ratings[p.uid]):'')}</b><small>${p.away?'away, computer playing':`${online()&&p.bot?'computer · ':p.off?'reconnecting · ':''}${p.rack.length} tiles · ${p.score} pts`}</small></span></div>`).join('');
     $('pool').textContent=`${S.pool.length} left in pool`+(online()&&!ON.quick?` · Room ${ON.code}`:'');
     $('sets').innerHTML=view.map((s,i)=>{const a=analyze(s);
       return`<div class="set ${a.ok?'':'bad'} ${!a.ok&&ui.loud?'loud':''} ${mt&&locked(s,pl)?'lock':''}" data-set="${i}">${s.map(id=>tileHTML(id,cls(id))).join('')}</div>`}).join('')

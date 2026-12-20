@@ -43,7 +43,7 @@ h1{margin:0;font-size:27px;font-weight:800;line-height:1}
 #scores{display:flex;gap:8px;margin-left:auto}
 .sc{background:var(--deep);border:3px solid transparent;border-radius:12px;padding:3px 13px;font-size:16px;line-height:1.2;text-align:center;max-width:150px}.sc span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc b{font-size:23px;font-weight:800;display:block;font-variant-numeric:tabular-nums}.sc.on{border-color:var(--gold)}
 #strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 16px 8px;font-weight:600;font-size:17px;min-height:46px}
-#strip>div{display:flex;align-items:center;gap:8px}#strip small{display:block;font-size:15px;line-height:1.15}
+#strip>div{display:flex;align-items:center;gap:8px}@media(max-width:345px){#strip .bk{display:none!important}}@media(max-width:420px){#strip>div:last-child .bk,#strip>div:last-child>span+*{display:none}}#strip>div>span{flex:none}#strip small{display:block;font-size:15px;line-height:1.15}
 header,#strip,#bar,#card{zoom:var(--z,1)}
 .bk{display:flex;flex:none}.bk>svg{width:17px;display:block}.bk>svg+svg{margin-left:2px}.bk.many>svg+svg{margin-left:-9px}
 #table{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#96452f,transparent 75%);border-block:3px solid rgba(0,0,0,.22)}
@@ -92,6 +92,14 @@ input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;pa
 @media(max-width:600px){header{padding:8px 10px;gap:7px}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#scores{margin:0 auto}.sc{padding:2px 9px;max-width:92px;font-size:15px}.sc b{font-size:21px}.house{width:42px}#helpBtn{width:42px}#menuBtn{padding:0 11px}#strip{padding:0 12px 6px;font-size:16px}#bar{min-height:48px}#card{padding:18px}}
 @media(max-height:560px) and (orientation:landscape){header{padding:4px 12px}button{min-height:44px}.sc{display:flex;align-items:center;gap:8px;padding:3px 12px;max-width:190px}#strip{position:absolute;left:max(8px,env(safe-area-inset-left));right:8px;top:56px;z-index:3;padding:0;pointer-events:none;min-height:0}#strip>div{background:var(--deep);border-radius:10px;padding:3px 9px}#strip .bk{display:none}#strip small{font-size:15px}footer{display:flex;align-items:center;gap:10px;padding:5px 10px calc(5px + env(safe-area-inset-bottom))}#bar{order:2;flex:0 0 clamp(190px,30vw,300px);flex-wrap:wrap;margin:0;gap:6px;min-height:0}#msg{flex:1 0 100%;font-size:16px}#hand{flex:1;margin:0;padding:6px;min-height:calc(var(--h,50px)*2 + 12px)}#felt{inset:30px 8px 4px}#app{grid-template-rows:auto 1fr auto}}
 @media(prefers-reduced-motion:reduce){.dm,.dm>svg,#hand button{transition:none}.slot{animation:none}}
+/* seat labels */
+.kind{position:relative;display:inline-flex!important;align-items:center;gap:.3em;flex:none;padding:.12em .55em .12em .4em;border-radius:12px;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;vertical-align:middle;background:#24364a;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+.kind.isman{background:#fff;color:#14532d;box-shadow:0 0 0 1px rgba(20,83,45,.5)}
+.kind svg{width:1.15em!important;height:1.15em;flex:none;display:block;margin:0!important}.kind span{display:inline!important;font:inherit!important;white-space:nowrap!important;overflow:visible!important}
+.kind.isoff{background:#ffd98a;color:#3b2500}.pl:has(.kind) .av{display:none}.pl:has(.kind){padding-inline-start:12px}
+@media(max-width:400px){.seat .kind{font-size:13px;padding-inline:.3em .4em;gap:.2em}}
+@media(max-width:700px){.sc .isoff,#opp .isoff,#strip .isoff,.seat .isoff{padding:.2em}.sc .isoff>span,#opp .isoff>span,#strip .isoff>span,.seat .isoff>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}}
+@media(max-width:345px){.seat .kind,.sc .kind{padding:.2em}.seat .kind>span,.sc .kind>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}}
 .fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
 .also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
 #backBtn small{display:block;font-size:14px;font-weight:600;line-height:1.15}#backBtn{line-height:1.15;flex-wrap:wrap;align-content:center}
@@ -187,6 +195,16 @@ new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedN
 const follow=()=>{const l=FXL.saved();if(l&&l!==lang)change(l)}; // chosen in another tab, or on a page the player comes back from
 addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
 })();
+</script>
+<script>
+/* seat labels: who sits there, a person or the computer? A sign and a word, so that color alone never tells. The build copies this into every game */
+const SEAT_PC='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11 2h2v3h5a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h5zM8.500 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 15v2h8v-2z" fill-rule="evenodd"/></svg>';
+const SEAT_MAN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="7" r="5"/><path d="M2.500 22c0-5.500 4-8.500 9.500-8.500s9.500 3 9.500 8.500z"/></svg>';
+function seatTag(q,w=['Computer','Player','away, computer playing','reconnecting']){
+  const pc=!q||q.bot||q.away;
+  // someone who is away keeps the place: the sign says who is playing now, the hint says the rest
+  return `<span class="kind ${pc?'isbot':'isman'}${!pc&&q.off?' isoff':''}"${q&&!q.bot&&q.away?` title="${w[2]}"`:''}>${pc?SEAT_PC:SEAT_MAN}<span>${w[pc?0:q.off?3:1]}</span></span>`;
+}
 </script>
 <script>
 /* Dominoes with a double-six set: rules, computer player and the layout of the line on the table.
@@ -443,7 +461,7 @@ const SFX={lay(){clack();hiss('lowpass',300,.1,.3,.012)},draw(n=1){for(let i=0;i
 /* ---------- drawing ---------- */
 const bones=n=>`<div class="bk${n>7?' many':''}" aria-hidden="true">${BACKTILE.repeat(Math.min(n,14))}</div>`;
 const tilesN=n=>n+(n===1?' tile':' tiles');
-function status(i){const q=N&&N.players[i];return !q?'':q.away?'away, computer playing':q.off?'reconnecting':q.bot?'computer':''}
+const status=i=>seatTag(N&&N.players[i]);
 // size of the tiles in the rack: one row if they stay easy to hit, otherwise two or three
 function handSize(n){
   const box=$('hand').parentElement,short=innerHeight<=560&&innerWidth>innerHeight,w=Math.min(short?innerWidth-Math.min(300,Math.max(190,innerWidth*.3))-50:box.clientWidth-20,Math.max(940,innerWidth*.62))-18,H=short?innerHeight*.27:innerHeight*.29;let best=0;
