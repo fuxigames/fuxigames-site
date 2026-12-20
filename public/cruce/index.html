@@ -138,17 +138,79 @@ header #dispBtn{display:inline-flex;align-items:center;justify-content:center;ga
 #fxp button[aria-pressed=true]{background:#1f3347;border-color:#1f3347;color:#fff}#fxp button[aria-pressed=true]::before{content:'✓ ';font-weight:800}
 #fxp #fxpX{background:#22140c;border-color:#22140c;color:#fff;font-size:19px}
 #fxp button:focus-visible{outline:4px solid #d98200;outline-offset:2px}
+@media(max-width:699px) and (max-height:740px){#fxp .in{gap:9px;padding-block:14px}#fxp h2{font-size:23px}#fxp .r b{font-size:17px;margin-bottom:3px}#fxp button{min-height:47px;font-size:16px}#fxp p{font-size:15px;line-height:1.25}}
 @media(min-width:700px){#fxp{margin:auto;border-radius:20px;zoom:var(--zh,var(--z,1))}}
-@media(max-height:500px){#fxp{width:min(640px,100vw);margin:auto;border-radius:16px}#fxp .in{gap:8px;padding:12px 16px}#fxp h2{font-size:21px}#fxp .r{display:grid;grid-template-columns:150px 1fr;align-items:center}#fxp .r b{margin:0}#fxp button{min-height:46px}#fxp p{font-size:15px}}
+@media(max-width:345px){#fxp .r>div{gap:6px}#fxp .r button{font-size:15px;padding:3px 2px}}
+@media(max-height:500px){#fxp{width:min(640px,100vw);margin:auto;border-radius:16px}#fxp .in{gap:6px 12px;padding:10px 16px;grid-template-columns:1fr auto;align-items:center}#fxp .in>*{grid-column:1/3}#fxp #fxpT{grid-area:1/1}#fxp #fxpX{grid-area:1/2;padding-inline:22px}#fxp h2{font-size:21px}#fxp .r{display:grid;grid-template-columns:150px 1fr;align-items:center}#fxp .r b{margin:0}#fxp button{min-height:46px}#fxp p{font-size:15px}}
 /* Tessera Classic and Remi: the players need the room, so the name of the game gives way on narrow screens */
 @media(max-width:600px){header:has(#players) #dispBtn,header:has(#players) #menuBtn{order:-1}header:has(#players) #dispBtn{margin-left:auto}}
 @media(max-width:345px),(min-width:601px) and (max-width:900px){header:has(#players) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header:has(#players) #dispBtn{margin-left:auto}}
 @media(min-width:601px) and (max-width:900px){header:has(#players){gap:7px}header:has(#players) #pool{max-width:78px;line-height:1.1;text-align:end}}
 fx-globe{display:block;width:min(230px,56vw,34dvh);aspect-ratio:1;margin:10px auto 14px}@media(max-height:600px){fx-globe{width:112px;margin:6px auto 8px}:has(>fx-globe)>h2{font-size:1.3em!important;margin:0 0 4px!important}:has(>fx-globe)>p{margin:6px 0!important}}@media(max-height:500px){fx-globe{width:80px;margin:2px auto}}fx-globe canvas{width:100%;height:100%;display:block}
 /* end Display & Audio */
-@media(max-width:480px){header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}header #dispBtn{order:3}header #menuBtn{order:4}header #langBox{order:3}</style>
+@media(max-width:480px){header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}header #dispBtn{order:3}header #menuBtn{order:4}header #langBox{order:3}/* Themes: high contrast and light. The choice is made in Display & Audio and stands on <html data-theme>; without it every game keeps its own look */
+[data-theme=contrast] #fxp{background:#fff;color:#000;border:3px solid #000;box-shadow:0 0 0 3px #fff}[data-theme=contrast] #fxp p{color:#000}
+[data-theme=contrast] #fxp button{border:3px solid #000;color:#000}[data-theme=contrast] #fxp button[aria-pressed=true],[data-theme=contrast] #fxp #fxpX{background:#000;color:#fff}
+[data-theme=contrast] #fxp button:focus-visible{outline:4px solid #0037d6}
+html[data-theme=contrast] .kind{background:#000;color:#fff;box-shadow:0 0 0 2px #fff}html[data-theme=contrast] .kind.isman{background:#fff;color:#000;box-shadow:0 0 0 2px #000}html[data-theme=contrast] .kind.isoff{background:#ffe000;color:#000}
+html[data-theme=contrast] header .fxlang select,html[data-theme=contrast] header #dispBtn{background-color:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+html[data-theme=contrast] #card .fxlang select{background-color:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+html[data-theme=contrast] #card,html[data-theme=contrast] .card{background:#fff;color:#000;box-shadow:0 0 0 3px #fff,0 0 0 6px #000}
+html[data-theme=contrast] :is(#card,.card) :is(button,.homeBtn,.home,.seg button,.alt):not(.t){background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+html[data-theme=contrast] :is(#card,.card) :is(button[aria-pressed=true],button.on,button.primary,button.go):not(.t){background:#000;color:#fff}
+html[data-theme=contrast] :is(#card,.card) :is(button,.homeBtn,.home,a,input,select,summary):focus-visible{outline:4px solid #0037d6;outline-offset:2px}
+html[data-theme=contrast] :is(#card,.card) a:not(.homeBtn):not(.home){color:#0000c8;text-decoration:underline}
+html[data-theme=contrast] :is(#card,.card) :is(th,td){border-color:#000}html[data-theme=contrast] :is(#card,.card) input{border-color:#000;color:#000}html[data-theme=contrast] :is(#card,.card) .note{opacity:1}
+html[data-theme=contrast] #modal{background:rgba(0,0,0,.86)}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=light] header #dispBtn{background:rgba(40,25,10,.1);color:inherit}html[data-theme=light] #dispBtn:focus-visible{outline-color:#6a2fd0}
+html[data-theme=light] header .fxlang select{color:#2a160a;background-color:rgba(40,25,10,.1);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a160a%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a160a%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}
+html[data-theme=light] .kind{box-shadow:none}html[data-theme=light] .kind.isman{box-shadow:0 0 0 1.5px #14532d}
+/* card and board games: high contrast */
+html[data-theme=contrast]{--cloth:#000;--deep:#000;--cream:#fff;--gold:#ffe000;--ink:#000;--act:#000}
+html[data-theme=contrast] :is(body,#app,#table,footer){background:#000}html[data-theme=contrast] #table{border-color:#fff}html[data-theme=contrast] footer{border-top:2px solid #fff}html[data-theme=contrast] #table+footer{border-top:0}
+html[data-theme=contrast] .game-cruce #table{border-color:transparent}html[data-theme=contrast] .game-cruce #table::before,html[data-theme=contrast] .game-cruce #table::after{height:2px;background:#fff}html[data-theme=contrast] .lang{box-shadow:0 0 0 2px #fff}html[data-theme=contrast] #card .lang{box-shadow:none}
+html[data-theme=contrast] :is(.house,#helpBtn,#clock){background:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] #clock.low{background:#ffe000;color:#000}
+html[data-theme=contrast] :is(#menuBtn,#scoreBtn,#bar button:not(.gold)){background:#fff;color:#000}
+html[data-theme=contrast] #bar button:disabled{background:#000;color:#c4c4c4;opacity:1;box-shadow:inset 0 0 0 2px #8f8f8f}
+html[data-theme=contrast] .nm,html[data-theme=contrast] #me .nm,html[data-theme=contrast] .seat .nm{background:#000;color:#fff;border:3px solid #fff}
+html[data-theme=contrast] :is(.nm.on,.on>.nm),html[data-theme=contrast] #me .nm.on,html[data-theme=contrast] .seat.on .nm{background:#ffe000;color:#000;border-color:#ffe000}
+html[data-theme=contrast] .nm i{background:#fff;color:#000}html[data-theme=contrast] :is(.nm.on,.on>.nm) i{background:#000;color:#fff}
+html[data-theme=contrast] .sc{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .sc.on{border-color:transparent;box-shadow:inset 0 0 0 5px #ffe000}
+html[data-theme=contrast] .items{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .items li span+span{color:#fff}
+html[data-theme=contrast] :is(#bid,#ask){background:#fff;color:#000;box-shadow:0 0 0 3px #fff,0 0 0 6px #000}html[data-theme=contrast] :is(#bid,#ask) button{background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}html[data-theme=contrast] #ask .go{background:#000;color:#fff}
+html[data-theme=contrast] .err{background:#000;color:#fff}html[data-theme=contrast] .pairs>*{background:#fff;box-shadow:inset 0 0 0 2px #000}html[data-theme=contrast] .me td{background:#ededed}html[data-theme=contrast] .day{background:#fff;border-color:#000}
+html[data-theme=contrast] .fam,html[data-theme=contrast] .mini{filter:none}
+html[data-theme=contrast] [fill="#fffdf7"],html[data-theme=contrast] #table [fill="#fffaf0"]{fill:#fff}
+html[data-theme=contrast] #hand button.tip>svg,html[data-theme=contrast] .tl.tip>svg{outline-color:#00d5ff}html[data-theme=contrast] #hand button.got>svg{outline-color:#00d5ff}
+/* the pieces and boards: light pieces get a black edge, dark pieces a white one */
+html[data-theme=contrast] .game-dominoes #hand{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .game-dominoes .slot{background:#000;border:4px dashed #ffe000}
+html[data-theme=contrast] .game-backgammon #board [fill="#4a2310"]{fill:#555}html[data-theme=contrast] .game-backgammon #board [fill="#c98f55"]{fill:#c9c9c9}html[data-theme=contrast] .game-backgammon #board [fill="#2c1408"]{fill:#000}
+html[data-theme=contrast] .game-backgammon #board polygon{stroke:#000;stroke-width:2}html[data-theme=contrast] .game-backgammon #board [fill="#6b2417"]{fill:#303030}html[data-theme=contrast] .game-backgammon #board [fill="#f3dcb0"]{fill:#fff}html[data-theme=contrast] .game-backgammon #board path[fill=none]{display:none}
+html[data-theme=contrast] .game-backgammon circle[fill="#000"]{fill:#fff}html[data-theme=contrast] .game-backgammon circle[fill="#2b2725"]{fill:#000}html[data-theme=contrast] .game-backgammon circle[stroke="#8d8177"]{stroke:#fff}html[data-theme=contrast] .game-backgammon circle[fill="#6b4420"]{fill:#000}html[data-theme=contrast] .game-backgammon circle[stroke="#b98d57"]{stroke:#000}
+html[data-theme=contrast] .game-checkers #wood [fill="#f2dcb0"]{fill:#fff}html[data-theme=contrast] .game-checkers #wood [fill="#a4693a"]{fill:#757575}html[data-theme=contrast] .game-checkers #wood [fill="#4f2a12"]{fill:#fff}html[data-theme=contrast] .game-checkers #wood [fill="#2f1708"]{fill:#000}html[data-theme=contrast] .game-checkers #wood path{display:none}
+html[data-theme=contrast] .game-checkers :is([fill="#fff6df"],[fill="#e2c48d"]){fill:#fff}html[data-theme=contrast] .game-checkers [fill="#7a5423"]{fill:#000}html[data-theme=contrast] .game-checkers :is([stroke="#7a5423"],[stroke="#b98f4e"]){stroke:#000}
+html[data-theme=contrast] .game-checkers :is([fill="#4a4345"],[fill="#231f22"]){fill:#000}html[data-theme=contrast] .game-checkers [fill="#0e0b0d"]{fill:#fff}html[data-theme=contrast] .game-checkers :is([stroke="#0e0b0d"],[stroke="#766c6f"]){stroke:#fff}
+html[data-theme=contrast] .game-cribbage #board :is([fill="url(#wood)"],[fill="#7a4517"]){fill:#fff}html[data-theme=contrast] .game-cribbage #board [fill="#3a1d08"]{fill:#000}html[data-theme=contrast] .game-cribbage #board text{fill:#000}html[data-theme=contrast] .game-cribbage #board [stroke="#b67a38"]{display:none}html[data-theme=contrast] .game-cribbage #board .peg [stroke="#fff"]{stroke:#000}
+/* card and board games: light. #dce1e4 is the color of the game itself, mixed with white */
+html[data-theme=light]{--cloth:#dce1e4;--deep:#fff;--cream:#fffdf8}
+html[data-theme=light] body{color:var(--ink);background:var(--cloth)}html[data-theme=light] :is(#table,#app){border-color:rgba(40,25,10,.16)}html[data-theme=light] #table{background-color:var(--cloth);background-image:radial-gradient(ellipse at 50% 50%,#fffefb,transparent 76%)}
+html[data-theme=light] :is(.game-backgammon,.game-checkers) #app{background:radial-gradient(ellipse at 50% 45%,#fffefb,transparent 76%)}html[data-theme=light] :is(.game-backgammon,.game-checkers) #table{background:none}html[data-theme=light] :is(.game-backgammon,.game-checkers) footer{background:none}
+html[data-theme=light] :is(.house,#helpBtn,#clock){background:rgba(40,25,10,.1);color:var(--ink)}html[data-theme=light] #clock.low{background:var(--gold)}
+html[data-theme=light] :is(#menuBtn,#scoreBtn,#bar button:not(.gold)){background:#fff;box-shadow:inset 0 0 0 2px rgba(40,25,10,.4)}
+html[data-theme=light] footer{box-shadow:0 -1px 0 rgba(40,25,10,.16)}
+html[data-theme=light] :is(.nm,.sc,.items,#need),html[data-theme=light] #me .nm{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px rgba(40,25,10,.35)}
+html[data-theme=light] :is(.nm.on,.on>.nm),html[data-theme=light] #me .nm.on,html[data-theme=light] .seat.on .nm{background:var(--gold);border-color:#a85f00;box-shadow:none}html[data-theme=light] .sc.on{border-color:#a85f00}
+html[data-theme=light] .items li span+span{color:#1b4f8f}html[data-theme=light] :is(.items b,.count h2 b,.dots){color:#8a4b00}
+html[data-theme=light] :is(button,.house,.homeBtn,#hand button):focus-visible{outline-color:#6a2fd0}
+html[data-theme=light] .slot{border-color:#a85f00}html[data-theme=light] #bar .gold:disabled{background:#d9d4cb;color:#57504a}
+html[data-theme=light] :is(#hand button.up>svg,.pc.win>svg,.pc.new>svg,.pc.top>svg,.dm.last>svg){outline-color:#e08a00}html[data-theme=light] .five div:last-child>svg{outline-color:#e08a00}html[data-theme=light] #hand button.cut>svg{box-shadow:0 0 0 5px #e08a00}
+html[data-theme=light] #strip>div{color:var(--ink)}
+html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-theme=light] header .lang button{background:rgba(40,25,10,.1);color:var(--ink)}html[data-theme=light] header .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+</style>
+<script>try{const t=JSON.parse(localStorage.getItem("fuxi-display")).theme;if(t==="contrast"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
-<body>
+<body class="game-cruce">
 <div id="app">
 <header><a class="house" id="house" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200 2.800 11h2.700v9.300h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><h1>Cruce</h1><div id="scores"></div><div id="langBox"></div><button id="dispBtn" type="button" data-panel aria-label="Display &amp; Audio" title="Display &amp; Audio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button><button type="button" id="menuBtn"></button></header>
 <main id="table"><div id="info"></div><div id="seats"></div><div id="stock" hidden></div><div id="felt"></div><div id="say" hidden></div><section id="bid" hidden></section></main>
@@ -161,8 +223,8 @@ fx-globe{display:block;width:min(230px,56vw,34dvh);aspect-ratio:1;margin:10px au
    player chooses something, so until then every game keeps the settings it had. */
 function fxPanel(o){
   // o.get(k), o.set(k,v,byPlayer) reach the game's own settings: mute, pace, and size where the game has its own sizes
-  const KEY='fuxi-display',ALL={size:[0,1,2],pace:['slow','mid','fast'],mute:[false,true]},root=document.documentElement;
-  const w=o.words||{title:'Display & Audio',size:'Size',sizes:['Standard','Large','Extra large'],pace:'Computer speed',paces:['Relaxed','Normal','Quick'],mute:'Sound',mutes:['On','Off'],note:'These choices apply to all Fuxi Games on this device.',done:'Done'};
+  const KEY='fuxi-display',ALL={size:[0,1,2],theme:['own','contrast','light'],pace:['slow','mid','fast'],mute:[false,true]},root=document.documentElement;
+  const w=o.words||{title:'Display & Audio',size:'Size',sizes:['Standard','Large','Extra large'],theme:'Theme',themes:['Original','High contrast','Light colors'],pace:'Computer speed',paces:['Relaxed','Normal','Quick'],mute:'Sound',mutes:['On','Off'],note:'These choices apply to all Fuxi Games on this device.',done:'Done'};
   const read=()=>{let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}const r={};if(s&&typeof s==='object')for(const k in ALL)if(ALL[k].includes(s[k]))r[k]=s[k];return r};
   const write=(k,v)=>{try{localStorage.setItem(KEY,JSON.stringify({...read(),[k]:v}))}catch(e){}};
   // games without sizes of their own: texts, buttons and menus grow; the board already fills the screen
@@ -172,16 +234,18 @@ function fxPanel(o){
     const z=parseFloat(getComputedStyle(root).getPropertyValue('--z'))||1;
     if(size){root.style.setProperty('--z',String(z*(innerWidth>345?[1,1.12,1.25]:[1,1.04,1.08])[size]));root.style.setProperty('--zh',String(z))}
   }
-  const get=k=>k==='size'&&!o.sizes?size:o.get(k);
+  const get=k=>k==='size'&&!o.sizes?size:k==='theme'?root.dataset.theme||'own':o.get(k);
   function set(k,v,by){
-    if(k==='size'&&!o.sizes){size=v;grow();dispatchEvent(new Event('resize'))}else o.set(k,v,by);
+    if(k==='size'&&!o.sizes){size=v;grow();dispatchEvent(new Event('resize'))}
+    else if(k==='theme'){if(v==='own')delete root.dataset.theme;else root.dataset.theme=v;dispatchEvent(new Event('resize'))}
+    else o.set(k,v,by);
   }
   const follow=()=>{const s=read();for(const k in s)if((k!=='pace'||o.pace)&&get(k)!==s[k])set(k,s[k],false);if(box.open)draw()};
   const box=document.createElement('dialog');box.id='fxp';box.setAttribute('aria-labelledby','fxpT');
   const row=(k,label,vals,names)=>`<div class="r" role="group" aria-label="${label}"><b>${label}</b><div>${vals.map((v,i)=>`<button type="button" data-p="${k}" data-v="${i}" aria-pressed="${get(k)===v}">${names[i]}</button>`).join('')}</div></div>`;
   function draw(){
     const a=document.activeElement,f=a&&box.contains(a)?a.id?'#'+a.id:`[data-p=${a.dataset.p}][data-v="${a.dataset.v}"]`:null,sz=o.sizes||ALL.size;
-    box.innerHTML=`<div class="in"><h2 id="fxpT">${w.title.replace('&','&amp;')}</h2>${row('size',w.size,sz,sz.map(i=>w.sizes[i]))}${o.pace&&o.pace()?row('pace',w.pace,ALL.pace,w.paces):''}${row('mute',w.mute,ALL.mute,w.mutes)}<p>${w.note}</p><button type="button" id="fxpX">${w.done}</button></div>`;
+    box.innerHTML=`<div class="in"><h2 id="fxpT">${w.title.replace('&','&amp;')}</h2>${row('size',w.size,sz,sz.map(i=>w.sizes[i]))}${row('theme',w.theme,ALL.theme,w.themes)}${o.pace&&o.pace()?row('pace',w.pace,ALL.pace,w.paces):''}${row('mute',w.mute,ALL.mute,w.mutes)}<p>${w.note}</p><button type="button" id="fxpX">${w.done}</button></div>`;
     if(f){const e=box.querySelector(f);if(e)e.focus({preventScroll:true})}
   }
   box.addEventListener('click',e=>{
@@ -521,7 +585,7 @@ en:{
   also:'You might also like',dominoes:'Dominoes',
   links:[['/guides/cruce-rules/','Rules in detail'],['/guides/cruce-strategy/','Strategy'],['/privacy/','Privacy']],
   menu:'Menu',home:'Home',hint:'Hint',imBack:'I’m back',backWhy:'Take over from the computer',language:'Language',you:'You',we:'We',they:'They',player:n=>`Player ${n}`,
-  partner:'partner',disp:{title:'Display & Audio',size:'Size',sizes:['Standard','Large','Extra large'],pace:'Computer speed',paces:['Relaxed','Normal','Quick'],mute:'Sound',mutes:['On','Off'],note:'These choices apply to all Fuxi Games on this device.',done:'Done'},computer:'computer',pc:'Computer',man:'Player',away:'away',off:'reconnecting',bid:b=>b?`Bid ${b}`:'Pass',cardsLeft:n=>`${n} cards`,left:n=>`${n} left`,trumps:'Trumps',playTo:n=>`Playing to ${n}`,
+  partner:'partner',disp:{title:'Display & Audio',size:'Size',sizes:['Standard','Large','Extra large'],theme:'Theme',themes:['Original','High contrast','Light colors'],pace:'Computer speed',paces:['Relaxed','Normal','Quick'],mute:'Sound',mutes:['On','Off'],note:'These choices apply to all Fuxi Games on this device.',done:'Done'},computer:'computer',pc:'Computer',man:'Player',away:'away',off:'reconnecting',bid:b=>b?`Bid ${b}`:'Pass',cardsLeft:n=>`${n} cards`,left:n=>`${n} left`,trumps:'Trumps',playTo:n=>`Playing to ${n}`,
   didBid:(p,n,b)=>`${p?n:'You'} bid ${b}`,
   lead0:'You won the bidding. The suit of your first card becomes trumps.',lead:'You lead. Play any card.',stock:'Your turn. You can play any card while there are cards to draw.',
   follow:s=>`Follow suit: ${s.toLowerCase()}.`,higher:s=>`Follow suit with a higher card: ${s.toLowerCase()}.`,must:s=>`You have no ${s.toLowerCase()}, so you must play a trump.`,free:s=>`You have no ${s.toLowerCase()} and no trumps. Play any card.`,
@@ -562,7 +626,7 @@ ro:{
   also:'Poate îți place și',dominoes:'Domino',
   links:[['/ro/ghiduri/cruce-reguli/','Reguli pe larg'],['/ro/ghiduri/cruce-strategie/','Strategie'],['/ro/confidentialitate/','Confidențialitate']],
   menu:'Meniu',home:'Acasă',hint:'Sfat',imBack:'M-am întors',backWhy:'Preiau de la calculator',language:'Limba',you:'Tu',we:'Noi',they:'Ei',player:n=>`Jucătorul ${n}`,
-  partner:'partener',disp:{title:'Afișare și sunet',size:'Mărime',sizes:['Standard','Mare','Foarte mare'],pace:'Viteza calculatorului',paces:['Relaxat','Mediu','Rapid'],mute:'Sunet',mutes:['Pornit','Oprit'],note:'Alegerile sunt valabile pentru toate jocurile Fuxi Games de pe acest dispozitiv.',done:'Gata'},computer:'calculator',pc:'Calculator',man:'Jucător',away:'plecat',off:'se reconectează',bid:b=>b?`Licitează ${b}`:'Pas',cardsLeft:n=>n===1?'o carte':`${n} cărți`,left:n=>n===1?'1 rămasă':`${n} rămase`,trumps:'Tromf',playTo:n=>`Se joacă până la ${n}`,
+  partner:'partener',disp:{title:'Afișare și sunet',size:'Mărime',sizes:['Standard','Mare','Foarte mare'],theme:'Temă',themes:['Original','Contrast mare','Luminos'],pace:'Viteza calculatorului',paces:['Relaxat','Mediu','Rapid'],mute:'Sunet',mutes:['Pornit','Oprit'],note:'Alegerile sunt valabile pentru toate jocurile Fuxi Games de pe acest dispozitiv.',done:'Gata'},computer:'calculator',pc:'Calculator',man:'Jucător',away:'plecat',off:'se reconectează',bid:b=>b?`Licitează ${b}`:'Pas',cardsLeft:n=>n===1?'o carte':`${n} cărți`,left:n=>n===1?'1 rămasă':`${n} rămase`,trumps:'Tromf',playTo:n=>`Se joacă până la ${n}`,
   didBid:(p,n,b)=>p?`${n} a licitat ${b}`:`Ai licitat ${b}`,
   lead0:'Ai câștigat licitația. Culoarea primei tale cărți devine tromf.',lead:'Tu începi. Joacă orice carte.',stock:'E rândul tău. Cât timp mai sunt cărți de tras, poți juca orice carte.',
   follow:s=>`Răspunde la culoare: ${s.toLowerCase()}.`,higher:s=>`Răspunde la culoare cu o carte mai mare: ${s.toLowerCase()}.`,must:s=>`Nu ai ${s.toLowerCase()}, deci trebuie să dai tromf.`,free:s=>`Nu ai nici ${s.toLowerCase()}, nici tromf. Joacă orice carte.`,

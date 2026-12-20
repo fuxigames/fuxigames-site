@@ -2,7 +2,7 @@
 FXT.zh={
 tile:x=>{if(x==='star')return'星星';const[c,n]=x.split(' ');return{red:'红',blue:'蓝',amber:'橙',teal:'青'}[c]+n},
 name:x=>({"Gentle": "轻松", "Steady": "适中", "Tricky": "棘手", "Tough": "困难", "You": "你", "Bronze": "青铜", "Silver": "白银", "Gold": "黄金", "Platinum": "铂金", "Diamond": "钻石", "Master": "大师"})[x]||x.replace(/^Player (\d)/,"玩家$1").replace(/^You(?= \()/,"你").replace(/^Someone/,"某人").replace(" (computer playing)","（电脑代打）"),
-text:{"Looking for players around the world…":"正在全球寻找玩家…","If nobody joins within 25 seconds, you play the computer.":"如果 25 秒内没有人加入，你将与电脑对战。","Play the computer now":"现在就和电脑玩","Put the tiles of your rack in any free place, even while the others play. Tiles side by side form a group. Drag the bar above a group to move it, or to lay the whole set on the table.":"你可以把牌架上的牌放在任何空位，别人出牌时也可以。相邻的牌组成一组。拖动一组上方的横条，可以移动整组，或把整组牌放到桌上。","Display & Audio":"显示和声音","Size":"大小","Standard":"标准","These choices apply to all Fuxi Games on this device.":"这些选择适用于此设备上的所有 Fuxi Games 游戏。",
+text:{"Theme":"主题","Original":"原版","High contrast":"高对比度","Light colors":"浅色","Looking for players around the world…":"正在全球寻找玩家…","If nobody joins within 25 seconds, you play the computer.":"如果 25 秒内没有人加入，你将与电脑对战。","Play the computer now":"现在就和电脑玩","Put the tiles of your rack in any free place, even while the others play. Tiles side by side form a group. Drag the bar above a group to move it, or to lay the whole set on the table.":"你可以把牌架上的牌放在任何空位，别人出牌时也可以。相邻的牌组成一组。拖动一组上方的横条，可以移动整组，或把整组牌放到桌上。","Display & Audio":"显示和声音","Size":"大小","Standard":"标准","These choices apply to all Fuxi Games on this device.":"这些选择适用于此设备上的所有 Fuxi Games 游戏。",
 "{#} s":"$1秒",
 "1 min":"1分钟",
 "{t}":"$1",
