@@ -201,7 +201,7 @@ html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-the
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'1b11b6f4',es:'449d9cd6',fr:'ab2f0017',id:'21742a3b',it:'cacea58e',ro:'0d59d9f6',zh:'cfc6dd16'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'1b11b6f4',es:'449d9cd6',fr:'ab2f0017',id:'21742a3b',it:'cacea58e',ro:'09f402ea',zh:'cfc6dd16'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -830,6 +830,23 @@ function add(b){b.dataset.more=1;const text=say('Join my game on Fuxi Games:');
   if(navigator.share)mk(say('Share'),u=>navigator.share({title:document.title,text,url:u}).catch(()=>{}))}
 new MutationObserver(()=>{for(const b of document.querySelectorAll('[data-a=copy]:not([data-more]),[data-act=copy]:not([data-more])'))add(b)}).observe(document.body,{childList:true,subtree:true})})();
 </script>
+<script>
+/* the start menu: "Play other people" first, with a room for friends and WhatsApp right next to "Play online" */
+(()=>{const say=x=>window.FX&&FX.say?FX.say(x):x,sel=a=>document.querySelector(`#card [data-a=${a}],#card [data-act=${a}]`);
+const wait=(f,ms=4000)=>new Promise(r=>{const t0=Date.now(),k=()=>{const v=f();if(v||Date.now()-t0>ms)r(v);else setTimeout(k,80)};k()});
+async function room(){const o=sel('online');if(!o)return;o.click();const fr=await wait(()=>sel('friends')||sel('create'),3000);if(fr&&fr.dataset.a!=='create'&&fr.dataset.act!=='create'){fr.click();(await wait(()=>sel('create'),3000)||{click(){}}).click()}else if(fr)fr.click()}
+function fix(){const o=document.querySelector('#card [data-a=online],#card [data-act=online]');if(!o||o.dataset.top)return;
+  const row=o.parentElement,c=row.parentElement;let h=row.previousElementSibling;const note=h&&h.tagName==='P'?h:null;if(note)h=note.previousElementSibling;
+  if(!h||h.tagName!=='H3')return;o.dataset.top=1;
+  const first=[...c.children].find(e=>e.tagName==='H3');if(first&&first!==h){c.insertBefore(h,first);if(note)c.insertBefore(note,first);c.insertBefore(row,first)}
+  const other=c.querySelector('.row button:not(.go):not(.primary):not([data-top])'),cls=other?other.className:'';
+  const mk=(t,f)=>{const x=document.createElement('button');x.type='button';x.className=cls;x.textContent=t;x.dataset.top=1;x.addEventListener('click',e=>{e.stopPropagation();f()});row.appendChild(x)};
+  mk(say('Play with friends'),room);
+  mk('WhatsApp',async()=>{let w=null;try{w=window.open('about:blank','_blank')}catch(e){}await room();const cp=await wait(()=>sel('copy'),5000);if(!cp){if(w)w.close();return}
+    const wa=[...cp.parentElement.querySelectorAll('button')].find(x=>x.textContent==='WhatsApp');
+    if(w&&wa){const op=window.open;window.open=u=>{w.location=u;return w};try{wa.click()}finally{setTimeout(()=>{window.open=op},50)}}else if(w)w.close()})}
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix()})();
+</script>
 <style>
 #about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
 #about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -850,6 +867,23 @@ function add(b){b.dataset.more=1;const text=say('Join my game on Fuxi Games:');
   mk('WhatsApp',u=>{const a='https://wa.me/?text='+encodeURIComponent(text+' '+u);if(!window.open(a,'_blank','noopener'))location.href=a});
   if(navigator.share)mk(say('Share'),u=>navigator.share({title:document.title,text,url:u}).catch(()=>{}))}
 new MutationObserver(()=>{for(const b of document.querySelectorAll('[data-a=copy]:not([data-more]),[data-act=copy]:not([data-more])'))add(b)}).observe(document.body,{childList:true,subtree:true})})();
+</script>
+<script>
+/* the start menu: "Play other people" first, with a room for friends and WhatsApp right next to "Play online" */
+(()=>{const say=x=>window.FX&&FX.say?FX.say(x):x,sel=a=>document.querySelector(`#card [data-a=${a}],#card [data-act=${a}]`);
+const wait=(f,ms=4000)=>new Promise(r=>{const t0=Date.now(),k=()=>{const v=f();if(v||Date.now()-t0>ms)r(v);else setTimeout(k,80)};k()});
+async function room(){const o=sel('online');if(!o)return;o.click();const fr=await wait(()=>sel('friends')||sel('create'),3000);if(fr&&fr.dataset.a!=='create'&&fr.dataset.act!=='create'){fr.click();(await wait(()=>sel('create'),3000)||{click(){}}).click()}else if(fr)fr.click()}
+function fix(){const o=document.querySelector('#card [data-a=online],#card [data-act=online]');if(!o||o.dataset.top)return;
+  const row=o.parentElement,c=row.parentElement;let h=row.previousElementSibling;const note=h&&h.tagName==='P'?h:null;if(note)h=note.previousElementSibling;
+  if(!h||h.tagName!=='H3')return;o.dataset.top=1;
+  const first=[...c.children].find(e=>e.tagName==='H3');if(first&&first!==h){c.insertBefore(h,first);if(note)c.insertBefore(note,first);c.insertBefore(row,first)}
+  const other=c.querySelector('.row button:not(.go):not(.primary):not([data-top])'),cls=other?other.className:'';
+  const mk=(t,f)=>{const x=document.createElement('button');x.type='button';x.className=cls;x.textContent=t;x.dataset.top=1;x.addEventListener('click',e=>{e.stopPropagation();f()});row.appendChild(x)};
+  mk(say('Play with friends'),room);
+  mk('WhatsApp',async()=>{let w=null;try{w=window.open('about:blank','_blank')}catch(e){}await room();const cp=await wait(()=>sel('copy'),5000);if(!cp){if(w)w.close();return}
+    const wa=[...cp.parentElement.querySelectorAll('button')].find(x=>x.textContent==='WhatsApp');
+    if(w&&wa){const op=window.open;window.open=u=>{w.location=u;return w};try{wa.click()}finally{setTimeout(()=>{window.open=op},50)}}else if(w)w.close()})}
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix()})();
 </script>
 </body>
 </html>
