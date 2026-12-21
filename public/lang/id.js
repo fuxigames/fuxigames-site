@@ -1739,5 +1739,7 @@ text:{"Theme":"Tema","Original":"Asli","High contrast":"Kontras tinggi","Light c
 "The address may be mistyped, or the page may have moved.":"Mungkin alamatnya salah ketik, atau halamannya sudah pindah.",
 "Go to the home page":"Ke beranda",
 "Fuxi Games: large-print card games online, free":"Fuxi Games: permainan kartu huruf besar, gratis",
-"Large print card games":"Permainan kartu huruf besar"
+"Large print card games":"Permainan kartu huruf besar",
+"Join my game on Fuxi Games:":"Ayo gabung di permainanku di Fuxi Games:",
+"Share":"Bagikan"
 }};

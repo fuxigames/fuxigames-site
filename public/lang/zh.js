@@ -1739,5 +1739,7 @@ text:{"Theme":"主题","Original":"原版","High contrast":"高对比度","Light
 "The address may be mistyped, or the page may have moved.":"地址可能输错了，或者页面已经移动。",
 "Go to the home page":"前往首页",
 "Fuxi Games: large-print card games online, free":"Fuxi Games：免费大字纸牌游戏",
-"Large print card games":"大字纸牌游戏"
+"Large print card games":"大字纸牌游戏",
+"Join my game on Fuxi Games:":"来 Fuxi Games 和我一起玩：",
+"Share":"分享"
 }};

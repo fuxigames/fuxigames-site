@@ -1739,5 +1739,7 @@ text:{"Theme":"Design","Original":"Original","High contrast":"Hoher Kontrast","L
 "The address may be mistyped, or the page may have moved.":"Vielleicht ist die Adresse falsch geschrieben, oder die Seite ist umgezogen.",
 "Go to the home page":"Zur Startseite",
 "Fuxi Games: large-print card games online, free":"Fuxi Games: Kartenspiele in Großdruck, kostenlos",
-"Large print card games":"Kartenspiele in Großdruck"
+"Large print card games":"Kartenspiele in Großdruck",
+"Join my game on Fuxi Games:":"Spiel mit mir auf Fuxi Games:",
+"Share":"Teilen"
 }};

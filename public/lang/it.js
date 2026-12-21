@@ -1751,5 +1751,7 @@ text:{"Theme":"Tema","Original":"Originale","High contrast":"Alto contrasto","Li
 "The address may be mistyped, or the page may have moved.":"Forse l’indirizzo è scritto male, o la pagina è stata spostata.",
 "Go to the home page":"Vai alla pagina principale",
 "Fuxi Games: large-print card games online, free":"Fuxi Games: giochi di carte a caratteri grandi, gratis",
-"Large print card games":"Giochi di carte a caratteri grandi"
+"Large print card games":"Giochi di carte a caratteri grandi",
+"Join my game on Fuxi Games:":"Unisciti alla mia partita su Fuxi Games:",
+"Share":"Condividi"
 }};
