@@ -184,7 +184,7 @@ html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-the
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'12df6c0f',es:'50922af0',fr:'cf1bd35e',id:'374a0cc9',it:'e30dff6f',ro:'6004f696',zh:'87cd88dc'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'8dcc9167',es:'25e84ed8',fr:'e5ad112d',id:'c142045b',it:'db996769',ro:'0cb984ed',zh:'37f9a768'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');

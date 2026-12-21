@@ -3199,10 +3199,23 @@ async function openRoom(env,o){
   return null;
 }
 
+// pages: Cloudflare serves every file that exists before this code runs, so only the misses arrive here.
+// An address with capitals or without its last slash is sent on (301) to the page it means; anything else gets the page "not found".
+const MOVED={'/daily':'/tessera/daily/','/daily/':'/tessera/daily/'};
+async function sitePage(req,env,url){
+  if(req.method!=='GET'&&req.method!=='HEAD')return env.ASSETS.fetch(req);
+  const go=p=>new Response(null,{status:301,headers:{location:p+url.search,'cache-control':'public, max-age=3600'}});
+  if(MOVED[url.pathname])return go(MOVED[url.pathname]);
+  const r=await env.ASSETS.fetch(req);if(r.status!==404)return r;
+  let p=url.pathname.toLowerCase().replace(/\/{2,}/g,'/');if(!/\.[a-z0-9]+$/.test(p)&&!p.endsWith('/'))p+='/';
+  if(p!==url.pathname){if(MOVED[p])return go(MOVED[p]);const t=await env.ASSETS.fetch(new Request(url.origin+p,{method:'HEAD'}));if(t.status===200)return go(p)}
+  let nf=await env.ASSETS.fetch(new Request(url.origin+'/404'));if(nf.status!==200)nf=await env.ASSETS.fetch(new Request(url.origin+'/404.html'));
+  return new Response(req.method==='HEAD'?null:nf.body,{status:404,headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin'}});
+}
 export default{
   async fetch(req,env){
     const url=new URL(req.url),say=(o,status=200)=>Response.json(o,{status,headers:{'cache-control':'no-store'}});
-    if(!url.pathname.startsWith('/api/'))return env.ASSETS.fetch(req);
+    if(!url.pathname.startsWith('/api/'))return sitePage(req,env,url);
     const lobby=()=>env.LOBBY.get(env.LOBBY.idFromName('main'));
     if(url.pathname==='/api/vote'&&req.method==='GET')return say(await lobby().votes()); // the result, for anyone who opens the address
     const from=req.headers.get('origin');

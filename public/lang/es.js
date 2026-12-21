@@ -1743,5 +1743,11 @@ text:{"Theme":"Tema","Original":"Original","High contrast":"Alto contraste","Lig
 "Fast":"Rápida",
 "Get ready":"Prepárate",
 "Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Cribbage, Dominó, Backgammon, Damas, Mahjong Solitaire y Bramble Walk también se juegan con el teclado.",
-"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Cribbage, Dominó, Backgammon, Damas, Reversi, Juego del molino, Mahjong Solitaire y Bramble Walk también se juegan con el teclado."
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Cribbage, Dominó, Backgammon, Damas, Reversi, Juego del molino, Mahjong Solitaire y Bramble Walk también se juegan con el teclado.",
+// ----- page not found -----
+"Page not found":"Página no encontrada",
+"This page does not exist on Fuxi Games. Find all our free card, tile and board games from the home page.":"Esta página no existe en Fuxi Games. Encuentra todos nuestros juegos gratis en la página de inicio.",
+"This page does not exist":"Esta página no existe",
+"The address may be mistyped, or the page may have moved.":"Puede que la dirección esté mal escrita o que la página se haya movido.",
+"Go to the home page":"Ir a la página de inicio"
 }};
