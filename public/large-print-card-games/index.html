@@ -68,7 +68,7 @@ a:focus-visible{outline:4px solid #fff;outline-offset:3px}
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'1b11b6f4',es:'449d9cd6',fr:'ab2f0017',id:'21742a3b',it:'cacea58e',ro:'09f402ea',zh:'cfc6dd16'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'0a956bf7',es:'2b2fca1e',fr:'db5299fb',id:'609e9afc',it:'3d73fff3',ro:'86c3122d',zh:'d9d8f8a5'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lantern Moon: free moon garden game with large pieces</title>
+<meta name="description" content="Play Lantern Moon free in your browser: a calm night garden game with large pieces. Turn the drifting puffs into stars with the light of your lantern.">
+<link rel="canonical" href="https://fuxi.games/lantern-moon/">
+<link rel="apple-touch-icon" href="/lantern-moon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fuxi Games">
+<meta property="og:title" content="Lantern Moon: free moon garden game with large pieces">
+<meta property="og:description" content="Play Lantern Moon free in your browser: a calm night garden game with large pieces. Turn the drifting puffs into stars with the light of your lantern.">
+<meta property="og:url" content="https://fuxi.games/lantern-moon/">
+<meta property="og:image" content="https://fuxi.games/share/lantern.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lantern Moon, with a lantern under a night sky">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Lantern Moon", "url": "https://fuxi.games/lantern-moon/", "description": "Play Lantern Moon free in your browser: a calm night garden game with large pieces. Turn the drifting puffs into stars with the light of your lantern.", "image": "https://fuxi.games/share/lantern.jpg", "inLanguage": ["en", "de", "es", "fr", "id", "it", "ro", "zh"], "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "GameApplication", "playMode": ["https://schema.org/SinglePlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 1}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Fuxi Games", "url": "https://fuxi.games/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuxi Games", "item": "https://fuxi.games/"}, {"@type": "ListItem", "position": 2, "name": "Lantern Moon", "item": "https://fuxi.games/lantern-moon/"}]}</script>
+<link rel="icon" href="/lantern-moon.svg" type="image/svg+xml">
+<style>
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--cloth:#16213f;--deep:#0d1530;--cream:#f7f0de;--gold:#ffc94a;--ink:#1d2328;--act:#3b4f9a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cloth);color:var(--cream);font:18px/1.4 Outfit,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;min-height:48px;padding:0 16px;background:#eadfc6;color:var(--ink)}
+button:focus-visible,.house:focus-visible,.homeBtn:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* whatever is stacked inside the game stays below the menu */
+#app{isolation:isolate;height:100dvh;overflow:clip;display:grid;grid-template-rows:auto 1fr auto;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px}
+h1{margin:0;font-size:27px;font-weight:800;line-height:1}
+.house{display:grid;place-items:center;flex:none;width:46px;height:48px;border-radius:10px;background:rgba(255,255,255,.14);color:var(--cream)}.house svg{width:27px}
+#helpBtn{width:48px;padding:0;font-size:24px;background:rgba(255,255,255,.14);color:var(--cream);flex:none}
+#stats{display:flex;gap:8px;margin:0 auto}
+.sc{background:var(--deep);border-radius:12px;padding:3px 13px;font-size:16px;line-height:1.2;text-align:center;border-bottom:4px solid transparent}.sc span{display:block}.sc b{font-size:23px;font-weight:800;display:block;font-variant-numeric:tabular-nums}
+.sc.lv{border-color:#ffc94a}
+header,#bar,#card{zoom:var(--z,1)}
+#table{position:relative;min-height:0;overflow:hidden;background:#0b1229;border-block:3px solid rgba(0,0,0,.28);touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#say{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--gold);color:var(--ink);font-weight:800;font-size:clamp(19px,2.6dvh,36px);line-height:1.2;padding:9px 18px;border-radius:14px;text-align:center;z-index:10000;pointer-events:none;width:max-content;max-width:80%}
+footer{padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(--deep)}
+#bar{display:flex;align-items:center;justify-content:center;gap:10px;max-width:900px;margin:0 auto}
+#msg{flex:1;margin:0;font-weight:600;line-height:1.25;min-height:2.5em;display:flex;align-items:center;font-size:19px}
+#bar button{flex:none;min-height:54px;padding:0 20px}#bar .gold{background:var(--gold)}
+#modal{position:fixed;inset:0;background:rgba(8,20,24,.74);display:grid;place-items:center;padding:12px;z-index:10}
+#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(580px,100%);max-height:calc((100dvh - 24px)/var(--z,1));overflow:auto}
+#card:focus{outline:none}
+#card h2{margin:0 0 8px;font-size:32px;line-height:1.1}#card h3{margin:22px 0 4px;font-size:21px}#card p{margin:0 0 10px}#card li{margin:7px 0}#card ul{padding-left:22px;margin:6px 0}
+.lbl{font-weight:700;margin:14px 0 6px}
+.seg,.row{display:flex;flex-wrap:wrap;gap:8px}.row{margin-top:16px}
+.seg button,#card .alt{background:#e4d8bd}.seg button[aria-pressed=true]{background:var(--act);color:#fff}
+.row .go{background:var(--act);color:#fff}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.pick button{display:grid;gap:3px;align-content:start;text-align:left;padding:13px 16px;background:#e4d8bd;font-weight:500;line-height:1.3}.pick b{font-size:20px}.pick button[aria-pressed=true]{background:var(--act);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:18px;margin:12px 0}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #d6c9a8;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}td:last-child{font-weight:800}
+.homeBtn{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;background:#e4d8bd;color:var(--ink);font-weight:700;text-decoration:none}
+.foot a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:#33468c}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.top .homeBtn{flex:none}
+.rec{display:grid;gap:4px;background:#e9e0c9;border-radius:14px;padding:12px 16px;margin:16px 0 4px}
+@media(max-width:860px){.wide{display:none}}
+@media(max-width:700px){#bar{flex-wrap:wrap;gap:6px 8px}#msg{flex:1 0 100%;min-height:1.25em;justify-content:center;text-align:center;font-size:17px}#bar button{flex:1;padding:0 8px}}
+@media(max-width:600px){#msg{height:auto!important;min-height:2.5em}header{padding:8px 10px;gap:7px;flex-wrap:wrap}h1{flex:1;font-size:23px}.house{width:42px}#helpBtn{width:42px}#menuBtn{padding:0 11px}#stats{order:5;width:100%;margin:0;gap:6px}.sc{flex:1;padding:2px 4px;font-size:15px}.sc b{font-size:21px}footer{padding:6px 8px calc(8px + env(safe-area-inset-bottom))}#card{padding:18px}#msg{flex:none;width:100%;height:2.5em}}
+@media(max-height:560px) and (orientation:landscape){#app{grid-template:auto 1fr/1fr 190px}#table{grid-area:1/1/3/2;border:0}header{grid-area:1/2;flex-wrap:wrap;gap:6px;padding:6px 8px}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}button,#bar button{min-height:44px}.house,#helpBtn{width:44px;height:44px}#menuBtn{padding:0 6px;flex:1;min-width:0}#stats{order:5;width:100%;gap:6px;margin:0;display:grid;grid-template-columns:1fr 1fr 1fr}.sc{padding:2px 4px;font-size:14px}.sc b{font-size:19px}footer{grid-area:2/2;padding:4px 8px 8px;display:grid;align-content:end}#bar{flex-direction:column;align-items:stretch;gap:6px}#msg{display:none}}
+#fire{min-width:120px}@media(max-width:700px){#fire{flex:2}}
+/* Display & Audio */
+header{zoom:var(--zh,var(--z,1))}
+header #dispBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;width:44px;min-width:0;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:inherit;font:600 16px/1 Outfit,system-ui,sans-serif;cursor:pointer}
+#dispBtn svg,[data-panel] svg{width:24px;height:24px;flex:none;display:block}#dispBtn span{display:none}
+.panelBtn{display:inline-flex!important;align-items:center;justify-content:center;gap:9px}
+@media(min-width:1300px){header #dispBtn{width:auto;padding:0 14px}#dispBtn span{display:inline}}
+#dispBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#fxp{position:fixed;inset:0;margin:auto auto 0;width:min(460px,100vw);max-width:none;max-height:100dvh;padding:0;border:0;border-radius:20px 20px 0 0;background:#fff8ec;color:#22140c;box-shadow:0 10px 50px rgba(0,0,0,.6);overflow:auto;overscroll-behavior:contain;font:500 18px/1.4 Outfit,system-ui,sans-serif}
+#fxp::backdrop{background:rgba(0,0,0,.35)}
+#fxp .in{padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px}
+#fxp h2{margin:0;font-size:25px;line-height:1.15;font-weight:800;color:inherit}#fxp p{margin:0;font-size:16px;color:#4d3a2e}
+#fxp .r b{display:block;font-size:18px;font-weight:700;margin-bottom:6px}#fxp .r>div{display:flex;gap:8px}
+#fxp button{flex:1 1 0;min-width:0;min-height:54px;margin:0;padding:4px 6px;border:2px solid #8a745f;border-radius:12px;background:#fff;color:#22140c;font:600 17px/1.15 Outfit,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+#fxp button[aria-pressed=true]{background:#1f3347;border-color:#1f3347;color:#fff}#fxp button[aria-pressed=true]::before{content:'✓ ';font-weight:800}
+#fxp #fxpX{background:#22140c;border-color:#22140c;color:#fff;font-size:19px}
+#fxp button:focus-visible{outline:4px solid #d98200;outline-offset:2px}
+@media(max-width:699px) and (max-height:740px){#fxp .in{gap:9px;padding-block:14px}#fxp h2{font-size:23px}#fxp .r b{font-size:17px;margin-bottom:3px}#fxp button{min-height:47px;font-size:16px}#fxp p{font-size:15px;line-height:1.25}}
+@media(min-width:700px){#fxp{margin:auto;border-radius:20px;zoom:var(--zh,var(--z,1))}}
+@media(max-width:345px){#fxp .r>div{gap:6px}#fxp .r button{font-size:15px;padding:3px 2px}}
+@media(max-height:500px){#fxp{width:min(640px,100vw);margin:auto;border-radius:16px}#fxp .in{gap:6px 12px;padding:10px 16px;grid-template-columns:1fr auto;align-items:center}#fxp .in>*{grid-column:1/3}#fxp #fxpT{grid-area:1/1}#fxp #fxpX{grid-area:1/2;padding-inline:22px}#fxp h2{font-size:21px}#fxp .r{display:grid;grid-template-columns:150px 1fr;align-items:center}#fxp .r b{margin:0}#fxp button{min-height:46px}#fxp p{font-size:15px}}
+/* Tessera Classic and Remi: the players need the room, so the name of the game gives way on narrow screens */
+@media(max-width:600px){header:has(#players) #dispBtn,header:has(#players) #menuBtn{order:-1}header:has(#players) #dispBtn{margin-left:auto}}
+@media(max-width:345px),(min-width:601px) and (max-width:900px){header:has(#players) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header:has(#players) #dispBtn{margin-left:auto}}
+@media(min-width:601px) and (max-width:900px){header:has(#players){gap:7px}header:has(#players) #pool{max-width:78px;line-height:1.1;text-align:end}}
+fx-globe{display:block;width:min(230px,56vw,34dvh);aspect-ratio:1;margin:10px auto 14px}@media(max-height:600px){fx-globe{width:112px;margin:6px auto 8px}:has(>fx-globe)>h2{font-size:1.3em!important;margin:0 0 4px!important}:has(>fx-globe)>p{margin:6px 0!important}}@media(max-height:500px){fx-globe{width:80px;margin:2px auto}}fx-globe canvas{width:100%;height:100%;display:block}
+/* end Display & Audio */
+@media(max-width:600px),(max-height:560px) and (orientation:landscape){header #helpBtn{display:none}}@media(max-width:345px){header{gap:4px!important}header #stats{gap:4px}header .sc{padding-inline:4px;font-size:14px}header .sc b{font-size:19px}header #menuBtn{padding:0 5px}}@media(max-width:400px){#bar button{padding:0 3px!important}html[lang=de] #bar button{font-size:15px}}/* Themes: high contrast and light. The choice is made in Display & Audio and stands on <html data-theme>; without it every game keeps its own look */
+[data-theme=contrast] #fxp{background:#fff;color:#000;border:3px solid #000;box-shadow:0 0 0 3px #fff}[data-theme=contrast] #fxp p{color:#000}
+[data-theme=contrast] #fxp button{border:3px solid #000;color:#000}[data-theme=contrast] #fxp button[aria-pressed=true],[data-theme=contrast] #fxp #fxpX{background:#000;color:#fff}
+[data-theme=contrast] #fxp button:focus-visible{outline:4px solid #0037d6}
+html[data-theme=contrast] .kind{background:#000;color:#fff;box-shadow:0 0 0 2px #fff}html[data-theme=contrast] .kind.isman{background:#fff;color:#000;box-shadow:0 0 0 2px #000}html[data-theme=contrast] .kind.isoff{background:#ffe000;color:#000}
+html[data-theme=contrast] header .fxlang select,html[data-theme=contrast] header #dispBtn{background-color:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+html[data-theme=contrast] #card .fxlang select{background-color:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+html[data-theme=contrast] #card,html[data-theme=contrast] .card{background:#fff;color:#000;box-shadow:0 0 0 3px #fff,0 0 0 6px #000}
+html[data-theme=contrast] :is(#card,.card) :is(button,.homeBtn,.home,.seg button,.alt):not(.t){background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+html[data-theme=contrast] :is(#card,.card) :is(button[aria-pressed=true],button.on,button.primary,button.go):not(.t){background:#000;color:#fff}
+html[data-theme=contrast] :is(#card,.card) :is(button,.homeBtn,.home,a,input,select,summary):focus-visible{outline:4px solid #0037d6;outline-offset:2px}
+html[data-theme=contrast] :is(#card,.card) a:not(.homeBtn):not(.home){color:#0000c8;text-decoration:underline}
+html[data-theme=contrast] :is(#card,.card) :is(th,td){border-color:#000}html[data-theme=contrast] :is(#card,.card) input{border-color:#000;color:#000}html[data-theme=contrast] :is(#card,.card) .note{opacity:1}
+html[data-theme=contrast] #modal{background:rgba(0,0,0,.86)}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=light] header #dispBtn{background:rgba(40,25,10,.1);color:inherit}html[data-theme=light] #dispBtn:focus-visible{outline-color:#6a2fd0}
+html[data-theme=light] header .fxlang select{color:#2a160a;background-color:rgba(40,25,10,.1);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a160a%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a160a%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}
+html[data-theme=light] .kind{box-shadow:none}html[data-theme=light] .kind.isman{box-shadow:0 0 0 1.5px #14532d}
+/* card and board games: high contrast */
+html[data-theme=contrast]{--cloth:#000;--deep:#000;--cream:#fff;--gold:#ffe000;--ink:#000;--act:#000}
+html[data-theme=contrast] :is(body,#app,#table,footer){background:#000}html[data-theme=contrast] #table{border-color:#fff}html[data-theme=contrast] footer{border-top:2px solid #fff}html[data-theme=contrast] #table+footer{border-top:0}
+html[data-theme=contrast] .game-cruce #table{border-color:transparent}html[data-theme=contrast] .game-cruce #table::before,html[data-theme=contrast] .game-cruce #table::after{height:2px;background:#fff}html[data-theme=contrast] .lang{box-shadow:0 0 0 2px #fff}html[data-theme=contrast] #card .lang{box-shadow:none}
+html[data-theme=contrast] :is(.house,#helpBtn,#clock){background:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] #clock.low{background:#ffe000;color:#000}
+html[data-theme=contrast] :is(#menuBtn,#scoreBtn,#bar button:not(.gold)){background:#fff;color:#000}
+html[data-theme=contrast] #bar button:disabled{background:#000;color:#c4c4c4;opacity:1;box-shadow:inset 0 0 0 2px #8f8f8f}
+html[data-theme=contrast] .nm,html[data-theme=contrast] #me .nm,html[data-theme=contrast] .seat .nm{background:#000;color:#fff;border:3px solid #fff}
+html[data-theme=contrast] :is(.nm.on,.on>.nm),html[data-theme=contrast] #me .nm.on,html[data-theme=contrast] .seat.on .nm{background:#ffe000;color:#000;border-color:#ffe000}
+html[data-theme=contrast] .nm i{background:#fff;color:#000}html[data-theme=contrast] :is(.nm.on,.on>.nm) i{background:#000;color:#fff}
+html[data-theme=contrast] .sc{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .sc.on{border-color:transparent;box-shadow:inset 0 0 0 5px #ffe000}
+html[data-theme=contrast] .items{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .items li span+span{color:#fff}
+html[data-theme=contrast] :is(#bid,#ask){background:#fff;color:#000;box-shadow:0 0 0 3px #fff,0 0 0 6px #000}html[data-theme=contrast] :is(#bid,#ask) button{background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}html[data-theme=contrast] #ask .go{background:#000;color:#fff}
+html[data-theme=contrast] .err{background:#000;color:#fff}html[data-theme=contrast] .pairs>*{background:#fff;box-shadow:inset 0 0 0 2px #000}html[data-theme=contrast] .me td{background:#ededed}html[data-theme=contrast] .day{background:#fff;border-color:#000}
+html[data-theme=contrast] .fam,html[data-theme=contrast] .mini{filter:none}
+html[data-theme=contrast] [fill="#fffdf7"],html[data-theme=contrast] #table [fill="#fffaf0"]{fill:#fff}
+html[data-theme=contrast] #hand button.tip>svg,html[data-theme=contrast] .tl.tip>svg{outline-color:#00d5ff}html[data-theme=contrast] #hand button.got>svg{outline-color:#00d5ff}
+/* the pieces and boards: light pieces get a black edge, dark pieces a white one */
+html[data-theme=contrast] .game-dominoes #hand{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .game-dominoes .slot{background:#000;border:4px dashed #ffe000}
+html[data-theme=contrast] .game-backgammon #board [fill="#4a2310"]{fill:#555}html[data-theme=contrast] .game-backgammon #board [fill="#c98f55"]{fill:#c9c9c9}html[data-theme=contrast] .game-backgammon #board [fill="#2c1408"]{fill:#000}
+html[data-theme=contrast] .game-backgammon #board polygon{stroke:#000;stroke-width:2}html[data-theme=contrast] .game-backgammon #board [fill="#6b2417"]{fill:#303030}html[data-theme=contrast] .game-backgammon #board [fill="#f3dcb0"]{fill:#fff}html[data-theme=contrast] .game-backgammon #board path[fill=none]{display:none}
+html[data-theme=contrast] .game-backgammon circle[fill="#000"]{fill:#fff}html[data-theme=contrast] .game-backgammon circle[fill="#2b2725"]{fill:#000}html[data-theme=contrast] .game-backgammon circle[stroke="#8d8177"]{stroke:#fff}html[data-theme=contrast] .game-backgammon circle[fill="#6b4420"]{fill:#000}html[data-theme=contrast] .game-backgammon circle[stroke="#b98d57"]{stroke:#000}
+html[data-theme=contrast] .game-checkers #wood [fill="#f2dcb0"]{fill:#fff}html[data-theme=contrast] .game-checkers #wood [fill="#a4693a"]{fill:#757575}html[data-theme=contrast] .game-checkers #wood [fill="#4f2a12"]{fill:#fff}html[data-theme=contrast] .game-checkers #wood [fill="#2f1708"]{fill:#000}html[data-theme=contrast] .game-checkers #wood path{display:none}
+html[data-theme=contrast] .game-checkers :is([fill="#fff6df"],[fill="#e2c48d"]){fill:#fff}html[data-theme=contrast] .game-checkers [fill="#7a5423"]{fill:#000}html[data-theme=contrast] .game-checkers :is([stroke="#7a5423"],[stroke="#b98f4e"]){stroke:#000}
+html[data-theme=contrast] .game-checkers :is([fill="#4a4345"],[fill="#231f22"]){fill:#000}html[data-theme=contrast] .game-checkers [fill="#0e0b0d"]{fill:#fff}html[data-theme=contrast] .game-checkers :is([stroke="#0e0b0d"],[stroke="#766c6f"]){stroke:#fff}
+html[data-theme=contrast] .game-cribbage #board :is([fill="url(#wood)"],[fill="#7a4517"]){fill:#fff}html[data-theme=contrast] .game-cribbage #board [fill="#3a1d08"]{fill:#000}html[data-theme=contrast] .game-cribbage #board text{fill:#000}html[data-theme=contrast] .game-cribbage #board [stroke="#b67a38"]{display:none}html[data-theme=contrast] .game-cribbage #board .peg [stroke="#fff"]{stroke:#000}
+html[data-theme=contrast] .game-reversi #wood :is([fill="#3f8794"],[fill="#478f9b"]){fill:#707070}html[data-theme=contrast] .game-reversi #wood [fill="#6b4022"]{fill:#fff}html[data-theme=contrast] .game-reversi #wood [fill="#1f4c56"]{fill:#000}html[data-theme=contrast] .game-reversi :is([fill="#fff8e8"],[fill="#e9d3a6"]){fill:#fff}html[data-theme=contrast] .game-reversi [fill="#8a6230"]{fill:#000}html[data-theme=contrast] .game-reversi :is([stroke="#8a6230"],[stroke="#c19a5c"]){stroke:#000}html[data-theme=contrast] .game-reversi :is([fill="#3b3550"],[fill="#262138"]){fill:#000}html[data-theme=contrast] .game-reversi :is([fill="#100d1c"],[fill="#8f86b4"]){fill:#fff}html[data-theme=contrast] .game-reversi [stroke="#100d1c"]{stroke:#fff}
+html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#5a3216"]{fill:#fff}html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#dcb278"]{fill:#8c8c8c}html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#4a2812"]{fill:#000}html[data-theme=contrast] .game-nine-mens-morris #wood [stroke="#4a2812"]{stroke:#000}html[data-theme=contrast] .game-nine-mens-morris #wood [stroke="#c99b5e"]{display:none}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#fff7e6"],[fill="#ecd4a4"]){fill:#fff}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#7d5522"],[fill="#b0813f"]){fill:#000}html[data-theme=contrast] .game-nine-mens-morris [stroke="#7d5522"]{stroke:#000}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#7c2f26"],[fill="#571c17"]){fill:#000}html[data-theme=contrast] .game-nine-mens-morris [fill="#2a0a08"]{fill:#fff}html[data-theme=contrast] .game-nine-mens-morris :is([stroke="#2a0a08"],[stroke="#e3a48c"]){stroke:#fff}html[data-theme=contrast] .game-nine-mens-morris #stock{color:#000;background:#fff;border-radius:8px}
+html[data-theme=contrast] .game-rentz #kind{background:#000;color:#fff;border:2px solid #fff}html[data-theme=contrast] .game-rentz .slot{border-color:#fff;color:#fff}
+html[data-theme=light] .game-rentz #kind{background:#fff;color:#1b1d3a;border:2px solid #8b8f7a}html[data-theme=light] .game-rentz .slot{border-color:#4d5436;color:#2c3214}
+/* card and board games: light. #dcdee2 is the color of the game itself, mixed with white */
+html[data-theme=light]{--cloth:#dcdee2;--deep:#fff;--cream:#fffdf8}
+html[data-theme=light] body{color:var(--ink);background:var(--cloth)}html[data-theme=light] :is(#table,#app){border-color:rgba(40,25,10,.16)}html[data-theme=light] #table{background-color:var(--cloth);background-image:radial-gradient(ellipse at 50% 50%,#fffefb,transparent 76%)}
+html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris) #app{background:radial-gradient(ellipse at 50% 45%,#fffefb,transparent 76%)}html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris) #table{background:none}html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris) footer{background:none}
+html[data-theme=light] :is(.house,#helpBtn,#clock){background:rgba(40,25,10,.1);color:var(--ink)}html[data-theme=light] #clock.low{background:var(--gold)}
+html[data-theme=light] :is(#menuBtn,#scoreBtn,#bar button:not(.gold)){background:#fff;box-shadow:inset 0 0 0 2px rgba(40,25,10,.4)}
+html[data-theme=light] footer{box-shadow:0 -1px 0 rgba(40,25,10,.16)}
+html[data-theme=light] :is(.nm,.sc,.items,#need),html[data-theme=light] #me .nm{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px rgba(40,25,10,.35)}
+html[data-theme=light] :is(.nm.on,.on>.nm),html[data-theme=light] #me .nm.on,html[data-theme=light] .seat.on .nm{background:var(--gold);border-color:#a85f00;box-shadow:none}html[data-theme=light] .sc.on{border-color:#a85f00}
+html[data-theme=light] .items li span+span{color:#1b4f8f}html[data-theme=light] :is(.items b,.count h2 b,.dots){color:#8a4b00}
+html[data-theme=light] :is(button,.house,.homeBtn,#hand button):focus-visible{outline-color:#6a2fd0}
+html[data-theme=light] .slot{border-color:#a85f00}html[data-theme=light] #bar .gold:disabled{background:#d9d4cb;color:#57504a}
+html[data-theme=light] :is(#hand button.up>svg,.pc.win>svg,.pc.new>svg,.pc.top>svg,.dm.last>svg){outline-color:#e08a00}html[data-theme=light] .five div:last-child>svg{outline-color:#e08a00}html[data-theme=light] #hand button.cut>svg{box-shadow:0 0 0 5px #e08a00}
+html[data-theme=light] #strip>div{color:var(--ink)}
+html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-theme=light] header .lang button{background:rgba(40,25,10,.1);color:var(--ink)}html[data-theme=light] header .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
+</style>
+<script>try{const t=JSON.parse(localStorage.getItem("fuxi-display")).theme;if(t==="contrast"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div id="app">
+<header><a class="house" id="house" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200 2.800 11h2.700v9.300h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><h1>Lantern Moon</h1><div id="stats"></div><span class="wide"><div class="fxlang"></div></span><button type="button" id="helpBtn" aria-label="How to play" title="How to play"><span translate="no">?</span></button><button id="dispBtn" type="button" data-panel aria-label="Display &amp; Audio" title="Display &amp; Audio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button><button type="button" id="menuBtn">Menu</button></header>
+<main id="table"><canvas id="cv" role="img" aria-label="The moon garden"></canvas><div id="say" role="status" hidden></div></main>
+<footer><div id="bar"><p id="msg" role="status" aria-live="polite"></p><button type="button" id="fire" class="gold" hidden>Send light</button><button type="button" id="pause">Pause</button></div></footer>
+</div>
+<div id="modal" hidden><div id="card" role="dialog" aria-modal="true" aria-label="Lantern Moon" tabindex="-1"></div></div>
+<script>
+// the chosen language, and its dictionary before anything is drawn
+window.FXT={};
+const FXL={
+names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
+file:l=>'/lang/'+l+'.js?v='+({de:'0a956bf7',es:'2b2fca1e',fr:'db5299fb',id:'609e9afc',it:'3d73fff3',ro:'86c3122d',zh:'d9d8f8a5'})[l],
+saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
+first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
+if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
+</script>
+<script>
+/* Language choice for the Fuxi Games pages. The pages are written in English; this puts another language over them.
+   FXT holds the dictionaries (lang/ro.js and so on); only the one in use is loaded. boot.js lists the languages. In a dictionary
+     {#} is a number, {t} a tile such as "red 7", {} anything else (a player's name). They come back as $1, $2 …
+     «$1|one|few|many» or «$1|one|many» picks the right form for a number.
+   Cruce has its own texts but remembers the same choice ("fuxi-lang"). */
+(()=>{
+const NAMES=FXL.names,KEY='fuxi-lang';
+let lang=FXL.first();if(lang!=='en'&&!FXT[lang])lang='en'; // the dictionary did not arrive
+const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1},made={},miss=new Set();
+const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+function book(l){
+  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name,cards:d.cards};
+  for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1])]):b.x.set(k,d.text[k]);
+  return made[l]=b;
+}
+function one(s,b){
+  const r=find(s,b);if(r!==null||!/[^.]\.$/.test(s))return r;
+  const q=find(s.slice(0,-1),b);return q===null?null:q+(lang==='zh'?'。':'.'); // the same message with a full stop
+}
+function find(s,b){
+  if(b.x.has(s))return b.x.get(s);
+  for(const[r,v,kind]of b.p){const m=r.exec(s);if(!m)continue;
+    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:window.FXCARDS?inner(x,b,v.startsWith('$'+(i+1))):b.name(x));
+    return v.replace(/\$(\d)/g,(_,i)=>a[i-1]).replace(/«(\d+)\|([^»]*)»/g,(_,n,f)=>f.split('|')[many[lang]?many[lang](+n):+n===1?0:1].replace(/#/g,n))}
+  return null;
+}
+// Canasta: what stands inside a sentence can be a card, a rank or a sentence of its own. "kings" and "Ace of Spades" get small letters there, where the language writes them so
+const CARD=/^(?:(?:two|three|four|five|six|seven|eight|nine|ten|jack|queen|king|ace) of [a-z]+|joker|fours|fives|sixes|sevens|eights|nines|tens|jacks|queens|kings|aces)$/i;
+function inner(x,b,first){
+  const up=x[0].toUpperCase()+x.slice(1),card=CARD.test(x),r=b.cards&&b.cards[x]||(card?find(up,b):one(x,b));
+  return r==null?b.name(x):card&&!first&&lang!=='de'&&lang!=='zh'?r.toLocaleLowerCase(lang):r;
+}
+// whole text first, then its parts (several messages are often joined in one line)
+function say(s){
+  if(lang==='en')return s;const b=book(lang),t=s.replace(/\s+/g,' ').trim();if(!/[A-Za-z]{2}|^\d+ s$/.test(t))return s;
+  const keep=x=>s.match(/^\s*/)[0]+(lang==='zh'?x.replace(/([。！？：，）]) /g,'$1').replace(/ （/g,'（'):x)+s.match(/\s*$/)[0];let r=one(t,b);if(r!==null)return keep(r);
+  return keep(t.split(/( · )/).map(x=>one(x,b)??sentences(x,b)).join(''));
+}
+const sentences=(x,b)=>x.split(/(?<=[.!?…])( )/).map(y=>{const z=one(y,b);if(z===null&&/[A-Za-z]{2}/.test(y))miss.add(y);return z??y}).join('');
+const done=new WeakMap(),ATTR=['aria-label','title','placeholder'];
+function text(n){
+  const d=done.get(n),src=d&&d.out===n.data?d.src:n.data,p=n.parentElement;if(p&&p.closest('script,style,textarea,[translate=no]'))return;
+  const out=say(src);done.set(n,{src,out});if(out!==n.data)n.data=out;
+}
+function attrs(e){
+  if(e.dataset.ro){const h=e.dataset[lang]||e.dataset.en;if(e.getAttribute('href')!==h)e.setAttribute('href',h)}
+  if(e.closest('[translate=no]'))return;let d=done.get(e);if(!d)done.set(e,d={});
+  for(const a of ATTR){const v=e.getAttribute(a);if(v===null)continue;const src=d[a]&&d[a].out===v?d[a].src:v,out=say(src);d[a]={src,out};if(out!==v)e.setAttribute(a,out)}
+}
+function walk(n){
+  if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;
+  if(n.matches('.fxlang')&&!n.firstChild||n.querySelector('.fxlang:empty'))buttons();
+  attrs(n);const w=document.createTreeWalker(n,5);let x;while(x=w.nextNode())x.nodeType===3?text(x):x.attributes.length&&attrs(x);
+}
+const LABEL={ro:'Limba',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua',id:'Bahasa',zh:'语言'};
+function buttons(){
+  for(const e of document.querySelectorAll('.fxlang')){e.setAttribute('translate','no');
+    if(!e.firstChild)e.innerHTML=`<select data-fxlang>${Object.keys(NAMES).map(k=>`<option lang="${k}" value="${k}">${NAMES[k]}</option>`).join('')}</select>`;
+    e.firstChild.value=lang;e.firstChild.setAttribute('aria-label',lang==='en'?'Language':LABEL[lang]+' / Language')}
+}
+const title=document.title;
+function apply(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.title=lang==='en'?title:one(title,book(lang))||title;buttons();walk(document.body)}
+const load=l=>l==='en'||FXT[l]?Promise.resolve():new Promise((yes,no)=>{const f=document.createElement('script');f.src=FXL.file(l);f.onload=()=>FXT[l]?yes():no();f.onerror=()=>{f.remove();no()};document.head.append(f)});
+let want=lang;
+async function change(l,save){
+  if(window.FXPAGE){if(l===lang)return;if(save)try{localStorage.setItem(KEY,l)}catch(e){}location.href=FXPAGE.all+location.search;return} // this address is only in one language
+  want=l;try{await load(l)}catch(e){if(want===l){want=lang;buttons()}return} // no connection: stay with the language there is
+  if(want!==l)return;lang=l;if(save)try{localStorage.setItem(KEY,l)}catch(e){}
+  apply();dispatchEvent(new Event('fxlang'));
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-fxlang]')){e.stopPropagation();change(e.target.value,true)}},true);
+window.FX={say,miss,get lang(){return lang}};
+apply();
+new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else if(!m.target.closest('[translate=no]'))attrs(m.target)})
+  .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+const follow=()=>{const l=FXL.saved();if(l&&l!==lang&&!window.FXPAGE)change(l)}; // chosen in another tab, or on a page the player comes back from
+addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+})();
+</script>
+<script>
+/* Display & Audio: one panel for every game. The build puts it into each page (see panel() in build-site.py).
+   A choice made here is kept in "fuxi-display" and then counts in all games. Nothing is written there before the
+   player chooses something, so until then every game keeps the settings it had. */
+function fxPanel(o){
+  // o.get(k), o.set(k,v,byPlayer) reach the game's own settings: mute, pace, and size where the game has its own sizes
+  const KEY='fuxi-display',ALL={size:[0,1,2],theme:['own','contrast','light'],pace:['slow','mid','fast'],mute:[false,true]},root=document.documentElement;
+  const w=o.words||{title:'Display & Audio',size:'Size',sizes:['Standard','Large','Extra large'],theme:'Theme',themes:['Original','High contrast','Light colors'],pace:'Computer speed',paces:['Relaxed','Normal','Quick'],mute:'Sound',mutes:['On','Off'],note:'These choices apply to all Fuxi Games on this device.',done:'Done'};
+  const read=()=>{let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}const r={};if(s&&typeof s==='object')for(const k in ALL)if(ALL[k].includes(s[k]))r[k]=s[k];return r};
+  const write=(k,v)=>{try{localStorage.setItem(KEY,JSON.stringify({...read(),[k]:v}))}catch(e){}};
+  // games without sizes of their own: texts, buttons and menus grow; the board already fills the screen
+  let size=0;
+  function grow(){
+    if(o.sizes)return;root.style.removeProperty('--z');root.style.removeProperty('--zh');
+    const z=parseFloat(getComputedStyle(root).getPropertyValue('--z'))||1;
+    if(size){root.style.setProperty('--z',String(z*(innerWidth>345?[1,1.12,1.25]:[1,1.04,1.08])[size]));root.style.setProperty('--zh',String(z))}
+  }
+  const get=k=>k==='size'&&!o.sizes?size:k==='theme'?root.dataset.theme||'own':o.get(k);
+  function set(k,v,by){
+    if(k==='size'&&!o.sizes){size=v;grow();dispatchEvent(new Event('resize'))}
+    else if(k==='theme'){if(v==='own')delete root.dataset.theme;else root.dataset.theme=v;dispatchEvent(new Event('resize'))}
+    else o.set(k,v,by);
+  }
+  const follow=()=>{const s=read();for(const k in s)if((k!=='pace'||o.pace)&&get(k)!==s[k])set(k,s[k],false);if(box.open)draw()};
+  const box=document.createElement('dialog');box.id='fxp';box.setAttribute('aria-labelledby','fxpT');
+  const row=(k,label,vals,names)=>`<div class="r" role="group" aria-label="${label}"><b>${label}</b><div>${vals.map((v,i)=>`<button type="button" data-p="${k}" data-v="${i}" aria-pressed="${get(k)===v}">${names[i]}</button>`).join('')}</div></div>`;
+  function draw(){
+    const a=document.activeElement,f=a&&box.contains(a)?a.id?'#'+a.id:`[data-p=${a.dataset.p}][data-v="${a.dataset.v}"]`:null,sz=o.sizes||ALL.size;
+    box.innerHTML=`<div class="in"><h2 id="fxpT">${w.title.replace('&','&amp;')}</h2>${row('size',w.size,sz,sz.map(i=>w.sizes[i]))}${row('theme',w.theme,ALL.theme,w.themes)}${o.pace&&o.pace()?row('pace',w.pace,ALL.pace,w.paces):''}${row('mute',w.mute,ALL.mute,w.mutes)}<p>${w.note}</p><button type="button" id="fxpX">${w.done}</button></div>`;
+    if(f){const e=box.querySelector(f);if(e)e.focus({preventScroll:true})}
+  }
+  box.addEventListener('click',e=>{
+    e.stopPropagation();const b=e.target.closest('button');
+    if(e.target===box||b&&b.id==='fxpX')return box.close();
+    if(!b)return;const k=b.dataset.p,v=(k==='size'&&o.sizes||ALL[k])[+b.dataset.v];
+    if(get(k)!==v)set(k,v,true);write(k,v);draw();
+  });
+  // the game under the panel must not take these for its own
+  for(const e of['pointerdown','pointerup','pointermove','keydown','keyup'])box.addEventListener(e,x=>x.stopPropagation());
+  document.body.append(box);
+  function open(){if(box.open)return;if(o.open)o.open();draw();box.showModal?box.showModal():box.setAttribute('open','');const e=box.querySelector('[aria-pressed=true]');if(e)e.focus({preventScroll:true})}
+  addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-panel]');if(b){e.preventDefault();e.stopPropagation();open()}},true);
+  // the computer speed can also be chosen when starting a game
+  addEventListener('click',e=>{if(o.pace&&e.target.closest&&e.target.closest('[data-k=pace],[data-g=pace]'))write('pace',get('pace'))});
+  addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+  let was='';addEventListener('resize',()=>{const n=innerWidth+'x'+innerHeight;if(n!==was){was=n;grow()}},true);
+  follow();
+}
+</script>
+<script>
+// Lantern Moon: the rules, without drawing. The field is S.fw wide and FH high, y grows downward
+const FH=1.4,PUFF=.078,LW=.12,LY=FH-.09,BEAM=.016,CELL=.026;
+// how quickly the puffs drift, how often they drop dust and how fast it falls, how fast the light rises and the lantern moves
+const PACES={relaxed:{v:.06,drop:.36,dv:.27,beam:1.25,move:.7,cool:.42},normal:{v:.095,drop:.85,dv:.4,beam:1.4,move:.82,cool:.36},fast:{v:.135,drop:1.3,dv:.52,beam:1.55,move:.95,cool:.3}};
+const ROWPTS=[30,20,20,10];
+function newGame(o){
+  const fw=Math.max(1,Math.min(1.6,o.fw||1));
+  const S={pace:o.pace||'relaxed',fw,score:0,lives:3,wave:0,over:false,t:0,x:fw/2,beams:[],drops:[],stars:[],comet:null,cometIn:16,cool:0,wait:0,hit:0,puffs:[],hedges:[]};
+  nextWave(S);return S}
+function cols(S){return S.fw>1.35?9:S.fw>1.15?8:7}
+function nextWave(S){
+  S.wave++;const n=cols(S),gx=Math.min(.118,(S.fw*.78)/n),top=.15+Math.min(4,S.wave-1)*.035;S.puffs=[];
+  for(let r=0;r<4;r++)for(let c=0;c<n;c++)S.puffs.push({r,c,x:S.fw/2+(c-(n-1)/2)*gx,y:top+r*.096,t:(r*7+c*3)%10});
+  S.total=S.puffs.length;S.dir=1;S.beams=[];S.drops=[];S.wait=1.6;S.top=top;
+  if(S.wave===1||S.wave%3===1)S.hedges=hedges(S)}
+// garden hedges: small blocks that dust and light wear away
+function hedges(S){const k=S.fw>1.3?4:3,o=[];
+  for(let h=0;h<k;h++){const cx=S.fw*(h+.5)/k;for(let r=0;r<3;r++)for(let c=0;c<6;c++){if(r===0&&(c===0||c===5))continue;o.push({x:cx+(c-2.5)*CELL,y:LY-.2+r*CELL,h})}}
+  return o}
+const near=(a,b,w,h)=>Math.abs(a.x-b.x)<w&&Math.abs(a.y-b.y)<h;
+function hedgeAt(S,p,w){const i=S.hedges.findIndex(c=>near(c,p,CELL/2+w,CELL/2+.01));if(i<0)return false;S.hedges.splice(i,1);return true}
+// one moment of the game. want: {to: a place to move to, or dir: -1/0/1, fire}. Returns what happened, for the sounds
+function step(S,dt,want){
+  const P=PACES[S.pace],ev=[];if(S.over)return ev;S.t+=dt;
+  for(const s of S.stars)s.t+=dt;S.stars=S.stars.filter(s=>s.t<1.3);
+  for(const p of S.puffs)p.t+=dt;
+  if(S.hit>0)S.hit-=dt;
+  if(S.wait>0){S.wait-=dt;return ev}
+  // the lantern
+  const half=LW/2+.01;
+  if(want.to!=null){const d=want.to-S.x,m=P.move*1.7*dt;S.x+=Math.max(-m,Math.min(m,d))}else if(want.dir)S.x+=want.dir*P.move*dt;
+  S.x=Math.max(half,Math.min(S.fw-half,S.x));
+  S.cool-=dt;
+  if(want.fire&&S.cool<=0&&S.beams.length<(S.pace==='relaxed'?2:1)){S.beams.push({x:S.x,y:LY-.04});S.cool=P.cool;ev.push('beam')}
+  // the puffs drift sideways together, and one step down at each side
+  if(S.puffs.length){
+    const v=P.v*(1+1.7*(1-S.puffs.length/S.total))*(1+Math.min(6,S.wave-1)*.07)*dt*S.dir;
+    let lo=9,hi=-9,bottom=0;for(const p of S.puffs){lo=Math.min(lo,p.x);hi=Math.max(hi,p.x);bottom=Math.max(bottom,p.y)}
+    if(hi+PUFF/2+v>S.fw-.01||lo-PUFF/2+v<.01){S.dir*=-1;for(const p of S.puffs)p.y+=.038;ev.push('step')}else for(const p of S.puffs)p.x+=v;
+    for(const p of S.puffs)while(hedgeAt(S,p,PUFF/2-.01)){}
+    bottom=Math.max(...S.puffs.map(p=>p.y));
+    if(bottom+PUFF/2>=LY-.05){lose(S,ev,'reach');const up=bottom-(S.top+3*.096);for(const p of S.puffs)p.y-=up;if(S.over)return ev}
+  }
+  // dust falls from the lowest puff of a column
+  if(S.puffs.length&&Math.random()<P.drop*(1+Math.min(6,S.wave-1)*.1)*dt){
+    const cs=[...new Set(S.puffs.map(p=>p.c))],c=cs[Math.random()*cs.length|0],p=S.puffs.filter(q=>q.c===c).reduce((a,b)=>b.y>a.y?b:a);
+    S.drops.push({x:p.x,y:p.y+PUFF/2})}
+  for(const d of S.drops){d.y+=P.dv*dt;
+    if(hedgeAt(S,d,.008)){d.gone=1;ev.push('chip');continue}
+    if(Math.abs(d.x-S.x)<LW/2&&d.y>LY-.035&&d.y<LY+.035){d.gone=1;lose(S,ev,'hit');if(S.over)return ev;break}
+    if(d.y>FH)d.gone=1}
+  S.drops=S.drops.filter(d=>!d.gone);
+  // the light rises
+  for(const b of S.beams){b.y-=P.beam*dt;
+    if(hedgeAt(S,b,BEAM/2)){b.gone=1;ev.push('chip');continue}
+    const i=S.puffs.findIndex(p=>near(p,b,PUFF/2+BEAM/2,PUFF/2+.01));
+    if(i>=0){const p=S.puffs[i];S.puffs.splice(i,1);S.score+=ROWPTS[p.r];S.stars.push({x:p.x,y:p.y,t:0,r:p.r});b.gone=1;ev.push('puff');continue}
+    const d=S.drops.findIndex(q=>near(q,b,.02,.03));if(d>=0){S.drops.splice(d,1);b.gone=1;S.score+=5;ev.push('pop');continue}
+    if(S.comet&&near(S.comet,b,.05,.035)){S.score+=S.comet.pts;S.stars.push({x:S.comet.x,y:S.comet.y,t:0,r:9,pts:S.comet.pts});S.comet=null;S.cometIn=18+Math.random()*10;b.gone=1;ev.push('comet');continue}
+    if(b.y<0)b.gone=1}
+  S.beams=S.beams.filter(b=>!b.gone);
+  // now and then a comet crosses the sky
+  if(S.comet){S.comet.x+=S.comet.v*dt;if(S.comet.x<-.1||S.comet.x>S.fw+.1){S.comet=null;S.cometIn=18+Math.random()*10}}
+  else if((S.cometIn-=dt)<=0){const r=Math.random()<.5;S.comet={x:r?-.08:S.fw+.08,y:.06,v:(r?1:-1)*.2,pts:[50,100,150][Math.random()*3|0]};ev.push('cometIn')}
+  if(!S.puffs.length){S.score+=50*S.wave;ev.push('wave');nextWave(S)}
+  return ev}
+function lose(S,ev,why){S.lives--;S.drops=[];S.beams=[];S.hit=1.2;ev.push(why);if(S.lives<=0){S.over=true;ev.push('over')}else S.wait=1.3}
+</script>
+<script>
+const $=i=>document.getElementById(i),SAVE='fuxi-lantern',canOnline=location.protocol!=='file:',still=matchMedia('(prefers-reduced-motion:reduce)');
+const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+// fire: 'auto' sends light by itself, 'press' only while a key, the button or a finger is held
+const cfg={pace:'relaxed',fire:'auto',mute:false};
+let S=null,best={score:0,wave:0,games:0},view='menu',newBest=false;
+
+/* ---------- sound: a soft whoosh of light, small bells for the stars, a low hum when the lantern dims ---------- */
+let AC=null,NB=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AC=new C()}catch(e){return}}if(AC.state==='suspended')AC.resume().catch(()=>{})}
+for(const e of['pointerdown','keydown'])document.addEventListener(e,ac,true);
+const live=()=>AC&&!cfg.mute&&AC.state==='running';
+function tone(f,d,v,at=0,type='sine',f2){if(!live())return;const t0=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.004);g.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d+.03)}
+function hiss(type,f,d,v,at=0,q=1){if(!live())return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.5|0,AC.sampleRate);const b=NB.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}
+  const t0=AC.currentTime+at,s=AC.createBufferSource(),w=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;w.type=type;w.frequency.value=f;w.Q.value=q;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+d);s.connect(w).connect(g).connect(AC.destination);s.start(t0,Math.random()*.1);s.stop(t0+d+.02)}
+const BELLS=[523,587,659,784,880,1047];let stepN=0;
+const SFX={beam(){hiss('bandpass',2400,.12,.05,0,1.4);tone(520,.12,.025,0,'sine',900)},
+ puff(){const f=BELLS[Math.random()*BELLS.length|0];tone(f,.6,.07,0,'triangle');tone(f*2,.35,.02,.01)},
+ pop(){tone(880,.08,.03,0,'triangle')},chip(){hiss('lowpass',700,.08,.12)},
+ step(){tone(stepN++%2?185:165,.12,.05,0,'triangle')},
+ hit(){tone(196,.5,.08,0,'sine',110);hiss('lowpass',400,.3,.12)},reach(){SFX.hit()},
+ cometIn(){hiss('bandpass',1200,.9,.04,0,.7)},comet(){[784,988,1175].forEach((f,i)=>tone(f,.4,.05,i*.07,'triangle'))},
+ wave(){[523,659,784,1047].forEach((f,i)=>tone(f,.5,.06,i*.13,'triangle'))},over(){[392,330,262].forEach((f,i)=>tone(f,.5,.06,i*.2))}};
+function keep(){mem.set(SAVE,JSON.stringify({cfg,best}))}
+function load(){try{const d=JSON.parse(mem.get(SAVE));if(d){Object.assign(cfg,d.cfg);Object.assign(best,d.best)}}catch(e){}}
+
+/* ---------- drawing ---------- */
+const cv=$('cv'),cx=cv.getContext('2d');let W=0,H=0,sc=100,ox=0,oy=0;
+// how wide the field is, for a new game: wider screens get a wider garden
+const fieldFor=()=>{const T=$('table');return T.clientWidth&&T.clientHeight?(T.clientWidth/T.clientHeight)*FH*.96:1};
+function size(){const T=$('table'),d=Math.min(2,devicePixelRatio||1);W=T.clientWidth;H=T.clientHeight;if(!W||!H)return;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  const fw=S?S.fw:Math.max(1,Math.min(1.6,fieldFor()));sc=Math.min(W/fw,H/FH);ox=(W-fw*sc)/2;oy=(H-FH*sc)/2;paint()}
+const at=(x,y)=>[ox+x*sc,oy+y*sc];
+const LOOKS={dark:{sky:['#0b1229','#1d2c5e'],out:'#0b1229',dot:'rgba(255,255,255,.55)',moon:'#f6e7b4',ground:'#1e3b2c',grass:'#2f5a3f',hedge:'#4f8f5a',hedge2:'#3c7547',
+  puff:['#c9b2ff','#ff9fc8','#ffc48c','#9fe5c8'],eye:'#24213d',lantern:'#ffc94a',glass:'#fff3c4',beam:'rgba(255,233,150,.95)',glow:'rgba(255,214,110,.28)',drop:'#9a8fb8',star:'#ffe58a',comet:'#bfe8ff'},
+ light:{sky:['#bcd4f2','#f3e6cf'],out:'#bcd4f2',dot:'rgba(255,255,255,.0)',moon:'#ffffff',ground:'#8fbf7f',grass:'#7aae6b',hedge:'#3f7f45',hedge2:'#336b3a',
+  puff:['#7d5fd6','#d6457f','#d9782a','#2e9a73'],eye:'#1d1b2e',lantern:'#b97800',glass:'#fff6d6',beam:'rgba(190,120,0,.95)',glow:'rgba(190,120,0,.2)',drop:'#5c5478',star:'#c48a00',comet:'#2b6ea8'},
+ contrast:{sky:['#000','#000'],out:'#000',dot:'rgba(255,255,255,.4)',moon:'#ffffff',ground:'#000',grass:'#fff',hedge:'#00e676',hedge2:'#00e676',
+  puff:['#ff80ff','#ffe500','#00e5ff','#7dff7d'],eye:'#000',lantern:'#ffe500',glass:'#fff',beam:'#fff',glow:'rgba(255,255,255,.25)',drop:'#ff5c5c',star:'#ffe500',comet:'#00e5ff'}};
+const look=()=>LOOKS[document.documentElement.dataset.theme]||LOOKS.dark;
+const SKY=[...Array(40)].map((_,i)=>[(i*.6180339)%1,((i*.7548776)%1)*.8,(i%3)*.4+.6]);
+function puffShape(x,y,r,col,t,L,blink){
+  cx.fillStyle=col;cx.beginPath();cx.arc(x-r*.45,y+r*.12,r*.62,0,7);cx.arc(x+r*.45,y+r*.12,r*.62,0,7);cx.arc(x,y-r*.18,r*.75,0,7);cx.fill();
+  cx.beginPath();cx.ellipse(x,y+r*.35,r*.95,r*.42,0,0,7);cx.fill();
+  if(L===LOOKS.contrast){cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(x,y-r*.18,r*.75,0,7);cx.stroke()}
+  cx.fillStyle=L.eye;const e=r*.16;
+  for(const s of[-1,1]){if(blink){cx.fillRect(x+s*r*.3-e,y+r*.05,e*2,Math.max(1.5,e*.35))}else{cx.beginPath();cx.arc(x+s*r*.3,y+r*.08,e,0,7);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(x+s*r*.3+e*.35,y+r*.08-e*.35,e*.38,0,7);cx.fill();cx.fillStyle=L.eye}}
+}
+function starShape(x,y,r,rot){cx.beginPath();for(let i=0;i<10;i++){const a=rot+i*Math.PI/5,k=i%2?r*.45:r;cx.lineTo(x+Math.sin(a)*k,y-Math.cos(a)*k)}cx.closePath();cx.fill()}
+function paint(){
+  if(!W)return;const L=look();cx.fillStyle=L.out;cx.fillRect(0,0,W,H);
+  const fw=S?S.fw:Math.max(1,Math.min(1.6,fieldFor())),[x0,y0]=at(0,0),[x1,y1]=at(fw,FH);
+  const g=cx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,L.sky[0]);g.addColorStop(1,L.sky[1]);cx.fillStyle=g;cx.fillRect(x0,y0,x1-x0,y1-y0);
+  cx.save();cx.beginPath();cx.rect(x0,y0,x1-x0,y1-y0);cx.clip();
+  cx.fillStyle=L.dot;for(const[a,b,s]of SKY){cx.beginPath();cx.arc(x0+a*(x1-x0),y0+b*(y1-y0),s*1.3,0,7);cx.fill()}
+  const mx=x0+sc*.09,my=y0+sc*.075,mr=sc*.045;cx.fillStyle=L.moon;cx.beginPath();cx.arc(mx,my,mr,0,7);cx.fill();cx.fillStyle=L.sky[0];cx.beginPath();cx.arc(mx+mr*.45,my-mr*.25,mr*.88,0,7);cx.fill();
+  // the garden: a low hill under the lantern
+  const gy=oy+(LY+.04)*sc;cx.fillStyle=L.ground;cx.beginPath();cx.moveTo(x0,gy);cx.quadraticCurveTo((x0+x1)/2,gy-sc*.03,x1,gy);cx.lineTo(x1,y1);cx.lineTo(x0,y1);cx.fill();
+  cx.strokeStyle=L.grass;cx.lineWidth=Math.max(2,sc*.006);cx.beginPath();cx.moveTo(x0,gy);cx.quadraticCurveTo((x0+x1)/2,gy-sc*.03,x1,gy);cx.stroke();
+  if(S){
+    const c=CELL*sc;for(const h of S.hedges){const[a,b]=at(h.x,h.y);cx.fillStyle=(Math.round(h.x/CELL)+Math.round(h.y/CELL))%2?L.hedge:L.hedge2;cx.beginPath();cx.roundRect?cx.roundRect(a-c/2,b-c/2,c,c,c*.3):cx.rect(a-c/2,b-c/2,c,c);cx.fill()}
+    const r=PUFF*sc*.62;
+    for(const p of S.puffs){const[a,b]=at(p.x,p.y),bob=still.matches?0:Math.sin(p.t*2.2)*r*.08;puffShape(a,b+bob,r,L.puff[p.r],p.t,L,!still.matches&&(p.t%5)<.15)}
+    for(const s of S.stars){const[a,b]=at(s.x,s.y-s.t*.18);cx.globalAlpha=Math.max(0,1-s.t/1.3);cx.fillStyle=L.star;starShape(a,b,r*(.55+s.t*.25),s.t*2);
+      if(s.pts){cx.font=`800 ${sc*.05}px Outfit,system-ui,sans-serif`;cx.textAlign='center';cx.fillText('+'+s.pts,a,b+r*1.6)}}
+    cx.globalAlpha=1;
+    if(S.comet){const[a,b]=at(S.comet.x,S.comet.y),d=Math.sign(S.comet.v);const tg=cx.createLinearGradient(a,b,a-d*sc*.2,b);tg.addColorStop(0,L.comet);tg.addColorStop(1,'rgba(191,232,255,0)');
+      cx.fillStyle=tg;cx.beginPath();cx.moveTo(a,b-sc*.022);cx.lineTo(a-d*sc*.2,b);cx.lineTo(a,b+sc*.022);cx.fill();cx.fillStyle=L.comet;cx.beginPath();cx.arc(a,b,sc*.026,0,7);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(a,b,sc*.013,0,7);cx.fill()}
+    cx.fillStyle=L.drop;for(const d of S.drops){const[a,b]=at(d.x,d.y),k=sc*.014;cx.beginPath();cx.moveTo(a,b-k*1.8);cx.quadraticCurveTo(a+k,b-k*.2,a,b+k);cx.quadraticCurveTo(a-k,b-k*.2,a,b-k*1.8);cx.fill()}
+    for(const bm of S.beams){const[a,b]=at(bm.x,bm.y),w=BEAM*sc;cx.fillStyle=L.glow;cx.fillRect(a-w*1.6,b-sc*.03,w*3.2,sc*.08);cx.fillStyle=L.beam;cx.beginPath();cx.roundRect?cx.roundRect(a-w/2,b-sc*.025,w,sc*.07,w/2):cx.rect(a-w/2,b-sc*.025,w,sc*.07);cx.fill()}
+    // the lantern
+    const[a,b]=at(S.x,LY),w=LW*sc,dim=S.hit>0&&!still.matches&&Math.sin(S.hit*20)>0;
+    if(!dim){cx.fillStyle=L.glow;cx.beginPath();cx.arc(a,b,w*.95,0,7);cx.fill()}
+    cx.strokeStyle=L.lantern;cx.lineWidth=Math.max(2,w*.06);cx.beginPath();cx.arc(a,b-w*.42,w*.16,Math.PI,0);cx.stroke();
+    cx.fillStyle=L.lantern;cx.beginPath();cx.moveTo(a-w*.36,b-w*.22);cx.lineTo(a,b-w*.44);cx.lineTo(a+w*.36,b-w*.22);cx.fill();
+    cx.fillRect(a-w*.4,b+w*.26,w*.8,w*.1);cx.fillStyle=dim?L.drop:L.glass;cx.beginPath();cx.roundRect?cx.roundRect(a-w*.28,b-w*.22,w*.56,w*.48,w*.08):cx.rect(a-w*.28,b-w*.22,w*.56,w*.48);cx.fill();
+    cx.fillStyle=L.lantern;cx.fillRect(a-w*.03,b-w*.22,w*.06,w*.48);
+  }
+  cx.restore();
+}
+const playing=()=>!!S&&!S.over&&$('modal').hidden&&!document.hidden;
+
+/* ---------- playing ---------- */
+// a finger or the mouse gives a place to go; the keys a direction. Holding a finger, a mouse button, the space bar or the button sends light
+const keys={};let to=null,press=0,btnHeld=false;
+let was=0;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-was)/1000||0);was=now;if(!playing())return;tickBy(dt);paint()}
+function tickBy(dt){
+  const k=(keys.r?1:0)-(keys.l?1:0);if(k)to=null;
+  const fire=cfg.fire==='auto'||press>0||keys.f||btnHeld;
+  const ev=step(S,dt,{to,dir:k,fire});
+  const before=$('stats').dataset.v,now=S.score+'/'+S.lives+'/'+S.wave;if(before!==now)render();
+  for(const e of ev){SFX[e]&&SFX[e]();
+    if(e==='hit')say('The dust dims your lantern',1500);else if(e==='reach')say('The puffs reached the garden',1700);
+    else if(e==='wave')say(`Wave ${S.wave}`,1500);else if(e==='cometIn'&&!S.over)say('A comet!',1100);else if(e==='over'){finish();return}}
+}
+let sayT=0;
+function say(x,ms=1800){const e=$('say');e.textContent=x;e.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>{e.hidden=true},ms)}
+function render(){
+  $('house').hidden=!canOnline;$('pause').hidden=!S||S.over;$('fire').hidden=!S||S.over||cfg.fire==='auto';
+  if(!S){$('stats').innerHTML='';$('stats').dataset.v='';$('msg').textContent='';return}
+  $('stats').dataset.v=S.score+'/'+S.lives+'/'+S.wave;
+  $('stats').innerHTML=`<div class="sc"><span>Score</span><b>${S.score}</b></div><div class="sc lv"><span>Lights</span><b>${S.lives}</b></div><div class="sc"><span>Wave</span><b>${S.wave}</b></div>`;
+  $('msg').textContent=cfg.fire==='auto'?'Slide a finger, move the mouse or use the arrow keys. The light goes up by itself.':'Move with a finger, the mouse or the arrow keys. Hold to send light.';
+}
+function place(e){const r=$('table').getBoundingClientRect();return(e.clientX-r.left-ox)/sc}
+const held=new Set();
+$('table').addEventListener('pointerdown',e=>{if(!playing())return;held.add(e.pointerId);press=held.size;to=place(e);try{$('table').setPointerCapture(e.pointerId)}catch(_){}});
+$('table').addEventListener('pointermove',e=>{if(!playing())return;if(held.has(e.pointerId)||e.pointerType==='mouse')to=place(e)});
+for(const t of['pointerup','pointercancel'])$('table').addEventListener(t,e=>{held.delete(e.pointerId);press=held.size});
+const hold=v=>e=>{e.preventDefault();btnHeld=v};
+$('fire').addEventListener('pointerdown',hold(true));for(const t of['pointerup','pointercancel','pointerleave'])$('fire').addEventListener(t,hold(false));
+const KEY={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'f',ArrowUp:'f',KeyW:'f'};
+function key(e,down){const k=KEY[e.code];if(!k||!$('modal').hidden||e.ctrlKey||e.metaKey||e.altKey||!S||S.over)return;e.preventDefault();keys[k]=down}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'||e.code==='KeyP'){if(e.repeat)return;e.preventDefault();if(!$('modal').hidden){if(view!=='end'&&S&&!S.over)resume()}else if(S)showView('menu');return}
+  key(e,true)});
+document.addEventListener('keyup',e=>key(e,false));
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;btnHeld=false;held.clear();press=0});
+function finish(){
+  newBest=S.score>best.score&&best.games>0;best.games++;best.score=Math.max(best.score,S.score);best.wave=Math.max(best.wave,S.wave);
+  SFX.over();keep();setTimeout(()=>showView('end'),still.matches?200:900);
+}
+function start(){S=null;size();S=newGame({pace:cfg.pace,fw:fieldFor()});to=null;press=0;held.clear();hide();size();render();keep();say('Wave 1',1300)}
+function resume(){hide();render();paint()}
+
+/* ---------- menu ---------- */
+const seg=(k,o)=>`<div class="seg">${o.map(([v,x])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(cfg[k])===String(v)}">${x}</button>`).join('')}</div>`;
+const btn=(a,x,c='alt')=>`<button type="button" data-a="${a}" class="${c}">${x}</button>`;
+const homeBtn=()=>canOnline?'<a class="homeBtn" href="/">Home</a>':'';
+const VIEWS={
+  menu(){
+    const act=S&&!S.over;
+    return `<div class="top"><h2>Lantern Moon</h2>${homeBtn()}</div><div class="fxlang"></div><p>Every night the puffs drift down from the clouds to nibble the moon garden. Send up light from your lantern: each puff it touches turns into a star.</p>
+${act?`<div class="row" style="margin-bottom:14px">${btn('back','Resume game','go')}</div>`:''}
+<div class="lbl">Speed</div>${seg('pace',[['relaxed','Relaxed'],['normal','Normal'],['fast','Fast']])}
+<div class="lbl">Your light</div>${seg('fire',[['auto','Goes up by itself'],['press','When I press']])}
+<div class="row">${btn('new',act?'New game':'Start game',act?'alt':'go')}</div>
+${best.games?`<div class="rec"><b>Your results</b><span>Best score: ${best.score}</span><span>Highest wave: ${best.wave}</span></div>`:''}
+<h3>Settings</h3>
+<div class="row"><button type="button" class="panelBtn" data-panel><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button></div>
+<div class="row">${btn('help','How to play')}</div>
+<p class="foot"><a href="/guides/lantern-moon-rules/" data-en="/guides/lantern-moon-rules/" data-ro="/ro/ghiduri/lantern-moon-reguli/">How to play Lantern Moon</a> <a href="/">Fuxi Games</a> <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`;
+  },
+  help:()=>`<h2>How to play</h2><ul>
+<li>The puffs drift from side to side and come one step lower at each edge.</li>
+<li>Your light turns every puff it touches into a star. Clear all the puffs to start the next wave.</li>
+<li>Puffs drop dust. If dust lands on your lantern, you lose one of your three lights.</li>
+<li>If the puffs come all the way down to the garden, you also lose a light. The game ends when no lights are left.</li></ul>
+<h3>Moving and sending light</h3><p>Slide a finger along the garden, move the mouse, or use the arrow keys (or A and D). The light can go up by itself, or only while you hold a finger, the mouse button, the space bar or the Send light button. You choose in the menu.</p>
+<h3>Hedges and comets</h3><p>The hedges shelter your lantern from dust, but dust and light both wear them away. Now and then a comet crosses the top of the sky: catch it with your light for extra points.</p>
+<h3>Points</h3><p>Puffs in the top row are worth 30 points, the middle rows 20 and the bottom row 10. A cleared wave adds a bonus.</p>
+<h3>A short break</h3><p>Press Pause, P or Escape at any time. Leaving the page pauses the game too.</p>
+<div class="row">${btn('shut',S&&!S.over?'Back to the game':'Back','go')}</div>
+<p class="foot"><a href="/guides/lantern-moon-rules/" data-en="/guides/lantern-moon-rules/" data-ro="/ro/ghiduri/lantern-moon-reguli/">How to play Lantern Moon</a> <a href="/">Fuxi Games</a> <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`,
+  end(){
+    return `<h2>The night is over</h2><p>${newBest?'Your best score so far!':'Well played! The garden is safe until tomorrow night.'}</p>
+<table><tr><td>Score</td><td>${S.score}</td></tr><tr><td>Wave</td><td>${S.wave}</td></tr><tr><td>Best score</td><td>${best.score}</td></tr></table>
+<div class="row">${btn('new','Play again','go')}${btn('menu','Menu')}${homeBtn()}</div>${canOnline?`<p class="foot also"><span>You might also like</span> <a href="/paddle-duel/">Paddle Duel</a> <a href="/bramble-walk/">Bramble Walk</a></p>`:''}`;
+  }
+};
+let from='';
+function showView(v){const top=view===v&&!$('modal').hidden?$('card').scrollTop:0;view=v;$('card').innerHTML=VIEWS[v]();render();$('modal').hidden=false;$('app').inert=true;$('card').scrollTop=top;if(!$('card').contains(document.activeElement))$('card').focus({preventScroll:true})}
+function hide(){$('modal').hidden=true;$('app').inert=false;view='';if(document.activeElement)document.activeElement.blur()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const{k,v,a}=b.dataset,val=v==='true'?true:v==='false'?false:v;
+  if(k){cfg[k]=val;keep();if(k==='mute'&&!val)SFX.puff();showView(view);const x=$('card').querySelector(`[data-k=${k}][data-v="${v}"]`);if(x)x.focus({preventScroll:true});return}
+  if(a==='back')resume();else if(a==='new')start();else if(a==='menu')showView('menu');
+  else if(a==='help')openHelp();else if(a==='shut'){if(from==='menu'||!S||S.over)showView(from==='end'?'end':'menu');else resume()}
+});
+function openHelp(){from=$('modal').hidden?'':view;showView('help')}
+$('menuBtn').onclick=()=>{keep();showView('menu')};$('helpBtn').onclick=openHelp;$('pause').onclick=()=>{keep();showView('menu')};
+// leaving the page pauses the game; the menu waits for the player
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&!S.over&&$('modal').hidden)showView('menu')});
+addEventListener('fxlang',()=>render());new ResizeObserver(()=>size()).observe($('table'));
+new MutationObserver(()=>paint()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+load();render();size();showView('menu');requestAnimationFrame(frame);
+</script>
+<script>
+fxPanel({open:()=>{if(S&&!S.over&&$('modal').hidden)showView('menu')},get:k=>cfg[k],set(k,v,by){cfg[k]=v;keep();if(k==='mute'&&!v&&by)SFX.puff();if(!$('modal').hidden&&view==='menu')showView(view)}});
+</script>
+<style>
+#about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
+#about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
+#more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
+</style>
+<section id="about" translate="no"><div lang="en"><h2>About Lantern Moon and quick rules</h2><p>Play Lantern Moon free in your browser. It is our own calm night garden game with large pieces and three speeds, made for one player at a time.</p><p>Small cloud creatures called puffs drift down toward the moon garden. Move your lantern and send light up at them: each puff it touches turns into a star. Their dust dims your lantern, the hedges give you shelter, and every cleared wave brings the next one a little lower.</p><p><a href="/guides/lantern-moon-rules/">Full rules</a><a href="/guides/lantern-moon-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre Lantern Moon și regulile pe scurt</h2><p>Joacă Lantern Moon gratuit în browser. Este jocul nostru liniștit din grădina lunii, cu piese mari și trei viteze, pentru un singur jucător.</p><p>Niște făpturi mici ca norii, numite norișori, coboară spre grădina lunii. Mută felinarul și trimite lumină spre ei: fiecare norișor atins devine stea. Praful lor îți stinge felinarul, gardurile vii te adăpostesc, iar fiecare val terminat aduce următorul puțin mai jos.</p><p><a href="/ro/ghiduri/lantern-moon-reguli/">Toate regulile</a><a href="/ro/ghiduri/lantern-moon-strategie/">Sfaturi de strategie</a></p></div></section>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Lantern Moon</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/checkers/">Checkers</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/rentz/">Rentz</a><a href="/canasta/" data-en="/canasta/" data-ro="/ro/canasta/">Canasta</a><a href="/reversi/">Reversi</a><a href="/nine-mens-morris/">Nine Men’s Morris</a><a href="/macao/">Macao</a><a href="/tabinet/">Tabinet</a><a href="/bramble-walk/">Bramble Walk</a><a href="/paddle-duel/">Paddle Duel</a><a href="/#games">All games</a></p></nav>
+<script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=fire]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
+</body>
+</html>
