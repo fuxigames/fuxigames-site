@@ -39,13 +39,13 @@ a:focus-visible{outline:4px solid #fff;outline-offset:3px}
 <body>
 <header><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffc94a"/><g fill="#123f33"><rect x="14" y="15" width="36" height="8" rx="2"/><rect x="14" y="28" width="15" height="8" rx="2"/><rect x="35" y="28" width="15" height="8" rx="2"/><rect x="14" y="41" width="36" height="8" rx="2"/></g></svg>Fuxi Games</a><span class="nav"><a href="/guides/" data-en="/guides/" data-ro="/ro/ghiduri/">Guides</a></span><div class="fxlang"></div></header>
 <main class="nf"><h1>This page does not exist</h1><p>The address may be mistyped, or the page may have moved.</p><a class="go" href="/">Go to the home page</a><h2>Our games</h2><ul><li><a href="/tessera/classic/">Tessera Classic</a></li><li><a href="/tessera/remi/">Tessera Remi</a></li><li><a href="/tessera/daily/">Tessera Daily</a></li><li><a href="/cruce/">Cruce</a></li><li><a href="/dominoes/">Dominoes</a></li><li><a href="/backgammon/">Backgammon</a></li><li><a href="/hearts/">Hearts</a></li><li><a href="/mahjong-solitaire/">Mahjong Solitaire</a></li><li><a href="/cribbage/">Cribbage</a></li><li><a href="/septica/">Șeptică</a></li><li><a href="/checkers/">Checkers</a></li><li><a href="/spades/">Spades</a></li><li><a href="/whist/">Whist</a></li><li><a href="/rentz/">Rentz</a></li><li><a href="/canasta/">Canasta</a></li><li><a href="/reversi/">Reversi</a></li><li><a href="/nine-mens-morris/">Nine Men’s Morris</a></li><li><a href="/macao/">Macao</a></li><li><a href="/tabinet/">Tabinet</a></li><li><a href="/bramble-walk/">Bramble Walk</a></li><li><a href="/paddle-duel/">Paddle Duel</a></li></ul></main>
-<footer><a href="/guides/" data-en="/guides/" data-ro="/ro/ghiduri/">Guides</a><a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a><a href="mailto:fuxigames.studio@gmail.com" translate="no">fuxigames.studio@gmail.com</a></footer>
+<footer><a href="/guides/" data-en="/guides/" data-ro="/ro/ghiduri/">Guides</a><a href="/large-print-card-games/">Large print card games</a><a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a><a href="mailto:fuxigames.studio@gmail.com" translate="no">fuxigames.studio@gmail.com</a></footer>
 <script>
 // the chosen language, and its dictionary before anything is drawn
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'8dcc9167',es:'25e84ed8',fr:'e5ad112d',id:'c142045b',it:'db996769',ro:'0cb984ed',zh:'37f9a768'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'9a869dd1',es:'dbc370fa',fr:'650e3535',id:'ac28dad7',it:'676cfc87',ro:'cce21ba9',zh:'cb02502b'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');

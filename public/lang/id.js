@@ -1737,5 +1737,7 @@ text:{"Theme":"Tema","Original":"Asli","High contrast":"Kontras tinggi","Light c
 "This page does not exist on Fuxi Games. Find all our free card, tile and board games from the home page.":"Halaman ini tidak ada di Fuxi Games. Temukan semua permainan gratis kami di beranda.",
 "This page does not exist":"Halaman ini tidak ada",
 "The address may be mistyped, or the page may have moved.":"Mungkin alamatnya salah ketik, atau halamannya sudah pindah.",
-"Go to the home page":"Ke beranda"
+"Go to the home page":"Ke beranda",
+"Fuxi Games: large-print card games online, free":"Fuxi Games: permainan kartu huruf besar, gratis",
+"Large print card games":"Permainan kartu huruf besar"
 }};

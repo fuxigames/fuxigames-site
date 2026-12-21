@@ -1749,5 +1749,7 @@ text:{"Theme":"Tema","Original":"Original","High contrast":"Alto contraste","Lig
 "This page does not exist on Fuxi Games. Find all our free card, tile and board games from the home page.":"Esta página no existe en Fuxi Games. Encuentra todos nuestros juegos gratis en la página de inicio.",
 "This page does not exist":"Esta página no existe",
 "The address may be mistyped, or the page may have moved.":"Puede que la dirección esté mal escrita o que la página se haya movido.",
-"Go to the home page":"Ir a la página de inicio"
+"Go to the home page":"Ir a la página de inicio",
+"Fuxi Games: large-print card games online, free":"Fuxi Games: juegos de cartas en letra grande, gratis",
+"Large print card games":"Juegos de cartas en letra grande"
 }};

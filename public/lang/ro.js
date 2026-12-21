@@ -1395,5 +1395,7 @@ text:{"Theme":"Temă","Original":"Original","High contrast":"Contrast mare","Lig
 "This page does not exist":"Pagina aceasta nu există",
 "The address may be mistyped, or the page may have moved.":"Poate adresa e scrisă greșit sau pagina s-a mutat.",
 "Go to the home page":"Mergi la pagina principală",
-"Our games":"Jocurile noastre"
+"Our games":"Jocurile noastre",
+"Fuxi Games: large-print card games online, free":"Fuxi Games: jocuri de cărți cu litere mari, gratuit",
+"Large print card games":"Jocuri de cărți cu litere mari"
 }};

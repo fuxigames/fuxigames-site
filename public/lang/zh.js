@@ -1737,5 +1737,7 @@ text:{"Theme":"主题","Original":"原版","High contrast":"高对比度","Light
 "This page does not exist on Fuxi Games. Find all our free card, tile and board games from the home page.":"Fuxi Games 上没有这个页面。所有免费游戏都在首页。",
 "This page does not exist":"这个页面不存在",
 "The address may be mistyped, or the page may have moved.":"地址可能输错了，或者页面已经移动。",
-"Go to the home page":"前往首页"
+"Go to the home page":"前往首页",
+"Fuxi Games: large-print card games online, free":"Fuxi Games：免费大字纸牌游戏",
+"Large print card games":"大字纸牌游戏"
 }};

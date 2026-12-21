@@ -1737,5 +1737,7 @@ text:{"Theme":"Design","Original":"Original","High contrast":"Hoher Kontrast","L
 "This page does not exist on Fuxi Games. Find all our free card, tile and board games from the home page.":"Diese Seite gibt es bei Fuxi Games nicht. Alle unsere kostenlosen Spiele findest du auf der Startseite.",
 "This page does not exist":"Diese Seite gibt es nicht",
 "The address may be mistyped, or the page may have moved.":"Vielleicht ist die Adresse falsch geschrieben, oder die Seite ist umgezogen.",
-"Go to the home page":"Zur Startseite"
+"Go to the home page":"Zur Startseite",
+"Fuxi Games: large-print card games online, free":"Fuxi Games: Kartenspiele in Großdruck, kostenlos",
+"Large print card games":"Kartenspiele in Großdruck"
 }};
