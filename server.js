@@ -1,5 +1,5 @@
-// Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera, Cruce, Dominoes, Backgammon, Hearts, Cribbage, Șeptică, Checkers, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Reversi and Nine Men's Morris.
-// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce), dominoes/rules.js (Dominoes), backgammon/rules.js (Backgammon), hearts/rules.js (Hearts), cribbage/rules.js (Cribbage), septica/rules.js (Șeptică), checkers/rules.js (Checkers), spades/rules.js (Spades), whist/rules.js (Whist), canasta/rules.js (Canasta), macao/rules.js (Macao), tabinet/rules.js (Tabinet), rentz/rules.js (Rentz), reversi/rules.js (Reversi) and morris/rules.js (Nine Men's Morris). Edit those, not the built copy.
+// Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera, Cruce, Dominoes, Backgammon, Hearts, Cribbage, Șeptică, Checkers, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Reversi, Nine Men's Morris and Five in a Row.
+// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce), dominoes/rules.js (Dominoes), backgammon/rules.js (Backgammon), hearts/rules.js (Hearts), cribbage/rules.js (Cribbage), septica/rules.js (Șeptică), checkers/rules.js (Checkers), spades/rules.js (Spades), whist/rules.js (Whist), canasta/rules.js (Canasta), macao/rules.js (Macao), tabinet/rules.js (Tabinet), rentz/rules.js (Rentz), reversi/rules.js (Reversi), morris/rules.js (Nine Men's Morris) and five-in-a-row/rules.js with fiverow/game.js (Five in a Row). Edit those, not the built copy.
 import {DurableObject} from 'cloudflare:workers';
 
 const WAIT=25000;           // quick match: the longest anyone waits for other players (4 seconds in the tests)
@@ -2743,20 +2743,288 @@ function choose(S,level='normal'){
 function autoMove(S,level){const m=choose(S,level);return!!m&&play(S,m)}
 return{use:f=>{rnd=f},NAMES:BOTS,newGame,nextHand,play,autoMove};
 })();
+/* ---------- Five in a Row: Milo's rules, unchanged, seen as two seats ---------- */
+const FIVE=(()=>{
+const module={exports:{}};
+/* Five in a Row — pure rules engine and computer opponent.
+   Runs in the browser (window.FiveInARow) and on the server
+   (module.exports). No DOM, no storage, no network in this file.
+   Original code written for fuxi.games. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.FiveInARow = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var SIZE = 15;
+  var EMPTY = 0, DARK = 1, LIGHT = 2;
+  var DIRS = [[1, 0], [0, 1], [1, 1], [1, -1]];
+  var COLUMNS = 'ABCDEFGHIJKLMNO';
+
+  function other(color) { return color === DARK ? LIGHT : DARK; }
+  function inside(x, y) { return x >= 0 && y >= 0 && x < SIZE && y < SIZE; }
+  function index(x, y) { return y * SIZE + x; }
+  function coordinateName(x, y) { return COLUMNS[x] + String(y + 1); }
+
+  function createGame(options) {
+    options = options || {};
+    var starter = options.starter === LIGHT ? LIGHT : DARK;
+    return {
+      size: SIZE,
+      board: new Array(SIZE * SIZE).fill(EMPTY),
+      turn: starter,
+      starter: starter,
+      moves: [],            // [{x, y, color}] in order played
+      winner: EMPTY,        // DARK, LIGHT, or EMPTY
+      winningLine: null,    // [{x, y} x5] once somebody wins
+      draw: false,
+      over: false
+    };
+  }
+
+  function cloneGame(state) {
+    return {
+      size: state.size,
+      board: state.board.slice(),
+      turn: state.turn,
+      starter: state.starter,
+      moves: state.moves.map(function (m) { return { x: m.x, y: m.y, color: m.color }; }),
+      winner: state.winner,
+      winningLine: state.winningLine
+        ? state.winningLine.map(function (p) { return { x: p.x, y: p.y }; }) : null,
+      draw: state.draw,
+      over: state.over
+    };
+  }
+
+  /* The five (or first five of a longer line) through (x, y) for color,
+     assuming a stone of that color sits there. Overline counts as a win. */
+  function winningLineAt(board, x, y, color) {
+    for (var d = 0; d < DIRS.length; d++) {
+      var dx = DIRS[d][0], dy = DIRS[d][1];
+      var line = [{ x: x, y: y }];
+      var step, nx, ny;
+      for (step = 1; step < SIZE; step++) {
+        nx = x + dx * step; ny = y + dy * step;
+        if (!inside(nx, ny) || board[index(nx, ny)] !== color) break;
+        line.push({ x: nx, y: ny });
+      }
+      for (step = 1; step < SIZE; step++) {
+        nx = x - dx * step; ny = y - dy * step;
+        if (!inside(nx, ny) || board[index(nx, ny)] !== color) break;
+        line.unshift({ x: nx, y: ny });
+      }
+      if (line.length >= 5) {
+        var at = 0;
+        for (var i = 0; i < line.length; i++) if (line[i].x === x && line[i].y === y) at = i;
+        var start = Math.max(0, Math.min(at - 2, line.length - 5));
+        return line.slice(start, start + 5);
+      }
+    }
+    return null;
+  }
+
+  function isLegalMove(state, x, y) {
+    return !state.over && inside(x, y) && state.board[index(x, y)] === EMPTY;
+  }
+
+  /* Applies a move for the side to move. Returns {ok:true, ...} or
+     {ok:false, error:'outside'|'occupied'|'over'}. Mutates state. */
+  function applyMove(state, x, y) {
+    if (state.over) return { ok: false, error: 'over' };
+    if (!inside(x, y)) return { ok: false, error: 'outside' };
+    if (state.board[index(x, y)] !== EMPTY) return { ok: false, error: 'occupied' };
+    var color = state.turn;
+    state.board[index(x, y)] = color;
+    state.moves.push({ x: x, y: y, color: color });
+    var line = winningLineAt(state.board, x, y, color);
+    if (line) {
+      state.winner = color;
+      state.winningLine = line;
+      state.over = true;
+    } else if (state.moves.length >= SIZE * SIZE) {
+      state.draw = true;
+      state.over = true;
+    } else {
+      state.turn = other(color);
+    }
+    return { ok: true, color: color, winner: state.winner, draw: state.draw, over: state.over };
+  }
+
+  /* Takes back the last move. Returns the removed move or null. */
+  function undoMove(state) {
+    var last = state.moves.pop();
+    if (!last) return null;
+    state.board[index(last.x, last.y)] = EMPTY;
+    state.turn = last.color;
+    state.winner = EMPTY;
+    state.winningLine = null;
+    state.draw = false;
+    state.over = false;
+    return last;
+  }
+
+  /* Empty points within two squares of an existing stone — the only
+     points worth considering. Centre on an empty board. */
+  function candidateMoves(state) {
+    if (state.moves.length === 0) return [{ x: 7, y: 7 }];
+    var seen = {}, out = [];
+    for (var i = 0; i < state.moves.length; i++) {
+      var m = state.moves[i];
+      for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) {
+        var x = m.x + dx, y = m.y + dy;
+        if (!inside(x, y) || state.board[index(x, y)] !== EMPTY) continue;
+        var key = index(x, y);
+        if (!seen[key]) { seen[key] = true; out.push({ x: x, y: y }); }
+      }
+    }
+    return out;
+  }
+
+  /* Pattern score for placing `color` at (x, y): sum over every line of
+     five squares through the point. A line holding an opponent stone is
+     dead; otherwise it scores by how many friendly stones it would hold.
+     Open fours and double threats score high naturally because several
+     strong lines overlap. */
+  var LINE_WEIGHT = [0, 2, 12, 90, 1200, 1000000];
+  function lineScore(board, x, y, color) {
+    var foe = other(color), total = 0;
+    for (var d = 0; d < DIRS.length; d++) {
+      var dx = DIRS[d][0], dy = DIRS[d][1];
+      for (var offset = -4; offset <= 0; offset++) {
+        var sx = x + dx * offset, sy = y + dy * offset;
+        var ex = sx + dx * 4, ey = sy + dy * 4;
+        if (!inside(sx, sy) || !inside(ex, ey)) continue;
+        var mine = 1, blocked = false; // the stone we would place
+        for (var s = 0; s < 5; s++) {
+          var v = board[index(sx + dx * s, sy + dy * s)];
+          if (v === foe) { blocked = true; break; }
+          if (v === color) mine++;
+        }
+        if (!blocked) total += LINE_WEIGHT[mine];
+      }
+    }
+    // Small pull toward the centre keeps openings sensible.
+    var cx = Math.abs(x - 7), cy = Math.abs(y - 7);
+    total += Math.max(0, 8 - (cx + cy)) * 0.4;
+    return total;
+  }
+
+  function moveScore(state, x, y, color, defenceFactor) {
+    var attack = lineScore(state.board, x, y, color);
+    var defence = lineScore(state.board, x, y, other(color));
+    return attack + defence * defenceFactor;
+  }
+
+  function rankedMoves(state, color, defenceFactor) {
+    return candidateMoves(state)
+      .map(function (m) {
+        return { x: m.x, y: m.y, score: moveScore(state, m.x, m.y, color, defenceFactor) };
+      })
+      .sort(function (a, b) { return b.score - a.score; });
+  }
+
+  /* Picks a move for `color`. difficulty: 'easy' | 'normal' | 'hard'.
+     rng is optional (defaults to Math.random) so tests can seed it. */
+  function chooseMove(state, color, difficulty, rng) {
+    rng = rng || Math.random;
+    if (state.over) return null;
+    if (state.moves.length === 0) return { x: 7, y: 7 };
+    var ranked, pick;
+    if (difficulty === 'easy') {
+      // Sees immediate wins and blocks sometimes, but plays loosely:
+      // weaker defence, noise, and picks from a wider shortlist.
+      ranked = rankedMoves(state, color, 0.78).map(function (m) {
+        return { x: m.x, y: m.y, score: m.score * (0.7 + rng() * 0.6) };
+      }).sort(function (a, b) { return b.score - a.score; });
+      pick = ranked[Math.floor(rng() * Math.min(4, ranked.length))];
+      // Even on Easy, take a win that is staring at it.
+      var win = rankedMoves(state, color, 0).filter(function (m) { return m.score >= 1000000; });
+      if (win.length && rng() < 0.8) pick = win[0];
+      return { x: pick.x, y: pick.y };
+    }
+    if (difficulty === 'hard') {
+      ranked = rankedMoves(state, color, 1.08);
+      // Double-threat awareness: bonus when one move makes two lines of
+      // four-or-better potential, or blocks two enemy threats at once.
+      ranked = ranked.map(function (m) {
+        var bonus = 0;
+        var atk = lineScore(state.board, m.x, m.y, color);
+        var def = lineScore(state.board, m.x, m.y, other(color));
+        if (atk >= 2400) bonus += atk * 0.6;
+        if (def >= 2400) bonus += def * 0.6;
+        return { x: m.x, y: m.y, score: m.score + bonus };
+      }).sort(function (a, b) { return b.score - a.score; });
+      pick = ranked[0];
+      return { x: pick.x, y: pick.y };
+    }
+    // Normal: solid attack and defence, a whisper of variety.
+    ranked = rankedMoves(state, color, 0.95);
+    var best = ranked[0].score;
+    var near = ranked.filter(function (m) { return m.score >= best * 0.92; });
+    pick = near[Math.floor(rng() * Math.min(3, near.length))];
+    return { x: pick.x, y: pick.y };
+  }
+
+  /* A strong suggested move for the side to move (the Hint button). */
+  function hintMove(state) {
+    if (state.over) return null;
+    return chooseMove(state, state.turn, 'hard', function () { return 0; });
+  }
+
+  return {
+    SIZE: SIZE, EMPTY: EMPTY, DARK: DARK, LIGHT: LIGHT,
+    other: other, inside: inside, coordinateName: coordinateName,
+    createGame: createGame, cloneGame: cloneGame,
+    winningLineAt: winningLineAt, isLegalMove: isLegalMove,
+    applyMove: applyMove, undoMove: undoMove,
+    candidateMoves: candidateMoves, lineScore: lineScore,
+    moveScore: moveScore, rankedMoves: rankedMoves,
+    chooseMove: chooseMove, hintMove: hintMove
+  };
+});
+
+const FiveInARow=module.exports;
+/* Five in a Row for fuxi.games: the rules and the computer player are Milo's, in five-in-a-row/rules.js, used without changes.
+   This file only sees them as two seats, like the other board games of the site: seat 0 and seat 1.
+   Whoever starts a game has the dark stones; the seats swap colors after every game. A square is a number y*15+x */
+const FR=typeof FiveInARow!=='undefined'?FiveInARow:module.require('../five-in-a-row/rules.js'); // not a plain require, so that the server bundle does not look for the file
+const BOTS=['Alma','Bruno','Clara','Emil','Frida','Hugo'],SIZE=FR.SIZE,ALL=SIZE*SIZE;
+let rnd=Math.random;
+const colorOf=(S,p)=>p===S.first?FR.DARK:FR.LIGHT;
+function newGame({first=-1}={}){const f=first<0?rnd()*2|0:first;return setUp({hand:1,wins:[0,0],draws:0},f)}
+function setUp(S,first){return Object.assign(S,{g:FR.createGame({starter:FR.DARK}),first,turn:first,phase:'play',moves:0,last:null,result:null})}
+function nextHand(S){S.hand++;return setUp(S,1-S.first)}
+const vacant=(S,q)=>S.phase==='play'&&Number.isInteger(q)&&q>=0&&q<ALL&&!S.g.board[q];
+function play(S,q){
+  if(!vacant(S,q))return false;const p=S.turn,r=FR.applyMove(S.g,q%SIZE,q/SIZE|0);if(!r.ok)return false;
+  S.last={p,q};S.moves++;
+  if(r.over){S.phase='over';S.turn=1-p;const win=r.draw?-1:p;S.result={win,line:r.draw?[]:S.g.winningLine.map(m=>m.y*SIZE+m.x)};if(win<0)S.draws++;else S.wins[win]++}
+  else S.turn=1-p;
+  return true;
+}
+const toQ=m=>m?m.y*SIZE+m.x:-1;
+const choose=(S,level='normal')=>S.phase==='play'?toQ(FR.chooseMove(S.g,S.g.turn,level,rnd)):-1;
+const hint=S=>S.phase==='play'?toQ(FR.hintMove(S.g)):-1;
+function autoMove(S,level){const q=choose(S,level);return q>=0&&play(S,q)}
+const coord=q=>FR.coordinateName(q%SIZE,q/SIZE|0);
+return{use:f=>{rnd=f},NAMES:BOTS,newGame,nextHand,play,autoMove};
+})();
 const COUNTING=9000;        // Cribbage: how long each counted hand stays on the table, unless everybody is ready sooner
 const HOLD=3200;            // how long a finished trick (Cruce) or a roll that cannot be played (Backgammon) stays on the table
 shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 REMI.use(shuffle);CRUCE.use(shuffle);DOMI.use(shuffle);HEARTS.use(shuffle);CRIBB.use(shuffle);SEPT.use(shuffle);SPADE.use(shuffle);WHIST.use(shuffle);MACAO.use(shuffle);TABI.use(shuffle);RENTZ.use(shuffle);
-for(const g of[CHECK,REVE,MORR])g.use(()=>crypto.getRandomValues(new Uint32Array(1))[0]/2**32);
+for(const g of[CHECK,REVE,MORR,FIVE])g.use(()=>crypto.getRandomValues(new Uint32Array(1))[0]/2**32);
 // fair dice: numbers that would make some sides more likely are thrown away
 BACK.use(()=>{for(;;){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<252)return 1+x%6}});
 
 const okKey=k=>typeof k==='string'&&/^[a-z0-9]{16,40}$/.test(k);
-const okGame=g=>['remi','cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades','whist','canasta','macao','tabinet','rentz','reversi','nine-mens-morris'].includes(g)?g:'classic';
+const okGame=g=>['remi','cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades','whist','canasta','macao','tabinet','rentz','reversi','nine-mens-morris','five-in-a-row'].includes(g)?g:'classic';
 const okMode=m=>m==='block'?m:'draw';
 // Dominoes: the version; Backgammon: the points a match goes to; Checkers: how far kings move
-const kindFor=(g,m)=>g==='backgammon'?([3,5].includes(m)?m:1):g==='checkers'?(m==='fly'?m:'short'):g==='nine-mens-morris'?(m==='short'?m:'fly'):g==='reversi'?'short':okMode(m);
-const pair=g=>['dominoes','backgammon','cribbage','checkers','reversi','nine-mens-morris'].includes(g); // always two players
+const kindFor=(g,m)=>g==='backgammon'?([3,5].includes(m)?m:1):g==='checkers'?(m==='fly'?m:'short'):g==='nine-mens-morris'?(m==='short'?m:'fly'):g==='reversi'||g==='five-in-a-row'?'short':okMode(m);
+const pair=g=>['dominoes','backgammon','cribbage','checkers','reversi','nine-mens-morris','five-in-a-row'].includes(g); // always two players
 const own=g=>g==='cruce'||g==='hearts'||g==='septica'||g==='spades'||g==='whist'||g==='rentz'||g==='canasta'||g==='macao'||g==='tabinet'||pair(g); // games with fixed seats, where free seats belong to the computer
 const okTimer=t=>[30,45,60].includes(t)?t:30;
 // seconds for the move that is due. After a missed turn nobody has to wait longer than 30 seconds for the same person
@@ -2767,7 +3035,7 @@ const okTiles=a=>Array.isArray(a)&&a.length<=106&&a.every(x=>Number.isInteger(x)
 const isAuto=p=>p.bot||p.away;
 const person=(key,name='')=>({key,name,bot:false,score:0,rack:[],melded:false});
 function addBot(players,game){
-  const name=(game==='cruce'?CRUCE.NAMES:game==='dominoes'?DOMI.NAMES:game==='backgammon'?BACK.NAMES:game==='hearts'?HEARTS.NAMES:game==='cribbage'?CRIBB.NAMES:game==='septica'?SEPT.NAMES:game==='checkers'?CHECK.NAMES:game==='spades'?SPADE.NAMES:game==='whist'?WHIST.NAMES:game==='rentz'?RENTZ.NAMES:game==='canasta'?CANA.NAMES:game==='macao'?MACAO.NAMES:game==='tabinet'?TABI.NAMES:game==='reversi'?REVE.NAMES:game==='nine-mens-morris'?MORR.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
+  const name=(game==='cruce'?CRUCE.NAMES:game==='dominoes'?DOMI.NAMES:game==='backgammon'?BACK.NAMES:game==='hearts'?HEARTS.NAMES:game==='cribbage'?CRIBB.NAMES:game==='septica'?SEPT.NAMES:game==='checkers'?CHECK.NAMES:game==='spades'?SPADE.NAMES:game==='whist'?WHIST.NAMES:game==='rentz'?RENTZ.NAMES:game==='canasta'?CANA.NAMES:game==='macao'?MACAO.NAMES:game==='tabinet'?TABI.NAMES:game==='reversi'?REVE.NAMES:game==='five-in-a-row'?FIVE.NAMES:game==='nine-mens-morris'?MORR.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
   return{key:null,name,bot:true,score:0,rack:[],melded:false};
 }
 const newRoom=o=>({lobby:true,round:0,turnId:0,table:[],pool:[],cur:0,over:null,recent:[],log:[],timer:30,diff:'normal',emptyAt:Date.now(),...o});
@@ -2851,10 +3119,10 @@ export class Room extends DurableObject{
         off:!p.bot&&!here.has(p.key),rack:i===seat?p.rack:p.rack.length}))}};
   }
   cardView(seat,here){ // only your own cards or tiles, and only the number of all others. Backgammon and Checkers hide nothing
-    const st=this.st,c=st.cr,key=st.game==='dominoes'?'dm':st.game==='backgammon'?'bg':st.game==='hearts'?'ht':st.game==='cribbage'?'cb':st.game==='checkers'?'ck':st.game==='spades'?'sd':st.game==='whist'?'wh':st.game==='rentz'?'rz':st.game==='canasta'?'cn':st.game==='macao'?'mc':st.game==='tabinet'?'tb':st.game==='reversi'?'rv':st.game==='nine-mens-morris'?'ms':'cr';
+    const st=this.st,c=st.cr,key=st.game==='dominoes'?'dm':st.game==='backgammon'?'bg':st.game==='hearts'?'ht':st.game==='cribbage'?'cb':st.game==='checkers'?'ck':st.game==='spades'?'sd':st.game==='whist'?'wh':st.game==='rentz'?'rz':st.game==='canasta'?'cn':st.game==='macao'?'mc':st.game==='tabinet'?'tb':st.game==='reversi'?'rv':st.game==='nine-mens-morris'?'ms':st.game==='five-in-a-row'?'fv':'cr';
     return{t:'st',you:seat,now:Date.now(),quick:st.quick,s:{lobby:st.lobby,turnId:st.turnId,turnStart:st.turnStart,timer:limit(st),diff:st.diff,seats:st.seats,target:st.target,beat:!!st.beat,mode:st.mode,ready:st.ready||[],
       host:st.players.findIndex(p=>!p.bot),players:st.players.map(p=>({name:p.name,bot:p.bot,away:!!p.away,off:!p.bot&&!here.has(p.key)})),
-      [key]:c?key==='bg'||key==='ck'||key==='rv'||key==='ms'?c:key==='sd'||key==='wh'||key==='rz'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length)}:key==='cb'?this.cribView(c,seat):key==='mc'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),deck:c.deck.length,pile:{n:c.pile.length,top:c.pile[c.pile.length-1]},drew:c.turn===seat?c.drew:-1}:key==='tb'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),deck:c.deck.length,won:c.won.map(w=>w.length)}:key==='cn'?{...c,back:null,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length,pile:{n:c.pile.length,top:c.pile[c.pile.length-1]??null}}:key==='ht'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),sent:c.sent.map((x,i)=>i===seat?x:x&&true),gave:c.gave.map((x,i)=>i===seat?x:null),got:c.got.map((x,i)=>i===seat?x:null)}:{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
+      [key]:c?key==='bg'||key==='ck'||key==='rv'||key==='ms'||key==='fv'?c:key==='sd'||key==='wh'||key==='rz'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length)}:key==='cb'?this.cribView(c,seat):key==='mc'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),deck:c.deck.length,pile:{n:c.pile.length,top:c.pile[c.pile.length-1]},drew:c.turn===seat?c.drew:-1}:key==='tb'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),deck:c.deck.length,won:c.won.map(w=>w.length)}:key==='cn'?{...c,back:null,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length,pile:{n:c.pile.length,top:c.pile[c.pile.length-1]??null}}:key==='ht'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),sent:c.sent.map((x,i)=>i===seat?x:x&&true),gave:c.gave.map((x,i)=>i===seat?x:null),got:c.got.map((x,i)=>i===seat?x:null)}:{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
   }
   // Cribbage: the crib and the other hand stay hidden until they are counted
   cribView(c,seat){const at=c.show?c.show.at:-1;return{...c,stock:c.stock.length,hands:c.hands.map((h,i)=>i===seat?h:h.length),crib:at>1?c.crib:c.crib.length,kept:c.kept.map((h,i)=>i===seat||!h||at>=(i===c.dealer?1:0)?h:h.length)}}
@@ -2871,6 +3139,7 @@ export class Room extends DurableObject{
     if(this.st.game==='checkers')return CHECK.autoMove(c,level||'normal');
     if(this.st.game==='reversi')return REVE.autoMove(c,level||'normal');
     if(this.st.game==='nine-mens-morris')return MORR.autoMove(c,level||'normal');
+    if(this.st.game==='five-in-a-row')return FIVE.autoMove(c,level||'normal');
     if(this.st.game==='septica')return SEPT.autoMove(c,level||'normal');
     if(this.st.game==='spades')return SPADE.autoMove(c,level||'normal');
     if(this.st.game==='whist')return WHIST.autoMove(c,level||'normal');
@@ -2910,6 +3179,7 @@ export class Room extends DurableObject{
     else if(st.game==='macao'){if(!c||c.result&&c.result.win>=0)st.cr=MACAO.newGame({players:st.seats,target:st.target});else MACAO.nextHand(c)}
     else if(st.game==='tabinet'){if(!c||c.result&&c.result.win>=0)st.cr=TABI.newGame({players:st.seats,target:st.target});else TABI.nextHand(c)}
     else if(st.game==='reversi'){if(!c)st.cr=REVE.newGame();else REVE.nextHand(c)}
+    else if(st.game==='five-in-a-row'){if(!c)st.cr=FIVE.newGame();else FIVE.nextHand(c)}
     else if(st.game==='nine-mens-morris'){if(!c)st.cr=MORR.newGame({fly:st.mode!=='short'});else MORR.nextHand(c)}
     else if(st.game==='checkers'){if(!c)st.cr=CHECK.newGame({fly:st.mode==='fly'});else CHECK.nextHand(c)}
     else if(st.game==='cribbage'){if(!c||c.result)st.cr=CRIBB.newGame({target:st.target})}
@@ -2988,7 +3258,7 @@ export class Room extends DurableObject{
     const p=st.players[i],host=i===st.players.findIndex(p=>!p.bot),mine=!st.lobby&&!st.over&&st.cur===i&&m.turnId===st.turnId&&!p.away;
     if(m.t==='leave')return this.leave(ws,i);
     if(own(st.game)){
-      const dom=st.game==='dominoes',bg=st.game==='backgammon',ht=st.game==='hearts',cb=st.game==='cribbage',sp=st.game==='septica',ck=st.game==='checkers',rv=st.game==='reversi',ms=st.game==='nine-mens-morris',mc=st.game==='macao',tb=st.game==='tabinet',cn=st.game==='canasta',wh=st.game==='whist',rz=st.game==='rentz',sd=st.game==='spades'||wh,c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
+      const dom=st.game==='dominoes',bg=st.game==='backgammon',ht=st.game==='hearts',cb=st.game==='cribbage',sp=st.game==='septica',ck=st.game==='checkers',rv=st.game==='reversi',ms=st.game==='nine-mens-morris',fv=st.game==='five-in-a-row',mc=st.game==='macao',tb=st.game==='tabinet',cn=st.game==='canasta',wh=st.game==='whist',rz=st.game==='rentz',sd=st.game==='spades'||wh,c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
       if(dom&&(m.t==='tile'||m.t==='draw'||m.t==='pass')){
         if(!mine)return no('late');
         if(m.t==='tile'?!Number.isInteger(m.c)||!DOMI.play(c,m.c,m.end):m.t==='draw'?!DOMI.draw(c):!DOMI.pass(c))return no('bad');
@@ -3023,6 +3293,11 @@ export class Room extends DurableObject{
         }
         if(!mine||st.holdAt)return no('late');
         if(m.t==='card'?!Number.isInteger(m.c)||!CRIBB.play(c,m.c):!CRIBB.go(c))return no('bad');
+        p.strikes=0;this.cardStep();return this.save();
+      }
+      if(fv&&m.t==='move'){
+        if(!mine)return no('late');
+        if(!FIVE.play(c,m.m))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
       }
       if((rv||ms)&&m.t==='move'){
@@ -3067,7 +3342,7 @@ export class Room extends DurableObject{
         if(!Number.isInteger(m.c)||!Array.isArray(m.x)||m.x.length>48||!m.x.every(Number.isInteger)||!TABI.play(c,m.c,m.x))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
       }
-      if(!dom&&!bg&&!ht&&!cb&&!sp&&!ck&&!sd&&!cn&&!rz&&!mc&&!tb&&!rv&&!ms&&(m.t==='bid'||m.t==='card')){
+      if(!dom&&!bg&&!ht&&!cb&&!sp&&!ck&&!sd&&!cn&&!rz&&!mc&&!tb&&!rv&&!ms&&!fv&&(m.t==='bid'||m.t==='card')){
         if(!mine||st.holdAt)return no('late');
         if(m.t==='bid'?!Number.isInteger(m.b)||!CRUCE.bid(c,m.b):!Number.isInteger(m.c)||!CRUCE.play(c,m.c))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
@@ -3078,7 +3353,7 @@ export class Room extends DurableObject{
       if(m.t==='name'){p.name=cleanName(m.name);return this.save()}
       if(!host)return;
       if(m.t==='opt'){
-        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if(ck||rv||ms){if(m.mode!=null)st.mode=kindFor(st.game,m.mode);return this.save()}if((bg?[1,3,5]:dom?[50,100,150]:ht?[50,100]:cb?[61,121]:sp?[2,3,5]:mc?[50,100,200]:tb?[11,21,51]:cn?[CANA.TARGET]:wh?[8,24]:rz?[7,28]:sd?[250,500]:[6,11,21]).includes(m.target))st.target=m.target;if(bg||ht||cb||sd||cn||rz)return this.save();if(dom){if(m.mode!=null)st.mode=okMode(m.mode);return this.save()}
+        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if(ck||rv||ms||fv){if(m.mode!=null)st.mode=kindFor(st.game,m.mode);return this.save()}if((bg?[1,3,5]:dom?[50,100,150]:ht?[50,100]:cb?[61,121]:sp?[2,3,5]:mc?[50,100,200]:tb?[11,21,51]:cn?[CANA.TARGET]:wh?[8,24]:rz?[7,28]:sd?[250,500]:[6,11,21]).includes(m.target))st.target=m.target;if(bg||ht||cb||sd||cn||rz)return this.save();if(dom){if(m.mode!=null)st.mode=okMode(m.mode);return this.save()}
         if(m.beat!=null)st.beat=!!m.beat;
         const folk=st.players.filter(p=>!p.bot);
         if((m.seats===2||m.seats===4)&&m.seats!==st.seats&&folk.length<=m.seats){
@@ -3087,7 +3362,7 @@ export class Room extends DurableObject{
         }
         return this.save();
       }
-      if(m.t==='swap'&&!mc&&!dom&&!bg&&!ht&&!cb&&!ck&&!rv&&!ms&&st.seats===4){st.players.splice(1,0,st.players.pop());return this.save()} // the other three move one seat on
+      if(m.t==='swap'&&!mc&&!dom&&!bg&&!ht&&!cb&&!ck&&!rv&&!ms&&!fv&&st.seats===4){st.players.splice(1,0,st.players.pop());return this.save()} // the other three move one seat on
       if(m.t==='start')return this.deal();
       return;
     }
@@ -3163,7 +3438,7 @@ export class Room extends DurableObject{
 
 /* ---------- quick match: groups people who press the button within a few seconds of each other ---------- */
 // the games people can vote for on the home page. Only the counts are kept, never who voted
-const POLL=['solitaire','spades','reversi','morris','checkers','macao','tabinet','five','chess']; // Checkers, Spades, Macao, Tabinet, Reversi and Nine Men's Morris have been built; pages opened earlier may still send them
+const POLL=['solitaire','spades','reversi','morris','checkers','macao','tabinet','five','chess','spider','mancala']; // Checkers, Spades, Macao, Tabinet, Reversi, Nine Men's Morris, Solitaire and Five in a Row have been built; pages opened earlier may still send them
 export class Lobby extends DurableObject{
   queues={};
   lately=[];
