@@ -1464,5 +1464,15 @@ text:{"Theme":"Temă","Original":"Original","High contrast":"Contrast mare","Lig
 "Strong shots and lobs":"Lovituri puternice și loburi",
 "The higher the light is when you hit it, the flatter and faster it flies. Hit it at the top of its bounce to make it hard to return. A light hit low goes up as a slow, gentle lob.":"Cu cât lumina e mai sus când o lovești, cu atât zboară mai jos și mai repede. Lovește-o în vârful săriturii ca să fie greu de returnat. Lovită jos, lumina urcă într-un lob lent și blând.",
 "Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Table, Dame, Mahjong Solitaire și Bramble Walk merg și de la tastatură.",
-"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Table, Dame, Reversi, Țintar, Mahjong Solitaire și Bramble Walk merg și de la tastatură."
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Table, Dame, Reversi, Țintar, Mahjong Solitaire și Bramble Walk merg și de la tastatură.",
+// ----- home page groups -----
+"Continue playing":"Continuă jocul",
+"Games you left unfinished on this device.":"Jocurile lăsate neterminate pe acest dispozitiv.",
+"Today’s puzzles":"Puzzle-urile zilei",
+"Start here":"Începe de aici",
+"Card games":"Jocuri de cărți",
+"Tile games":"Jocuri cu piese",
+"Board games":"Jocuri de masă",
+"Quick games":"Jocuri rapide",
+"The biggest cards on Fuxi Games, for easy reading.":"Cele mai mari cărți de pe Fuxi Games, ușor de citit."
 }};

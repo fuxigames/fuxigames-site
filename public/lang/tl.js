@@ -1808,5 +1808,15 @@ text:{"Theme":"Tema",
 "Strong shots and lobs":"Malakas na tira at lob",
 "The higher the light is when you hit it, the flatter and faster it flies. Hit it at the top of its bounce to make it hard to return. A light hit low goes up as a slow, gentle lob.":"Habang mas mataas ang ilaw kapag tinamaan mo, mas patag at mabilis itong lilipad. Tamaan ito sa tuktok ng talbog para mahirap ibalik. Ang ilaw na tinamaan nang mababa ay aangat bilang mabagal at banayad na lob.",
 "Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Puwede ring laruin gamit ang keyboard ang Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dama, Mahjong Solitaire at Bramble Walk.",
-"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Puwede ring laruin gamit ang keyboard ang Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dama, Reversi, Nine Men’s Morris, Mahjong Solitaire at Bramble Walk."
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Puwede ring laruin gamit ang keyboard ang Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dama, Reversi, Nine Men’s Morris, Mahjong Solitaire at Bramble Walk.",
+// ----- home page groups -----
+"Continue playing":"Ituloy ang laro",
+"Games you left unfinished on this device.":"Mga larong hindi mo natapos sa device na ito.",
+"Today’s puzzles":"Mga palaisipan ngayong araw",
+"Start here":"Dito magsimula",
+"Card games":"Mga laro ng baraha",
+"Tile games":"Mga laro ng tile",
+"Board games":"Mga board game",
+"Quick games":"Mabibilis na laro",
+"The biggest cards on Fuxi Games, for easy reading.":"Ang pinakamalalaking baraha sa Fuxi Games, madaling basahin."
 }};

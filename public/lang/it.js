@@ -1817,5 +1817,15 @@ text:{"Theme":"Tema","Original":"Originale","High contrast":"Alto contrasto","Li
 "Strong shots and lobs":"Colpi forti e pallonetti",
 "The higher the light is when you hit it, the flatter and faster it flies. Hit it at the top of its bounce to make it hard to return. A light hit low goes up as a slow, gentle lob.":"Più la luce è alta quando la colpisci, più vola tesa e veloce. Colpiscila in cima al rimbalzo per renderla difficile da rimandare. Colpita bassa, sale in un pallonetto lento e morbido.",
 "Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dama, Mahjong Solitaire e Bramble Walk si giocano anche con la tastiera.",
-"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dama, Reversi, Mulino, Mahjong Solitaire e Bramble Walk si giocano anche con la tastiera."
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dama, Reversi, Mulino, Mahjong Solitaire e Bramble Walk si giocano anche con la tastiera.",
+// ----- home page groups -----
+"Continue playing":"Continua a giocare",
+"Games you left unfinished on this device.":"Le partite lasciate a metà su questo dispositivo.",
+"Today’s puzzles":"I rompicapi di oggi",
+"Start here":"Per iniziare",
+"Card games":"Giochi di carte",
+"Tile games":"Giochi di tessere",
+"Board games":"Giochi da tavolo",
+"Quick games":"Giochi veloci",
+"The biggest cards on Fuxi Games, for easy reading.":"Le carte più grandi di Fuxi Games, facili da leggere."
 }};

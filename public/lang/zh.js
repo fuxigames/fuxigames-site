@@ -1805,5 +1805,15 @@ text:{"Theme":"主题","Original":"原版","High contrast":"高对比度","Light
 "Strong shots and lobs":"强力球和高吊球",
 "The higher the light is when you hit it, the flatter and faster it flies. Hit it at the top of its bounce to make it hard to return. A light hit low goes up as a slow, gentle lob.":"击球时光球越高，飞得越平越快。在弹起的最高点击球，对方就很难接回来。光球很低时击打，会变成又慢又柔和的高吊球。",
 "Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce、Șeptică、红心大战、黑桃王、惠斯特、Canasta、Macao、Tabinet、Rentz、Paddle Duel、Lantern Moon、Firefly Lob、克里比奇、多米诺骨牌、双陆棋、西洋跳棋、麻将接龙和 Bramble Walk 也可以用键盘操作。",
-"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce、Șeptică、红心大战、黑桃王、惠斯特、Canasta、Macao、Tabinet、Rentz、Paddle Duel、Lantern Moon、Firefly Lob、克里比奇、多米诺骨牌、双陆棋、西洋跳棋、黑白棋、九子棋、麻将接龙和 Bramble Walk 也可以用键盘操作。"
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce、Șeptică、红心大战、黑桃王、惠斯特、Canasta、Macao、Tabinet、Rentz、Paddle Duel、Lantern Moon、Firefly Lob、克里比奇、多米诺骨牌、双陆棋、西洋跳棋、黑白棋、九子棋、麻将接龙和 Bramble Walk 也可以用键盘操作。",
+// ----- home page groups -----
+"Continue playing":"继续游戏",
+"Games you left unfinished on this device.":"在这台设备上没有下完的游戏。",
+"Today’s puzzles":"今日谜题",
+"Start here":"从这里开始",
+"Card games":"纸牌游戏",
+"Tile games":"牌块游戏",
+"Board games":"棋盘游戏",
+"Quick games":"休闲小游戏",
+"The biggest cards on Fuxi Games, for easy reading.":"Fuxi Games 上最大的纸牌，看得清清楚楚。"
 }};

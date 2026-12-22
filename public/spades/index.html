@@ -213,7 +213,7 @@ html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-the
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',tr:'Türkçe',pl:'Polski',tl:'Filipino',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'030781d3',es:'2e412b9b',fr:'1de8f119',id:'8aa1b856',it:'cfe337d0',pl:'c954fe62',pt:'0898133a',ro:'ea51e27f',tl:'cc96e6ce',tr:'b62dc135',zh:'af6b8df0'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'2c35f408',es:'a5791055',fr:'68a49724',id:'be526cf5',it:'2c338d33',pl:'468a6132',pt:'6afb2f09',ro:'810b92a4',tl:'8824a8b7',tr:'c2b2da1b',zh:'f516e52c'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const n=(navigator.language||'').toLowerCase(),l=/^(fil|tl)\b/.test(n)?'tl':n.slice(0,2);return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');

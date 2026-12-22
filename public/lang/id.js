@@ -1805,5 +1805,15 @@ text:{"Theme":"Tema","Original":"Asli","High contrast":"Kontras tinggi","Light c
 "Strong shots and lobs":"Pukulan keras dan lob",
 "The higher the light is when you hit it, the flatter and faster it flies. Hit it at the top of its bounce to make it hard to return. A light hit low goes up as a slow, gentle lob.":"Makin tinggi cahaya saat dipukul, makin datar dan cepat terbangnya. Pukul di puncak pantulan agar sulit dikembalikan. Cahaya yang dipukul rendah naik menjadi lob yang pelan dan lembut.",
 "Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dam, Mahjong Solitaire, dan Bramble Walk juga bisa dimainkan dengan keyboard.",
-"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dam, Reversi, Nine Men’s Morris, Mahjong Solitaire, dan Bramble Walk juga bisa dimainkan dengan keyboard."
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dam, Reversi, Nine Men’s Morris, Mahjong Solitaire, dan Bramble Walk juga bisa dimainkan dengan keyboard.",
+// ----- home page groups -----
+"Continue playing":"Lanjutkan bermain",
+"Games you left unfinished on this device.":"Permainan yang belum selesai di perangkat ini.",
+"Today’s puzzles":"Teka-teki hari ini",
+"Start here":"Mulai dari sini",
+"Card games":"Permainan kartu",
+"Tile games":"Permainan ubin",
+"Board games":"Permainan papan",
+"Quick games":"Permainan singkat",
+"The biggest cards on Fuxi Games, for easy reading.":"Kartu terbesar di Fuxi Games, mudah dibaca."
 }};

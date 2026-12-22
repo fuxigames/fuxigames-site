@@ -1808,5 +1808,15 @@ text:{"Theme":"Motyw",
 "Strong shots and lobs":"Mocne uderzenia i loby",
 "The higher the light is when you hit it, the flatter and faster it flies. Hit it at the top of its bounce to make it hard to return. A light hit low goes up as a slow, gentle lob.":"Im wyżej jest światło, gdy je odbijasz, tym płaściej i szybciej leci. Uderz je na szczycie odbicia, a trudno będzie je oddać. Odbite nisko wznosi się jako powolny, łagodny lob.",
 "Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"W Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Tryktraka, Warcaby, Mahjong Solitaire i Bramble Walk można grać też klawiaturą.",
-"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"W Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Tryktraka, Warcaby, Reversi, Młynka, Mahjong Solitaire i Bramble Walk można grać też klawiaturą."
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"W Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Tryktraka, Warcaby, Reversi, Młynka, Mahjong Solitaire i Bramble Walk można grać też klawiaturą.",
+// ----- home page groups -----
+"Continue playing":"Graj dalej",
+"Games you left unfinished on this device.":"Gry nieukończone na tym urządzeniu.",
+"Today’s puzzles":"Dzisiejsze łamigłówki",
+"Start here":"Zacznij tutaj",
+"Card games":"Gry karciane",
+"Tile games":"Gry z płytkami",
+"Board games":"Gry planszowe",
+"Quick games":"Szybkie gry",
+"The biggest cards on Fuxi Games, for easy reading.":"Największe karty w Fuxi Games, łatwe do odczytania."
 }};

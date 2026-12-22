@@ -1805,5 +1805,15 @@ text:{"Theme":"Design","Original":"Original","High contrast":"Hoher Kontrast","L
 "Strong shots and lobs":"Starke Schläge und Lobs",
 "The higher the light is when you hit it, the flatter and faster it flies. Hit it at the top of its bounce to make it hard to return. A light hit low goes up as a slow, gentle lob.":"Je höher das Licht beim Schlag ist, desto flacher und schneller fliegt es. Triff es am höchsten Punkt des Aufsprungs, dann ist es schwer zurückzuspielen. Tief getroffen steigt es als langsamer, sanfter Lob.",
 "Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dame, Mahjong Solitaire und Bramble Walk lassen sich auch mit der Tastatur spielen.",
-"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dame, Reversi, Mühle, Mahjong Solitaire und Bramble Walk lassen sich auch mit der Tastatur spielen."
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dame, Reversi, Mühle, Mahjong Solitaire und Bramble Walk lassen sich auch mit der Tastatur spielen.",
+// ----- home page groups -----
+"Continue playing":"Weiterspielen",
+"Games you left unfinished on this device.":"Spiele, die du auf diesem Gerät nicht beendet hast.",
+"Today’s puzzles":"Die Rätsel des Tages",
+"Start here":"Hier anfangen",
+"Card games":"Kartenspiele",
+"Tile games":"Spiele mit Steinen",
+"Board games":"Brettspiele",
+"Quick games":"Schnelle Spiele",
+"The biggest cards on Fuxi Games, for easy reading.":"Die größten Karten auf Fuxi Games, leicht zu lesen."
 }};
