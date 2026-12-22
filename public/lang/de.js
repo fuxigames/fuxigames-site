@@ -1784,5 +1784,26 @@ text:{"Theme":"Design","Original":"Original","High contrast":"Hoher Kontrast","L
 "Keep the moon garden safe with a lantern, alone at your own pace.":"Schütze den Mondgarten mit einer Laterne, allein und in deinem Tempo.",
 "Three speeds":"Drei Tempi",
 "Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Domino, Backgammon, Dame, Mahjong Solitaire und Bramble Walk lassen sich auch mit der Tastatur spielen.",
-"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Domino, Backgammon, Dame, Reversi, Mühle, Mahjong Solitaire und Bramble Walk lassen sich auch mit der Tastatur spielen."
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Domino, Backgammon, Dame, Reversi, Mühle, Mahjong Solitaire und Bramble Walk lassen sich auch mit der Tastatur spielen.",
+// ----- Firefly Lob -----
+"First to {#} points. Tap the court or press a key while the light is on your side.":"Wer zuerst $1 Punkte hat. Tippe aufs Feld oder drück eine Taste, solange das Licht auf deiner Seite ist.",
+"Firefly Lob":"Firefly Lob",
+"Firefly Lob: free court game with a glowing light":"Firefly Lob: kostenloses Spielfeld-Spiel mit leuchtendem Licht",
+"Play Firefly Lob":"Firefly Lob spielen",
+"How to play Firefly Lob":"So spielt man Firefly Lob",
+"Send the light over the net":"Schick das Licht übers Netz",
+"Send the glowing light over the net. Free.":"Schick das leuchtende Licht übers Netz. Kostenlos.",
+"Send a glowing light over the net, against the computer or a friend.":"Schick ein leuchtendes Licht übers Netz, gegen den Computer oder einen Freund.",
+"Send the light back over the net before it bounces twice on your side.":"Schick das Licht übers Netz zurück, bevor es auf deiner Seite zweimal aufspringt.",
+"The computer plays for a player who does nothing for":"Der Computer spielt für jemanden, der nichts tut, nach",
+"Each player has one side of the net.":"Jeder Spieler hat eine Seite des Netzes.",
+"While the light is on your side, send it back over the net.":"Solange das Licht auf deiner Seite ist, schick es übers Netz zurück.",
+"If it bounces twice on your side, or bounces once and leaves your end of the court, the other player scores a point.":"Springt es auf deiner Seite zweimal auf oder einmal und verlässt dann dein Spielfeldende, bekommt der andere einen Punkt.",
+"Hitting":"Schlagen",
+"Tap your half of the court or click it. With one player, the whole court is yours. On a keyboard, player 1 uses A, S, D or W, and player 2 the arrow keys or Enter.":"Tippe auf deine Spielfeldhälfte oder klick darauf. Allein gehört dir das ganze Feld. Auf der Tastatur nimmt Spieler 1 A, S, D oder W und Spieler 2 die Pfeiltasten oder Enter.",
+"A ring around the light shows that you can hit it now. Each point starts by itself.":"Ein Ring um das Licht zeigt, dass du es jetzt schlagen kannst. Jeder Punkt beginnt von selbst.",
+"Strong shots and lobs":"Starke Schläge und Lobs",
+"The higher the light is when you hit it, the flatter and faster it flies. Hit it at the top of its bounce to make it hard to return. A light hit low goes up as a slow, gentle lob.":"Je höher das Licht beim Schlag ist, desto flacher und schneller fliegt es. Triff es am höchsten Punkt des Aufsprungs, dann ist es schwer zurückzuspielen. Tief getroffen steigt es als langsamer, sanfter Lob.",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dame, Mahjong Solitaire und Bramble Walk lassen sich auch mit der Tastatur spielen.",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dame, Reversi, Mühle, Mahjong Solitaire und Bramble Walk lassen sich auch mit der Tastatur spielen."
 }};

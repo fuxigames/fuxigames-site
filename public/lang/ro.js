@@ -1443,5 +1443,26 @@ text:{"Theme":"Temă","Original":"Original","High contrast":"Contrast mare","Lig
 "Keep the moon garden safe with a lantern, alone at your own pace.":"Păzești grădina lunii cu un felinar, singur, în ritmul tău.",
 "Three speeds":"Trei viteze",
 "Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Domino, Table, Dame, Mahjong Solitaire și Bramble Walk merg și de la tastatură.",
-"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Domino, Table, Dame, Reversi, Țintar, Mahjong Solitaire și Bramble Walk merg și de la tastatură."
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Domino, Table, Dame, Reversi, Țintar, Mahjong Solitaire și Bramble Walk merg și de la tastatură.",
+// ----- Firefly Lob -----
+"First to {#} points. Tap the court or press a key while the light is on your side.":"Primul la $1 puncte. Atinge terenul sau apasă o tastă cât lumina e pe partea ta.",
+"Firefly Lob":"Firefly Lob",
+"Firefly Lob: free court game with a glowing light":"Firefly Lob: joc gratuit de teren cu o lumină strălucitoare",
+"Play Firefly Lob":"Joacă Firefly Lob",
+"How to play Firefly Lob":"Cum se joacă Firefly Lob",
+"Send the light over the net":"Trimite lumina peste fileu",
+"Send the glowing light over the net. Free.":"Trimite lumina strălucitoare peste fileu. Gratuit.",
+"Send a glowing light over the net, against the computer or a friend.":"Trimiți o lumină peste fileu, împotriva calculatorului sau a unui prieten.",
+"Send the light back over the net before it bounces twice on your side.":"Trimite lumina înapoi peste fileu înainte să sară de două ori pe partea ta.",
+"The computer plays for a player who does nothing for":"Calculatorul joacă pentru un jucător care nu face nimic timp de",
+"Each player has one side of the net.":"Fiecare jucător are o parte a fileului.",
+"While the light is on your side, send it back over the net.":"Cât lumina e pe partea ta, trimite-o înapoi peste fileu.",
+"If it bounces twice on your side, or bounces once and leaves your end of the court, the other player scores a point.":"Dacă sare de două ori pe partea ta, sau sare o dată și iese din capătul tău de teren, celălalt jucător primește un punct.",
+"Hitting":"Lovitura",
+"Tap your half of the court or click it. With one player, the whole court is yours. On a keyboard, player 1 uses A, S, D or W, and player 2 the arrow keys or Enter.":"Atinge jumătatea ta de teren sau dă clic pe ea. Când joci singur, tot terenul e al tău. La tastatură, jucătorul 1 folosește A, S, D sau W, iar jucătorul 2 săgețile sau Enter.",
+"A ring around the light shows that you can hit it now. Each point starts by itself.":"Un cerc în jurul luminii arată că o poți lovi acum. Fiecare punct începe singur.",
+"Strong shots and lobs":"Lovituri puternice și loburi",
+"The higher the light is when you hit it, the flatter and faster it flies. Hit it at the top of its bounce to make it hard to return. A light hit low goes up as a slow, gentle lob.":"Cu cât lumina e mai sus când o lovești, cu atât zboară mai jos și mai repede. Lovește-o în vârful săriturii ca să fie greu de returnat. Lovită jos, lumina urcă într-un lob lent și blând.",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Table, Dame, Mahjong Solitaire și Bramble Walk merg și de la tastatură.",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Table, Dame, Reversi, Țintar, Mahjong Solitaire și Bramble Walk merg și de la tastatură."
 }};

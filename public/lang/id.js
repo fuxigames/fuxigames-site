@@ -1784,5 +1784,26 @@ text:{"Theme":"Tema","Original":"Asli","High contrast":"Kontras tinggi","Light c
 "Keep the moon garden safe with a lantern, alone at your own pace.":"Jaga taman bulan dengan lentera, sendirian dan sesuai temponmu.",
 "Three speeds":"Tiga kecepatan",
 "Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Domino, Backgammon, Dam, Mahjong Solitaire, dan Bramble Walk juga bisa dimainkan dengan keyboard.",
-"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Domino, Backgammon, Dam, Reversi, Nine Men’s Morris, Mahjong Solitaire, dan Bramble Walk juga bisa dimainkan dengan keyboard."
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Domino, Backgammon, Dam, Reversi, Nine Men’s Morris, Mahjong Solitaire, dan Bramble Walk juga bisa dimainkan dengan keyboard.",
+// ----- Firefly Lob -----
+"First to {#} points. Tap the court or press a key while the light is on your side.":"Yang pertama mencapai $1 poin. Ketuk lapangan atau tekan tombol saat cahaya ada di sisimu.",
+"Firefly Lob":"Firefly Lob",
+"Firefly Lob: free court game with a glowing light":"Firefly Lob: game lapangan gratis dengan cahaya bersinar",
+"Play Firefly Lob":"Main Firefly Lob",
+"How to play Firefly Lob":"Cara bermain Firefly Lob",
+"Send the light over the net":"Kirim cahaya melewati net",
+"Send the glowing light over the net. Free.":"Kirim cahaya bersinar melewati net. Gratis.",
+"Send a glowing light over the net, against the computer or a friend.":"Kirim cahaya bersinar melewati net, melawan komputer atau teman.",
+"Send the light back over the net before it bounces twice on your side.":"Kembalikan cahaya melewati net sebelum memantul dua kali di sisimu.",
+"The computer plays for a player who does nothing for":"Komputer bermain untuk pemain yang diam selama",
+"Each player has one side of the net.":"Setiap pemain punya satu sisi net.",
+"While the light is on your side, send it back over the net.":"Saat cahaya ada di sisimu, kembalikan melewati net.",
+"If it bounces twice on your side, or bounces once and leaves your end of the court, the other player scores a point.":"Jika memantul dua kali di sisimu, atau memantul sekali lalu keluar dari ujung lapanganmu, pemain lain dapat satu poin.",
+"Hitting":"Memukul",
+"Tap your half of the court or click it. With one player, the whole court is yours. On a keyboard, player 1 uses A, S, D or W, and player 2 the arrow keys or Enter.":"Ketuk atau klik separuh lapanganmu. Jika bermain sendiri, seluruh lapangan milikmu. Dengan keyboard, pemain 1 memakai A, S, D, atau W, dan pemain 2 tombol panah atau Enter.",
+"A ring around the light shows that you can hit it now. Each point starts by itself.":"Lingkaran di sekitar cahaya menandakan kamu bisa memukulnya sekarang. Setiap poin dimulai sendiri.",
+"Strong shots and lobs":"Pukulan keras dan lob",
+"The higher the light is when you hit it, the flatter and faster it flies. Hit it at the top of its bounce to make it hard to return. A light hit low goes up as a slow, gentle lob.":"Makin tinggi cahaya saat dipukul, makin datar dan cepat terbangnya. Pukul di puncak pantulan agar sulit dikembalikan. Cahaya yang dipukul rendah naik menjadi lob yang pelan dan lembut.",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dam, Mahjong Solitaire, dan Bramble Walk juga bisa dimainkan dengan keyboard.",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dam, Reversi, Nine Men’s Morris, Mahjong Solitaire, dan Bramble Walk juga bisa dimainkan dengan keyboard."
 }};

@@ -1784,5 +1784,26 @@ text:{"Theme":"主题","Original":"原版","High contrast":"高对比度","Light
 "Keep the moon garden safe with a lantern, alone at your own pace.":"独自用灯笼守护月亮花园，节奏由你掌握。",
 "Three speeds":"三种速度",
 "Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce、Șeptică、红心大战、黑桃王、惠斯特、Canasta、Macao、Tabinet、Rentz、Paddle Duel、Lantern Moon、克里比奇、多米诺骨牌、双陆棋、西洋跳棋、麻将接龙和 Bramble Walk 也可以用键盘操作。",
-"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce、Șeptică、红心大战、黑桃王、惠斯特、Canasta、Macao、Tabinet、Rentz、Paddle Duel、Lantern Moon、克里比奇、多米诺骨牌、双陆棋、西洋跳棋、黑白棋、九子棋、麻将接龙和 Bramble Walk 也可以用键盘操作。"
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce、Șeptică、红心大战、黑桃王、惠斯特、Canasta、Macao、Tabinet、Rentz、Paddle Duel、Lantern Moon、克里比奇、多米诺骨牌、双陆棋、西洋跳棋、黑白棋、九子棋、麻将接龙和 Bramble Walk 也可以用键盘操作。",
+// ----- Firefly Lob -----
+"First to {#} points. Tap the court or press a key while the light is on your side.":"先得 $1 分者胜。光球在你这边时，点一下球场或按一个键。",
+"Firefly Lob":"Firefly Lob",
+"Firefly Lob: free court game with a glowing light":"Firefly Lob：免费球场游戏，发光的小光球",
+"Play Firefly Lob":"玩 Firefly Lob",
+"How to play Firefly Lob":"Firefly Lob 怎么玩",
+"Send the light over the net":"把光球送过网",
+"Send the glowing light over the net. Free.":"把发光的小光球送过网。免费。",
+"Send a glowing light over the net, against the computer or a friend.":"把发光的小光球送过网，对手可以是电脑或朋友。",
+"Send the light back over the net before it bounces twice on your side.":"在光球在你这边弹两次之前，把它打回网的另一边。",
+"The computer plays for a player who does nothing for":"玩家多久没有操作时由电脑代打",
+"Each player has one side of the net.":"网的两边各属于一名玩家。",
+"While the light is on your side, send it back over the net.":"光球在你这边时，把它打回网的另一边。",
+"If it bounces twice on your side, or bounces once and leaves your end of the court, the other player scores a point.":"如果它在你这边弹两次，或弹一次后从你这端出界，对方得一分。",
+"Hitting":"击球",
+"Tap your half of the court or click it. With one player, the whole court is yours. On a keyboard, player 1 uses A, S, D or W, and player 2 the arrow keys or Enter.":"点一下或单击你那半边球场。一个人玩时，整个球场都归你。用键盘时，玩家 1 按 A、S、D 或 W，玩家 2 按方向键或回车键。",
+"A ring around the light shows that you can hit it now. Each point starts by itself.":"光球周围出现圆圈时，就可以击球了。每一分都会自动开始。",
+"Strong shots and lobs":"强力球和高吊球",
+"The higher the light is when you hit it, the flatter and faster it flies. Hit it at the top of its bounce to make it hard to return. A light hit low goes up as a slow, gentle lob.":"击球时光球越高，飞得越平越快。在弹起的最高点击球，对方就很难接回来。光球很低时击打，会变成又慢又柔和的高吊球。",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce、Șeptică、红心大战、黑桃王、惠斯特、Canasta、Macao、Tabinet、Rentz、Paddle Duel、Lantern Moon、Firefly Lob、克里比奇、多米诺骨牌、双陆棋、西洋跳棋、麻将接龙和 Bramble Walk 也可以用键盘操作。",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce、Șeptică、红心大战、黑桃王、惠斯特、Canasta、Macao、Tabinet、Rentz、Paddle Duel、Lantern Moon、Firefly Lob、克里比奇、多米诺骨牌、双陆棋、西洋跳棋、黑白棋、九子棋、麻将接龙和 Bramble Walk 也可以用键盘操作。"
 }};
