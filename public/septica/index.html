@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Șeptică, with playing cards">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Șeptică", "url": "https://fuxi.games/septica/", "description": "Play the card game Șeptică online free, with large, clear cards. For two players or four in pairs, against the computer or with friends. No account.", "image": "https://fuxi.games/share/septica.jpg", "inLanguage": ["en", "de", "es", "fr", "id", "it", "pt", "ro", "tr", "zh"], "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "GameApplication", "playMode": ["https://schema.org/SinglePlayer", "https://schema.org/MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Fuxi Games", "url": "https://fuxi.games/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Șeptică", "url": "https://fuxi.games/septica/", "description": "Play the card game Șeptică online free, with large, clear cards. For two players or four in pairs, against the computer or with friends. No account.", "image": "https://fuxi.games/share/septica.jpg", "inLanguage": ["en", "de", "es", "fr", "id", "it", "pl", "pt", "ro", "tr", "zh"], "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "GameApplication", "playMode": ["https://schema.org/SinglePlayer", "https://schema.org/MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Fuxi Games", "url": "https://fuxi.games/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuxi Games", "item": "https://fuxi.games/"}, {"@type": "ListItem", "position": 2, "name": "Șeptică", "item": "https://fuxi.games/septica/"}]}</script>
 <link rel="icon" href="/septica.svg" type="image/svg+xml">
 <style>
@@ -215,8 +215,8 @@ html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-the
 // the chosen language, and its dictionary before anything is drawn
 window.FXT={};
 const FXL={
-names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',tr:'Türkçe',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'0a956bf7',es:'2b2fca1e',fr:'db5299fb',id:'609e9afc',it:'3d73fff3',pt:'335b9584',ro:'86c3122d',tr:'a5132a5f',zh:'d9d8f8a5'})[l],
+names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',tr:'Türkçe',pl:'Polski',id:'Bahasa Indonesia',zh:'中文'},
+file:l=>'/lang/'+l+'.js?v='+({de:'0a956bf7',es:'2b2fca1e',fr:'db5299fb',id:'609e9afc',it:'3d73fff3',pl:'cba498ca',pt:'335b9584',ro:'86c3122d',tr:'a5132a5f',zh:'d9d8f8a5'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const l=(navigator.language||'').slice(0,2).toLowerCase();return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -230,7 +230,7 @@ if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\
 (()=>{
 const NAMES=FXL.names,KEY='fuxi-lang';
 let lang=FXL.first();if(lang!=='en'&&!FXT[lang])lang='en'; // the dictionary did not arrive
-const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1},made={},miss=new Set();
+const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1,pl:n=>n===1?0:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?1:2},made={},miss=new Set();
 const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
 function book(l){
   if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name,cards:d.cards};
@@ -276,7 +276,7 @@ function walk(n){
   if(n.matches('.fxlang')&&!n.firstChild||n.querySelector('.fxlang:empty'))buttons();
   attrs(n);const w=document.createTreeWalker(n,5);let x;while(x=w.nextNode())x.nodeType===3?text(x):x.attributes.length&&attrs(x);
 }
-const LABEL={ro:'Limba',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua',pt:'Idioma',tr:'Dil',id:'Bahasa',zh:'语言'};
+const LABEL={ro:'Limba',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua',pt:'Idioma',tr:'Dil',pl:'Język',id:'Bahasa',zh:'语言'};
 function buttons(){
   for(const e of document.querySelectorAll('.fxlang')){e.setAttribute('translate','no');
     if(!e.firstChild)e.innerHTML=`<select data-fxlang>${Object.keys(NAMES).map(k=>`<option lang="${k}" value="${k}">${NAMES[k]}</option>`).join('')}</select>`;
