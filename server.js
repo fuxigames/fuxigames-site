@@ -1,5 +1,5 @@
-// Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera, Cruce, Dominoes, Backgammon, Hearts, Cribbage, Șeptică, Checkers, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Reversi, Nine Men's Morris and Five in a Row.
-// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce), dominoes/rules.js (Dominoes), backgammon/rules.js (Backgammon), hearts/rules.js (Hearts), cribbage/rules.js (Cribbage), septica/rules.js (Șeptică), checkers/rules.js (Checkers), spades/rules.js (Spades), whist/rules.js (Whist), canasta/rules.js (Canasta), macao/rules.js (Macao), tabinet/rules.js (Tabinet), rentz/rules.js (Rentz), reversi/rules.js (Reversi), morris/rules.js (Nine Men's Morris) and five-in-a-row/rules.js with fiverow/game.js (Five in a Row). Edit those, not the built copy.
+// Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera, Cruce, Dominoes, Backgammon, Hearts, Cribbage, Șeptică, Checkers, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Reversi, Nine Men's Morris, Five in a Row and Gin Rummy.
+// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce), dominoes/rules.js (Dominoes), backgammon/rules.js (Backgammon), hearts/rules.js (Hearts), cribbage/rules.js (Cribbage), septica/rules.js (Șeptică), checkers/rules.js (Checkers), spades/rules.js (Spades), whist/rules.js (Whist), canasta/rules.js (Canasta), macao/rules.js (Macao), tabinet/rules.js (Tabinet), rentz/rules.js (Rentz), reversi/rules.js (Reversi), morris/rules.js (Nine Men's Morris) five-in-a-row/rules.js with fiverow/game.js (Five in a Row) and gin-rummy/rules.js with ginrummy/game.js (Gin Rummy). Edit those, not the built copy.
 import {DurableObject} from 'cloudflare:workers';
 
 const WAIT=25000;           // quick match: the longest anyone waits for other players (4 seconds in the tests)
@@ -3011,20 +3011,719 @@ function autoMove(S,level){const q=choose(S,level);return q>=0&&play(S,q)}
 const coord=q=>FR.coordinateName(q%SIZE,q/SIZE|0);
 return{use:f=>{rnd=f},NAMES:BOTS,newGame,nextHand,play,autoMove};
 })();
+/* ---------- Gin Rummy: Milo's rules, unchanged. Each seat only sees its own hand ---------- */
+const GIN=(()=>{
+const module={exports:{}};
+/* Gin Rummy — pure rules engine and computer opponent.
+   Runs in the browser (window.GinRummy) and on the server
+   (module.exports). No DOM, no storage, no network in this file.
+   Randomness is injected: pass an rng function returning [0,1) to
+   createMatch / nextHand, or use makeRng(seed) for a seeded stream
+   (tests, and the server shuffle). Original code for fuxi.games.
+
+   Cards are ids 0-51, same encoding as the site's other card games:
+   suit = id / 13 | 0  (0 clubs, 1 diamonds, 2 spades, 3 hearts),
+   id % 13 is 0='2' ... 8='10', 9=J, 10=Q, 11=K, 12=A.
+   rankOf() returns 1 (ace, low) to 13 (king). Deadwood value is the
+   rank, capped at 10, ace counts 1.
+
+   Rules as implemented (classic, calm variant — see README):
+   10 cards each, one upcard starts the discard pile, non-dealer draws
+   first (no opening upcard-refusal round). Draw from stock or take the
+   top discard, then discard. Knock with deadwood 10 or less, gin with
+   0. Defender may lay off onto the knocker's melds (never against
+   gin). Gin bonus 25, undercut bonus 25. If a player draws from the
+   stock leaving only 2 stock cards and does not knock, the hand is a
+   draw and the same dealer redeals. The loser of a hand deals the
+   next one. First to the match target (100 or 200) wins the match.
+   No shutout/game bonuses. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.GinRummy = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var GIN_BONUS = 25;
+  var UNDERCUT_BONUS = 25;
+  var KNOCK_LIMIT = 10;
+  var STOCK_FLOOR = 2; // hand is a draw once the stock is down to this
+
+  function makeRng(seed) {
+    var s = (seed >>> 0) || 1;
+    return function () {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function suitOf(id) { return (id / 13) | 0; }
+  function rankOf(id) { var r = id % 13; return r === 12 ? 1 : r + 2; } // 1..13, ace low
+  function valueOf(id) { var r = rankOf(id); return r > 10 ? 10 : r; }
+  function other(p) { return p === 0 ? 1 : 0; }
+
+  /* ---------- melds and deadwood (the heart of the game) ---------- */
+
+  function isMeld(cards) {
+    if (!cards || cards.length < 3) return false;
+    var i, r0 = rankOf(cards[0]), s0 = suitOf(cards[0]);
+    var sameRank = true, sameSuit = true;
+    var ranks = [];
+    for (i = 0; i < cards.length; i++) {
+      if (rankOf(cards[i]) !== r0) sameRank = false;
+      if (suitOf(cards[i]) !== s0) sameSuit = false;
+      ranks.push(rankOf(cards[i]));
+    }
+    if (sameRank) return cards.length <= 4;
+    if (!sameSuit) return false;
+    ranks.sort(function (a, b) { return a - b; });
+    for (i = 1; i < ranks.length; i++) if (ranks[i] !== ranks[i - 1] + 1) return false;
+    return true; // ace is 1, so Q-K-A is not a run
+  }
+
+  /* Every meld contained in a hand, as arrays of card ids.
+     Sets come from rank groups, runs from consecutive same-suit ranks,
+     so this stays small even for 11 cards. */
+  function allMelds(hand) {
+    var melds = [], i, j, k;
+    var byRank = {}, bySuit = [[], [], [], []];
+    for (i = 0; i < hand.length; i++) {
+      var r = rankOf(hand[i]);
+      (byRank[r] = byRank[r] || []).push(hand[i]);
+      bySuit[suitOf(hand[i])].push(hand[i]);
+    }
+    for (var key in byRank) {
+      var g = byRank[key];
+      if (g.length >= 3) {
+        for (i = 0; i < g.length; i++)
+          for (j = i + 1; j < g.length; j++)
+            for (k = j + 1; k < g.length; k++)
+              melds.push([g[i], g[j], g[k]]);
+        if (g.length === 4) melds.push(g.slice());
+      }
+    }
+    for (var s = 0; s < 4; s++) {
+      var cards = bySuit[s].slice().sort(function (a, b) { return rankOf(a) - rankOf(b); });
+      // maximal consecutive stretches, then every sub-run of length >= 3
+      var start = 0;
+      for (i = 1; i <= cards.length; i++) {
+        if (i === cards.length || rankOf(cards[i]) !== rankOf(cards[i - 1]) + 1) {
+          for (j = start; j < i; j++)
+            for (k = j + 3; k <= i; k++)
+              melds.push(cards.slice(j, k));
+          start = i;
+        }
+      }
+    }
+    return melds;
+  }
+
+  var evalCache = {};
+  var evalCacheSize = 0;
+
+  /* Best possible arrangement of a hand: minimum deadwood, with the
+     melds and leftover deadwood cards that achieve it. Exact search
+     (bitmask DP over the meld list), so overlapping set/run choices
+     are resolved optimally. Ties prefer more melded cards. */
+  function evaluateHand(hand) {
+    var sorted = hand.slice().sort(function (a, b) { return a - b; });
+    var cacheKey = sorted.join(',');
+    var hit = evalCache[cacheKey];
+    if (hit) return cloneEval(hit);
+
+    var n = sorted.length;
+    var melds = allMelds(sorted);
+    var meldMasks = melds.map(function (m) {
+      var mask = 0;
+      m.forEach(function (id) { mask |= 1 << sorted.indexOf(id); });
+      return mask;
+    });
+    var meldsByCard = [];
+    for (var i = 0; i < n; i++) meldsByCard.push([]);
+    meldMasks.forEach(function (mask, mi) {
+      for (var b = 0; b < n; b++) if (mask & (1 << b)) meldsByCard[b].push(mi);
+    });
+
+    var size = 1 << n;
+    var best = new Array(size).fill(-1);   // min deadwood for mask
+    var choice = new Array(size).fill(-2); // -1 = leave lowest card dead, else meld index
+    best[0] = 0;
+    function solve(mask) {
+      if (best[mask] >= 0) return best[mask];
+      var low = 0;
+      while (!(mask & (1 << low))) low++;
+      // Option 1: lowest card stays deadwood.
+      var value = valueOf(sorted[low]) + solve(mask & ~(1 << low));
+      var pick = -1;
+      // Option 2: lowest card is in some meld.
+      var list = meldsByCard[low];
+      for (var t = 0; t < list.length; t++) {
+        var mm = meldMasks[list[t]];
+        if ((mm & mask) !== mm) continue;
+        var v = solve(mask & ~mm);
+        if (v < value) { value = v; pick = list[t]; }
+      }
+      best[mask] = value;
+      choice[mask] = pick;
+      return value;
+    }
+    var full = size - 1;
+    var deadwood = solve(full);
+
+    var outMelds = [], deadCards = [], mask = full;
+    while (mask) {
+      var low2 = 0;
+      while (!(mask & (1 << low2))) low2++;
+      var pick2 = choice[mask];
+      if (pick2 === -1) {
+        deadCards.push(sorted[low2]);
+        mask &= ~(1 << low2);
+      } else {
+        outMelds.push(melds[pick2].slice());
+        mask &= ~meldMasks[pick2];
+      }
+    }
+    var result = { deadwood: deadwood, melds: outMelds, deadwoodCards: deadCards };
+    if (evalCacheSize > 8000) { evalCache = {}; evalCacheSize = 0; }
+    evalCache[cacheKey] = cloneEval(result);
+    evalCacheSize++;
+    return result;
+  }
+  function cloneEval(e) {
+    return {
+      deadwood: e.deadwood,
+      melds: e.melds.map(function (m) { return m.slice(); }),
+      deadwoodCards: e.deadwoodCards.slice()
+    };
+  }
+  function deadwoodOf(hand) { return evaluateHand(hand).deadwood; }
+
+  /* Can these defender cards all be laid off onto the knocker's melds?
+     Each card must extend one meld: the fourth card of a set, or a
+     same-suit card continuing a run (chains allowed, e.g. 3 and 2
+     onto 4-5-6, and both ends at once). Assignment is searched, since
+     a card might fit a set or a run. */
+  function canLayOff(cards, knockerMelds) {
+    if (!cards.length) return true;
+    var assigned = knockerMelds.map(function () { return []; });
+    // Partial assignment: only prune on suit/rank clashes. A run being
+    // extended by a chain (2 and 3 onto 4-5-6) has a gap until both
+    // cards are placed, so consecutiveness is checked at the end.
+    function meldStillPossible(mi) {
+      var meld = knockerMelds[mi], extra = assigned[mi];
+      if (!extra.length) return true;
+      var isSet = rankOf(meld[0]) === rankOf(meld[1]);
+      var i;
+      if (isSet) {
+        if (meld.length + extra.length > 4) return false;
+        for (i = 0; i < extra.length; i++) if (rankOf(extra[i]) !== rankOf(meld[0])) return false;
+        return true;
+      }
+      var seen = {};
+      meld.forEach(function (id) { seen[rankOf(id)] = true; });
+      for (i = 0; i < extra.length; i++) {
+        if (suitOf(extra[i]) !== suitOf(meld[0])) return false;
+        if (seen[rankOf(extra[i])]) return false;
+        seen[rankOf(extra[i])] = true;
+      }
+      return true;
+    }
+    function meldComplete(mi) {
+      var meld = knockerMelds[mi], extra = assigned[mi];
+      if (!extra.length) return true;
+      var isSet = rankOf(meld[0]) === rankOf(meld[1]);
+      if (isSet) return meldStillPossible(mi);
+      var ranks = meld.concat(extra).map(rankOf).sort(function (a, b) { return a - b; });
+      for (var i = 1; i < ranks.length; i++)
+        if (ranks[i] !== ranks[i - 1] + 1) return false;
+      return true;
+    }
+    function place(idx) {
+      if (idx === cards.length)
+        return knockerMelds.every(function (_, mi) { return meldComplete(mi); });
+      for (var mi = 0; mi < knockerMelds.length; mi++) {
+        assigned[mi].push(cards[idx]);
+        if (meldStillPossible(mi) && place(idx + 1)) return true;
+        assigned[mi].pop();
+      }
+      return false;
+    }
+    return place(0);
+  }
+
+  /* Defender's best outcome against a knock (not gin): choose melds
+     and layoff cards together to minimise remaining deadwood.
+     Only cards that could plausibly lay off are tried as layoff
+     candidates; every subset of those is checked exactly. */
+  function defendHand(hand, knockerMelds) {
+    var candidates = hand.filter(function (id) {
+      return knockerMelds.some(function (meld) {
+        var isSet = rankOf(meld[0]) === rankOf(meld[1]);
+        return isSet ? rankOf(id) === rankOf(meld[0]) : suitOf(id) === suitOf(meld[0]);
+      });
+    });
+    var bestResult = null;
+    var subsets = 1 << candidates.length;
+    for (var s = 0; s < subsets; s++) {
+      var layoff = [];
+      for (var b = 0; b < candidates.length; b++)
+        if (s & (1 << b)) layoff.push(candidates[b]);
+      if (layoff.length && !canLayOff(layoff, knockerMelds)) continue;
+      var rest = hand.filter(function (id) { return layoff.indexOf(id) === -1; });
+      var ev = evaluateHand(rest);
+      if (!bestResult || ev.deadwood < bestResult.deadwood ||
+          (ev.deadwood === bestResult.deadwood && layoff.length > bestResult.layoff.length)) {
+        bestResult = {
+          deadwood: ev.deadwood,
+          melds: ev.melds,
+          deadwoodCards: ev.deadwoodCards,
+          layoff: layoff
+        };
+      }
+    }
+    return bestResult;
+  }
+
+  /* ---------- match / hand state ---------- */
+
+  function shuffledDeck(rng) {
+    var deck = [];
+    for (var i = 0; i < 52; i++) deck.push(i);
+    for (var j = deck.length - 1; j > 0; j--) {
+      var k = Math.floor(rng() * (j + 1));
+      var t = deck[j]; deck[j] = deck[k]; deck[k] = t;
+    }
+    return deck;
+  }
+
+  function dealHand(state, rng) {
+    var deck = shuffledDeck(rng);
+    state.hands = [[], []];
+    for (var i = 0; i < 10; i++) {
+      state.hands[other(state.dealer)].push(deck.pop());
+      state.hands[state.dealer].push(deck.pop());
+    }
+    state.discardPile = [deck.pop()]; // the upcard
+    state.stock = deck;
+    state.turn = other(state.dealer); // non-dealer draws first
+    state.phase = 'draw';             // 'draw' | 'discard' | 'handOver' | 'matchOver'
+    state.drawnCard = null;           // card just drawn this turn
+    state.drawnFrom = null;           // 'stock' | 'discard'
+    state.turnCount = 0;
+    state.takenDiscards = [[], []];  // public: cards each player took from the pile
+    state.result = null;
+    return state;
+  }
+
+  function createMatch(options, rng) {
+    options = options || {};
+    rng = rng || Math.random;
+    var state = {
+      target: options.target === 200 ? 200 : 100,
+      scores: [0, 0],
+      dealer: options.dealer === 0 ? 0 : 1, // default: Otto deals, you draw first
+      handNumber: 1,
+      hands: [[], []], stock: [], discardPile: [],
+      turn: 0, phase: 'draw', drawnCard: null, drawnFrom: null,
+      turnCount: 0, takenDiscards: [[], []], result: null,
+      matchWinner: null
+    };
+    return dealHand(state, rng);
+  }
+
+  /* Start the next hand after a hand (not the match) has ended.
+     Loser deals; after a drawn hand the same dealer redeals. */
+  function nextHand(state, rng) {
+    if (state.phase === 'matchOver') return { ok: false, error: 'match-over' };
+    if (state.phase !== 'handOver') return { ok: false, error: 'hand-not-over' };
+    rng = rng || Math.random;
+    if (state.result && state.result.winner !== null && state.result.winner !== undefined)
+      state.dealer = other(state.result.winner);
+    state.handNumber++;
+    dealHand(state, rng);
+    return { ok: true, dealer: state.dealer };
+  }
+
+  function topDiscard(state) {
+    return state.discardPile.length ? state.discardPile[state.discardPile.length - 1] : null;
+  }
+
+  function drawCard(state, player, source) {
+    if (state.phase === 'handOver' || state.phase === 'matchOver')
+      return { ok: false, error: 'hand-over' };
+    if (state.phase !== 'draw') return { ok: false, error: 'not-draw-phase' };
+    if (player !== state.turn) return { ok: false, error: 'not-your-turn' };
+    var card;
+    if (source === 'discard') {
+      if (!state.discardPile.length) return { ok: false, error: 'discard-empty' };
+      card = state.discardPile.pop();
+      state.takenDiscards[player].push(card);
+    } else if (source === 'stock') {
+      if (!state.stock.length) return { ok: false, error: 'stock-empty' };
+      card = state.stock.pop();
+    } else {
+      return { ok: false, error: 'bad-source' };
+    }
+    state.hands[player].push(card);
+    state.drawnCard = card;
+    state.drawnFrom = source;
+    state.phase = 'discard';
+    return { ok: true, card: card, source: source, stockLeft: state.stock.length };
+  }
+
+  function scoreKnock(state, knocker, discard) {
+    var defender = other(knocker);
+    var kEv = evaluateHand(state.hands[knocker]);
+    var gin = kEv.deadwood === 0;
+    var dBefore = evaluateHand(state.hands[defender]);
+    var dAfter, layoff;
+    if (gin) {
+      dAfter = dBefore; layoff = [];
+    } else {
+      var defended = defendHand(state.hands[defender], kEv.melds);
+      dAfter = defended; layoff = defended.layoff;
+    }
+    var winner, points, type;
+    if (gin) {
+      winner = knocker; type = 'gin';
+      points = dAfter.deadwood + GIN_BONUS;
+    } else if (dAfter.deadwood > kEv.deadwood) {
+      winner = knocker; type = 'knock';
+      points = dAfter.deadwood - kEv.deadwood;
+    } else {
+      winner = defender; type = 'undercut';
+      points = (kEv.deadwood - dAfter.deadwood) + UNDERCUT_BONUS;
+    }
+    state.scores[winner] += points;
+    var result = {
+      type: type,
+      knocker: knocker,
+      winner: winner,
+      points: points,
+      discard: discard,
+      ginBonus: gin ? GIN_BONUS : 0,
+      undercutBonus: type === 'undercut' ? UNDERCUT_BONUS : 0,
+      knockerDeadwood: kEv.deadwood,
+      defenderDeadwoodBefore: dBefore.deadwood,
+      defenderDeadwoodAfter: dAfter.deadwood,
+      layoff: layoff.slice(),
+      melds: [], deadwoodCards: [], hands: []
+    };
+    result.melds[knocker] = kEv.melds;
+    result.melds[defender] = dAfter.melds;
+    result.deadwoodCards[knocker] = kEv.deadwoodCards;
+    result.deadwoodCards[defender] = dAfter.deadwoodCards;
+    result.hands[knocker] = state.hands[knocker].slice();
+    result.hands[defender] = state.hands[defender].slice();
+    return result;
+  }
+
+  /* Discard one card. Pass {knock:true} to knock (or go gin) with it.
+     Knocking is only legal if the remaining 10 cards have deadwood
+     10 or less; an illegal knock changes nothing. */
+  function discardCard(state, player, card, options) {
+    options = options || {};
+    if (state.phase === 'handOver' || state.phase === 'matchOver')
+      return { ok: false, error: 'hand-over' };
+    if (state.phase !== 'discard') return { ok: false, error: 'not-discard-phase' };
+    if (player !== state.turn) return { ok: false, error: 'not-your-turn' };
+    var idx = state.hands[player].indexOf(card);
+    if (idx === -1) return { ok: false, error: 'card-not-in-hand' };
+
+    var remaining = state.hands[player].filter(function (id) { return id !== card; });
+    var ev = evaluateHand(remaining);
+    if (options.knock && ev.deadwood > KNOCK_LIMIT)
+      return { ok: false, error: 'knock-too-high', deadwood: ev.deadwood };
+
+    state.hands[player] = remaining;
+    state.discardPile.push(card);
+    state.drawnCard = null;
+    state.drawnFrom = null;
+    state.turnCount++;
+
+    if (options.knock) {
+      state.result = scoreKnock(state, player, card);
+      if (state.scores[state.result.winner] >= state.target) {
+        state.phase = 'matchOver';
+        state.matchWinner = state.result.winner;
+      } else {
+        state.phase = 'handOver';
+      }
+      return { ok: true, card: card, knock: true, gin: ev.deadwood === 0,
+               deadwood: ev.deadwood, result: state.result, phase: state.phase };
+    }
+
+    if (state.stock.length <= STOCK_FLOOR) {
+      // Stock is down to two cards and nobody knocked: drawn hand.
+      state.result = {
+        type: 'draw', knocker: null, winner: null, points: 0, discard: card,
+        ginBonus: 0, undercutBonus: 0,
+        knockerDeadwood: null, defenderDeadwoodBefore: null, defenderDeadwoodAfter: null,
+        layoff: [],
+        melds: [evaluateHand(state.hands[0]).melds, evaluateHand(state.hands[1]).melds],
+        deadwoodCards: [evaluateHand(state.hands[0]).deadwoodCards,
+                        evaluateHand(state.hands[1]).deadwoodCards],
+        hands: [state.hands[0].slice(), state.hands[1].slice()]
+      };
+      state.phase = 'handOver';
+      return { ok: true, card: card, knock: false, deadwood: ev.deadwood,
+               result: state.result, phase: state.phase };
+    }
+
+    state.turn = other(player);
+    state.phase = 'draw';
+    return { ok: true, card: card, knock: false, deadwood: ev.deadwood, phase: state.phase };
+  }
+
+  /* ---------- computer opponent and hints ---------- */
+
+  /* How promising the deadwood cards are: pairs and near-runs can
+     become melds. Higher is better. Small compared with deadwood. */
+  function potentialOf(hand, ev) {
+    var dead = ev.deadwoodCards, score = 0;
+    dead.forEach(function (id) {
+      hand.forEach(function (o) {
+        if (o === id) return;
+        if (rankOf(o) === rankOf(id)) score += 1.6;                       // pair
+        else if (suitOf(o) === suitOf(id)) {
+          var gap = Math.abs(rankOf(o) - rankOf(id));
+          if (gap === 1) score += 1.4;                                    // touching
+          else if (gap === 2) score += 0.7;                               // one gap
+        }
+      });
+    });
+    return score;
+  }
+
+  /* Danger of discarding a card: it may help the opponent, especially
+     near cards they were seen taking from the discard pile, and high
+     cards are the ones that hurt if the opponent knocks... no, those
+     hurt us in hand. Danger here is purely "feeds the opponent". */
+  function discardDanger(state, player, card) {
+    var danger = 0;
+    state.takenDiscards[other(player)].forEach(function (taken) {
+      if (rankOf(taken) === rankOf(card)) danger += 2.2;
+      else if (suitOf(taken) === suitOf(card) &&
+               Math.abs(rankOf(taken) - rankOf(card)) <= 2) danger += 1.6;
+    });
+    // Cards whose mates are already gone are safer to throw.
+    var gone = {};
+    state.discardPile.forEach(function (id) { gone[id] = true; });
+    var matesGone = 0;
+    for (var s = 0; s < 4; s++) {
+      if (s === suitOf(card)) continue;
+      var mate = s * 13 + (card % 13);
+      if (gone[mate]) matesGone++;
+    }
+    danger -= matesGone * 0.35;
+    return danger;
+  }
+
+  /* Score of a 10-card hand after a discard: lower is better. */
+  function handCost(state, player, hand10, discarded, difficulty) {
+    var ev = evaluateHand(hand10);
+    var cost = ev.deadwood * 2 - potentialOf(hand10, ev);
+    if (difficulty === 'hard') cost += discardDanger(state, player, discarded) * 1.4;
+    else if (difficulty === 'normal') cost += discardDanger(state, player, discarded) * 0.6;
+    return { cost: cost, deadwood: ev.deadwood, ev: ev };
+  }
+
+  function bestDiscard(state, player, difficulty) {
+    var hand = state.hands[player];
+    var options = hand.map(function (card) {
+      var rest = hand.filter(function (id) { return id !== card; });
+      var scored = handCost(state, player, rest, card, difficulty);
+      return { card: card, cost: scored.cost, deadwood: scored.deadwood };
+    });
+    options.sort(function (a, b) { return a.cost - b.cost; });
+    return options;
+  }
+
+  function shouldKnock(state, player, deadwood, difficulty, rng) {
+    if (deadwood > KNOCK_LIMIT) return false;
+    if (deadwood === 0) return true; // always gin
+    var stock = state.stock.length;
+    var myScore = state.scores[player], oppScore = state.scores[other(player)];
+    if (difficulty === 'easy') return rng() < 0.75; // knocks early, sometimes waits
+    if (deadwood <= 4) return true;
+    if (stock <= 8) return true;                    // late: take the points
+    if (oppScore >= state.target - 15 && deadwood <= 8) return true;
+    if (myScore + (KNOCK_LIMIT - deadwood) >= state.target && deadwood <= 7) return true;
+    if (difficulty === 'hard') {
+      if (deadwood <= 6 && stock <= 22) return true;
+      if (deadwood <= 8 && stock <= 14) return true;
+      return false;
+    }
+    // normal
+    if (deadwood <= 7 && stock <= 20) return true;
+    if (deadwood <= 9 && stock <= 12) return true;
+    return false;
+  }
+
+  /* Choose a discard for the player who has just drawn (11 cards).
+     Returns {card, knock, deadwood}. Never re-discards the card just
+     taken from the pile unless that goes gin or knocks. */
+  function chooseDiscard(state, player, difficulty, rng) {
+    difficulty = difficulty || 'normal';
+    rng = rng || Math.random;
+    var options = bestDiscard(state, player, difficulty);
+    var usable = options.filter(function (o) {
+      return !(state.drawnFrom === 'discard' && o.card === state.drawnCard &&
+               o.deadwood > 0);
+    });
+    if (!usable.length) usable = options;
+    var pick = usable[0];
+    if (difficulty === 'easy' && usable.length > 2 && rng() < 0.3) {
+      pick = usable[Math.floor(rng() * Math.min(4, usable.length))];
+    } else if (difficulty === 'normal' && usable.length > 1 && rng() < 0.08) {
+      pick = usable[1];
+    }
+    return {
+      card: pick.card,
+      knock: shouldKnock(state, player, pick.deadwood, difficulty, rng),
+      deadwood: pick.deadwood
+    };
+  }
+
+  /* Choose where to draw from. Returns {source, card, reason} where
+     reason is a code the page turns into a sentence. */
+  function chooseDraw(state, player, difficulty, rng) {
+    difficulty = difficulty || 'normal';
+    rng = rng || Math.random;
+    var top = topDiscard(state);
+    if (top === null) return { source: 'stock', card: null, reason: 'drawStock' };
+    var hand = state.hands[player];
+    var now = evaluateHand(hand);
+    var nowCost = now.deadwood * 2 - potentialOf(hand, now);
+    // Best hand reachable by taking the top discard then discarding.
+    var withTop = hand.concat([top]);
+    var bestCost = Infinity, bestDeadwood = Infinity;
+    withTop.forEach(function (card) {
+      if (card === top) return;
+      var rest = withTop.filter(function (id) { return id !== card; });
+      var scored = handCost(state, player, rest, card, difficulty);
+      if (scored.cost < bestCost) { bestCost = scored.cost; bestDeadwood = scored.deadwood; }
+    });
+    var gain = nowCost - bestCost;
+    var threshold = difficulty === 'easy' ? 7 : difficulty === 'hard' ? 1.2 : 2.5;
+    // Late in the hand, a knockable hand is worth taking for.
+    if (bestDeadwood <= KNOCK_LIMIT && state.stock.length <= 10) threshold = Math.min(threshold, 0.5);
+    if (bestDeadwood === 0) threshold = -Infinity;
+    var take = gain > threshold;
+    if (difficulty === 'easy' && rng() < 0.15) take = !take;
+    return take
+      ? { source: 'discard', card: top, reason: bestDeadwood < now.deadwood ? 'drawDiscardMeld' : 'drawDiscard' }
+      : { source: 'stock', card: null, reason: 'drawStock' };
+  }
+
+  /* One full computer turn: draw, then discard (maybe knocking).
+     Used by tests and simulations; the page animates the two steps
+     separately with chooseDraw / chooseDiscard. */
+  function aiTurn(state, player, difficulty, rng) {
+    var draw = chooseDraw(state, player, difficulty, rng);
+    var drawn = drawCard(state, player, draw.source);
+    if (!drawn.ok) return drawn;
+    var choice = chooseDiscard(state, player, difficulty, rng);
+    var discarded = discardCard(state, player, choice.card, { knock: choice.knock });
+    if (!discarded.ok) return discarded;
+    return {
+      ok: true, drewFrom: draw.source, drewCard: drawn.card,
+      discard: choice.card, knock: choice.knock,
+      deadwood: discarded.deadwood, result: state.result, phase: state.phase
+    };
+  }
+
+  /* A suggestion for the human player, as data plus a reason code:
+     'gin' | 'knock' | 'discardHigh' | 'keepPairs' |
+     'drawDiscardMeld' | 'drawDiscard' | 'drawStock'. */
+  function hintFor(state, player) {
+    if (state.phase === 'draw' && state.turn === player) {
+      var d = chooseDraw(state, player, 'hard', function () { return 0.5; });
+      return { action: 'draw', source: d.source, card: d.card, reason: d.reason };
+    }
+    if (state.phase === 'discard' && state.turn === player) {
+      var options = bestDiscard(state, player, 'hard').filter(function (o) {
+        return !(state.drawnFrom === 'discard' && o.card === state.drawnCard &&
+                 o.deadwood > 0);
+      });
+      var pick = options[0];
+      var reason = 'keepPairs';
+      if (pick.deadwood === 0) reason = 'gin';
+      else if (pick.deadwood <= KNOCK_LIMIT &&
+               shouldKnock(state, player, pick.deadwood, 'hard', function () { return 0.5; }))
+        reason = 'knock';
+      else if (valueOf(pick.card) >= 9) reason = 'discardHigh';
+      return {
+        action: 'discard', card: pick.card,
+        knock: reason === 'gin' || reason === 'knock',
+        deadwood: pick.deadwood, reason: reason
+      };
+    }
+    return null;
+  }
+
+  return {
+    GIN_BONUS: GIN_BONUS,
+    UNDERCUT_BONUS: UNDERCUT_BONUS,
+    KNOCK_LIMIT: KNOCK_LIMIT,
+    makeRng: makeRng,
+    suitOf: suitOf, rankOf: rankOf, valueOf: valueOf,
+    isMeld: isMeld, allMelds: allMelds,
+    evaluateHand: evaluateHand, deadwoodOf: deadwoodOf,
+    canLayOff: canLayOff, defendHand: defendHand,
+    createMatch: createMatch, nextHand: nextHand,
+    topDiscard: topDiscard, drawCard: drawCard, discardCard: discardCard,
+    chooseDraw: chooseDraw, chooseDiscard: chooseDiscard,
+    aiTurn: aiTurn, hintFor: hintFor
+  };
+});
+
+const GinRummy=module.exports;
+/* Gin Rummy for two: Milo's engine (gin-rummy/rules.js) with what the page and the server need around it.
+   The rules and the computer are the engine's own; this only takes turns, keeps the last event and names the computer players.
+   ev is what just happened: {k:'draw',p,from,c} or {k:'discard',p,c,knock}. A card drawn from the stock is never in it (c is -1),
+   so that the other player does not see it. step counts the actions, so that a page sees when something new happened */
+const GR=typeof GinRummy!=='undefined'?GinRummy:module.require('../gin-rummy/rules.js'); // not a plain require, so that the server bundle does not look for the file
+const BOTS=['Otto','Mira','Nora','Leo','Ida','Sam'];
+let rnd=Math.random;
+const ended=S=>S.phase==='handOver'||S.phase==='matchOver';
+function newGame({target=100}={}){const S=GR.createMatch({target:target===200?200:100},rnd);S.hand=S.handNumber;S.ev=null;S.step=0;return S}
+// the next hand, or a new match with the same target once the match is won
+function nextHand(S){
+  if(S.phase==='matchOver'){const n=newGame({target:S.target});n.step=S.step+1;for(const k in S)delete S[k];return Object.assign(S,n)}
+  if(!GR.nextHand(S,rnd).ok)return S;S.hand=S.handNumber;S.ev=null;S.step++;return S;
+}
+function draw(S,from){
+  if(from!=='stock'&&from!=='discard')return false;const p=S.turn,r=GR.drawCard(S,p,from);if(!r.ok)return false;
+  S.ev={k:'draw',p,from,c:from==='discard'?r.card:-1};S.step++;return true;
+}
+function discard(S,c,knock){
+  if(!Number.isInteger(c))return false;const p=S.turn,r=GR.discardCard(S,p,c,{knock:!!knock});if(!r.ok)return false;
+  S.ev={k:'discard',p,c,knock:!!knock};S.step++;return true;
+}
+// the computer: one step, a draw or a discard. Without a level (time ran out), the whole turn at once at Normal strength
+function autoMove(S,level){
+  if(ended(S))return false;const p=S.turn,lv=level||'normal';
+  if(S.phase==='draw'){draw(S,GR.chooseDraw(S,p,lv,rnd).source);if(level)return true}
+  if(S.phase==='discard'){const d=GR.chooseDiscard(S,p,lv,rnd);return discard(S,d.card,d.knock)}
+  return false;
+}
+return{use:f=>{rnd=f},NAMES:BOTS,newGame,nextHand,draw,discard,autoMove};
+})();
 const COUNTING=9000;        // Cribbage: how long each counted hand stays on the table, unless everybody is ready sooner
 const HOLD=3200;            // how long a finished trick (Cruce) or a roll that cannot be played (Backgammon) stays on the table
 shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 REMI.use(shuffle);CRUCE.use(shuffle);DOMI.use(shuffle);HEARTS.use(shuffle);CRIBB.use(shuffle);SEPT.use(shuffle);SPADE.use(shuffle);WHIST.use(shuffle);MACAO.use(shuffle);TABI.use(shuffle);RENTZ.use(shuffle);
-for(const g of[CHECK,REVE,MORR,FIVE])g.use(()=>crypto.getRandomValues(new Uint32Array(1))[0]/2**32);
+for(const g of[CHECK,REVE,MORR,FIVE,GIN])g.use(()=>crypto.getRandomValues(new Uint32Array(1))[0]/2**32);
 // fair dice: numbers that would make some sides more likely are thrown away
 BACK.use(()=>{for(;;){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<252)return 1+x%6}});
 
 const okKey=k=>typeof k==='string'&&/^[a-z0-9]{16,40}$/.test(k);
-const okGame=g=>['remi','cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades','whist','canasta','macao','tabinet','rentz','reversi','nine-mens-morris','five-in-a-row'].includes(g)?g:'classic';
+const okGame=g=>['remi','cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades','whist','canasta','macao','tabinet','rentz','reversi','nine-mens-morris','five-in-a-row','gin-rummy'].includes(g)?g:'classic';
 const okMode=m=>m==='block'?m:'draw';
 // Dominoes: the version; Backgammon: the points a match goes to; Checkers: how far kings move
 const kindFor=(g,m)=>g==='backgammon'?([3,5].includes(m)?m:1):g==='checkers'?(m==='fly'?m:'short'):g==='nine-mens-morris'?(m==='short'?m:'fly'):g==='reversi'||g==='five-in-a-row'?'short':okMode(m);
-const pair=g=>['dominoes','backgammon','cribbage','checkers','reversi','nine-mens-morris','five-in-a-row'].includes(g); // always two players
+const pair=g=>['dominoes','backgammon','cribbage','checkers','reversi','nine-mens-morris','five-in-a-row','gin-rummy'].includes(g); // always two players
 const own=g=>g==='cruce'||g==='hearts'||g==='septica'||g==='spades'||g==='whist'||g==='rentz'||g==='canasta'||g==='macao'||g==='tabinet'||pair(g); // games with fixed seats, where free seats belong to the computer
 const okTimer=t=>[30,45,60].includes(t)?t:30;
 // seconds for the move that is due. After a missed turn nobody has to wait longer than 30 seconds for the same person
@@ -3035,7 +3734,7 @@ const okTiles=a=>Array.isArray(a)&&a.length<=106&&a.every(x=>Number.isInteger(x)
 const isAuto=p=>p.bot||p.away;
 const person=(key,name='')=>({key,name,bot:false,score:0,rack:[],melded:false});
 function addBot(players,game){
-  const name=(game==='cruce'?CRUCE.NAMES:game==='dominoes'?DOMI.NAMES:game==='backgammon'?BACK.NAMES:game==='hearts'?HEARTS.NAMES:game==='cribbage'?CRIBB.NAMES:game==='septica'?SEPT.NAMES:game==='checkers'?CHECK.NAMES:game==='spades'?SPADE.NAMES:game==='whist'?WHIST.NAMES:game==='rentz'?RENTZ.NAMES:game==='canasta'?CANA.NAMES:game==='macao'?MACAO.NAMES:game==='tabinet'?TABI.NAMES:game==='reversi'?REVE.NAMES:game==='five-in-a-row'?FIVE.NAMES:game==='nine-mens-morris'?MORR.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
+  const name=(game==='cruce'?CRUCE.NAMES:game==='dominoes'?DOMI.NAMES:game==='backgammon'?BACK.NAMES:game==='hearts'?HEARTS.NAMES:game==='cribbage'?CRIBB.NAMES:game==='septica'?SEPT.NAMES:game==='checkers'?CHECK.NAMES:game==='spades'?SPADE.NAMES:game==='whist'?WHIST.NAMES:game==='rentz'?RENTZ.NAMES:game==='canasta'?CANA.NAMES:game==='macao'?MACAO.NAMES:game==='tabinet'?TABI.NAMES:game==='reversi'?REVE.NAMES:game==='five-in-a-row'?FIVE.NAMES:game==='gin-rummy'?GIN.NAMES:game==='nine-mens-morris'?MORR.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
   return{key:null,name,bot:true,score:0,rack:[],melded:false};
 }
 const newRoom=o=>({lobby:true,round:0,turnId:0,table:[],pool:[],cur:0,over:null,recent:[],log:[],timer:30,diff:'normal',emptyAt:Date.now(),...o});
@@ -3095,7 +3794,7 @@ export class Room extends DurableObject{
     while(o.quick&&players.length<o.seats)players.push(addBot(players,o.game));
     const game=okGame(o.game),seats=pair(game)?2:o.seats||4,mode=kindFor(game,o.mode);
     if(own(game))while(players.length<seats)players.push(addBot(players,game));
-    this.st=newRoom({game,seats,target:game==='backgammon'?mode:game==='dominoes'?100:game==='hearts'?(o.quick?50:100):game==='cribbage'?(o.quick?61:121):game==='septica'?(o.quick?2:3):game==='spades'?(o.quick?250:500):game==='whist'?(o.quick?8:24):game==='rentz'?(o.quick?7:28):game==='canasta'?CANA.TARGET:game==='macao'?(o.quick?50:100):game==='tabinet'?(o.quick?11:21):o.quick?6:11,mode,players,quick:!!o.quick,startBy:o.quick?Date.now()+5000:0});
+    this.st=newRoom({game,seats,target:game==='backgammon'?mode:game==='dominoes'?100:game==='hearts'?(o.quick?50:100):game==='cribbage'?(o.quick?61:121):game==='septica'?(o.quick?2:3):game==='spades'?(o.quick?250:500):game==='whist'?(o.quick?8:24):game==='rentz'?(o.quick?7:28):game==='canasta'?CANA.TARGET:game==='macao'?(o.quick?50:100):game==='gin-rummy'?100:game==='tabinet'?(o.quick?11:21):o.quick?6:11,mode,players,quick:!!o.quick,startBy:o.quick?Date.now()+5000:0});
     await this.save();return true;
   }
   async fetch(){
@@ -3119,10 +3818,10 @@ export class Room extends DurableObject{
         off:!p.bot&&!here.has(p.key),rack:i===seat?p.rack:p.rack.length}))}};
   }
   cardView(seat,here){ // only your own cards or tiles, and only the number of all others. Backgammon and Checkers hide nothing
-    const st=this.st,c=st.cr,key=st.game==='dominoes'?'dm':st.game==='backgammon'?'bg':st.game==='hearts'?'ht':st.game==='cribbage'?'cb':st.game==='checkers'?'ck':st.game==='spades'?'sd':st.game==='whist'?'wh':st.game==='rentz'?'rz':st.game==='canasta'?'cn':st.game==='macao'?'mc':st.game==='tabinet'?'tb':st.game==='reversi'?'rv':st.game==='nine-mens-morris'?'ms':st.game==='five-in-a-row'?'fv':'cr';
+    const st=this.st,c=st.cr,key=st.game==='dominoes'?'dm':st.game==='backgammon'?'bg':st.game==='hearts'?'ht':st.game==='cribbage'?'cb':st.game==='checkers'?'ck':st.game==='spades'?'sd':st.game==='whist'?'wh':st.game==='rentz'?'rz':st.game==='canasta'?'cn':st.game==='macao'?'mc':st.game==='tabinet'?'tb':st.game==='reversi'?'rv':st.game==='nine-mens-morris'?'ms':st.game==='five-in-a-row'?'fv':st.game==='gin-rummy'?'gn':'cr';
     return{t:'st',you:seat,now:Date.now(),quick:st.quick,s:{lobby:st.lobby,turnId:st.turnId,turnStart:st.turnStart,timer:limit(st),diff:st.diff,seats:st.seats,target:st.target,beat:!!st.beat,mode:st.mode,ready:st.ready||[],
       host:st.players.findIndex(p=>!p.bot),players:st.players.map(p=>({name:p.name,bot:p.bot,away:!!p.away,off:!p.bot&&!here.has(p.key)})),
-      [key]:c?key==='bg'||key==='ck'||key==='rv'||key==='ms'||key==='fv'?c:key==='sd'||key==='wh'||key==='rz'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length)}:key==='cb'?this.cribView(c,seat):key==='mc'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),deck:c.deck.length,pile:{n:c.pile.length,top:c.pile[c.pile.length-1]},drew:c.turn===seat?c.drew:-1}:key==='tb'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),deck:c.deck.length,won:c.won.map(w=>w.length)}:key==='cn'?{...c,back:null,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length,pile:{n:c.pile.length,top:c.pile[c.pile.length-1]??null}}:key==='ht'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),sent:c.sent.map((x,i)=>i===seat?x:x&&true),gave:c.gave.map((x,i)=>i===seat?x:null),got:c.got.map((x,i)=>i===seat?x:null)}:{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
+      [key]:c?key==='bg'||key==='ck'||key==='rv'||key==='ms'||key==='fv'?c:key==='sd'||key==='wh'||key==='rz'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length)}:key==='cb'?this.cribView(c,seat):key==='mc'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),deck:c.deck.length,pile:{n:c.pile.length,top:c.pile[c.pile.length-1]},drew:c.turn===seat?c.drew:-1}:key==='gn'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length,drawnCard:c.turn===seat||c.drawnFrom==='discard'?c.drawnCard:null}:key==='tb'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),deck:c.deck.length,won:c.won.map(w=>w.length)}:key==='cn'?{...c,back:null,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length,pile:{n:c.pile.length,top:c.pile[c.pile.length-1]??null}}:key==='ht'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),sent:c.sent.map((x,i)=>i===seat?x:x&&true),gave:c.gave.map((x,i)=>i===seat?x:null),got:c.got.map((x,i)=>i===seat?x:null)}:{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
   }
   // Cribbage: the crib and the other hand stay hidden until they are counted
   cribView(c,seat){const at=c.show?c.show.at:-1;return{...c,stock:c.stock.length,hands:c.hands.map((h,i)=>i===seat?h:h.length),crib:at>1?c.crib:c.crib.length,kept:c.kept.map((h,i)=>i===seat||!h||at>=(i===c.dealer?1:0)?h:h.length)}}
@@ -3130,7 +3829,7 @@ export class Room extends DurableObject{
   passAll(all){const st=this.st,c=st.cr;
     if(st.game==='cribbage'){if(c.phase!=='discard')return false;st.players.forEach((p,i)=>{if(c.phase==='discard'&&!c.sent[i]&&(all||isAuto(p)))CRIBB.discard(c,i,CRIBB.chooseDiscard(c,i,p.bot?st.diff:'normal'))});st.cur=c.turn;return c.phase!=='discard'}
     if(st.game!=='hearts'||c.phase!=='pass')return false;st.players.forEach((p,i)=>{if(c.phase==='pass'&&!c.sent[i]&&(all||isAuto(p)))HEARTS.pass(c,i,HEARTS.choosePass(c,i,p.bot?st.diff:'normal'))});st.cur=c.turn;return c.phase!=='pass'}
-  cardStep(){const st=this.st,c=st.cr;if(st.game==='canasta'){st.cur=c.turn;st.over=/Over$/.test(c.phase);st.holdAt=0;st.turnId++;if(c.ev&&c.ev.k==='undo')st.undone=true;else if(!c.ev||!st.undone||c.phase!=='play'){st.turnStart=Date.now();if(c.phase!=='play')st.undone=false}return}if(st.game==='macao'||st.game==='tabinet'){st.cur=c.turn;st.over=c.phase==='over';st.holdAt=0;st.ready=[];st.turnId++;st.turnStart=Date.now();return}this.passAll();st.ready=[];st.turnId++;st.turnStart=Date.now();const bg=st.game==='backgammon';st.cur=bg?BACK.actor(c):c.turn;st.over=c.phase==='over';if(st.game==='cribbage'){st.holdAt=c.phase==='show'?Date.now()+(this.env.FAST?1200:COUNTING):c.pause?Date.now()+(this.env.FAST?500:HOLD):0;return}st.holdAt=(bg?c.phase==='move'&&!BACK.steps(c).length:c.won>=0||c.phase==='passed')?Date.now()+HOLD:0}
+  cardStep(){const st=this.st,c=st.cr;if(st.game==='canasta'){st.cur=c.turn;st.over=/Over$/.test(c.phase);st.holdAt=0;st.turnId++;if(c.ev&&c.ev.k==='undo')st.undone=true;else if(!c.ev||!st.undone||c.phase!=='play'){st.turnStart=Date.now();if(c.phase!=='play')st.undone=false}return}if(st.game==='gin-rummy'){st.cur=c.turn;st.over=c.phase==='handOver'||c.phase==='matchOver';st.holdAt=0;st.ready=[];st.turnId++;st.turnStart=Date.now();return}if(st.game==='macao'||st.game==='tabinet'){st.cur=c.turn;st.over=c.phase==='over';st.holdAt=0;st.ready=[];st.turnId++;st.turnStart=Date.now();return}this.passAll();st.ready=[];st.turnId++;st.turnStart=Date.now();const bg=st.game==='backgammon';st.cur=bg?BACK.actor(c):c.turn;st.over=c.phase==='over';if(st.game==='cribbage'){st.holdAt=c.phase==='show'?Date.now()+(this.env.FAST?1200:COUNTING):c.pause?Date.now()+(this.env.FAST?500:HOLD):0;return}st.holdAt=(bg?c.phase==='move'&&!BACK.steps(c).length:c.won>=0||c.phase==='passed')?Date.now()+HOLD:0}
   cardMove(p,level){const c=this.st.cr;
     if(this.st.game==='backgammon'){const i=BACK.actor(c);BACK.botAct(c,level);if(!level&&c.phase==='move'&&c.turn===i)BACK.botAct(c,'');return} // out of time: roll and move in one go
     if(this.st.game==='dominoes'){const i=c.turn;DOMI.autoMove(c,level||'normal');if(!level&&c.phase==='play'&&c.turn===i)DOMI.autoMove(c,'normal');return} // out of time: draw and play in one go
@@ -3140,6 +3839,7 @@ export class Room extends DurableObject{
     if(this.st.game==='reversi')return REVE.autoMove(c,level||'normal');
     if(this.st.game==='nine-mens-morris')return MORR.autoMove(c,level||'normal');
     if(this.st.game==='five-in-a-row')return FIVE.autoMove(c,level||'normal');
+    if(this.st.game==='gin-rummy')return GIN.autoMove(c,level); // out of time: no level, so the whole turn at once
     if(this.st.game==='septica')return SEPT.autoMove(c,level||'normal');
     if(this.st.game==='spades')return SPADE.autoMove(c,level||'normal');
     if(this.st.game==='whist')return WHIST.autoMove(c,level||'normal');
@@ -3179,6 +3879,7 @@ export class Room extends DurableObject{
     else if(st.game==='macao'){if(!c||c.result&&c.result.win>=0)st.cr=MACAO.newGame({players:st.seats,target:st.target});else MACAO.nextHand(c)}
     else if(st.game==='tabinet'){if(!c||c.result&&c.result.win>=0)st.cr=TABI.newGame({players:st.seats,target:st.target});else TABI.nextHand(c)}
     else if(st.game==='reversi'){if(!c)st.cr=REVE.newGame();else REVE.nextHand(c)}
+    else if(st.game==='gin-rummy'){if(!c||c.phase==='matchOver')st.cr=GIN.newGame({target:st.target});else GIN.nextHand(c)}
     else if(st.game==='five-in-a-row'){if(!c)st.cr=FIVE.newGame();else FIVE.nextHand(c)}
     else if(st.game==='nine-mens-morris'){if(!c)st.cr=MORR.newGame({fly:st.mode!=='short'});else MORR.nextHand(c)}
     else if(st.game==='checkers'){if(!c)st.cr=CHECK.newGame({fly:st.mode==='fly'});else CHECK.nextHand(c)}
@@ -3258,7 +3959,7 @@ export class Room extends DurableObject{
     const p=st.players[i],host=i===st.players.findIndex(p=>!p.bot),mine=!st.lobby&&!st.over&&st.cur===i&&m.turnId===st.turnId&&!p.away;
     if(m.t==='leave')return this.leave(ws,i);
     if(own(st.game)){
-      const dom=st.game==='dominoes',bg=st.game==='backgammon',ht=st.game==='hearts',cb=st.game==='cribbage',sp=st.game==='septica',ck=st.game==='checkers',rv=st.game==='reversi',ms=st.game==='nine-mens-morris',fv=st.game==='five-in-a-row',mc=st.game==='macao',tb=st.game==='tabinet',cn=st.game==='canasta',wh=st.game==='whist',rz=st.game==='rentz',sd=st.game==='spades'||wh,c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
+      const dom=st.game==='dominoes',bg=st.game==='backgammon',ht=st.game==='hearts',cb=st.game==='cribbage',sp=st.game==='septica',ck=st.game==='checkers',rv=st.game==='reversi',ms=st.game==='nine-mens-morris',fv=st.game==='five-in-a-row',gn=st.game==='gin-rummy',mc=st.game==='macao',tb=st.game==='tabinet',cn=st.game==='canasta',wh=st.game==='whist',rz=st.game==='rentz',sd=st.game==='spades'||wh,c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
       if(dom&&(m.t==='tile'||m.t==='draw'||m.t==='pass')){
         if(!mine)return no('late');
         if(m.t==='tile'?!Number.isInteger(m.c)||!DOMI.play(c,m.c,m.end):m.t==='draw'?!DOMI.draw(c):!DOMI.pass(c))return no('bad');
@@ -3293,6 +3994,11 @@ export class Room extends DurableObject{
         }
         if(!mine||st.holdAt)return no('late');
         if(m.t==='card'?!Number.isInteger(m.c)||!CRIBB.play(c,m.c):!CRIBB.go(c))return no('bad');
+        p.strikes=0;this.cardStep();return this.save();
+      }
+      if(gn&&(m.t==='draw'||m.t==='discard')){
+        if(!mine)return no('late');
+        if(!(m.t==='draw'?GIN.draw(c,m.from):GIN.discard(c,m.c,!!m.knock)))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
       }
       if(fv&&m.t==='move'){
@@ -3342,7 +4048,7 @@ export class Room extends DurableObject{
         if(!Number.isInteger(m.c)||!Array.isArray(m.x)||m.x.length>48||!m.x.every(Number.isInteger)||!TABI.play(c,m.c,m.x))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
       }
-      if(!dom&&!bg&&!ht&&!cb&&!sp&&!ck&&!sd&&!cn&&!rz&&!mc&&!tb&&!rv&&!ms&&!fv&&(m.t==='bid'||m.t==='card')){
+      if(!dom&&!bg&&!ht&&!cb&&!sp&&!ck&&!sd&&!cn&&!rz&&!mc&&!tb&&!rv&&!ms&&!fv&&!gn&&(m.t==='bid'||m.t==='card')){
         if(!mine||st.holdAt)return no('late');
         if(m.t==='bid'?!Number.isInteger(m.b)||!CRUCE.bid(c,m.b):!Number.isInteger(m.c)||!CRUCE.play(c,m.c))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
@@ -3353,7 +4059,7 @@ export class Room extends DurableObject{
       if(m.t==='name'){p.name=cleanName(m.name);return this.save()}
       if(!host)return;
       if(m.t==='opt'){
-        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if(ck||rv||ms||fv){if(m.mode!=null)st.mode=kindFor(st.game,m.mode);return this.save()}if((bg?[1,3,5]:dom?[50,100,150]:ht?[50,100]:cb?[61,121]:sp?[2,3,5]:mc?[50,100,200]:tb?[11,21,51]:cn?[CANA.TARGET]:wh?[8,24]:rz?[7,28]:sd?[250,500]:[6,11,21]).includes(m.target))st.target=m.target;if(bg||ht||cb||sd||cn||rz)return this.save();if(dom){if(m.mode!=null)st.mode=okMode(m.mode);return this.save()}
+        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if(ck||rv||ms||fv){if(m.mode!=null)st.mode=kindFor(st.game,m.mode);return this.save()}if((bg?[1,3,5]:dom?[50,100,150]:ht?[50,100]:cb?[61,121]:sp?[2,3,5]:gn?[100,200]:mc?[50,100,200]:tb?[11,21,51]:cn?[CANA.TARGET]:wh?[8,24]:rz?[7,28]:sd?[250,500]:[6,11,21]).includes(m.target))st.target=m.target;if(bg||ht||cb||sd||cn||rz||gn)return this.save();if(dom){if(m.mode!=null)st.mode=okMode(m.mode);return this.save()}
         if(m.beat!=null)st.beat=!!m.beat;
         const folk=st.players.filter(p=>!p.bot);
         if((m.seats===2||m.seats===4)&&m.seats!==st.seats&&folk.length<=m.seats){
@@ -3362,7 +4068,7 @@ export class Room extends DurableObject{
         }
         return this.save();
       }
-      if(m.t==='swap'&&!mc&&!dom&&!bg&&!ht&&!cb&&!ck&&!rv&&!ms&&!fv&&st.seats===4){st.players.splice(1,0,st.players.pop());return this.save()} // the other three move one seat on
+      if(m.t==='swap'&&!mc&&!dom&&!bg&&!ht&&!cb&&!ck&&!rv&&!ms&&!fv&&!gn&&st.seats===4){st.players.splice(1,0,st.players.pop());return this.save()} // the other three move one seat on
       if(m.t==='start')return this.deal();
       return;
     }

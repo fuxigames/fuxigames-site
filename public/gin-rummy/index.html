@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gin Rummy online free: large cards, play a friend</title>
+<meta name="description" content="Play Gin Rummy free in your browser with large, clear cards. Make sets and runs, knock or go gin, against the computer at three levels or a friend online.">
+<link rel="canonical" href="https://fuxi.games/gin-rummy/">
+<link rel="apple-touch-icon" href="/gin-rummy.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fuxi Games">
+<meta property="og:title" content="Gin Rummy online free: large cards, play a friend">
+<meta property="og:description" content="Play Gin Rummy free in your browser with large, clear cards. Make sets and runs, knock or go gin, against the computer at three levels or a friend online.">
+<meta property="og:url" content="https://fuxi.games/gin-rummy/">
+<meta property="og:image" content="https://fuxi.games/share/gin-rummy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gin Rummy, with playing cards">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Gin Rummy", "url": "https://fuxi.games/gin-rummy/", "description": "Play Gin Rummy free in your browser with large, clear cards. Make sets and runs, knock or go gin, against the computer at three levels or a friend online.", "image": "https://fuxi.games/share/gin-rummy.jpg", "inLanguage": ["en", "de", "es", "fr", "id", "it", "pl", "pt", "ro", "tl", "tr", "zh"], "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "GameApplication", "playMode": ["https://schema.org/SinglePlayer", "https://schema.org/MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Fuxi Games", "url": "https://fuxi.games/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuxi Games", "item": "https://fuxi.games/"}, {"@type": "ListItem", "position": 2, "name": "Gin Rummy", "item": "https://fuxi.games/gin-rummy/"}]}</script>
+<link rel="icon" href="/gin-rummy.svg" type="image/svg+xml">
+<style>
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--cloth:#14532d;--deep:#0b3520;--cream:#fbf4e2;--gold:#ffc94a;--ink:#1d2b22;--act:#166534;--cw:92px;--step:64px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cloth);color:var(--cream);font:18px/1.4 Outfit,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;min-height:48px;padding:0 16px;background:#f0e2c6;color:var(--ink)}
+button:focus-visible,.house:focus-visible,.homeBtn:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* whatever is stacked inside the game stays below the menu */
+#app{isolation:isolate;height:100dvh;overflow:clip;display:grid;grid-template-rows:auto auto 1fr auto;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px}
+h1{margin:0 auto 0 0;font-size:27px;font-weight:800;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.house{display:grid;place-items:center;flex:none;width:46px;height:48px;border-radius:10px;background:rgba(255,255,255,.14);color:var(--cream)}.house svg{width:27px}
+#helpBtn{width:48px;padding:0;font-size:24px;background:rgba(255,255,255,.14);color:var(--cream);flex:none}
+#menuBtn{flex:none}
+#strip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px 9px;min-height:60px;max-width:1180px;width:100%;margin:0 auto;font-weight:700;line-height:1.15}
+#matchInfo{flex:1;font-size:16px}#matchInfo small{display:block;font-weight:600;opacity:.9}
+#scores{display:flex;gap:8px;justify-content:flex-end}
+.sc{background:var(--deep);border:3px solid transparent;border-radius:12px;padding:3px 12px;text-align:center;font-size:15px;min-width:76px}
+.sc>span{display:block;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc b{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.sc.on{border-color:var(--gold)}
+#table{position:relative;min-height:0;overflow-y:auto;background:radial-gradient(ellipse at 50% 42%,#1f7a45,transparent 74%);border-block:3px solid rgba(0,0,0,.22);padding:10px 14px 14px}
+#seats{display:flex;justify-content:center;margin-bottom:6px}
+.seat{display:grid;justify-items:center;gap:4px}
+.nm{background:var(--deep);border:3px solid transparent;border-radius:14px;padding:.18em .7em .25em;text-align:center;font-size:19px;font-weight:700;line-height:1.15;max-width:22em}
+.nm>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm small{display:block;font-size:14px;font-weight:600;opacity:.9}
+.seat.on .nm{background:var(--gold);color:var(--ink);border-color:#fff3cf}
+.bk{display:flex}.bk>svg{width:34px;display:block}.bk>svg+svg{margin-left:-22px}
+#center{display:flex;justify-content:center;align-items:flex-end;gap:34px;margin:8px auto 2px;max-width:640px}
+.pileBox{display:grid;justify-items:center;gap:5px;background:none;color:var(--cream);padding:6px;min-height:0;border-radius:14px}
+.pileBox svg{width:92px;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.pileBox .cap{font-weight:800;font-size:16px;background:var(--deep);border-radius:99px;padding:2px 12px;white-space:nowrap}
+.pileBox:disabled{background:none;color:var(--cream);opacity:.85;cursor:default}
+.pileBox.ready{outline:4px solid var(--gold);outline-offset:1px}
+.pileBox.hint{outline:5px solid #b78bff;outline-offset:1px}
+#melds{max-width:900px;margin:12px auto 0;background:rgba(0,0,0,.24);border:2px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 14px}
+#melds h2{margin:0;font-size:19px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{background:var(--gold);color:var(--ink);border-radius:99px;padding:1px 12px;font-size:16px;font-weight:800}
+.badge.good{background:#7ee2a0}
+#meldGroups{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.meld{background:rgba(251,244,226,.1);border-radius:12px;padding:6px 8px}
+.meld .cards,.showGroup .cards{display:flex}
+.meld .cards svg{width:46px;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.meld .cards svg+svg{margin-left:-26px}
+#meldNote{margin:8px 0 0;font-weight:600}
+.empty{opacity:.85;font-weight:600;margin:6px 0 0}
+footer{padding:8px 8px calc(10px + env(safe-area-inset-bottom));background:var(--deep)}
+#bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:58px;max-width:1080px;margin:0 auto 4px}
+#msg{flex:1 1 220px;margin:0;font-weight:700;font-size:19px;line-height:1.25}
+#bar .gold{background:var(--gold);padding:0 20px}
+#bar button:disabled{background:#8d7a86;color:#fff;cursor:default}
+#clock{flex:none;min-width:62px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px}#clock.low{background:var(--gold);color:var(--ink)}
+#hand{display:flex;justify-content:center;align-items:flex-end;padding:20px 6px 2px;min-height:calc(var(--cw)*1.455 + 22px)}
+#hand button{width:var(--cw);flex:none;padding:0;background:none;border-radius:calc(var(--cw)*.1);min-height:0;transition:translate .16s;position:relative}
+#hand button+button{margin-left:calc(var(--step) - var(--cw))}
+#hand button svg{display:block;width:100%;pointer-events:none;filter:drop-shadow(-2px 1px 2px rgba(0,0,0,.4))}
+#hand button.sel{translate:0 -18px;z-index:2}
+#hand button.sel>svg{border-radius:10%/6.9%;outline:5px solid var(--gold);outline-offset:-2px}
+#hand button.hintCard>svg{border-radius:10%/6.9%;outline:5px solid #b78bff;outline-offset:-2px}
+#hand button.new:not(.sel)>svg{border-radius:10%/6.9%;outline:4px solid #8ecbff;outline-offset:-2px}
+#hand button .dot{position:absolute;top:-14px;left:8px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:2px solid #fff3cf;pointer-events:none}
+#hand button:focus-visible{outline:4px solid #fff;outline-offset:-1px;z-index:3}
+#modal{position:fixed;inset:0;background:rgba(6,24,14,.78);display:grid;place-items:center;padding:12px;z-index:10}
+#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(660px,100%);max-height:calc(100dvh - 24px);overflow:auto}
+#card:focus{outline:none}
+#card h2{margin:0 0 8px;font-size:32px;line-height:1.1}
+#card h3{margin:18px 0 4px;font-size:20px}
+#card p{margin:0 0 10px}#card li{margin:7px 0}#card ul{padding-left:22px;margin:6px 0}
+.lbl{font-weight:700;margin:14px 0 6px}
+.seg,.row{display:flex;flex-wrap:wrap;gap:8px}.row{margin-top:16px}
+.seg button,#card .alt{background:#ecdcbc}
+.seg button[aria-pressed=true]{background:var(--act);color:#fff}
+.row .go{background:var(--act);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:17px;margin:12px 0}
+td{padding:7px 6px;border-bottom:1px solid #d9c7a2}
+td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+tr.sum td{border-bottom:0}
+.showHand{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin:6px 0 2px}
+.showGroup{background:#fff8e8;border:2px solid #e4d3ab;border-radius:12px;padding:6px 8px}
+.showGroup .cards svg{width:44px;display:block}
+.showGroup .cards svg+svg{margin-left:-24px}
+.showGroup .cap{font-size:14px;font-weight:800;text-align:center;margin-top:3px}
+.homeBtn{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;background:#ecdcbc;color:var(--ink);font-weight:700;text-decoration:none}
+.foot a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:#7a2d10}
+#card .foot a{color:#234a80}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.top .homeBtn{flex:none}
+input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;padding:0 14px;border:2px solid #b99a66;border-radius:10px;background:#fff;color:var(--ink)}#codeIn{width:130px;text-transform:uppercase;letter-spacing:4px}input:focus-visible{outline:4px solid #7b3fe4;outline-offset:1px}
+.err{background:#9c1226;color:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pairs div{background:#efe0c0;border-radius:12px;padding:10px 14px}
+@media(max-width:860px){.wide{display:none}}
+@media(max-width:700px){
+  header{padding:8px 10px;gap:7px}h1{font-size:22px}.house{width:42px}#helpBtn{width:42px}
+  #menuBtn{padding:0 11px}
+  #strip{padding:0 8px 7px;gap:6px}
+  .sc{padding:4px 8px;min-width:64px;font-size:14px}.sc b{font-size:21px}
+  .pileBox svg{width:76px}
+  #center{gap:22px}
+  #bar button{padding:0 12px}
+  #msg{font-size:17px;flex-basis:100%}
+  #card{padding:18px}
+}
+@media(max-height:560px) and (orientation:landscape){header{padding:4px 12px}button{min-height:44px}.house,#helpBtn{height:44px}#strip{min-height:0;padding-bottom:4px}.sc b{font-size:19px}#table{padding:4px 10px}.pileBox svg{width:58px}#center{margin:2px auto}#melds{margin-top:4px;padding:4px 10px}#bar{min-height:46px}#msg{font-size:16px}#hand{padding-top:16px}}
+@media(prefers-reduced-motion:reduce){#hand button{transition:none}}
+/* high contrast and light colors */
+html[data-theme=contrast] #table{background:#000}html[data-theme=contrast] #melds{background:#000;border-color:#fff}html[data-theme=contrast] .meld{background:#000;box-shadow:inset 0 0 0 2px #8f8f8f}html[data-theme=contrast] .pileBox .cap,html[data-theme=contrast] .nm,html[data-theme=contrast] .sc{background:#000;color:#fff;border-color:#fff}html[data-theme=contrast] .seat.on .nm{background:var(--gold);color:#000}
+html[data-theme=light] #table{background:#e9f1e6}html[data-theme=light] #melds{background:rgba(255,255,255,.8);border-color:rgba(40,25,10,.3);color:var(--ink)}html[data-theme=light] .meld{background:#f1ece1}html[data-theme=light] .pileBox{color:var(--ink)}
+/* room for everything without scrolling: the other player on one line; on wide screens the melds beside the piles */.seat{display:flex;align-items:center;gap:12px}#seats{margin-bottom:2px}@media(min-width:880px){#table{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);column-gap:26px;align-content:center}#seats,#center{grid-column:1}#center{margin:4px auto 0}#melds{grid-column:2;grid-row:1/3;align-self:center;margin:0;width:100%}}@media(max-height:500px) and (orientation:landscape){#app{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto 1fr}#app>header,#strip{grid-column:1/3}#table{grid-column:1;grid-row:3;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;column-gap:12px}#seats{margin:0;align-self:center}#center{margin:0}#melds{flex-basis:100%;margin-top:4px;padding:4px 10px}#app>footer{grid-column:2;grid-row:3;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}.bk{display:none}#center{gap:14px}#melds h2{font-size:17px}}@media(max-height:780px){#melds .empty{display:none}}@media(max-height:720px){#melds{margin-top:6px;padding:6px 12px}}@media(max-height:640px){#table{display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;column-gap:12px}#seats{margin:0;align-self:center}#center{margin:0;gap:12px}#melds{flex-basis:100%}.seat{display:grid;justify-items:center}.bk{display:none}.nm{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:8px;padding:.12em .7em}.nm small{display:inline}.pileBox svg{width:64px}#seats{flex-basis:100%;margin-bottom:4px}}@media(max-height:600px) and (orientation:portrait){header{padding:4px 10px}header button,.house,#helpBtn{min-height:44px;height:44px}#strip{min-height:0;padding-bottom:4px}#melds h2{font-size:17px}#msg{font-size:16px;line-height:1.3}.pileBox{gap:3px;padding:4px}.pileBox svg{width:52px}.pileBox .cap{font-size:15px;padding:1px 10px}#table{padding-top:4px}.bk>svg{width:26px}.bk>svg+svg{margin-left:-18px}#table{padding-top:6px;padding-bottom:6px}}
+@media(max-width:360px){#center{gap:8px}.pileBox .cap{white-space:normal;max-width:7.5em;text-align:center;line-height:1.15;font-size:15px}}@media(max-width:420px){#bar{gap:6px}#bar button{padding:0 9px;font-size:16px}#bar .gold{padding:0 12px}#clock{min-width:46px;padding:8px 6px}}
+/* seat labels */
+.kind{position:relative;display:inline-flex!important;align-items:center;gap:.3em;flex:none;padding:.12em .55em .12em .4em;border-radius:12px;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;vertical-align:middle;background:#24364a;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+.kind.isman{background:#fff;color:#14532d;box-shadow:0 0 0 1px rgba(20,83,45,.5)}
+.kind svg{width:1.15em!important;height:1.15em;flex:none;display:block;margin:0!important}.kind span{display:inline!important;font:inherit!important;white-space:nowrap!important;overflow:visible!important}
+.kind.isoff{background:#ffd98a;color:#3b2500}.pl:has(.kind) .av{display:none}.pl:has(.kind){padding-inline-start:12px}
+@media(max-width:400px){.seat .kind{font-size:13px;padding-inline:.3em .4em;gap:.2em}}
+@media(max-width:700px){.sc .isoff,#opp .isoff,#strip .isoff,.seat .isoff{padding:.2em}.sc .isoff>span,#opp .isoff>span,#strip .isoff>span,.seat .isoff>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}}
+@media(max-width:345px){.seat .kind,.sc .kind{padding:.2em}.seat .kind>span,.sc .kind>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}}
+/* Display & Audio */
+header{zoom:var(--zh,var(--z,1))}
+header #dispBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;width:44px;min-width:0;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:inherit;font:600 16px/1 Outfit,system-ui,sans-serif;cursor:pointer}
+#dispBtn svg,[data-panel] svg{width:24px;height:24px;flex:none;display:block}#dispBtn span{display:none}
+.panelBtn{display:inline-flex!important;align-items:center;justify-content:center;gap:9px}
+@media(min-width:1300px){header #dispBtn{width:auto;padding:0 14px}#dispBtn span{display:inline}}
+#dispBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#fxp{position:fixed;inset:0;margin:auto auto 0;width:min(460px,100vw);max-width:none;max-height:100dvh;padding:0;border:0;border-radius:20px 20px 0 0;background:#fff8ec;color:#22140c;box-shadow:0 10px 50px rgba(0,0,0,.6);overflow:auto;overscroll-behavior:contain;font:500 18px/1.4 Outfit,system-ui,sans-serif}
+#fxp::backdrop{background:rgba(0,0,0,.35)}
+#fxp .in{padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px}
+#fxp h2{margin:0;font-size:25px;line-height:1.15;font-weight:800;color:inherit}#fxp p{margin:0;font-size:16px;color:#4d3a2e}
+#fxp .r b{display:block;font-size:18px;font-weight:700;margin-bottom:6px}#fxp .r>div{display:flex;gap:8px}
+#fxp button{flex:1 1 0;min-width:0;min-height:54px;margin:0;padding:4px 6px;border:2px solid #8a745f;border-radius:12px;background:#fff;color:#22140c;font:600 17px/1.15 Outfit,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+#fxp button[aria-pressed=true]{background:#1f3347;border-color:#1f3347;color:#fff}#fxp button[aria-pressed=true]::before{content:'✓ ';font-weight:800}
+#fxp #fxpX{background:#22140c;border-color:#22140c;color:#fff;font-size:19px}
+#fxp button:focus-visible{outline:4px solid #d98200;outline-offset:2px}
+@media(max-width:699px) and (max-height:740px){#fxp .in{gap:9px;padding-block:14px}#fxp h2{font-size:23px}#fxp .r b{font-size:17px;margin-bottom:3px}#fxp button{min-height:47px;font-size:16px}#fxp p{font-size:15px;line-height:1.25}}
+@media(min-width:700px){#fxp{margin:auto;border-radius:20px;zoom:var(--zh,var(--z,1))}}
+@media(max-width:345px){#fxp .r>div{gap:6px}#fxp .r button{font-size:15px;padding:3px 2px}}
+@media(max-height:500px){#fxp{width:min(640px,100vw);margin:auto;border-radius:16px}#fxp .in{gap:6px 12px;padding:10px 16px;grid-template-columns:1fr auto;align-items:center}#fxp .in>*{grid-column:1/3}#fxp #fxpT{grid-area:1/1}#fxp #fxpX{grid-area:1/2;padding-inline:22px}#fxp h2{font-size:21px}#fxp .r{display:grid;grid-template-columns:150px 1fr;align-items:center}#fxp .r b{margin:0}#fxp button{min-height:46px}#fxp p{font-size:15px}}
+/* Tessera Classic and Remi: the players need the room, so the name of the game gives way on narrow screens */
+@media(max-width:600px){header:has(#players) #dispBtn,header:has(#players) #menuBtn{order:-1}header:has(#players) #dispBtn{margin-left:auto}}
+@media(max-width:345px),(min-width:601px) and (max-width:900px){header:has(#players) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header:has(#players) #dispBtn{margin-left:auto}}
+@media(min-width:601px) and (max-width:900px){header:has(#players){gap:7px}header:has(#players) #pool{max-width:78px;line-height:1.1;text-align:end}}
+fx-globe{display:block;width:min(230px,56vw,34dvh);aspect-ratio:1;margin:10px auto 14px}@media(max-height:600px){fx-globe{width:112px;margin:6px auto 8px}:has(>fx-globe)>h2{font-size:1.3em!important;margin:0 0 4px!important}:has(>fx-globe)>p{margin:6px 0!important}}@media(max-height:500px){fx-globe{width:80px;margin:2px auto}}fx-globe canvas{width:100%;height:100%;display:block}
+/* end Display & Audio */
+@media(max-width:480px){header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}@media(max-width:480px){header #dispBtn{margin-left:auto}}/* Themes: high contrast and light. The choice is made in Display & Audio and stands on <html data-theme>; without it every game keeps its own look */
+[data-theme=contrast] #fxp{background:#fff;color:#000;border:3px solid #000;box-shadow:0 0 0 3px #fff}[data-theme=contrast] #fxp p{color:#000}
+[data-theme=contrast] #fxp button{border:3px solid #000;color:#000}[data-theme=contrast] #fxp button[aria-pressed=true],[data-theme=contrast] #fxp #fxpX{background:#000;color:#fff}
+[data-theme=contrast] #fxp button:focus-visible{outline:4px solid #0037d6}
+html[data-theme=contrast] .kind{background:#000;color:#fff;box-shadow:0 0 0 2px #fff}html[data-theme=contrast] .kind.isman{background:#fff;color:#000;box-shadow:0 0 0 2px #000}html[data-theme=contrast] .kind.isoff{background:#ffe000;color:#000}
+html[data-theme=contrast] header .fxlang select,html[data-theme=contrast] header #dispBtn{background-color:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+html[data-theme=contrast] #card .fxlang select{background-color:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+html[data-theme=contrast] #card,html[data-theme=contrast] .card{background:#fff;color:#000;box-shadow:0 0 0 3px #fff,0 0 0 6px #000}
+html[data-theme=contrast] :is(#card,.card) :is(button,.homeBtn,.home,.seg button,.alt):not(.t){background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+html[data-theme=contrast] :is(#card,.card) :is(button[aria-pressed=true],button.on,button.primary,button.go):not(.t){background:#000;color:#fff}
+html[data-theme=contrast] :is(#card,.card) :is(button,.homeBtn,.home,a,input,select,summary):focus-visible{outline:4px solid #0037d6;outline-offset:2px}
+html[data-theme=contrast] :is(#card,.card) a:not(.homeBtn):not(.home){color:#0000c8;text-decoration:underline}
+html[data-theme=contrast] :is(#card,.card) :is(th,td){border-color:#000}html[data-theme=contrast] :is(#card,.card) input{border-color:#000;color:#000}html[data-theme=contrast] :is(#card,.card) .note{opacity:1}
+html[data-theme=contrast] #modal{background:rgba(0,0,0,.86)}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=light] header #dispBtn{background:rgba(40,25,10,.1);color:inherit}html[data-theme=light] #dispBtn:focus-visible{outline-color:#6a2fd0}
+html[data-theme=light] header .fxlang select{color:#2a160a;background-color:rgba(40,25,10,.1);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a160a%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a160a%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}
+html[data-theme=light] .kind{box-shadow:none}html[data-theme=light] .kind.isman{box-shadow:0 0 0 1.5px #14532d}
+/* card and board games: high contrast */
+html[data-theme=contrast]{--cloth:#000;--deep:#000;--cream:#fff;--gold:#ffe000;--ink:#000;--act:#000}
+html[data-theme=contrast] :is(body,#app,#table,footer){background:#000}html[data-theme=contrast] #table{border-color:#fff}html[data-theme=contrast] footer{border-top:2px solid #fff}html[data-theme=contrast] #table+footer{border-top:0}
+html[data-theme=contrast] .game-cruce #table{border-color:transparent}html[data-theme=contrast] .game-cruce #table::before,html[data-theme=contrast] .game-cruce #table::after{height:2px;background:#fff}html[data-theme=contrast] .lang{box-shadow:0 0 0 2px #fff}html[data-theme=contrast] #card .lang{box-shadow:none}
+html[data-theme=contrast] :is(.house,#helpBtn,#clock){background:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] #clock.low{background:#ffe000;color:#000}
+html[data-theme=contrast] :is(#menuBtn,#scoreBtn,#bar button:not(.gold)){background:#fff;color:#000}
+html[data-theme=contrast] #bar button:disabled{background:#000;color:#c4c4c4;opacity:1;box-shadow:inset 0 0 0 2px #8f8f8f}
+html[data-theme=contrast] .nm,html[data-theme=contrast] #me .nm,html[data-theme=contrast] .seat .nm{background:#000;color:#fff;border:3px solid #fff}
+html[data-theme=contrast] :is(.nm.on,.on>.nm),html[data-theme=contrast] #me .nm.on,html[data-theme=contrast] .seat.on .nm{background:#ffe000;color:#000;border-color:#ffe000}
+html[data-theme=contrast] .nm i{background:#fff;color:#000}html[data-theme=contrast] :is(.nm.on,.on>.nm) i{background:#000;color:#fff}
+html[data-theme=contrast] .sc{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .sc.on{border-color:transparent;box-shadow:inset 0 0 0 5px #ffe000}
+html[data-theme=contrast] .items{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .items li span+span{color:#fff}
+html[data-theme=contrast] :is(#bid,#ask){background:#fff;color:#000;box-shadow:0 0 0 3px #fff,0 0 0 6px #000}html[data-theme=contrast] :is(#bid,#ask) button{background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}html[data-theme=contrast] #ask .go{background:#000;color:#fff}
+html[data-theme=contrast] .err{background:#000;color:#fff}html[data-theme=contrast] .pairs>*{background:#fff;box-shadow:inset 0 0 0 2px #000}html[data-theme=contrast] .me td{background:#ededed}html[data-theme=contrast] .day{background:#fff;border-color:#000}
+html[data-theme=contrast] .fam,html[data-theme=contrast] .mini{filter:none}
+html[data-theme=contrast] [fill="#fffdf7"],html[data-theme=contrast] #table [fill="#fffaf0"]{fill:#fff}
+html[data-theme=contrast] #hand button.tip>svg,html[data-theme=contrast] .tl.tip>svg{outline-color:#00d5ff}html[data-theme=contrast] #hand button.got>svg{outline-color:#00d5ff}
+/* the pieces and boards: light pieces get a black edge, dark pieces a white one */
+html[data-theme=contrast] .game-dominoes #hand{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .game-dominoes .slot{background:#000;border:4px dashed #ffe000}
+html[data-theme=contrast] .game-backgammon #board [fill="#4a2310"]{fill:#555}html[data-theme=contrast] .game-backgammon #board [fill="#c98f55"]{fill:#c9c9c9}html[data-theme=contrast] .game-backgammon #board [fill="#2c1408"]{fill:#000}
+html[data-theme=contrast] .game-backgammon #board polygon{stroke:#000;stroke-width:2}html[data-theme=contrast] .game-backgammon #board [fill="#6b2417"]{fill:#303030}html[data-theme=contrast] .game-backgammon #board [fill="#f3dcb0"]{fill:#fff}html[data-theme=contrast] .game-backgammon #board path[fill=none]{display:none}
+html[data-theme=contrast] .game-backgammon circle[fill="#000"]{fill:#fff}html[data-theme=contrast] .game-backgammon circle[fill="#2b2725"]{fill:#000}html[data-theme=contrast] .game-backgammon circle[stroke="#8d8177"]{stroke:#fff}html[data-theme=contrast] .game-backgammon circle[fill="#6b4420"]{fill:#000}html[data-theme=contrast] .game-backgammon circle[stroke="#b98d57"]{stroke:#000}
+html[data-theme=contrast] .game-checkers #wood [fill="#f2dcb0"]{fill:#fff}html[data-theme=contrast] .game-checkers #wood [fill="#a4693a"]{fill:#757575}html[data-theme=contrast] .game-checkers #wood [fill="#4f2a12"]{fill:#fff}html[data-theme=contrast] .game-checkers #wood [fill="#2f1708"]{fill:#000}html[data-theme=contrast] .game-checkers #wood path{display:none}
+html[data-theme=contrast] .game-checkers :is([fill="#fff6df"],[fill="#e2c48d"]){fill:#fff}html[data-theme=contrast] .game-checkers [fill="#7a5423"]{fill:#000}html[data-theme=contrast] .game-checkers :is([stroke="#7a5423"],[stroke="#b98f4e"]){stroke:#000}
+html[data-theme=contrast] .game-checkers :is([fill="#4a4345"],[fill="#231f22"]){fill:#000}html[data-theme=contrast] .game-checkers [fill="#0e0b0d"]{fill:#fff}html[data-theme=contrast] .game-checkers :is([stroke="#0e0b0d"],[stroke="#766c6f"]){stroke:#fff}
+html[data-theme=contrast] .game-cribbage #board :is([fill="url(#wood)"],[fill="#7a4517"]){fill:#fff}html[data-theme=contrast] .game-cribbage #board [fill="#3a1d08"]{fill:#000}html[data-theme=contrast] .game-cribbage #board text{fill:#000}html[data-theme=contrast] .game-cribbage #board [stroke="#b67a38"]{display:none}html[data-theme=contrast] .game-cribbage #board .peg [stroke="#fff"]{stroke:#000}
+html[data-theme=contrast] .game-reversi #wood :is([fill="#3f8794"],[fill="#478f9b"]){fill:#707070}html[data-theme=contrast] .game-reversi #wood [fill="#6b4022"]{fill:#fff}html[data-theme=contrast] .game-reversi #wood [fill="#1f4c56"]{fill:#000}html[data-theme=contrast] .game-reversi :is([fill="#fff8e8"],[fill="#e9d3a6"]){fill:#fff}html[data-theme=contrast] .game-reversi [fill="#8a6230"]{fill:#000}html[data-theme=contrast] .game-reversi :is([stroke="#8a6230"],[stroke="#c19a5c"]){stroke:#000}html[data-theme=contrast] .game-reversi :is([fill="#3b3550"],[fill="#262138"]){fill:#000}html[data-theme=contrast] .game-reversi :is([fill="#100d1c"],[fill="#8f86b4"]){fill:#fff}html[data-theme=contrast] .game-reversi [stroke="#100d1c"]{stroke:#fff}
+html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#5a3216"]{fill:#fff}html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#dcb278"]{fill:#8c8c8c}html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#4a2812"]{fill:#000}html[data-theme=contrast] .game-nine-mens-morris #wood [stroke="#4a2812"]{stroke:#000}html[data-theme=contrast] .game-nine-mens-morris #wood [stroke="#c99b5e"]{display:none}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#fff7e6"],[fill="#ecd4a4"]){fill:#fff}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#7d5522"],[fill="#b0813f"]){fill:#000}html[data-theme=contrast] .game-nine-mens-morris [stroke="#7d5522"]{stroke:#000}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#7c2f26"],[fill="#571c17"]){fill:#000}html[data-theme=contrast] .game-nine-mens-morris [fill="#2a0a08"]{fill:#fff}html[data-theme=contrast] .game-nine-mens-morris :is([stroke="#2a0a08"],[stroke="#e3a48c"]){stroke:#fff}html[data-theme=contrast] .game-nine-mens-morris #stock{color:#000;background:#fff;border-radius:8px}
+html[data-theme=contrast] .game-rentz #kind{background:#000;color:#fff;border:2px solid #fff}html[data-theme=contrast] .game-rentz .slot{border-color:#fff;color:#fff}
+html[data-theme=light] .game-rentz #kind{background:#fff;color:#1b1d3a;border:2px solid #8b8f7a}html[data-theme=light] .game-rentz .slot{border-color:#4d5436;color:#2c3214}
+html[data-theme=contrast] .game-five-in-a-row #wood [fill="#8a5a2b"]{fill:#000}html[data-theme=contrast] .game-five-in-a-row #wood [fill="#e2b46a"]{fill:#c8c8c8}html[data-theme=contrast] .game-five-in-a-row #wood [stroke="#3b2410"]{stroke:#000}html[data-theme=contrast] .game-five-in-a-row #wood [fill="#3b2410"]{fill:#000}html[data-theme=contrast] .game-five-in-a-row [fill="#fffaf0"]{fill:#fff}html[data-theme=contrast] .game-five-in-a-row [stroke="#6e5a3c"]{stroke:#000}html[data-theme=contrast] .game-five-in-a-row [stroke="#e8dcc4"]{stroke:#fff}html[data-theme=contrast] .game-five-in-a-row [fill="#22252b"]{fill:#000}html[data-theme=contrast] .game-five-in-a-row [fill="#6d7380"]{fill:#fff}
+/* card and board games: light. #dce5e0 is the color of the game itself, mixed with white */
+html[data-theme=light]{--cloth:#dce5e0;--deep:#fff;--cream:#fffdf8}
+html[data-theme=light] body{color:var(--ink);background:var(--cloth)}html[data-theme=light] :is(#table,#app){border-color:rgba(40,25,10,.16)}html[data-theme=light] #table{background-color:var(--cloth);background-image:radial-gradient(ellipse at 50% 50%,#fffefb,transparent 76%)}
+html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris,.game-five-in-a-row) #app{background:radial-gradient(ellipse at 50% 45%,#fffefb,transparent 76%)}html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris,.game-five-in-a-row) #table{background:none}html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris,.game-five-in-a-row) footer{background:none}
+html[data-theme=light] :is(.house,#helpBtn,#clock){background:rgba(40,25,10,.1);color:var(--ink)}html[data-theme=light] #clock.low{background:var(--gold)}
+html[data-theme=light] :is(#menuBtn,#scoreBtn,#bar button:not(.gold)){background:#fff;box-shadow:inset 0 0 0 2px rgba(40,25,10,.4)}
+html[data-theme=light] footer{box-shadow:0 -1px 0 rgba(40,25,10,.16)}
+html[data-theme=light] :is(.nm,.sc,.items,#need),html[data-theme=light] #me .nm{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px rgba(40,25,10,.35)}
+html[data-theme=light] :is(.nm.on,.on>.nm),html[data-theme=light] #me .nm.on,html[data-theme=light] .seat.on .nm{background:var(--gold);border-color:#a85f00;box-shadow:none}html[data-theme=light] .sc.on{border-color:#a85f00}
+html[data-theme=light] .items li span+span{color:#1b4f8f}html[data-theme=light] :is(.items b,.count h2 b,.dots){color:#8a4b00}
+html[data-theme=light] :is(button,.house,.homeBtn,#hand button):focus-visible{outline-color:#6a2fd0}
+html[data-theme=light] .slot{border-color:#a85f00}html[data-theme=light] #bar .gold:disabled{background:#d9d4cb;color:#57504a}
+html[data-theme=light] :is(#hand button.up>svg,.pc.win>svg,.pc.new>svg,.pc.top>svg,.dm.last>svg){outline-color:#e08a00}html[data-theme=light] .five div:last-child>svg{outline-color:#e08a00}html[data-theme=light] #hand button.cut>svg{box-shadow:0 0 0 5px #e08a00}
+html[data-theme=light] #strip>div{color:var(--ink)}
+html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-theme=light] header .lang button{background:rgba(40,25,10,.1);color:var(--ink)}html[data-theme=light] header .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
+#backBtn small{display:block;font-size:14px;font-weight:600;line-height:1.15}#backBtn{line-height:1.15;flex-wrap:wrap;align-content:center}
+</style>
+<script>try{const t=JSON.parse(localStorage.getItem("fuxi-display")).theme;if(t==="contrast"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div id="app">
+<header><a class="house" id="house" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h4.9v-6h3.2v6h4.9V11h2.7z" fill="currentColor"/></svg></a><h1>Gin Rummy</h1><span class="wide"><div class="fxlang"></div></span><button type="button" id="helpBtn" aria-label="How to play" title="How to play"><span translate="no">?</span></button><button id="dispBtn" type="button" data-panel aria-label="Display &amp; Audio" title="Display &amp; Audio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button><button type="button" id="menuBtn">Menu</button></header>
+<div id="strip"><div id="matchInfo"></div><div id="scores"></div></div>
+<main id="table">
+  <div id="seats"></div>
+  <div id="center"></div>
+  <section id="melds" aria-label="Your melds"></section>
+</main>
+<footer>
+  <div id="bar">
+    <p id="msg" role="status" aria-live="polite"></p>
+    <span id="clock" hidden></span>
+    <button type="button" id="backBtn" class="gold" hidden>I'm back<small>Take over from the computer</small></button>
+    <button type="button" id="sortBtn">Sort: by suit</button>
+    <button type="button" id="hintBtn">Hint</button>
+    <button type="button" id="discardBtn" class="gold" disabled>Discard</button>
+    <button type="button" id="knockBtn" class="gold" hidden>Knock</button>
+    <button type="button" id="resBtn" hidden>Result</button>
+    <button type="button" id="nextBtn" class="gold" hidden>Next hand</button>
+  </div>
+  <div id="hand" role="group" aria-label="Your cards"></div>
+</footer>
+</div>
+<div id="modal" hidden><div id="card" role="dialog" aria-modal="true" aria-label="Gin Rummy" tabindex="-1"></div></div>
+<script>
+// the chosen language, and its dictionary before anything is drawn
+window.FXT={};
+const FXL={
+names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',tr:'Türkçe',pl:'Polski',tl:'Filipino',id:'Bahasa Indonesia',zh:'中文'},
+file:l=>'/lang/'+l+'.js?v='+({de:'617bec63',es:'e764b864',fr:'1ec8ff2a',id:'25e3bed0',it:'433dbf2d',pl:'76b62b66',pt:'3653e745',ro:'38c84395',tl:'98ffbd73',tr:'015c7934',zh:'8f200945'})[l],
+saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
+first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const n=(navigator.language||'').toLowerCase(),l=/^(fil|tl)\b/.test(n)?'tl':n.slice(0,2);return this.names[l]?l:'en'}};
+if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
+</script>
+<script>
+/* Language choice for the Fuxi Games pages. The pages are written in English; this puts another language over them.
+   FXT holds the dictionaries (lang/ro.js and so on); only the one in use is loaded. boot.js lists the languages. In a dictionary
+     {#} is a number, {t} a tile such as "red 7", {} anything else (a player's name). They come back as $1, $2 …
+     «$1|one|few|many» or «$1|one|many» picks the right form for a number.
+   Cruce has its own texts but remembers the same choice ("fuxi-lang"). */
+(()=>{
+const NAMES=FXL.names,KEY='fuxi-lang';
+let lang=FXL.first();if(lang!=='en'&&!FXT[lang])lang='en'; // the dictionary did not arrive
+const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1,pl:n=>n===1?0:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?1:2},made={},miss=new Set();
+const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+function book(l){
+  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name,cards:d.cards};
+  for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1])]):b.x.set(k,d.text[k]);
+  return made[l]=b;
+}
+function one(s,b){
+  const r=find(s,b);if(r!==null||!/[^.]\.$/.test(s))return r;
+  const q=find(s.slice(0,-1),b);return q===null?null:q+(lang==='zh'?'。':'.'); // the same message with a full stop
+}
+function find(s,b){
+  if(b.x.has(s))return b.x.get(s);
+  for(const[r,v,kind]of b.p){const m=r.exec(s);if(!m)continue;
+    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:window.FXCARDS?inner(x,b,v.startsWith('$'+(i+1))):b.name(x));
+    return v.replace(/\$(\d)/g,(_,i)=>a[i-1]).replace(/«(\d+)\|([^»]*)»/g,(_,n,f)=>f.split('|')[many[lang]?many[lang](+n):+n===1?0:1].replace(/#/g,n))}
+  return null;
+}
+// Canasta: what stands inside a sentence can be a card, a rank or a sentence of its own. "kings" and "Ace of Spades" get small letters there, where the language writes them so
+const CARD=/^(?:(?:two|three|four|five|six|seven|eight|nine|ten|jack|queen|king|ace) of [a-z]+|joker|fours|fives|sixes|sevens|eights|nines|tens|jacks|queens|kings|aces)$/i;
+function inner(x,b,first){
+  const up=x[0].toUpperCase()+x.slice(1),card=CARD.test(x),r=b.cards&&b.cards[x]||(card?find(up,b):one(x,b));
+  return r==null?b.name(x):card&&!first&&lang!=='de'&&lang!=='zh'?r.toLocaleLowerCase(lang):r;
+}
+// whole text first, then its parts (several messages are often joined in one line)
+function say(s){
+  if(lang==='en')return s;const b=book(lang),t=s.replace(/\s+/g,' ').trim();if(!/[A-Za-z]{2}|^\d+ s$/.test(t))return s;
+  const keep=x=>s.match(/^\s*/)[0]+(lang==='zh'?x.replace(/([。！？：，）]) /g,'$1').replace(/ （/g,'（'):x)+s.match(/\s*$/)[0];let r=one(t,b);if(r!==null)return keep(r);
+  return keep(t.split(/( · )/).map(x=>one(x,b)??sentences(x,b)).join(''));
+}
+const sentences=(x,b)=>x.split(/(?<=[.!?…])( )/).map(y=>{const z=one(y,b);if(z===null&&/[A-Za-z]{2}/.test(y))miss.add(y);return z??y}).join('');
+const done=new WeakMap(),ATTR=['aria-label','title','placeholder'];
+function text(n){
+  const d=done.get(n),src=d&&d.out===n.data?d.src:n.data,p=n.parentElement;if(p&&p.closest('script,style,textarea,[translate=no]'))return;
+  const out=say(src);done.set(n,{src,out});if(out!==n.data)n.data=out;
+}
+function attrs(e){
+  if(e.dataset.ro){const h=e.dataset[lang]||e.dataset.en;if(e.getAttribute('href')!==h)e.setAttribute('href',h)}
+  if(e.closest('[translate=no]'))return;let d=done.get(e);if(!d)done.set(e,d={});
+  for(const a of ATTR){const v=e.getAttribute(a);if(v===null)continue;const src=d[a]&&d[a].out===v?d[a].src:v,out=say(src);d[a]={src,out};if(out!==v)e.setAttribute(a,out)}
+}
+function walk(n){
+  if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;
+  if(n.matches('.fxlang')&&!n.firstChild||n.querySelector('.fxlang:empty'))buttons();
+  attrs(n);const w=document.createTreeWalker(n,5);let x;while(x=w.nextNode())x.nodeType===3?text(x):x.attributes.length&&attrs(x);
+}
+const LABEL={ro:'Limba',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua',pt:'Idioma',tr:'Dil',pl:'Język',tl:'Wika',id:'Bahasa',zh:'语言'};
+function buttons(){
+  for(const e of document.querySelectorAll('.fxlang')){e.setAttribute('translate','no');
+    if(!e.firstChild)e.innerHTML=`<select data-fxlang>${Object.keys(NAMES).map(k=>`<option lang="${k}" value="${k}">${NAMES[k]}</option>`).join('')}</select>`;
+    e.firstChild.value=lang;e.firstChild.setAttribute('aria-label',lang==='en'?'Language':LABEL[lang]+' / Language')}
+}
+const title=document.title;
+function apply(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.title=lang==='en'?title:one(title,book(lang))||title;buttons();walk(document.body)}
+const load=l=>l==='en'||FXT[l]?Promise.resolve():new Promise((yes,no)=>{const f=document.createElement('script');f.src=FXL.file(l);f.onload=()=>FXT[l]?yes():no();f.onerror=()=>{f.remove();no()};document.head.append(f)});
+let want=lang;
+async function change(l,save){
+  if(window.FXPAGE){if(l===lang)return;if(save)try{localStorage.setItem(KEY,l)}catch(e){}location.href=FXPAGE.all+location.search;return} // this address is only in one language
+  want=l;try{await load(l)}catch(e){if(want===l){want=lang;buttons()}return} // no connection: stay with the language there is
+  if(want!==l)return;lang=l;if(save)try{localStorage.setItem(KEY,l)}catch(e){}
+  apply();dispatchEvent(new Event('fxlang'));
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-fxlang]')){e.stopPropagation();change(e.target.value,true)}},true);
+window.FX={say,miss,get lang(){return lang}};
+apply();
+new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else if(!m.target.closest('[translate=no]'))attrs(m.target)})
+  .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+const follow=()=>{const l=FXL.saved();if(l&&l!==lang&&!window.FXPAGE)change(l)}; // chosen in another tab, or on a page the player comes back from
+addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+})();
+</script>
+<script>
+/* Display & Audio: one panel for every game. The build puts it into each page (see panel() in build-site.py).
+   A choice made here is kept in "fuxi-display" and then counts in all games. Nothing is written there before the
+   player chooses something, so until then every game keeps the settings it had. */
+function fxPanel(o){
+  // o.get(k), o.set(k,v,byPlayer) reach the game's own settings: mute, pace, and size where the game has its own sizes
+  const KEY='fuxi-display',ALL={size:[0,1,2],theme:['own','contrast','light'],pace:['slow','mid','fast'],mute:[false,true]},root=document.documentElement;
+  const w=o.words||{title:'Display & Audio',size:'Size',sizes:['Standard','Large','Extra large'],theme:'Theme',themes:['Original','High contrast','Light colors'],pace:'Computer speed',paces:['Relaxed','Normal','Quick'],mute:'Sound',mutes:['On','Off'],note:'These choices apply to all Fuxi Games on this device.',done:'Done'};
+  const read=()=>{let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}const r={};if(s&&typeof s==='object')for(const k in ALL)if(ALL[k].includes(s[k]))r[k]=s[k];return r};
+  const write=(k,v)=>{try{localStorage.setItem(KEY,JSON.stringify({...read(),[k]:v}))}catch(e){}};
+  // games without sizes of their own: texts, buttons and menus grow; the board already fills the screen
+  let size=0;
+  function grow(){
+    if(o.sizes)return;root.style.removeProperty('--z');root.style.removeProperty('--zh');
+    const z=parseFloat(getComputedStyle(root).getPropertyValue('--z'))||1;
+    if(size){root.style.setProperty('--z',String(z*(innerWidth>345?[1,1.12,1.25]:[1,1.04,1.08])[size]));root.style.setProperty('--zh',String(z))}
+  }
+  const get=k=>k==='size'&&!o.sizes?size:k==='theme'?root.dataset.theme||'own':o.get(k);
+  function set(k,v,by){
+    if(k==='size'&&!o.sizes){size=v;grow();dispatchEvent(new Event('resize'))}
+    else if(k==='theme'){if(v==='own')delete root.dataset.theme;else root.dataset.theme=v;dispatchEvent(new Event('resize'))}
+    else o.set(k,v,by);
+  }
+  const follow=()=>{const s=read();for(const k in s)if((k!=='pace'||o.pace)&&get(k)!==s[k])set(k,s[k],false);if(box.open)draw()};
+  const box=document.createElement('dialog');box.id='fxp';box.setAttribute('aria-labelledby','fxpT');
+  const row=(k,label,vals,names)=>`<div class="r" role="group" aria-label="${label}"><b>${label}</b><div>${vals.map((v,i)=>`<button type="button" data-p="${k}" data-v="${i}" aria-pressed="${get(k)===v}">${names[i]}</button>`).join('')}</div></div>`;
+  function draw(){
+    const a=document.activeElement,f=a&&box.contains(a)?a.id?'#'+a.id:`[data-p=${a.dataset.p}][data-v="${a.dataset.v}"]`:null,sz=o.sizes||ALL.size;
+    box.innerHTML=`<div class="in"><h2 id="fxpT">${w.title.replace('&','&amp;')}</h2>${row('size',w.size,sz,sz.map(i=>w.sizes[i]))}${row('theme',w.theme,ALL.theme,w.themes)}${o.pace&&o.pace()?row('pace',w.pace,ALL.pace,w.paces):''}${row('mute',w.mute,ALL.mute,w.mutes)}<p>${w.note}</p><button type="button" id="fxpX">${w.done}</button></div>`;
+    if(f){const e=box.querySelector(f);if(e)e.focus({preventScroll:true})}
+  }
+  box.addEventListener('click',e=>{
+    e.stopPropagation();const b=e.target.closest('button');
+    if(e.target===box||b&&b.id==='fxpX')return box.close();
+    if(!b)return;const k=b.dataset.p,v=(k==='size'&&o.sizes||ALL[k])[+b.dataset.v];
+    if(get(k)!==v)set(k,v,true);write(k,v);draw();
+  });
+  // the game under the panel must not take these for its own
+  for(const e of['pointerdown','pointerup','pointermove','keydown','keyup'])box.addEventListener(e,x=>x.stopPropagation());
+  document.body.append(box);
+  function open(){if(box.open)return;if(o.open)o.open();draw();box.showModal?box.showModal():box.setAttribute('open','');const e=box.querySelector('[aria-pressed=true]');if(e)e.focus({preventScroll:true})}
+  addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-panel]');if(b){e.preventDefault();e.stopPropagation();open()}},true);
+  // the computer speed can also be chosen when starting a game
+  addEventListener('click',e=>{if(o.pace&&e.target.closest&&e.target.closest('[data-k=pace],[data-g=pace]'))write('pace',get('pace'))});
+  addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+  let was='';addEventListener('resize',()=>{const n=innerWidth+'x'+innerHeight;if(n!==was){was=n;grow()}},true);
+  follow();
+}
+</script>
+<script>
+/* Looking for players: a turning globe inside a ring that runs down. Used by every game with online play as <fx-globe></fx-globe>.
+   The land is a rough outline drawn for this site: a list of longitude, latitude pairs for each piece. */
+{
+const LAND=['-168 66 -156 71 -125 70 -95 72 -82 68 -94 60 -82 55 -78 62 -65 60 -56 52 -66 45 -70 42 -76 35 -81 31 -80 25 -84 30 -97 27 -97 20 -88 21 -87 16 -83 10 -78 8 -85 11 -95 16 -105 20 -113 30 -118 34 -124 41 -124 48 -135 58 -152 59 -165 55 -158 60','-72 78 -60 82 -30 83 -20 75 -25 69 -42 60 -52 65 -56 73','-78 8 -72 12 -60 9 -50 1 -35 -6 -39 -16 -48 -27 -57 -36 -65 -42 -68 -53 -74 -50 -72 -35 -70 -19 -80 -5 -80 1','-6 35 10 37 20 32 32 31 37 21 43 12 51 11 40 -4 40 -15 33 -26 26 -34 18 -34 12 -17 13 -5 9 4 -5 5 -13 9 -17 15 -13 26','-9 37 -1 37 3 42 9 44 16 39 13 45 20 41 23 37 27 41 36 36 34 31 43 13 52 16 59 23 51 28 57 26 67 25 73 17 77 8 80 14 88 22 94 17 98 8 103 2 101 13 106 10 109 13 106 20 117 24 122 31 119 37 126 38 128 35 129 41 140 49 142 59 155 60 156 51 163 58 178 63 179 69 140 73 105 77 70 73 45 68 30 70 15 68 5 61 8 57 12 56 18 60 22 65 24 60 20 55 9 54 -1 49 -2 44 -9 43','-5 50 1 52 -3 58 -6 57','131 32 140 36 142 44 139 38','44 -24 50 -16 47 -25','96 5 105 -5 103 -4','109 1 117 6 116 -3 111 -3','132 -2 147 -6 150 -10 138 -8','114 -22 122 -17 131 -12 136 -12 140 -17 143 -11 150 -23 153 -30 149 -38 140 -37 131 -31 118 -35 115 -33','173 -35 178 -38 168 -46','-24 65 -14 65 -19 63','-180 -74 -120 -74 -60 -66 0 -70 60 -67 120 -67 180 -74 180 -89 -180 -89'].map(s=>{
+  const a=s.split(' ').map(Number),p=[],q=[];for(let i=0;i<a.length;i+=2)p.push([a[i],a[i+1]]);
+  p.forEach((u,i)=>{const v=p[(i+1)%p.length],n=Math.max(1,Math.ceil(Math.hypot(v[0]-u[0],v[1]-u[1])/6));for(let k=0;k<n;k++)q.push([(u[0]+(v[0]-u[0])*k/n)*Math.PI/180,(u[1]+(v[1]-u[1])*k/n)*Math.PI/180])});return q});
+const SECS=25,TILT=.35;
+customElements.define('fx-globe',class extends HTMLElement{
+  connectedCallback(){
+    this.setAttribute('aria-hidden','true');this.innerHTML='<canvas></canvas>';const t0=performance.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const step=t=>{if(!this.isConnected)return;this.draw(Math.max(0,t-t0)/1000,still);this.f=requestAnimationFrame(step)};step(t0);
+  }
+  disconnectedCallback(){cancelAnimationFrame(this.f)}
+  draw(t,still){
+    const c=this.firstChild,w=this.clientWidth,d=Math.min(3,devicePixelRatio||1);if(!w)return;if(c.width!==Math.round(w*d))c.width=c.height=Math.round(w*d);
+    const g=c.getContext('2d'),m=w/2,R=m*.8,turn=still?.3:t*.55,TAU=Math.PI*2;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,w);
+    g.lineWidth=m*.07;g.lineCap='round';g.strokeStyle='rgba(60,40,20,.18)';g.beginPath();g.arc(m,m,m*.94,0,TAU);g.stroke();
+    const left=Math.max(0,1-t/SECS);if(left){g.strokeStyle='#d98200';g.beginPath();g.arc(m,m,m*.94,-Math.PI/2,-Math.PI/2+TAU*left);g.stroke()}
+    const sea=g.createRadialGradient(m-R*.35,m-R*.4,R*.1,m,m,R);sea.addColorStop(0,'#7cc4e8');sea.addColorStop(.6,'#2f7fb8');sea.addColorStop(1,'#134a78');
+    g.fillStyle=sea;g.beginPath();g.arc(m,m,R,0,TAU);g.fill();g.save();g.clip();
+    const at=(lo,la)=>{const l=lo+turn,y=Math.sin(la),q=Math.cos(la),z=q*Math.cos(l);return[q*Math.sin(l),y*Math.cos(TILT)-z*Math.sin(TILT),y*Math.sin(TILT)+z*Math.cos(TILT)]};
+    g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.22)';
+    for(let k=0;k<12;k++){g.beginPath();let on=0;for(let a=-80;a<=80;a+=8){const[x,y,z]=at(k*TAU/12,a*Math.PI/180);if(z<0){on=0;continue}g[on?'lineTo':'moveTo'](m+x*R,m-y*R);on=1}g.stroke()}
+    for(let a=-60;a<=60;a+=30){g.beginPath();let on=0;for(let k=0;k<=48;k++){const[x,y,z]=at(k*TAU/48,a*Math.PI/180);if(z<0){on=0;continue}g[on?'lineTo':'moveTo'](m+x*R,m-y*R);on=1}g.stroke()}
+    g.fillStyle='#69a84f';g.strokeStyle='#e9f5d0';g.lineWidth=Math.max(1,m*.012);
+    for(const p of LAND){let seen=0;g.beginPath();p.forEach(([lo,la],i)=>{let[x,y,z]=at(lo,la);if(z<0){const h=Math.hypot(x,y)||1;x/=h;y/=h}else seen=1;g[i?'lineTo':'moveTo'](m+x*R,m-y*R)});if(seen){g.closePath();g.fill();g.stroke()}}
+    const sh=g.createRadialGradient(m-R*.4,m-R*.45,R*.2,m,m,R*1.05);sh.addColorStop(0,'rgba(255,255,255,.28)');sh.addColorStop(.5,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(0,15,40,.5)');g.fillStyle=sh;g.fillRect(0,0,w,w);g.restore();
+  }
+});
+}
+// who stops looking leaves the waiting line at once, so that nobody is matched with someone who is gone
+const fxTag=()=>Math.random().toString(36).slice(2,12);
+function fxLeave(key,tag){const b=new Blob([JSON.stringify({key,leave:tag})],{type:'application/json'});try{if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/match',b)))throw 0}catch(e){fetch('/api/match',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key,leave:tag}),keepalive:true}).catch(()=>{})}}
+</script>
+<script>
+/* seat labels: who sits there, a person or the computer? A sign and a word, so that color alone never tells. The build copies this into every game */
+const SEAT_PC='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11 2h2v3h5a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h5zM8.500 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 15v2h8v-2z" fill-rule="evenodd"/></svg>';
+const SEAT_MAN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="7" r="5"/><path d="M2.500 22c0-5.500 4-8.500 9.500-8.500s9.500 3 9.500 8.500z"/></svg>';
+function seatTag(q,w=['Computer','Player','away, computer playing','reconnecting']){
+  const pc=!q||q.bot||q.away;
+  // someone who is away keeps the place: the sign says who is playing now, the hint says the rest
+  return `<span class="kind ${pc?'isbot':'isman'}${!pc&&q.off?' isoff':''}"${q&&!q.bot&&q.away?` title="${w[2]}"`:''}>${pc?SEAT_PC:SEAT_MAN}<span>${w[pc?0:q.off?3:1]}</span></span>`;
+}
+</script>
+<script>
+/* Gin Rummy — pure rules engine and computer opponent.
+   Runs in the browser (window.GinRummy) and on the server
+   (module.exports). No DOM, no storage, no network in this file.
+   Randomness is injected: pass an rng function returning [0,1) to
+   createMatch / nextHand, or use makeRng(seed) for a seeded stream
+   (tests, and the server shuffle). Original code for fuxi.games.
+
+   Cards are ids 0-51, same encoding as the site's other card games:
+   suit = id / 13 | 0  (0 clubs, 1 diamonds, 2 spades, 3 hearts),
+   id % 13 is 0='2' ... 8='10', 9=J, 10=Q, 11=K, 12=A.
+   rankOf() returns 1 (ace, low) to 13 (king). Deadwood value is the
+   rank, capped at 10, ace counts 1.
+
+   Rules as implemented (classic, calm variant — see README):
+   10 cards each, one upcard starts the discard pile, non-dealer draws
+   first (no opening upcard-refusal round). Draw from stock or take the
+   top discard, then discard. Knock with deadwood 10 or less, gin with
+   0. Defender may lay off onto the knocker's melds (never against
+   gin). Gin bonus 25, undercut bonus 25. If a player draws from the
+   stock leaving only 2 stock cards and does not knock, the hand is a
+   draw and the same dealer redeals. The loser of a hand deals the
+   next one. First to the match target (100 or 200) wins the match.
+   No shutout/game bonuses. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.GinRummy = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var GIN_BONUS = 25;
+  var UNDERCUT_BONUS = 25;
+  var KNOCK_LIMIT = 10;
+  var STOCK_FLOOR = 2; // hand is a draw once the stock is down to this
+
+  function makeRng(seed) {
+    var s = (seed >>> 0) || 1;
+    return function () {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function suitOf(id) { return (id / 13) | 0; }
+  function rankOf(id) { var r = id % 13; return r === 12 ? 1 : r + 2; } // 1..13, ace low
+  function valueOf(id) { var r = rankOf(id); return r > 10 ? 10 : r; }
+  function other(p) { return p === 0 ? 1 : 0; }
+
+  /* ---------- melds and deadwood (the heart of the game) ---------- */
+
+  function isMeld(cards) {
+    if (!cards || cards.length < 3) return false;
+    var i, r0 = rankOf(cards[0]), s0 = suitOf(cards[0]);
+    var sameRank = true, sameSuit = true;
+    var ranks = [];
+    for (i = 0; i < cards.length; i++) {
+      if (rankOf(cards[i]) !== r0) sameRank = false;
+      if (suitOf(cards[i]) !== s0) sameSuit = false;
+      ranks.push(rankOf(cards[i]));
+    }
+    if (sameRank) return cards.length <= 4;
+    if (!sameSuit) return false;
+    ranks.sort(function (a, b) { return a - b; });
+    for (i = 1; i < ranks.length; i++) if (ranks[i] !== ranks[i - 1] + 1) return false;
+    return true; // ace is 1, so Q-K-A is not a run
+  }
+
+  /* Every meld contained in a hand, as arrays of card ids.
+     Sets come from rank groups, runs from consecutive same-suit ranks,
+     so this stays small even for 11 cards. */
+  function allMelds(hand) {
+    var melds = [], i, j, k;
+    var byRank = {}, bySuit = [[], [], [], []];
+    for (i = 0; i < hand.length; i++) {
+      var r = rankOf(hand[i]);
+      (byRank[r] = byRank[r] || []).push(hand[i]);
+      bySuit[suitOf(hand[i])].push(hand[i]);
+    }
+    for (var key in byRank) {
+      var g = byRank[key];
+      if (g.length >= 3) {
+        for (i = 0; i < g.length; i++)
+          for (j = i + 1; j < g.length; j++)
+            for (k = j + 1; k < g.length; k++)
+              melds.push([g[i], g[j], g[k]]);
+        if (g.length === 4) melds.push(g.slice());
+      }
+    }
+    for (var s = 0; s < 4; s++) {
+      var cards = bySuit[s].slice().sort(function (a, b) { return rankOf(a) - rankOf(b); });
+      // maximal consecutive stretches, then every sub-run of length >= 3
+      var start = 0;
+      for (i = 1; i <= cards.length; i++) {
+        if (i === cards.length || rankOf(cards[i]) !== rankOf(cards[i - 1]) + 1) {
+          for (j = start; j < i; j++)
+            for (k = j + 3; k <= i; k++)
+              melds.push(cards.slice(j, k));
+          start = i;
+        }
+      }
+    }
+    return melds;
+  }
+
+  var evalCache = {};
+  var evalCacheSize = 0;
+
+  /* Best possible arrangement of a hand: minimum deadwood, with the
+     melds and leftover deadwood cards that achieve it. Exact search
+     (bitmask DP over the meld list), so overlapping set/run choices
+     are resolved optimally. Ties prefer more melded cards. */
+  function evaluateHand(hand) {
+    var sorted = hand.slice().sort(function (a, b) { return a - b; });
+    var cacheKey = sorted.join(',');
+    var hit = evalCache[cacheKey];
+    if (hit) return cloneEval(hit);
+
+    var n = sorted.length;
+    var melds = allMelds(sorted);
+    var meldMasks = melds.map(function (m) {
+      var mask = 0;
+      m.forEach(function (id) { mask |= 1 << sorted.indexOf(id); });
+      return mask;
+    });
+    var meldsByCard = [];
+    for (var i = 0; i < n; i++) meldsByCard.push([]);
+    meldMasks.forEach(function (mask, mi) {
+      for (var b = 0; b < n; b++) if (mask & (1 << b)) meldsByCard[b].push(mi);
+    });
+
+    var size = 1 << n;
+    var best = new Array(size).fill(-1);   // min deadwood for mask
+    var choice = new Array(size).fill(-2); // -1 = leave lowest card dead, else meld index
+    best[0] = 0;
+    function solve(mask) {
+      if (best[mask] >= 0) return best[mask];
+      var low = 0;
+      while (!(mask & (1 << low))) low++;
+      // Option 1: lowest card stays deadwood.
+      var value = valueOf(sorted[low]) + solve(mask & ~(1 << low));
+      var pick = -1;
+      // Option 2: lowest card is in some meld.
+      var list = meldsByCard[low];
+      for (var t = 0; t < list.length; t++) {
+        var mm = meldMasks[list[t]];
+        if ((mm & mask) !== mm) continue;
+        var v = solve(mask & ~mm);
+        if (v < value) { value = v; pick = list[t]; }
+      }
+      best[mask] = value;
+      choice[mask] = pick;
+      return value;
+    }
+    var full = size - 1;
+    var deadwood = solve(full);
+
+    var outMelds = [], deadCards = [], mask = full;
+    while (mask) {
+      var low2 = 0;
+      while (!(mask & (1 << low2))) low2++;
+      var pick2 = choice[mask];
+      if (pick2 === -1) {
+        deadCards.push(sorted[low2]);
+        mask &= ~(1 << low2);
+      } else {
+        outMelds.push(melds[pick2].slice());
+        mask &= ~meldMasks[pick2];
+      }
+    }
+    var result = { deadwood: deadwood, melds: outMelds, deadwoodCards: deadCards };
+    if (evalCacheSize > 8000) { evalCache = {}; evalCacheSize = 0; }
+    evalCache[cacheKey] = cloneEval(result);
+    evalCacheSize++;
+    return result;
+  }
+  function cloneEval(e) {
+    return {
+      deadwood: e.deadwood,
+      melds: e.melds.map(function (m) { return m.slice(); }),
+      deadwoodCards: e.deadwoodCards.slice()
+    };
+  }
+  function deadwoodOf(hand) { return evaluateHand(hand).deadwood; }
+
+  /* Can these defender cards all be laid off onto the knocker's melds?
+     Each card must extend one meld: the fourth card of a set, or a
+     same-suit card continuing a run (chains allowed, e.g. 3 and 2
+     onto 4-5-6, and both ends at once). Assignment is searched, since
+     a card might fit a set or a run. */
+  function canLayOff(cards, knockerMelds) {
+    if (!cards.length) return true;
+    var assigned = knockerMelds.map(function () { return []; });
+    // Partial assignment: only prune on suit/rank clashes. A run being
+    // extended by a chain (2 and 3 onto 4-5-6) has a gap until both
+    // cards are placed, so consecutiveness is checked at the end.
+    function meldStillPossible(mi) {
+      var meld = knockerMelds[mi], extra = assigned[mi];
+      if (!extra.length) return true;
+      var isSet = rankOf(meld[0]) === rankOf(meld[1]);
+      var i;
+      if (isSet) {
+        if (meld.length + extra.length > 4) return false;
+        for (i = 0; i < extra.length; i++) if (rankOf(extra[i]) !== rankOf(meld[0])) return false;
+        return true;
+      }
+      var seen = {};
+      meld.forEach(function (id) { seen[rankOf(id)] = true; });
+      for (i = 0; i < extra.length; i++) {
+        if (suitOf(extra[i]) !== suitOf(meld[0])) return false;
+        if (seen[rankOf(extra[i])]) return false;
+        seen[rankOf(extra[i])] = true;
+      }
+      return true;
+    }
+    function meldComplete(mi) {
+      var meld = knockerMelds[mi], extra = assigned[mi];
+      if (!extra.length) return true;
+      var isSet = rankOf(meld[0]) === rankOf(meld[1]);
+      if (isSet) return meldStillPossible(mi);
+      var ranks = meld.concat(extra).map(rankOf).sort(function (a, b) { return a - b; });
+      for (var i = 1; i < ranks.length; i++)
+        if (ranks[i] !== ranks[i - 1] + 1) return false;
+      return true;
+    }
+    function place(idx) {
+      if (idx === cards.length)
+        return knockerMelds.every(function (_, mi) { return meldComplete(mi); });
+      for (var mi = 0; mi < knockerMelds.length; mi++) {
+        assigned[mi].push(cards[idx]);
+        if (meldStillPossible(mi) && place(idx + 1)) return true;
+        assigned[mi].pop();
+      }
+      return false;
+    }
+    return place(0);
+  }
+
+  /* Defender's best outcome against a knock (not gin): choose melds
+     and layoff cards together to minimise remaining deadwood.
+     Only cards that could plausibly lay off are tried as layoff
+     candidates; every subset of those is checked exactly. */
+  function defendHand(hand, knockerMelds) {
+    var candidates = hand.filter(function (id) {
+      return knockerMelds.some(function (meld) {
+        var isSet = rankOf(meld[0]) === rankOf(meld[1]);
+        return isSet ? rankOf(id) === rankOf(meld[0]) : suitOf(id) === suitOf(meld[0]);
+      });
+    });
+    var bestResult = null;
+    var subsets = 1 << candidates.length;
+    for (var s = 0; s < subsets; s++) {
+      var layoff = [];
+      for (var b = 0; b < candidates.length; b++)
+        if (s & (1 << b)) layoff.push(candidates[b]);
+      if (layoff.length && !canLayOff(layoff, knockerMelds)) continue;
+      var rest = hand.filter(function (id) { return layoff.indexOf(id) === -1; });
+      var ev = evaluateHand(rest);
+      if (!bestResult || ev.deadwood < bestResult.deadwood ||
+          (ev.deadwood === bestResult.deadwood && layoff.length > bestResult.layoff.length)) {
+        bestResult = {
+          deadwood: ev.deadwood,
+          melds: ev.melds,
+          deadwoodCards: ev.deadwoodCards,
+          layoff: layoff
+        };
+      }
+    }
+    return bestResult;
+  }
+
+  /* ---------- match / hand state ---------- */
+
+  function shuffledDeck(rng) {
+    var deck = [];
+    for (var i = 0; i < 52; i++) deck.push(i);
+    for (var j = deck.length - 1; j > 0; j--) {
+      var k = Math.floor(rng() * (j + 1));
+      var t = deck[j]; deck[j] = deck[k]; deck[k] = t;
+    }
+    return deck;
+  }
+
+  function dealHand(state, rng) {
+    var deck = shuffledDeck(rng);
+    state.hands = [[], []];
+    for (var i = 0; i < 10; i++) {
+      state.hands[other(state.dealer)].push(deck.pop());
+      state.hands[state.dealer].push(deck.pop());
+    }
+    state.discardPile = [deck.pop()]; // the upcard
+    state.stock = deck;
+    state.turn = other(state.dealer); // non-dealer draws first
+    state.phase = 'draw';             // 'draw' | 'discard' | 'handOver' | 'matchOver'
+    state.drawnCard = null;           // card just drawn this turn
+    state.drawnFrom = null;           // 'stock' | 'discard'
+    state.turnCount = 0;
+    state.takenDiscards = [[], []];  // public: cards each player took from the pile
+    state.result = null;
+    return state;
+  }
+
+  function createMatch(options, rng) {
+    options = options || {};
+    rng = rng || Math.random;
+    var state = {
+      target: options.target === 200 ? 200 : 100,
+      scores: [0, 0],
+      dealer: options.dealer === 0 ? 0 : 1, // default: Otto deals, you draw first
+      handNumber: 1,
+      hands: [[], []], stock: [], discardPile: [],
+      turn: 0, phase: 'draw', drawnCard: null, drawnFrom: null,
+      turnCount: 0, takenDiscards: [[], []], result: null,
+      matchWinner: null
+    };
+    return dealHand(state, rng);
+  }
+
+  /* Start the next hand after a hand (not the match) has ended.
+     Loser deals; after a drawn hand the same dealer redeals. */
+  function nextHand(state, rng) {
+    if (state.phase === 'matchOver') return { ok: false, error: 'match-over' };
+    if (state.phase !== 'handOver') return { ok: false, error: 'hand-not-over' };
+    rng = rng || Math.random;
+    if (state.result && state.result.winner !== null && state.result.winner !== undefined)
+      state.dealer = other(state.result.winner);
+    state.handNumber++;
+    dealHand(state, rng);
+    return { ok: true, dealer: state.dealer };
+  }
+
+  function topDiscard(state) {
+    return state.discardPile.length ? state.discardPile[state.discardPile.length - 1] : null;
+  }
+
+  function drawCard(state, player, source) {
+    if (state.phase === 'handOver' || state.phase === 'matchOver')
+      return { ok: false, error: 'hand-over' };
+    if (state.phase !== 'draw') return { ok: false, error: 'not-draw-phase' };
+    if (player !== state.turn) return { ok: false, error: 'not-your-turn' };
+    var card;
+    if (source === 'discard') {
+      if (!state.discardPile.length) return { ok: false, error: 'discard-empty' };
+      card = state.discardPile.pop();
+      state.takenDiscards[player].push(card);
+    } else if (source === 'stock') {
+      if (!state.stock.length) return { ok: false, error: 'stock-empty' };
+      card = state.stock.pop();
+    } else {
+      return { ok: false, error: 'bad-source' };
+    }
+    state.hands[player].push(card);
+    state.drawnCard = card;
+    state.drawnFrom = source;
+    state.phase = 'discard';
+    return { ok: true, card: card, source: source, stockLeft: state.stock.length };
+  }
+
+  function scoreKnock(state, knocker, discard) {
+    var defender = other(knocker);
+    var kEv = evaluateHand(state.hands[knocker]);
+    var gin = kEv.deadwood === 0;
+    var dBefore = evaluateHand(state.hands[defender]);
+    var dAfter, layoff;
+    if (gin) {
+      dAfter = dBefore; layoff = [];
+    } else {
+      var defended = defendHand(state.hands[defender], kEv.melds);
+      dAfter = defended; layoff = defended.layoff;
+    }
+    var winner, points, type;
+    if (gin) {
+      winner = knocker; type = 'gin';
+      points = dAfter.deadwood + GIN_BONUS;
+    } else if (dAfter.deadwood > kEv.deadwood) {
+      winner = knocker; type = 'knock';
+      points = dAfter.deadwood - kEv.deadwood;
+    } else {
+      winner = defender; type = 'undercut';
+      points = (kEv.deadwood - dAfter.deadwood) + UNDERCUT_BONUS;
+    }
+    state.scores[winner] += points;
+    var result = {
+      type: type,
+      knocker: knocker,
+      winner: winner,
+      points: points,
+      discard: discard,
+      ginBonus: gin ? GIN_BONUS : 0,
+      undercutBonus: type === 'undercut' ? UNDERCUT_BONUS : 0,
+      knockerDeadwood: kEv.deadwood,
+      defenderDeadwoodBefore: dBefore.deadwood,
+      defenderDeadwoodAfter: dAfter.deadwood,
+      layoff: layoff.slice(),
+      melds: [], deadwoodCards: [], hands: []
+    };
+    result.melds[knocker] = kEv.melds;
+    result.melds[defender] = dAfter.melds;
+    result.deadwoodCards[knocker] = kEv.deadwoodCards;
+    result.deadwoodCards[defender] = dAfter.deadwoodCards;
+    result.hands[knocker] = state.hands[knocker].slice();
+    result.hands[defender] = state.hands[defender].slice();
+    return result;
+  }
+
+  /* Discard one card. Pass {knock:true} to knock (or go gin) with it.
+     Knocking is only legal if the remaining 10 cards have deadwood
+     10 or less; an illegal knock changes nothing. */
+  function discardCard(state, player, card, options) {
+    options = options || {};
+    if (state.phase === 'handOver' || state.phase === 'matchOver')
+      return { ok: false, error: 'hand-over' };
+    if (state.phase !== 'discard') return { ok: false, error: 'not-discard-phase' };
+    if (player !== state.turn) return { ok: false, error: 'not-your-turn' };
+    var idx = state.hands[player].indexOf(card);
+    if (idx === -1) return { ok: false, error: 'card-not-in-hand' };
+
+    var remaining = state.hands[player].filter(function (id) { return id !== card; });
+    var ev = evaluateHand(remaining);
+    if (options.knock && ev.deadwood > KNOCK_LIMIT)
+      return { ok: false, error: 'knock-too-high', deadwood: ev.deadwood };
+
+    state.hands[player] = remaining;
+    state.discardPile.push(card);
+    state.drawnCard = null;
+    state.drawnFrom = null;
+    state.turnCount++;
+
+    if (options.knock) {
+      state.result = scoreKnock(state, player, card);
+      if (state.scores[state.result.winner] >= state.target) {
+        state.phase = 'matchOver';
+        state.matchWinner = state.result.winner;
+      } else {
+        state.phase = 'handOver';
+      }
+      return { ok: true, card: card, knock: true, gin: ev.deadwood === 0,
+               deadwood: ev.deadwood, result: state.result, phase: state.phase };
+    }
+
+    if (state.stock.length <= STOCK_FLOOR) {
+      // Stock is down to two cards and nobody knocked: drawn hand.
+      state.result = {
+        type: 'draw', knocker: null, winner: null, points: 0, discard: card,
+        ginBonus: 0, undercutBonus: 0,
+        knockerDeadwood: null, defenderDeadwoodBefore: null, defenderDeadwoodAfter: null,
+        layoff: [],
+        melds: [evaluateHand(state.hands[0]).melds, evaluateHand(state.hands[1]).melds],
+        deadwoodCards: [evaluateHand(state.hands[0]).deadwoodCards,
+                        evaluateHand(state.hands[1]).deadwoodCards],
+        hands: [state.hands[0].slice(), state.hands[1].slice()]
+      };
+      state.phase = 'handOver';
+      return { ok: true, card: card, knock: false, deadwood: ev.deadwood,
+               result: state.result, phase: state.phase };
+    }
+
+    state.turn = other(player);
+    state.phase = 'draw';
+    return { ok: true, card: card, knock: false, deadwood: ev.deadwood, phase: state.phase };
+  }
+
+  /* ---------- computer opponent and hints ---------- */
+
+  /* How promising the deadwood cards are: pairs and near-runs can
+     become melds. Higher is better. Small compared with deadwood. */
+  function potentialOf(hand, ev) {
+    var dead = ev.deadwoodCards, score = 0;
+    dead.forEach(function (id) {
+      hand.forEach(function (o) {
+        if (o === id) return;
+        if (rankOf(o) === rankOf(id)) score += 1.6;                       // pair
+        else if (suitOf(o) === suitOf(id)) {
+          var gap = Math.abs(rankOf(o) - rankOf(id));
+          if (gap === 1) score += 1.4;                                    // touching
+          else if (gap === 2) score += 0.7;                               // one gap
+        }
+      });
+    });
+    return score;
+  }
+
+  /* Danger of discarding a card: it may help the opponent, especially
+     near cards they were seen taking from the discard pile, and high
+     cards are the ones that hurt if the opponent knocks... no, those
+     hurt us in hand. Danger here is purely "feeds the opponent". */
+  function discardDanger(state, player, card) {
+    var danger = 0;
+    state.takenDiscards[other(player)].forEach(function (taken) {
+      if (rankOf(taken) === rankOf(card)) danger += 2.2;
+      else if (suitOf(taken) === suitOf(card) &&
+               Math.abs(rankOf(taken) - rankOf(card)) <= 2) danger += 1.6;
+    });
+    // Cards whose mates are already gone are safer to throw.
+    var gone = {};
+    state.discardPile.forEach(function (id) { gone[id] = true; });
+    var matesGone = 0;
+    for (var s = 0; s < 4; s++) {
+      if (s === suitOf(card)) continue;
+      var mate = s * 13 + (card % 13);
+      if (gone[mate]) matesGone++;
+    }
+    danger -= matesGone * 0.35;
+    return danger;
+  }
+
+  /* Score of a 10-card hand after a discard: lower is better. */
+  function handCost(state, player, hand10, discarded, difficulty) {
+    var ev = evaluateHand(hand10);
+    var cost = ev.deadwood * 2 - potentialOf(hand10, ev);
+    if (difficulty === 'hard') cost += discardDanger(state, player, discarded) * 1.4;
+    else if (difficulty === 'normal') cost += discardDanger(state, player, discarded) * 0.6;
+    return { cost: cost, deadwood: ev.deadwood, ev: ev };
+  }
+
+  function bestDiscard(state, player, difficulty) {
+    var hand = state.hands[player];
+    var options = hand.map(function (card) {
+      var rest = hand.filter(function (id) { return id !== card; });
+      var scored = handCost(state, player, rest, card, difficulty);
+      return { card: card, cost: scored.cost, deadwood: scored.deadwood };
+    });
+    options.sort(function (a, b) { return a.cost - b.cost; });
+    return options;
+  }
+
+  function shouldKnock(state, player, deadwood, difficulty, rng) {
+    if (deadwood > KNOCK_LIMIT) return false;
+    if (deadwood === 0) return true; // always gin
+    var stock = state.stock.length;
+    var myScore = state.scores[player], oppScore = state.scores[other(player)];
+    if (difficulty === 'easy') return rng() < 0.75; // knocks early, sometimes waits
+    if (deadwood <= 4) return true;
+    if (stock <= 8) return true;                    // late: take the points
+    if (oppScore >= state.target - 15 && deadwood <= 8) return true;
+    if (myScore + (KNOCK_LIMIT - deadwood) >= state.target && deadwood <= 7) return true;
+    if (difficulty === 'hard') {
+      if (deadwood <= 6 && stock <= 22) return true;
+      if (deadwood <= 8 && stock <= 14) return true;
+      return false;
+    }
+    // normal
+    if (deadwood <= 7 && stock <= 20) return true;
+    if (deadwood <= 9 && stock <= 12) return true;
+    return false;
+  }
+
+  /* Choose a discard for the player who has just drawn (11 cards).
+     Returns {card, knock, deadwood}. Never re-discards the card just
+     taken from the pile unless that goes gin or knocks. */
+  function chooseDiscard(state, player, difficulty, rng) {
+    difficulty = difficulty || 'normal';
+    rng = rng || Math.random;
+    var options = bestDiscard(state, player, difficulty);
+    var usable = options.filter(function (o) {
+      return !(state.drawnFrom === 'discard' && o.card === state.drawnCard &&
+               o.deadwood > 0);
+    });
+    if (!usable.length) usable = options;
+    var pick = usable[0];
+    if (difficulty === 'easy' && usable.length > 2 && rng() < 0.3) {
+      pick = usable[Math.floor(rng() * Math.min(4, usable.length))];
+    } else if (difficulty === 'normal' && usable.length > 1 && rng() < 0.08) {
+      pick = usable[1];
+    }
+    return {
+      card: pick.card,
+      knock: shouldKnock(state, player, pick.deadwood, difficulty, rng),
+      deadwood: pick.deadwood
+    };
+  }
+
+  /* Choose where to draw from. Returns {source, card, reason} where
+     reason is a code the page turns into a sentence. */
+  function chooseDraw(state, player, difficulty, rng) {
+    difficulty = difficulty || 'normal';
+    rng = rng || Math.random;
+    var top = topDiscard(state);
+    if (top === null) return { source: 'stock', card: null, reason: 'drawStock' };
+    var hand = state.hands[player];
+    var now = evaluateHand(hand);
+    var nowCost = now.deadwood * 2 - potentialOf(hand, now);
+    // Best hand reachable by taking the top discard then discarding.
+    var withTop = hand.concat([top]);
+    var bestCost = Infinity, bestDeadwood = Infinity;
+    withTop.forEach(function (card) {
+      if (card === top) return;
+      var rest = withTop.filter(function (id) { return id !== card; });
+      var scored = handCost(state, player, rest, card, difficulty);
+      if (scored.cost < bestCost) { bestCost = scored.cost; bestDeadwood = scored.deadwood; }
+    });
+    var gain = nowCost - bestCost;
+    var threshold = difficulty === 'easy' ? 7 : difficulty === 'hard' ? 1.2 : 2.5;
+    // Late in the hand, a knockable hand is worth taking for.
+    if (bestDeadwood <= KNOCK_LIMIT && state.stock.length <= 10) threshold = Math.min(threshold, 0.5);
+    if (bestDeadwood === 0) threshold = -Infinity;
+    var take = gain > threshold;
+    if (difficulty === 'easy' && rng() < 0.15) take = !take;
+    return take
+      ? { source: 'discard', card: top, reason: bestDeadwood < now.deadwood ? 'drawDiscardMeld' : 'drawDiscard' }
+      : { source: 'stock', card: null, reason: 'drawStock' };
+  }
+
+  /* One full computer turn: draw, then discard (maybe knocking).
+     Used by tests and simulations; the page animates the two steps
+     separately with chooseDraw / chooseDiscard. */
+  function aiTurn(state, player, difficulty, rng) {
+    var draw = chooseDraw(state, player, difficulty, rng);
+    var drawn = drawCard(state, player, draw.source);
+    if (!drawn.ok) return drawn;
+    var choice = chooseDiscard(state, player, difficulty, rng);
+    var discarded = discardCard(state, player, choice.card, { knock: choice.knock });
+    if (!discarded.ok) return discarded;
+    return {
+      ok: true, drewFrom: draw.source, drewCard: drawn.card,
+      discard: choice.card, knock: choice.knock,
+      deadwood: discarded.deadwood, result: state.result, phase: state.phase
+    };
+  }
+
+  /* A suggestion for the human player, as data plus a reason code:
+     'gin' | 'knock' | 'discardHigh' | 'keepPairs' |
+     'drawDiscardMeld' | 'drawDiscard' | 'drawStock'. */
+  function hintFor(state, player) {
+    if (state.phase === 'draw' && state.turn === player) {
+      var d = chooseDraw(state, player, 'hard', function () { return 0.5; });
+      return { action: 'draw', source: d.source, card: d.card, reason: d.reason };
+    }
+    if (state.phase === 'discard' && state.turn === player) {
+      var options = bestDiscard(state, player, 'hard').filter(function (o) {
+        return !(state.drawnFrom === 'discard' && o.card === state.drawnCard &&
+                 o.deadwood > 0);
+      });
+      var pick = options[0];
+      var reason = 'keepPairs';
+      if (pick.deadwood === 0) reason = 'gin';
+      else if (pick.deadwood <= KNOCK_LIMIT &&
+               shouldKnock(state, player, pick.deadwood, 'hard', function () { return 0.5; }))
+        reason = 'knock';
+      else if (valueOf(pick.card) >= 9) reason = 'discardHigh';
+      return {
+        action: 'discard', card: pick.card,
+        knock: reason === 'gin' || reason === 'knock',
+        deadwood: pick.deadwood, reason: reason
+      };
+    }
+    return null;
+  }
+
+  return {
+    GIN_BONUS: GIN_BONUS,
+    UNDERCUT_BONUS: UNDERCUT_BONUS,
+    KNOCK_LIMIT: KNOCK_LIMIT,
+    makeRng: makeRng,
+    suitOf: suitOf, rankOf: rankOf, valueOf: valueOf,
+    isMeld: isMeld, allMelds: allMelds,
+    evaluateHand: evaluateHand, deadwoodOf: deadwoodOf,
+    canLayOff: canLayOff, defendHand: defendHand,
+    createMatch: createMatch, nextHand: nextHand,
+    topDiscard: topDiscard, drawCard: drawCard, discardCard: discardCard,
+    chooseDraw: chooseDraw, chooseDiscard: chooseDiscard,
+    aiTurn: aiTurn, hintFor: hintFor
+  };
+});
+
+</script>
+<script>
+/* Playing cards drawn for Fuxi Games, in code. Nothing is taken from an existing deck.
+   Large print: a big number and suit in the corner, which stay visible when the cards overlap. */
+const SUITN=['Clubs','Diamonds','Spades','Hearts'],COL=['#14662c','#0f4fb8','#17171f','#c20f28'];
+const SIGN=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],RANKN=['Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Jack','Queen','King','Ace'];
+const ART=[
+  `<g fill="#14662c"><circle cx="12" cy="6.500" r="4.800"/><circle cx="6.500" cy="13.500" r="4.800"/><circle cx="17.500" cy="13.500" r="4.800"/><path d="M10.500 10h3c0 5 .6 9 2.600 12.500H7.900C9.900 19 10.500 15 10.500 10z"/></g>`,
+  `<path d="M12 1.200L20.500 12 12 22.800 3.500 12z" fill="#0f4fb8"/>`,
+  `<path d="M12 1.500c5.800 4.600 9.200 8 9.200 11.900 0 2.900-2.100 4.800-4.600 4.800-1.500 0-2.700-.6-3.600-1.700.2 2.300 1 4.300 2.300 6H8.700c1.300-1.700 2.100-3.700 2.300-6-.9 1.100-2.100 1.700-3.600 1.700-2.500 0-4.600-1.900-4.600-4.800C2.800 9.500 6.200 6.100 12 1.500z" fill="#17171f"/>`,
+  `<path d="M12 21.500C5.200 16.200 2 12.600 2 8.200 2 5 4.400 2.700 7.300 2.700c2 0 3.700 1.100 4.700 2.800 1-1.700 2.700-2.800 4.700-2.800C19.600 2.700 22 5 22 8.200c0 4.400-3.200 8-10 13.300z" fill="#c20f28"/>`];
+const pip=(s,x,y,w)=>`<svg x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}" viewBox="0 0 24 24">${ART[s]}</svg>`;
+const suitSVG=s=>`<svg class="suit" viewBox="0 0 24 24" aria-hidden="true">${ART[s]}</svg>`;
+// jack, queen and king, drawn in the color of their suit
+const SKIN='#f2c9a1',INK='#2b1a14';
+const face=(cx,cy)=>`<circle cx="${cx-5}" cy="${cy}" r="1.700" fill="${INK}"/><circle cx="${cx+5}" cy="${cy}" r="1.700" fill="${INK}"/>`;
+const FIG=[
+  c=>`<path d="M16 104c0-25 13-36 34-36s34 11 34 36z" fill="${c}"/><path d="M50 69l-13 8 13 14 13-14z" fill="#fff6e2"/><path d="M50 91v13" stroke="#fff6e2" stroke-width="3"/><rect x="44" y="58" width="12" height="14" fill="#dba97c"/>
+   <path d="M31 42c0 16 8 24 19 24s19-8 19-24c0-9-7-14-19-14s-19 5-19 14z" fill="${SKIN}"/><path d="M30 46c-4-18 6-24 20-24s24 6 20 24c-3-7-9-9-20-9s-17 2-20 9z" fill="#8a4b1f"/>
+   <path d="M27 30c4-14 14-19 25-18 12 1 20 8 21 18-14-5-32-5-46 0z" fill="${c}"/><path d="M27 30c14-5 32-5 46 0v5c-14-5-32-5-46 0z" fill="#ffc94a"/><path d="M68 22C80 18 84 8 81 0c-9 3-15 11-13 22z" fill="#fff6e2" stroke="${INK}" stroke-width="1.500"/>${face(50,47)}<path d="M44 56c4 3 8 3 12 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+  c=>`<path d="M24 62c-4-34 4-50 26-50s30 16 26 50c-2 10-8 14-14 14H38c-6 0-12-4-14-14z" fill="#8a4b1f"/><path d="M14 104c0-24 13-33 36-33s36 9 36 33z" fill="${c}"/><path d="M36 73c3 9 8 13 14 13s11-4 14-13z" fill="#dba97c"/><path d="M34 74c4 12 9 17 16 17s12-5 16-17" fill="none" stroke="#ffc94a" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="94" r="4.500" fill="#ffc94a"/><rect x="44" y="60" width="12" height="15" fill="#dba97c"/>
+   <path d="M32 40c0 18 8 28 18 28s18-10 18-28c0-9-7-13-18-13s-18 4-18 13z" fill="${SKIN}"/><path d="M31 44c1-12 9-18 20-19 10 1 17 7 18 19-8-3-14-7-18-13-5 7-12 11-20 13z" fill="#8a4b1f"/><path d="M32 22L28 3l11 8L50-2l11 13 11-8-4 19c-12-4-24-4-36 0z" fill="#ffc94a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>${face(50,48)}<path d="M45 57c3 3 7 3 10 0" fill="none" stroke="#b3202f" stroke-width="3" stroke-linecap="round"/>`,
+  c=>`<path d="M10 104c0-25 15-35 40-35s40 10 40 35z" fill="${c}"/><path d="M26 72c6 10 14 14 24 14s18-4 24-14l8 6c-7 13-18 19-32 19s-25-6-32-19z" fill="#fff6e2"/><path d="M36 85l2 5M50 88v6M64 85l-2 5" stroke="${INK}" stroke-width="2.500" stroke-linecap="round"/>
+   <path d="M30 36h40v12c0 14-8 22-20 22s-20-8-20-22z" fill="${SKIN}"/><path d="M29 42c5 8 11 11 21 11s16-3 21-11c4 24-4 42-21 42S25 66 29 42z" fill="#6e6259"/><path d="M42 61c5 3 11 3 16 0" fill="none" stroke="${SKIN}" stroke-width="3" stroke-linecap="round"/>
+   <path d="M27 34L22 8l14 11L50 2l14 17L78 8l-5 26c-15-4-31-4-46 0z" fill="#ffc94a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="23" r="4" fill="${c}"/>${face(50,44)}`];
+// hearts lie on rose paper; the queen of spades, worth 13, on gold with a gold frame
+let TINT=false; // off for games in which no card is special
+function cardSVG(c){
+  const s=c/13|0,r=c%13,col=COL[s],t=SIGN[r],q=TINT&&c===36;
+  const m=r>8&&r<12?`<g transform="translate(27 59) scale(.83)">${FIG[r-9](col)}</g>`:pip(s,69,104,r===12?76:62);
+  return `<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="${q?'#ffe9a8':TINT&&s===3?'#ffe6e6':'#fffdf7'}" stroke="#2c211b" stroke-width="2"/>${q?'<rect x="5" y="5" width="100" height="150" rx="8" fill="none" stroke="#c98a00" stroke-width="4"/>':''}<text x="${t==='10'?4:9}" y="44" font-size="${t==='10'?45:48}" font-weight="800" fill="${col}" letter-spacing="${t==='10'?-4:0}">${t}</text>${pip(s,24,65,31)}${m}</svg>`;
+}
+const BACK=`<svg viewBox="0 0 110 160" aria-hidden="true"><rect x="1" y="1" width="108" height="158" rx="11" fill="#fffdf7" stroke="#2c211b" stroke-width="2"/><rect x="8" y="8" width="94" height="144" rx="6" fill="#8d1a3c"/>${[0,1,2,3,4].map(y=>[0,1,2].map(x=>`<svg x="${17+x*27}" y="${16+y*27}" width="22" height="22" viewBox="0 0 24 24"><path d="M12 21.500C5.200 16.200 2 12.600 2 8.200 2 5 4.400 2.700 7.300 2.700c2 0 3.700 1.100 4.700 2.800 1-1.700 2.700-2.800 4.700-2.800C19.600 2.700 22 5 22 8.200c0 4.400-3.200 8-10 13.300z" fill="${(x+y)%2?'#ffd9a0':'#e2889f'}"/></svg>`).join('')).join('')}</svg>`;
+</script>
+<script>
+/* Gin Rummy for two: Milo's engine (gin-rummy/rules.js) with what the page and the server need around it.
+   The rules and the computer are the engine's own; this only takes turns, keeps the last event and names the computer players.
+   ev is what just happened: {k:'draw',p,from,c} or {k:'discard',p,c,knock}. A card drawn from the stock is never in it (c is -1),
+   so that the other player does not see it. step counts the actions, so that a page sees when something new happened */
+const GR=typeof GinRummy!=='undefined'?GinRummy:module.require('../gin-rummy/rules.js'); // not a plain require, so that the server bundle does not look for the file
+const BOTS=['Otto','Mira','Nora','Leo','Ida','Sam'];
+let rnd=Math.random;
+const ended=S=>S.phase==='handOver'||S.phase==='matchOver';
+function newGame({target=100}={}){const S=GR.createMatch({target:target===200?200:100},rnd);S.hand=S.handNumber;S.ev=null;S.step=0;return S}
+// the next hand, or a new match with the same target once the match is won
+function nextHand(S){
+  if(S.phase==='matchOver'){const n=newGame({target:S.target});n.step=S.step+1;for(const k in S)delete S[k];return Object.assign(S,n)}
+  if(!GR.nextHand(S,rnd).ok)return S;S.hand=S.handNumber;S.ev=null;S.step++;return S;
+}
+function draw(S,from){
+  if(from!=='stock'&&from!=='discard')return false;const p=S.turn,r=GR.drawCard(S,p,from);if(!r.ok)return false;
+  S.ev={k:'draw',p,from,c:from==='discard'?r.card:-1};S.step++;return true;
+}
+function discard(S,c,knock){
+  if(!Number.isInteger(c))return false;const p=S.turn,r=GR.discardCard(S,p,c,{knock:!!knock});if(!r.ok)return false;
+  S.ev={k:'discard',p,c,knock:!!knock};S.step++;return true;
+}
+// the computer: one step, a draw or a discard. Without a level (time ran out), the whole turn at once at Normal strength
+function autoMove(S,level){
+  if(ended(S))return false;const p=S.turn,lv=level||'normal';
+  if(S.phase==='draw'){draw(S,GR.chooseDraw(S,p,lv,rnd).source);if(level)return true}
+  if(S.phase==='discard'){const d=GR.chooseDiscard(S,p,lv,rnd);return discard(S,d.card,d.knock)}
+  return false;
+}
+</script>
+<script>
+/* Online play for Gin Rummy. The server deals, checks every move and only sends a player their own hand.
+   N is the online game, seats turned so that this player is number 0. N is null when playing the computer. */
+let N=null,ws=null,wsTry=0,wsBeat=0,wsSeen=0,finding=null,netErr='',codeIn='';
+const canOnline=location.protocol!=='file:',ROOM='fuxi-gin-rummy-room';
+const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function myKey(){let k=mem.get('tessera-key');if(!/^[a-z0-9]{32}$/.test(k||'')){k=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>'abcdefghijklmnopqrstuvwxyz012345'[b&31]).join('');mem.set('tessera-key',k)}return k}
+const post=(p,b,signal)=>fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{}),signal}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const tell=o=>ws&&ws.readyState===1?(ws.send(JSON.stringify(o)),true):false;
+async function quickMatch(){
+  const stop=new AbortController(),tag=fxTag();stop.signal.addEventListener('abort',()=>fxLeave(myKey(),tag));stop.tag=tag;if(finding)finding.abort();finding=stop;netErr='';showView('search');
+  let code=null;const late=setTimeout(()=>stop.abort(),30000);
+  try{code=(await post('/api/match',{key:myKey(),tag,seats:2,game:'gin-rummy'},stop.signal)).code}catch(e){}
+  clearTimeout(late);if(finding!==stop)return;finding=null;
+  if(code)return enterRoom(code);
+  startLocal();note=stop.now?'':'Nobody else was free just now, so you are playing the computer.';render();
+}
+function skipFind(){if(finding){finding.now=true;finding.abort()}}
+addEventListener('pagehide',()=>{if(finding)fxLeave(myKey(),finding.tag)});
+function stopFinding(){const f=finding;finding=null;if(f)f.abort();showView('online')}
+async function createRoom(){
+  netErr='';let code=null;try{code=(await post('/api/room',{game:'gin-rummy'})).code}catch(e){}
+  if(code)return enterRoom(code);netErr='Could not create a room. Check your connection and try again.';showView('online');
+}
+function enterRoom(code,quiet){
+  hangUp();if(!N)held={S,counted,order};
+  N={code,players:[],lobby:true,quiet:!!quiet,seen:false};S=null;note='';netErr='';wsTry=0;run++;mem.set(ROOM,code);
+  quiet?render():showView('room');connect();
+}
+function connect(){
+  const n=N;if(!n)return;const w=ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/api/room/'+n.code);
+  w.onopen=()=>{wsSeen=Date.now();w.send(JSON.stringify({t:'hi',key:myKey(),name:cfg.nick||'',game:'gin-rummy'}))};
+  w.onmessage=e=>{
+    if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
+    if(m.t==='st'){wsTry=0;n.seen=true;take(m)}
+    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades','whist','canasta','macao','tabinet','rentz','reversi','nine-mens-morris','five-in-a-row','gin-rummy'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
+    else if(m.t==='gone'){const q=n.quiet&&!n.seen;dropRoom();netErr=q?'':m.why||'That room no longer exists.';showView(q?'menu':'online')}
+  };
+  w.onclose=e=>{
+    if(w!==ws||N!==n)return;
+    if(e.code===4001){dropRoom();netErr='This game is now open in another tab.';return showView('online')}
+    n.lost=true;render();if(view==='room'&&!$('modal').hidden)showView('room');
+    setTimeout(()=>{if(w===ws&&N===n)connect()},Math.min(8000,400*2**wsTry++));
+  };
+  clearInterval(wsBeat);wsBeat=setInterval(()=>{if(w===ws&&w.readyState===1){if(Date.now()-wsSeen>40e3)w.close();else w.send('ping')}},15e3);
+}
+function hangUp(){clearInterval(wsBeat);const w=ws;ws=null;if(w)try{w.close()}catch(e){}}
+function dropRoom(){hangUp();N=null;mem.set(ROOM,'');run++;S=held.S;counted=held.counted;order=held.order||[];handSig='';calm()}
+function leaveRoom(){tell({t:'leave'});dropRoom();showView('menu')}
+// numbers the seats so that the player who received this is number 0. The other hand comes as a number of cards, the stock as a number too
+function turned(c,me){
+  const at=i=>i==null||i<0?i:me?1-i:i,two=a=>me&&a?[a[1],a[0]]:a,r=c.result;
+  return{...c,hands:two(c.hands).map(h=>Array.isArray(h)?h:Array(h).fill(-1)),stock:Array(c.stock).fill(-1),scores:two(c.scores),takenDiscards:two(c.takenDiscards),
+    turn:at(c.turn),dealer:at(c.dealer),matchWinner:at(c.matchWinner),ev:c.ev&&{...c.ev,p:at(c.ev.p)},
+    result:r&&{...r,knocker:at(r.knocker),winner:at(r.winner),melds:two(r.melds),deadwoodCards:two(r.deadwoodCards),hands:two(r.hands)}};
+}
+function take(m){
+  const d=m.s,old=S,wasLobby=N.lobby,k=d.players.length;
+  Object.assign(N,{...d,gn:null,quick:m.quick,me:m.you,lost:false,skew:Date.now()-m.now,players:d.players.map((_,i)=>({...d.players[(i+m.you)%k],seat:(i+m.you)%k})),hostMe:d.host===m.you});
+  if(N.lobby){S=null;return view==='menu'&&!$('modal').hidden?0:showView('room')}
+  if(!d.gn)return;
+  const s=turned(d.gn,m.you),over=x=>x.phase==='handOver'||x.phase==='matchOver',fresh=wasLobby||!old||old.hand!==s.hand||over(old)&&!over(s),moved=fresh||old.step!==s.step;
+  const gone=()=>{if(m.say)note=`${m.say.left||'Player '+(m.say.seat+1)} left, so the computer takes over as ${m.say.as}.`};
+  if(!moved&&!m.no&&!m.late){gone();render();return}
+  S=s;sent=false;
+  if(fresh){calm();handSig='';if(!over(S)){SFX.deal();sortHand();note=`Hand ${S.hand}. ${begin()}`}counted=over(S)&&!old;if(!$('modal').hidden&&view!=='menu')hide()}
+  else if(moved){if(sel!==null&&!S.hands[0].includes(sel))sel=null;tip=null;tellOf(S.ev)}
+  if(m.late)note=N.players[0].away?'Time ran out twice, so the computer is playing for you. Press I\'m back to take over again.':'Time ran out, so the computer made this move for you. If it happens twice in a row, the computer plays for you.';
+  if(m.no)note=m.no==='late'?'Your time ran out before the move arrived.':'That move was not possible.';
+  gone();
+  if(moved&&!over(S)&&S.turn===0&&S.phase==='draw'&&!N.players[0].away)setTimeout(()=>SFX.turn(),250);
+  render();
+  if(over(S)&&(!old||!over(old))){const h=S.hand;setTimeout(()=>{if(N&&S&&over(S)&&S.hand===h&&(view!=='menu'||$('modal').hidden))endHand()},old?1300:0)}
+}
+function initOnline(){
+  if(!canOnline)return false;
+  const q=new URLSearchParams(location.search).get('room');if(q!=null)history.replaceState(null,'',location.pathname);
+  const invited=/^[A-Za-z]{4}$/.test(q||''),code=invited?q.toUpperCase():mem.get(ROOM);
+  if(code)enterRoom(code,!invited);return !!code;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&N&&ws&&(ws.readyState>1||Date.now()-wsSeen>40e3)){ws.onclose=null;connect()}});
+// browsers may keep a page that was left, together with its connection. Hang up, so that the others do not wait for nothing; connect again on return
+addEventListener('pagehide',()=>{if(ws){ws.onclose=null;ws.close()}});addEventListener('pageshow',e=>{if(e.persisted&&N&&ws)connect()});
+// the clock of whoever has to move
+setInterval(()=>{
+  const c=$('clock');if(!N||!S||N.lost||done()||N.players[S.turn].bot||N.players[S.turn].away){c.hidden=true;return}
+  const s=Math.max(0,Math.ceil(N.timer-(Date.now()-N.skew-N.turnStart)/1000));c.hidden=false;c.textContent=s+' s';c.classList.toggle('low',S.turn===0&&s<=10);
+},250);
+
+</script>
+<script>
+const $=i=>document.getElementById(i),SAVE='fuxi-gin-rummy';
+window.FXCARDS=true; // the names of cards inside a sentence are translated too
+const R=GinRummy;
+const cfg={level:'normal',target:100,pace:'slow',mute:false,autoSort:true,sortBy:'suit',wins:0,games:0,nick:''};
+// order: the cards of the hand as they are shown; sel: the chosen card; tip: what a hint marks; fresh: the card just drawn
+let S=null,held={S:null,counted:false,order:[]},view='menu',run=0,order=[],sel=null,tip=null,note='',counted=false,sent=false,fresh=-1;
+const done=()=>!!S&&(S.phase==='handOver'||S.phase==='matchOver');
+const who=i=>i?N&&N.players[1]?N.players[1].name||'Player '+(N.players[1].seat+1):'Otto':'You';
+const away=()=>!!N&&N.players[0]&&N.players[0].away;
+const free=()=>!!S&&!away()&&!sent&&!(N&&N.lost);
+const myDraw=()=>free()&&!done()&&S.turn===0&&S.phase==='draw',myDiscard=()=>free()&&!done()&&S.turn===0&&S.phase==='discard';
+const esc=x=>String(x).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const cardName=id=>RANKN[id%13]+' of '+SUITN[id/13|0];
+const plural=(n,one,many)=>n===1?'1 '+one:n+' '+many;
+function keep(){const h=N?held:{S,counted,order};mem.set(SAVE,JSON.stringify({cfg,S:h.S,counted:h.counted,order:h.order}))}
+function load(){try{const d=JSON.parse(mem.get(SAVE));if(d&&d.cfg){Object.assign(cfg,d.cfg);S=d.S&&d.S.hands&&d.S.stock&&d.S.discardPile?d.S:null;counted=!!d.counted;order=Array.isArray(d.order)?d.order:[]}}catch(e){S=null}}
+
+/* ---------- sound: cards on a cloth ---------- */
+let AC=null,NB=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AC=new C()}catch(e){return}}if(AC.state==='suspended')AC.resume().catch(()=>{})}
+for(const e of['pointerdown','keydown'])document.addEventListener(e,ac,true);
+const live=()=>AC&&!cfg.mute&&AC.state==='running';
+function tone(f,d,v,at=0,type='sine'){if(!live())return;const t0=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.002);g.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d+.03)}
+function hiss(type,f,d,v,at=0,q=1){if(!live())return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.4|0,AC.sampleRate);const b=NB.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}
+  const t0=AC.currentTime+at,s=AC.createBufferSource(),w=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;w.type=type;w.frequency.value=f;w.Q.value=q;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+d);s.connect(w).connect(g).connect(AC.destination);s.start(t0,Math.random()*.1);s.stop(t0+d+.02)}
+const SFX={card(v=1){hiss('bandpass',3000+Math.random()*500,.06,.16*v);hiss('lowpass',420,.09,.5*v,.045);tone(118,.07,.12*v,.045)},deal(){for(let i=0;i<9;i++)hiss('bandpass',2400+Math.random()*400,.05,.1,i*.07)},
+  knock(){for(let i=0;i<2;i++){hiss('lowpass',300,.08,.7,i*.16);tone(110,.1,.2,i*.16)}},bad(){tone(160,.18,.07)},win(){[523,659,784].forEach((f,i)=>tone(f,.4,.08,i*.12))},lose(){[392,330].forEach((f,i)=>tone(f,.4,.07,i*.16))},turn(){tone(660,.16,.04)}};
+
+/* ---------- the hand ---------- */
+const bySuit=(a,b)=>R.suitOf(a)-R.suitOf(b)||R.rankOf(a)-R.rankOf(b),byRank=(a,b)=>R.rankOf(a)-R.rankOf(b)||R.suitOf(a)-R.suitOf(b);
+// the cards keep their places; a new card comes last, unless the hand is sorted after drawing
+function myHand(){const h=S.hands[0];order=order.filter(c=>h.includes(c)).concat(h.filter(c=>!order.includes(c)));return order}
+function sortHand(){if(S)order=S.hands[0].slice().sort(cfg.sortBy==='rank'?byRank:bySuit)}
+function fitHand(){
+  const avail=Math.min((document.querySelector('#app>footer')?.clientWidth||innerWidth)-16,940),cw=Math.max(58,Math.min(112,avail*.185,innerHeight*.2)),n=S?S.hands[0].length:10,step=n>1?Math.min(cw*.74,(avail-cw)/(n-1)):cw;
+  document.documentElement.style.setProperty('--cw',cw+'px');document.documentElement.style.setProperty('--step',Math.max(26,step)+'px');
+}
+
+/* ---------- drawing ---------- */
+const miniCards=cards=>'<div class="cards" aria-hidden="true">'+cards.map(cardSVG).join('')+'</div>';
+const live0=i=>!done()&&S.turn===i;
+function render(){
+  $('house').hidden=!canOnline;
+  for(const i of['sortBtn','hintBtn','discardBtn','knockBtn','nextBtn','resBtn','backBtn'])$(i).hidden=true;
+  if(!S){for(const i of['seats','center','melds','hand','scores','matchInfo'])$(i).innerHTML='';$('msg').textContent=N?'Connecting…':'';return}
+  fitHand();
+  $('matchInfo').innerHTML=`Hand ${S.hand}<small>First to ${S.target} points</small>`;
+  $('scores').innerHTML=[0,1].map(i=>`<div class="sc${live0(i)?' on':''}"><span${i?' translate="no"':''}>${esc(i?FX.say(who(1)):'You')}</span><b aria-label="Points">${S.scores[i]}</b></div>`).join('');
+  const n=S.hands[1].length,tag=N&&N.players[1]?seatTag(N.players[1]):'';
+  $('seats').innerHTML=`<div class="seat${live0(1)?' on':''}"><div class="nm"><span translate="no">${esc(FX.say(who(1)))}</span><small>${N?'':'computer · '}${plural(n,'card','cards')}</small>${tag?`<small>${tag}</small>`:''}</div><div class="bk" aria-hidden="true">${BACK.repeat(Math.min(n,11))}</div></div>`;
+  const top=S.discardPile.length?S.discardPile[S.discardPile.length-1]:null,dr=myDraw(),k=S.stock.length;
+  $('center').innerHTML=`<button type="button" id="stockBtn" class="pileBox${dr?' ready':''}${tip&&tip.pile==='stock'?' hint':''}" ${dr?'':'disabled'} aria-label="Stock, ${plural(k,'card','cards')} left. Tap to draw.">${BACK}<span class="cap">Stock · ${k}</span></button>`+
+    `<button type="button" id="pileBtn" class="pileBox${dr&&top!==null?' ready':''}${tip&&tip.pile==='discard'?' hint':''}" ${dr&&top!==null?'':'disabled'} aria-label="${top===null?'Discard pile is empty.':`Discard pile, ${cardName(top)} on top. Tap to take it.`}">${top===null?BACK:cardSVG(top)}<span class="cap">Discard pile</span></button>`;
+  drawMelds();drawHand();drawBar();
+}
+function drawMelds(){
+  const h=S.hands[0],ev=R.evaluateHand(h);let x='';
+  if(sel!==null&&myDiscard()){const dw=R.deadwoodOf(h.filter(c=>c!==sel));x=`If you discard ${cardName(sel)}, your deadwood is ${dw}.`+(dw===0?' That is gin. No deadwood at all!':dw<=10?' You can knock with this card.':'')}
+  else if(myDiscard()&&ev.deadwood<=10)x='Your deadwood is low enough to knock. Choose a card to discard, then tap Knock.';
+  $('melds').innerHTML=`<h2>Your melds <span class="badge${ev.deadwood<=10?' good':''}">Deadwood: ${ev.deadwood}</span></h2>`+
+    (ev.melds.length?'<div id="meldGroups">'+ev.melds.map(m=>'<div class="meld">'+miniCards(m.slice().sort(byRank))+'</div>').join('')+'</div>':'<p class="empty">No melds yet. Look for three of a kind, or a run in one suit.</p>')+
+    (x?`<p id="meldNote">${esc(x)}</p>`:'');
+}
+let handSig='';
+function drawHand(){
+  const h=myHand(),ev=R.evaluateHand(S.hands[0]),meldOf=new Map(),dots=['#ffc94a','#7ee2a0','#8ecbff','#ffb3c7','#d3b8ff'];ev.melds.forEach((m,i)=>m.forEach(c=>meldOf.set(c,i)));
+  const html=h.map(c=>{const m=meldOf.has(c),lbl=cardName(c)+(sel===c?', chosen':m?', in a meld':', deadwood');
+    return `<button type="button" data-card="${c}" class="${sel===c?'sel ':''}${tip&&tip.card===c?'hintCard ':''}${c===fresh?'new':''}" aria-label="${esc(lbl)}" aria-pressed="${sel===c}">${m?`<span class="dot" style="background:${dots[meldOf.get(c)%dots.length]}"></span>`:''}${cardSVG(c)}</button>`}).join('');
+  if(html===handSig)return;const f=document.activeElement,fc=f&&f.dataset&&f.dataset.card;handSig=html;$('hand').innerHTML=html;
+  if(fc){const e=$('hand').querySelector(`[data-card="${fc}"]`);e&&e.focus({preventScroll:true})}
+}
+function knockInfo(){if(!myDiscard()||sel===null)return null;const dw=R.deadwoodOf(S.hands[0].filter(c=>c!==sel));return dw<=10?dw:null}
+function drawBar(){
+  const over=done(),mine=myDraw()||myDiscard(),dw=knockInfo();
+  $('backBtn').hidden=!(away()&&!over);
+  $('sortBtn').hidden=false;$('sortBtn').textContent=cfg.sortBy==='rank'?'Sort: by rank':'Sort: by suit';
+  $('hintBtn').hidden=over;$('hintBtn').disabled=!mine;
+  $('discardBtn').hidden=over;$('discardBtn').disabled=!(myDiscard()&&sel!==null);
+  $('discardBtn').textContent=sel!==null&&myDiscard()?`Discard ${cardName(sel)}`:'Discard';
+  $('knockBtn').hidden=dw===null;$('knockBtn').textContent=dw===null?'Knock':dw===0?'Gin!':`Knock, deadwood ${dw}`;
+  $('nextBtn').hidden=$('resBtn').hidden=!over||!$('modal').hidden;$('nextBtn').textContent=S.phase==='matchOver'?'Play again':'Next hand';
+  $('msg').textContent=N&&N.lost?'Connection lost. Reconnecting…':[note,nowText()].filter(Boolean).join(' ');
+}
+function nowText(){
+  if(done())return note?'':'Hand over.';
+  if(away())return'The computer is playing for you…';
+  if(S.turn)return N&&!N.players[1].bot&&!N.players[1].away?`Waiting for ${who(1)}…`:`${who(1)} is thinking…`;
+  if(sent)return'';
+  if(S.phase==='draw')return'Your turn. Tap the stock or the discard pile to draw a card.';
+  if(sel!==null)return'';
+  return R.deadwoodOf(S.hands[0])<=10&&note?'':R.evaluateHand(S.hands[0]).deadwood<=10?'Your deadwood is low enough to knock. Choose a card to discard, then tap Knock.':'Tap a card to choose it, then discard it.';
+}
+// words and sound for what just happened
+function tellOf(e){
+  if(!e){note='';return}const c=e.c>=0?cardName(e.c):'';
+  if(e.k==='draw'){
+    if(e.p===0){const d=S.drawnCard;fresh=d??-1;note=d==null?'':e.from==='stock'?`You drew ${cardName(d)} from the stock.`:`You took ${cardName(d)} from the discard pile.`;if(cfg.autoSort)sortHand()}
+    else note=e.from==='stock'?`${who(1)} drew a card from the stock.`:`${who(1)} took ${c} from the discard pile.`;
+    SFX.card();return;
+  }
+  fresh=-1;
+  if(e.knock){note=e.p?`${who(1)} knocks with ${c}.`:`You knock with ${c}.`;SFX.knock();return}
+  note=e.p?`${who(1)} discarded ${c}.`:`You discarded ${c}.`;SFX.card();if(!e.p)note='';
+}
+
+/* ---------- playing ---------- */
+const SLOW={slow:3,mid:1.7,fast:1};let hurry=null;
+const nap=(ms,f=SLOW[cfg.pace]||3)=>new Promise(r=>{const t0=Date.now(),id=setTimeout(r,ms*f);hurry=()=>{if(Date.now()-t0>250){clearTimeout(id);r()}}});
+$('table').addEventListener('click',()=>hurry&&hurry());
+// against the computer: moves the game on until it is the player's turn. A new run stops the older one
+async function go(){
+  const me=++run,stop=()=>me!==run||!$('modal').hidden;
+  if(N||!S){render();return}
+  for(;;){
+    render();keep();if(stop())return;
+    if(done()){await nap(900,1);if(stop())return;return endHand()}
+    if(!S.turn){if(S.phase==='draw')SFX.turn();return}
+    await nap(S.phase==='draw'?350:450);if(stop())return;
+    autoMove(S,cfg.level);tip=null;tellOf(S.ev);
+  }
+}
+// something the player does: the same rules check it here and on the server
+function act(m,f){
+  if(!myDraw()&&!myDiscard())return;
+  if(N){if(!f(structuredClone(S))){SFX.bad();return render()}if(!tell({...m,turnId:N.turnId})){note='No connection right now. Trying again…';return render()}sent=true;tip=null;if(m.t==='discard'){sel=null;SFX.card()}return render()}
+  if(!f(S)){SFX.bad();return render()}
+  sel=null;tip=null;tellOf(S.ev);go();
+}
+const drawFrom=from=>{if(myDraw())act({t:'draw',from},s=>draw(s,from))};
+const throwOut=knock=>{const c=sel;if(myDiscard()&&c!==null)act({t:'discard',c,knock},s=>discard(s,c,knock))};
+$('hand').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-card]');if(!b)return;const c=+b.dataset.card;
+  if(!myDiscard()){if(myDraw()){note='Draw a card first: tap the stock or the discard pile.';render()}return}
+  sel=sel===c?null:c;tip=null;SFX.card(.3);note=sel===null?'':`${cardName(c)} chosen.`;render();
+});
+$('center').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();drawFrom(b.id==='stockBtn'?'stock':'discard')});
+$('discardBtn').onclick=()=>throwOut(false);$('knockBtn').onclick=()=>throwOut(true);
+$('sortBtn').onclick=()=>{cfg.sortBy=cfg.sortBy==='suit'?'rank':'suit';sortHand();keep();SFX.card(.5);render()};
+$('hintBtn').onclick=()=>{
+  if(!myDraw()&&!myDiscard())return;const h=R.hintFor(S,0);if(!h)return;
+  if(h.action==='draw'){tip={pile:h.source};sel=null;note=h.reason==='drawDiscardMeld'?`Hint: take ${cardName(h.card)}. It helps make a meld.`:h.reason==='drawDiscard'?`Hint: take ${cardName(h.card)}. It improves your hand.`:'Hint: draw from the stock. The discard does not help you.'}
+  else{tip={card:h.card};sel=h.card;const c=cardName(h.card);note=h.reason==='gin'?`Hint: discard ${c} and go gin!`:h.reason==='knock'?`Hint: discard ${c} and knock with deadwood ${h.deadwood}.`:h.reason==='discardHigh'?`Hint: discard ${c}. High cards are heavy deadwood.`:`Hint: discard ${c}. It keeps your pairs and near-runs together.`}
+  render();
+};
+$('backBtn').onclick=()=>{if(tell({t:'back'})){N.players[0].away=false;note='Welcome back.'}else note='No connection right now. Trying again…';render()};
+$('nextBtn').onclick=()=>nextHand_();$('resBtn').onclick=()=>showView('end');
+// arrow keys move between the cards; D discards, K knocks, H asks for a hint, S sorts
+document.addEventListener('keydown',e=>{
+  if(!$('modal').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  const cards=[...$('hand').querySelectorAll('button')],i=cards.indexOf(document.activeElement),k=e.key.toLowerCase();
+  if(e.key==='ArrowRight'&&i>=0){e.preventDefault();(cards[i+1]||cards[0]).focus()}
+  else if(e.key==='ArrowLeft'&&i>=0){e.preventDefault();(cards[i-1]||cards[cards.length-1]).focus()}
+  else if(k==='d')throwOut(false);
+  else if(k==='k'){if(knockInfo()!==null)throwOut(true)}
+  else if(k==='h')$('hintBtn').click();
+  else if(k==='s')$('sortBtn').click();
+});
+
+/* ---------- menu, rooms, end of a hand ---------- */
+const seg=(k,o,v0=cfg[k],q='k')=>`<div class="seg">${o.map(([v,x])=>`<button type="button" data-${q}="${k}" data-v="${v}" aria-pressed="${String(v0)===String(v)}">${x}</button>`).join('')}</div>`;
+const btn=(a,x,c='alt')=>`<button type="button" data-a="${a}" class="${c}">${x}</button>`;
+const homeBtn=()=>canOnline?'<a class="homeBtn" href="/">Home</a>':'';
+const errBox=()=>netErr?`<p class="err" role="alert">${esc(netErr)}</p>`:'';
+const LEVELS=[['easy','Easy'],['normal','Normal'],['hard','Hard']],TARGETS=[[100,'100 points'],[200,'200 points']];
+const LANGS='<div class="fxlang"></div>';
+const RULES=[
+'You and the other player each get ten cards. One card starts the discard pile, and the player who did not deal draws first.',
+'On your turn, draw a card from the stock or take the top card of the discard pile. Then discard one card.',
+'Melds are three or four cards of the same rank, or a run of three or more cards in one suit. Aces are low, so Ace, Two, Three is a run but Queen, King, Ace is not.',
+'Cards that are not in a meld are deadwood. An ace counts 1, number cards count their number, and Jacks, Queens and Kings count 10.',
+'When your deadwood is 10 or less after discarding, you may knock to end the hand. Deadwood of zero is gin.',
+"After a knock, the other player may lay off cards onto the knocker's melds, then the lower deadwood wins the difference. Nobody may lay off against gin, and gin earns a 25 point bonus.",
+"If the defender's deadwood is the same as the knocker's or lower, the defender undercuts and scores the difference plus a 25 point bonus.",
+'If the stock runs down to two cards and nobody has knocked, the hand is a draw and the same dealer deals again.',
+'The loser of each hand deals the next one. The first player to reach the match target, 100 or 200 points, wins the match.'];
+const showGroup=(label,cards)=>cards&&cards.length?`<div class="showGroup">${miniCards(cards.slice().sort(byRank))}<div class="cap">${esc(label)}</div></div>`:'';
+// the end of a hand, line by line, and both hands
+function resultHTML(){
+  const r=S.result,nm=[who(0),who(1)],me=i=>i?esc(nm[1]):'You';let title,lines='';
+  if(r.type==='draw'){title='The hand is a draw';lines='<p>The stock ran down to two cards and nobody knocked, so nobody scores. The same dealer deals again.</p>'}
+  else{
+    const k=r.knocker,d=1-k,rows=[];
+    title=r.type==='gin'?(k?`${nm[1]} goes gin`:'Gin! You win the hand'):r.type==='undercut'?(r.winner?`${nm[1]} undercuts you`:'Undercut! You win the hand'):(k?`${nm[1]} knocks and wins the hand`:'You knock and win the hand');
+    rows.push([`${nm[k]} knocked with deadwood ${r.knockerDeadwood}`,r.knockerDeadwood]);
+    if(r.layoff.length){rows.push([`${nm[d]} had deadwood ${r.defenderDeadwoodBefore}`,r.defenderDeadwoodBefore]);rows.push([`${nm[d]} laid off ${r.layoff.map(cardName).join(', ')}, leaving deadwood ${r.defenderDeadwoodAfter}`,r.defenderDeadwoodAfter])}
+    else rows.push([r.type==='gin'?`${nm[d]} had deadwood ${r.defenderDeadwoodAfter}`:`${nm[d]} could not lay off any cards, deadwood ${r.defenderDeadwoodAfter}`,r.defenderDeadwoodAfter]);
+    if(r.ginBonus)rows.push([`Gin bonus: ${r.ginBonus} points`,r.ginBonus]);
+    if(r.undercutBonus)rows.push([`Undercut bonus: ${r.undercutBonus} points`,r.undercutBonus]);
+    lines=`<table>${rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${x[1]}</td></tr>`).join('')}<tr class="sum"><td>${esc(r.winner?`${nm[1]} scores ${r.points} points`:`You score ${r.points} points`)}</td><td>${r.points}</td></tr></table>`;
+  }
+  if(S.phase==='matchOver')title=S.matchWinner?`${nm[1]} wins the match`:'You win the match!';
+  const hands=[0,1].map(i=>`<h3${i?' translate="no"':''}>${me(i)}</h3><div class="showHand">${(r.melds[i]||[]).map(m=>showGroup('Meld',m)).join('')}${showGroup('Deadwood',r.deadwoodCards[i])}${r.knocker!==null&&r.knocker!==i?showGroup('Laid off',r.layoff):''}</div>`).join('');
+  return {title,html:`<h2>${esc(title)}</h2>${lines}<p>${esc(`Match score: You ${S.scores[0]}, ${nm[1]} ${S.scores[1]}.`)}</p>${hands}`};
+}
+const VIEWS={
+  menu(){
+    const act=S&&!done();
+    return `<div class="top"><h2>Gin Rummy</h2>${homeBtn()}</div>${LANGS}<p>Make melds, keep your deadwood low and knock. The first to the match target wins.</p>`+(N?`<h3>Online game</h3><p>You are still connected to the other player.</p><div class="row">${btn('back','Back to the game','go')}${btn('leave','Leave the game')}</div>`
+:`${act?`<div class="row">${btn('back','Resume game','go')}</div>`:''}
+<h3>Play the computer</h3><div class="lbl">Computer skill</div>${seg('level',LEVELS)}
+<div class="lbl">Computer speed</div>${seg('pace',[['slow','Relaxed'],['mid','Normal'],['fast','Quick']])}<p>Tap the table whenever you want to move on sooner.</p>
+<div class="lbl">Match length</div>${seg('target',TARGETS)}${act?'<p>A new match length starts with the next new match.</p>':''}
+<div class="row">${btn('new',act?'New match':'Start game',act?'alt':'go')}</div>
+${canOnline?`<h3>Play other people</h3><p>Find a game in seconds, or invite a friend.</p><div class="row">${btn('online','Play online','go')}</div>`:''}`)+`
+<h3>Settings</h3><div class="row"><button type="button" class="panelBtn" data-panel><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button></div>
+<div class="lbl">Sort my cards after drawing</div>${seg('autoSort',[[true,'On'],[false,'Off']])}
+<div class="row">${btn('help','How to play')}</div>${cfg.games?`<p style="margin-top:16px">Matches won: ${cfg.wins} of ${cfg.games}</p>`:''}
+<p class="foot"><a href="/guides/gin-rummy-rules/" data-en="/guides/gin-rummy-rules/" data-ro="/ro/ghiduri/gin-rummy-reguli/">Rules and tips</a> <a href="/">Fuxi Games</a> <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`;
+  },
+  help:()=>`<div class="top"><h2>How to play</h2></div><ul>${RULES.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<p>Tap the stock or the discard pile to draw, tap a card to choose it, then Discard or Knock. With a keyboard: arrow keys move between your cards, Enter chooses a card, D discards, K knocks, H asks for a hint and S sorts your hand.</p>
+<div class="row">${btn('shut',S||N?'Back to the game':'Back','go')}</div>
+<p class="foot"><a href="/guides/gin-rummy-rules/" data-en="/guides/gin-rummy-rules/" data-ro="/ro/ghiduri/gin-rummy-reguli/">Rules and tips</a> <a href="/">Fuxi Games</a> <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`,
+  online:()=>`<div class="top"><h2>Play online</h2>${homeBtn()}</div>${errBox()}<h3>Quick match</h3><p>We look for another player for 25 seconds. If nobody is free, you play the computer.</p>
+<div class="row">${btn('quick','Find a game','go')}</div><h3>Play with a friend</h3><p>Create a room and send the link to a friend, or join with a 4-letter code.</p><div class="row">${btn('create','Create a room')}</div>
+<div class="lbl"><label for="codeIn">Room code</label></div><div class="row" style="margin-top:0"><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(codeIn)}" placeholder="ABCD" translate="no">${btn('join','Join')}</div>
+<div class="row">${btn('menu','Back')}</div>`,
+  search:()=>`<h2>Looking for players around the world…</h2><fx-globe></fx-globe><p>If nobody joins within 25 seconds, you play the computer.</p><div class="row">${btn('skipfind','Play the computer now')}${btn('stop','Cancel')}</div>`,
+  room(){
+    if(!N)return VIEWS.online();
+    if(!N.seen||N.lost)return `<h2>Room ${N.code}</h2><p>${N.lost?'Connection lost. Reconnecting…':'Connecting…'}</p><div class="row">${btn('leave','Cancel')}</div>`;
+    if(N.quick)return '<h2>Players found</h2><p>Dealing the cards…</p>';
+    const ps=[...N.players].sort((a,b)=>a.seat-b.seat),kind=p=>p.seat===N.host?'host':p.bot?'computer':p.off?'not connected':'';
+    return `<h2>Room ${N.code}</h2><p>Send the link to your friend, or tell them the code. They join from Play online in Gin Rummy.</p><div class="row">${btn('copy','Copy link')}</div><div id="linkOut"></div>
+<div class="lbl"><label for="nickIn">Your name (friends in this room see it)</label></div><input id="nickIn" maxlength="16" autocomplete="off" spellcheck="false" value="${esc(cfg.nick||'')}" placeholder="Player ${N.me+1}">
+<div class="pairs">${ps.map(p=>`<div>${p.seat!==N.me&&p.name?`<b translate="no">${esc(p.name)}</b>`:`<b>${p.seat===N.me?'You':'Player '+(p.seat+1)}</b>`}${kind(p)?`<br><span>${kind(p)}</span>`:''}</div>`).join('')}</div>
+${N.hostMe?`<div class="lbl">Turn timer</div>${seg('timer',[30,45,60].map(x=>[x,x===60?'1 min':x+' s']),N.timer,'o')}
+<div class="lbl">Computer skill</div>${seg('diff',LEVELS,N.diff,'o')}
+<div class="lbl">Match length</div>${seg('target',TARGETS,N.target,'o')}`:`<p>Waiting for the host to start the game.</p>`}
+<div class="row">${N.hostMe?btn('start','Start game','go'):''}${btn('leave','Leave room')}</div>`;
+  },
+  end(){
+    const m=S.phase==='matchOver',x=resultHTML();
+    return `${x.html}<div class="row">${btn('next',m?'Play again':'Next hand','go')}${N?btn('leave','Leave game'):btn('menu','Menu')}${btn('look','See the table')}${homeBtn()}</div>${m&&canOnline?`<p class="foot also"><span>You might also like</span> <a href="/canasta/" data-en="/canasta/" data-ro="/ro/canasta/">Canasta</a> <a href="/cribbage/">Cribbage</a></p>`:''}`;
+  }
+};
+let fromView='';
+function showView(v){
+  const top=view===v&&!$('modal').hidden?$('card').scrollTop:0,f=document.activeElement,id=f&&['codeIn','nickIn'].includes(f.id)&&{id:f.id,at:f.selectionStart};
+  view=v;$('card').innerHTML=VIEWS[v]();$('modal').hidden=false;$('app').inert=true;render();$('card').scrollTop=top;
+  if(id&&$(id.id)){$(id.id).focus();$(id.id).setSelectionRange(id.at,id.at)}else if(!$('card').contains(document.activeElement))$('card').focus({preventScroll:true});
+}
+function hide(){$('modal').hidden=true;$('app').inert=false;view=''}
+function closeModal(){hide();go()}
+function endHand(){
+  const r=S.result,m=S.phase==='matchOver';if(m&&!counted){counted=true;cfg.games++;if(S.matchWinner===0)cfg.wins++;keep()}
+  r.winner===0?SFX.win():r.winner===1?SFX.lose():SFX.turn();note=resultHTML().title+'.';showView('end');
+}
+function calm(){note='';tip=null;sel=null;sent=false;fresh=-1}
+const begin=()=>S.turn?`${who(1)} draws first.`:'You draw first.';
+function startLocal(){S=newGame({target:cfg.target});counted=false;calm();sortHand();note=`New match. First to ${S.target} points wins. ${begin()}`;SFX.deal();closeModal()}
+function nextHand_(){
+  if(N){tell({t:'next',round:S.hand});return}
+  if(S.phase==='matchOver')return startLocal();
+  nextHand(S);calm();sortHand();note=`Hand ${S.hand}. ${begin()}`;SFX.deal();closeModal();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const{k,v,a,o}=b.dataset,val=v==='true'?true:v==='false'?false:isNaN(v)?v:+v,again=q=>{const x=$('card').querySelector(q);x&&x.focus({preventScroll:true})};
+  if(k){cfg[k]=val;if(k==='autoSort'&&val)sortHand();keep();if(k==='mute'&&!val)SFX.card();showView(view);again(`[data-k=${k}][data-v="${v}"]`);return}
+  if(o){tell({t:'opt',[o]:val});return}
+  if(a==='back')N&&N.lobby?showView('room'):S&&done()?showView('end'):closeModal();
+  else if(a==='menu')showView('menu');
+  else if(a==='help')openHelp();
+  else if(a==='shut')fromView==='menu'||!S?showView(N&&N.lobby?'room':'menu'):done()?showView('end'):closeModal();
+  else if(a==='look'){hide();render()}
+  else if(a==='online'){netErr='';showView('online')}
+  else if(a==='quick')quickMatch();
+  else if(a==='stop')stopFinding();
+  else if(a==='skipfind')skipFind();
+  else if(a==='create')createRoom();
+  else if(a==='join'){const c=codeIn.toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4){netErr='Enter the 4-letter room code.';showView('online')}else enterRoom(c)}
+  else if(a==='copy'){const u=`${location.origin}${location.pathname}?room=${N.code}`;Promise.resolve().then(()=>navigator.clipboard.writeText(u)).then(()=>{b.textContent='Link copied'},()=>{$('linkOut').innerHTML=`<p translate="no">${esc(u)}</p>`})}
+  else if(a==='start')tell({t:a});
+  else if(a==='leave')leaveRoom();
+  else if(a==='next')nextHand_();
+  else if(a==='new')startLocal();
+});
+function openHelp(){fromView=$('modal').hidden?'':view;showView('help')}
+$('card').addEventListener('input',e=>{if(e.target.id==='codeIn')codeIn=e.target.value;else if(e.target.id==='nickIn')cfg.nick=e.target.value});
+$('card').addEventListener('change',e=>{if(e.target.id==='nickIn'){keep();tell({t:'name',name:e.target.value})}});
+$('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='codeIn')$('card').querySelector('[data-a=join]').click()});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')&&S&&['menu','help'].includes(view)&&!(N&&N.lobby))done()?showView('end'):closeModal()});
+$('menuBtn').onclick=()=>showView('menu');$('helpBtn').onclick=openHelp;
+$('house').onclick=e=>{if(N&&S&&!done()){e.preventDefault();showView('menu')}}; // the menu explains what going away means
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('modal').hidden){if(['menu','help'].includes(view)&&S&&!done())closeModal()}else if(sel!==null||tip){sel=null;tip=null;note='';render()}});
+addEventListener('fxlang',()=>{handSig='';render()});
+let sizeT=0;addEventListener('resize',()=>{cancelAnimationFrame(sizeT);sizeT=requestAnimationFrame(()=>{if(S){handSig='';render()}})});
+load();render();if(!initOnline()||!N){if(S&&done())showView('end');else showView('menu')}else if(N.quiet){hide();render()}
+</script>
+<script>
+fxPanel({pace:()=>!N,get:k=>cfg[k],set(k,v,by){cfg[k]=v;keep();if(k==='mute'&&!v&&by)SFX.card();if(!$('modal').hidden&&view==='menu')showView(view)}});
+</script>
+<script>
+/* invites: beside "Copy link", the phone's own share menu (where there is one) and WhatsApp. The link is the one "Copy link" makes */
+(()=>{const c=navigator.clipboard;let last='';
+if(c&&c.writeText){const w=c.writeText.bind(c);try{c.writeText=t=>{if(/[?&]room=/.test(t))last=t;return w(t)}}catch(e){}}
+const say=x=>window.FX&&FX.say?FX.say(x):x;
+function link(b,go){last='';b.click();setTimeout(()=>{const o=document.getElementById('linkOut'),m=last||((o&&o.textContent.match(/https?:\S*room=\S+/))||[])[0];if(m)go(m)},0)}
+function add(b){b.dataset.more=1;const text=say('Join my game on Fuxi Games:');
+  const mk=(t,f)=>{const x=document.createElement('button');x.type='button';x.className=b.className;x.textContent=t;x.dataset.more=1;x.addEventListener('click',e=>{e.stopPropagation();link(b,f)});b.after(x)};
+  mk('WhatsApp',u=>{const a='https://wa.me/?text='+encodeURIComponent(text+' '+u);if(!window.open(a,'_blank','noopener'))location.href=a});
+  if(navigator.share)mk(say('Share'),u=>navigator.share({title:document.title,text,url:u}).catch(()=>{}))}
+new MutationObserver(()=>{for(const b of document.querySelectorAll('[data-a=copy]:not([data-more]),[data-act=copy]:not([data-more])'))add(b)}).observe(document.body,{childList:true,subtree:true})})();
+</script>
+<script>
+/* the start menu: "Play other people" first, with a room for friends and WhatsApp right next to "Play online" */
+(()=>{const say=x=>window.FX&&FX.say?FX.say(x):x,sel=a=>document.querySelector(`#card [data-a=${a}],#card [data-act=${a}]`);
+const wait=(f,ms=4000)=>new Promise(r=>{const t0=Date.now(),k=()=>{const v=f();if(v||Date.now()-t0>ms)r(v);else setTimeout(k,80)};k()});
+async function room(){const o=sel('online');if(!o)return;o.click();const fr=await wait(()=>sel('friends')||sel('create'),3000);if(fr&&fr.dataset.a!=='create'&&fr.dataset.act!=='create'){fr.click();(await wait(()=>sel('create'),3000)||{click(){}}).click()}else if(fr)fr.click()}
+function fix(){const o=document.querySelector('#card [data-a=online],#card [data-act=online]');if(!o||o.dataset.top)return;
+  const row=o.parentElement,c=row.parentElement;let h=row.previousElementSibling;const note=h&&h.tagName==='P'?h:null;if(note)h=note.previousElementSibling;
+  if(!h||h.tagName!=='H3')return;o.dataset.top=1;
+  const first=[...c.children].find(e=>e.tagName==='H3');if(first&&first!==h){c.insertBefore(h,first);if(note)c.insertBefore(note,first);c.insertBefore(row,first)}
+  const other=c.querySelector('.row button:not(.go):not(.primary):not([data-top])'),cls=other?other.className:'';
+  const mk=(t,f)=>{const x=document.createElement('button');x.type='button';x.className=cls;x.textContent=t;x.dataset.top=1;x.addEventListener('click',e=>{e.stopPropagation();f()});row.appendChild(x)};
+  mk(say('Play with friends'),room);
+  mk('WhatsApp',async()=>{let w=null;try{w=window.open('about:blank','_blank')}catch(e){}await room();const cp=await wait(()=>sel('copy'),5000);if(!cp){if(w)w.close();return}
+    const wa=[...cp.parentElement.querySelectorAll('button')].find(x=>x.textContent==='WhatsApp');
+    if(w&&wa){const op=window.open;window.open=u=>{w.location=u;return w};try{wa.click()}finally{setTimeout(()=>{window.open=op},50)}}else if(w)w.close()})}
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix()})();
+</script>
+<style>
+#about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
+#about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
+#more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
+</style>
+<section id="about" translate="no"><div lang="en"><h2>About Gin Rummy and quick rules</h2><p>Play Gin Rummy free in your browser, with large, clear cards. Play the computer at three levels, invite a friend, or find somebody online.</p><p>Each turn you take a card, from the stock or the discard pile, and throw one away. Put your cards into sets of one rank and runs in one suit. Knock when 10 points or less are left over, or go gin with none. The first to 100 points wins.</p><p><a href="/guides/gin-rummy-rules/">Full rules</a><a href="/guides/gin-rummy-strategy/">Strategy tips</a></p></div><div lang="ro"><h2>Despre Gin Rummy și regulile pe scurt</h2><p>Joacă Gin Rummy gratuit în browser, cu cărți mari și clare. Joacă cu calculatorul la trei niveluri, invită un prieten sau caută pe cineva online.</p><p>La fiecare tură iei o carte, din pachet sau de pe teancul de aruncat, și arunci una. Îți așezi cărțile în seturi de aceeași valoare și secvențe de aceeași culoare. Bați când îți rămân cel mult 10 puncte sau faci gin fără niciunul. Câștigă primul care ajunge la 100 de puncte.</p><p><a href="/ro/ghiduri/gin-rummy-reguli/">Toate regulile</a><a href="/ro/ghiduri/gin-rummy-strategie/">Sfaturi de strategie</a></p></div></section>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Gin Rummy</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/">Șeptică</a><a href="/checkers/">Checkers</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/rentz/">Rentz</a><a href="/canasta/" data-en="/canasta/" data-ro="/ro/canasta/">Canasta</a><a href="/reversi/">Reversi</a><a href="/five-in-a-row/">Five in a Row</a><a href="/nine-mens-morris/">Nine Men’s Morris</a><a href="/macao/">Macao</a><a href="/tabinet/">Tabinet</a><a href="/bramble-walk/">Bramble Walk</a><a href="/paddle-duel/">Paddle Duel</a><a href="/lantern-moon/">Lantern Moon</a><a href="/firefly-lob/">Firefly Lob</a><a href="/solitaire/">Solitaire</a><a href="/#games">All games</a></p></nav>
+<script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=pace]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
+<script>
+/* invites: beside "Copy link", the phone's own share menu (where there is one) and WhatsApp. The link is the one "Copy link" makes */
+(()=>{const c=navigator.clipboard;let last='';
+if(c&&c.writeText){const w=c.writeText.bind(c);try{c.writeText=t=>{if(/[?&]room=/.test(t))last=t;return w(t)}}catch(e){}}
+const say=x=>window.FX&&FX.say?FX.say(x):x;
+function link(b,go){last='';b.click();setTimeout(()=>{const o=document.getElementById('linkOut'),m=last||((o&&o.textContent.match(/https?:\S*room=\S+/))||[])[0];if(m)go(m)},0)}
+function add(b){b.dataset.more=1;const text=say('Join my game on Fuxi Games:');
+  const mk=(t,f)=>{const x=document.createElement('button');x.type='button';x.className=b.className;x.textContent=t;x.dataset.more=1;x.addEventListener('click',e=>{e.stopPropagation();link(b,f)});b.after(x)};
+  mk('WhatsApp',u=>{const a='https://wa.me/?text='+encodeURIComponent(text+' '+u);if(!window.open(a,'_blank','noopener'))location.href=a});
+  if(navigator.share)mk(say('Share'),u=>navigator.share({title:document.title,text,url:u}).catch(()=>{}))}
+new MutationObserver(()=>{for(const b of document.querySelectorAll('[data-a=copy]:not([data-more]),[data-act=copy]:not([data-more])'))add(b)}).observe(document.body,{childList:true,subtree:true})})();
+</script>
+<script>
+/* the start menu: "Play other people" first, with a room for friends and WhatsApp right next to "Play online" */
+(()=>{const say=x=>window.FX&&FX.say?FX.say(x):x,sel=a=>document.querySelector(`#card [data-a=${a}],#card [data-act=${a}]`);
+const wait=(f,ms=4000)=>new Promise(r=>{const t0=Date.now(),k=()=>{const v=f();if(v||Date.now()-t0>ms)r(v);else setTimeout(k,80)};k()});
+async function room(){const o=sel('online');if(!o)return;o.click();const fr=await wait(()=>sel('friends')||sel('create'),3000);if(fr&&fr.dataset.a!=='create'&&fr.dataset.act!=='create'){fr.click();(await wait(()=>sel('create'),3000)||{click(){}}).click()}else if(fr)fr.click()}
+function fix(){const o=document.querySelector('#card [data-a=online],#card [data-act=online]');if(!o||o.dataset.top)return;
+  const row=o.parentElement,c=row.parentElement;let h=row.previousElementSibling;const note=h&&h.tagName==='P'?h:null;if(note)h=note.previousElementSibling;
+  if(!h||h.tagName!=='H3')return;o.dataset.top=1;
+  const first=[...c.children].find(e=>e.tagName==='H3');if(first&&first!==h){c.insertBefore(h,first);if(note)c.insertBefore(note,first);c.insertBefore(row,first)}
+  const other=c.querySelector('.row button:not(.go):not(.primary):not([data-top])'),cls=other?other.className:'';
+  const mk=(t,f)=>{const x=document.createElement('button');x.type='button';x.className=cls;x.textContent=t;x.dataset.top=1;x.addEventListener('click',e=>{e.stopPropagation();f()});row.appendChild(x)};
+  mk(say('Play with friends'),room);
+  mk('WhatsApp',async()=>{let w=null;try{w=window.open('about:blank','_blank')}catch(e){}await room();const cp=await wait(()=>sel('copy'),5000);if(!cp){if(w)w.close();return}
+    const wa=[...cp.parentElement.querySelectorAll('button')].find(x=>x.textContent==='WhatsApp');
+    if(w&&wa){const op=window.open;window.open=u=>{w.location=u;return w};try{wa.click()}finally{setTimeout(()=>{window.open=op},50)}}else if(w)w.close()})}
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix()})();
+</script>
+</body>
+</html>
