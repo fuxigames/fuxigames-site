@@ -86,8 +86,8 @@ const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1,pl:n=>n===1
 const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
 function book(l){
   if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name,cards:d.cards};
-  for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1])]):b.x.set(k,d.text[k]);
-  return made[l]=b;
+  for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1]),k.replace(/\{[#t]?\}/g,'').length]):b.x.set(k,d.text[k]);
+  b.p.sort((p,q)=>q[3]-p[3]);return made[l]=b;
 }
 function one(s,b){
   const r=find(s,b);if(r!==null||!/[^.]\.$/.test(s))return r;
