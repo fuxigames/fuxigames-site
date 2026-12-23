@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zen Garden Pairs: relaxing memory game with large tiles</title>
+<meta name="description" content="Zen Garden Pairs is a relaxing memory game with large tiles in a quiet Japanese garden. A new garden every day, three sizes, free and with no account.">
+<link rel="canonical" href="https://fuxi.games/zen-garden-pairs/">
+<link rel="apple-touch-icon" href="/zen-garden-pairs.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fuxi Games">
+<meta property="og:title" content="Zen Garden Pairs: relaxing memory game with large tiles">
+<meta property="og:description" content="Zen Garden Pairs is a relaxing memory game with large tiles in a quiet Japanese garden. A new garden every day, three sizes, free and with no account.">
+<meta property="og:url" content="https://fuxi.games/zen-garden-pairs/">
+<meta property="og:image" content="https://fuxi.games/share/zen-garden-pairs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zen Garden Pairs, with large garden tiles on raked sand">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Zen Garden Pairs", "url": "https://fuxi.games/zen-garden-pairs/", "description": "Zen Garden Pairs is a relaxing memory game with large tiles in a quiet Japanese garden. A new garden every day, three sizes, free and with no account.", "image": "https://fuxi.games/share/zen-garden-pairs.jpg", "inLanguage": ["en", "de", "es", "fr", "id", "it", "pl", "pt", "ro", "tl", "tr", "zh"], "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "GameApplication", "playMode": ["https://schema.org/SinglePlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 1}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Fuxi Games", "url": "https://fuxi.games/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuxi Games", "item": "https://fuxi.games/"}, {"@type": "ListItem", "position": 2, "name": "Zen Garden Pairs", "item": "https://fuxi.games/zen-garden-pairs/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Zen Garden Pairs free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free in your browser, with no ads and nothing to buy."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Open the page and start. Your progress and today’s garden are kept on your own device."}}, {"@type": "Question", "name": "Is there a new garden every day?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Today’s garden is the same for everyone at the same size and level, and it changes at midnight, your local time. New garden gives you a fresh one whenever you like."}}, {"@type": "Question", "name": "Can I choose the size of the garden?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In the menu, choose a small garden of 3 by 4 tiles (six pairs), a medium garden of 4 by 4 (eight pairs) or a large garden of 4 by 6 (twelve pairs). The tiles stay large at every size."}}, {"@type": "Question", "name": "What do Gentle, Calm and Deep mean?", "acceptedAnswer": {"@type": "Answer", "text": "Gentle uses very different symbols, shows the whole garden for a moment at the start and gives you the most time to remember. Calm is the everyday garden. Deep adds look-alike symbols, and tiles turn back sooner."}}]}</script>
+<link rel="icon" href="/zen-garden-pairs.svg" type="image/svg+xml">
+<style>
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--cloth:#14532d;--deep:#0b3520;--cream:#fbf4e2;--gold:#ffc94a;--ink:#1d2b22;--paper:#fdf8ea;--line:#d9c7a2;--sand:#f3e7c8;--sand-line:#e0cda1;--wood:#6b4a2f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cloth);color:var(--cream);font:18px/1.4 Outfit,system-ui,sans-serif;touch-action:manipulation}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;min-height:48px;padding:0 16px;background:#f0e2c6;color:var(--ink)}
+button:focus-visible,.house:focus-visible,.tile:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#app{min-height:100dvh;display:grid;grid-template-rows:auto auto auto 1fr auto;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px;max-width:1180px;width:100%;margin:0 auto}
+h1{margin:0 auto 0 0;font-size:27px;font-weight:800;line-height:1}
+.house{display:grid;place-items:center;flex:none;width:46px;height:48px;border-radius:10px;background:rgba(255,255,255,.14);color:var(--cream);text-decoration:none}
+.house svg{width:27px}
+.iconBtn{width:48px;padding:0;font-size:24px;background:rgba(255,255,255,.14);color:var(--cream);flex:none}
+#tagline{margin:0 auto;padding:0 14px 8px;text-align:center;font-size:19px;font-style:italic;opacity:.95}
+#strip{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;padding:0 14px 10px;max-width:1180px;width:100%;margin:0 auto;font-weight:700;font-size:18px;text-align:center}
+#strip .pill{background:var(--deep);border-radius:999px;padding:6px 16px}
+#table{background:radial-gradient(ellipse at 50% 42%,#1f7a45,transparent 74%);border-block:3px solid rgba(0,0,0,.22);padding:16px 12px;overflow:hidden}
+/* The garden: raked sand inside a wooden frame. All decoration is
+   CSS/SVG drawn here — no photos, nothing behind the tiles that
+   could hurt readability (tiles are opaque cream). */
+#garden{position:relative;max-width:840px;margin:0 auto;border:10px solid var(--wood);border-radius:22px;padding:26px 18px;box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 0 0 3px rgba(107,74,47,.45);
+  background:
+    radial-gradient(circle at 8% 92%,transparent 0 34px,var(--sand-line) 35px 37px,transparent 38px 54px,var(--sand-line) 55px 57px,transparent 58px 76px,var(--sand-line) 77px 79px,transparent 80px),
+    radial-gradient(circle at 94% 8%,transparent 0 30px,var(--sand-line) 31px 33px,transparent 34px 50px,var(--sand-line) 51px 53px,transparent 54px),
+    repeating-linear-gradient(0deg,var(--sand) 0 22px,var(--sand-line) 22px 24px)}
+.deco{position:absolute;pointer-events:none;z-index:0}
+.deco svg{display:block}
+#decoBamboo{left:2px;top:6px;width:64px;opacity:.95}
+#decoLantern{right:6px;bottom:4px;width:74px;opacity:.95}
+#decoPond{right:-6px;top:-4px;width:150px;opacity:.9}
+#decoStones{left:8px;bottom:8px;width:104px;opacity:.95}
+#decoBranch{left:-4px;top:-6px;width:170px;opacity:.95}
+#boardWrap{position:relative;z-index:1;margin:0 auto}
+#board{display:grid;gap:10px}
+.tile{position:relative;border-radius:14px;padding:8px;aspect-ratio:3/4;display:grid;place-items:center;background:var(--paper);box-shadow:0 5px 14px rgba(60,45,20,.35),inset 0 0 0 3px var(--line)}
+.tile svg{width:88%;height:88%;display:block}
+.tile.down{background:linear-gradient(160deg,#1c6b3e,#0e4426);box-shadow:0 5px 14px rgba(60,45,20,.4),inset 0 0 0 3px #d9b96a}
+.tile.up{box-shadow:0 5px 14px rgba(60,45,20,.35),inset 0 0 0 4px #166534}
+.tile.matched{background:#fff3cf;box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(255,201,74,.85),inset 0 0 0 3px var(--line)}
+.tile.matched::after{content:"✓";position:absolute;top:2px;right:8px;font-size:22px;font-weight:800;color:#166534}
+.tile.hinted{box-shadow:0 0 0 4px #b45309,0 5px 14px rgba(60,45,20,.4)}
+.tile:hover{filter:brightness(1.05)}
+footer{max-width:1180px;width:100%;margin:0 auto;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+#msg{font-size:20px;font-weight:700;line-height:1.3;margin:0 0 12px;text-align:center}
+#controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.goldBtn{background:var(--gold)}
+#winBanner{background:var(--cream);color:var(--ink);border-radius:16px;padding:18px;margin:0 auto 14px;max-width:640px;text-align:center}
+#winBanner h2{margin:0 0 8px;font-size:26px}
+#winBanner p{margin:0 0 12px;font-size:19px}
+.modalBack{position:fixed;inset:0;background:rgba(4,20,12,.72);display:grid;place-items:center;padding:16px;z-index:20}
+.modal{background:var(--cream);color:var(--ink);border-radius:18px;max-width:560px;width:100%;max-height:88dvh;overflow-y:auto;padding:22px}
+.modal h2{margin:0 0 12px;font-size:26px}
+.modal p{margin:0 0 12px}
+.modal .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.modal label{display:flex;gap:10px;align-items:center;font-weight:700;padding:8px 0;cursor:pointer}
+.modal input{width:24px;height:24px;accent-color:#166534;flex:none}
+fieldset{border:2px solid var(--line);border-radius:12px;margin:0 0 14px;padding:8px 16px 12px}
+legend{font-weight:800;padding:0 6px}
+.leaf{position:fixed;top:-40px;z-index:0;pointer-events:none;opacity:0;width:26px}
+@media (max-width:560px){h1{font-size:23px}#garden{padding:18px 10px;border-width:7px}#board{gap:7px}.tile{padding:5px;border-radius:11px}#decoBranch{width:110px}#decoPond{width:100px}}
+@media (prefers-reduced-motion:no-preference){
+  .tile{transition:transform .25s ease,box-shadow .25s ease}
+  .tile.up,.tile.matched{transform:scale(1.03)}
+  .tile.hinted{animation:pulse 1s ease-in-out 2}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px #b45309,0 5px 14px rgba(60,45,20,.4)}}
+  body.leaves-on .leaf{animation:fall 30s linear infinite}
+  body.leaves-on .leaf.l2{animation-duration:38s;animation-delay:-14s}
+  body.leaves-on .leaf.l3{animation-duration:34s;animation-delay:-24s}
+  @keyframes fall{
+    0%{transform:translate(0,-40px) rotate(0deg);opacity:0}
+    8%{opacity:.85}
+    50%{transform:translate(46px,52dvh) rotate(170deg)}
+    92%{opacity:.85}
+    100%{transform:translate(-12px,106dvh) rotate(340deg);opacity:0}
+  }
+}
+#about,#more{max-width:1080px;margin:26px auto 0;padding:18px 16px 0;color:var(--cream)}#about a,#more a{color:inherit}.modal .foot{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 20px}.modal .foot a{color:inherit;font-weight:700;min-height:44px;display:inline-flex;align-items:center}.modal .also{margin-top:16px}
+@media print{#about,#more,#fxp,.foot{display:none!important}}
+/* Display & Audio */
+header{zoom:var(--zh,var(--z,1))}
+header #dispBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;width:44px;min-width:0;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:inherit;font:600 16px/1 Outfit,system-ui,sans-serif;cursor:pointer}
+#dispBtn svg,[data-panel] svg{width:24px;height:24px;flex:none;display:block}#dispBtn span{display:none}
+.panelBtn{display:inline-flex!important;align-items:center;justify-content:center;gap:9px}
+@media(min-width:1300px){header #dispBtn{width:auto;padding:0 14px}#dispBtn span{display:inline}}
+#dispBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#fxp{position:fixed;inset:0;margin:auto auto 0;width:min(460px,100vw);max-width:none;max-height:100dvh;padding:0;border:0;border-radius:20px 20px 0 0;background:#fff8ec;color:#22140c;box-shadow:0 10px 50px rgba(0,0,0,.6);overflow:auto;overscroll-behavior:contain;font:500 18px/1.4 Outfit,system-ui,sans-serif}
+#fxp::backdrop{background:rgba(0,0,0,.35)}
+#fxp .in{padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px}
+#fxp h2{margin:0;font-size:25px;line-height:1.15;font-weight:800;color:inherit}#fxp p{margin:0;font-size:16px;color:#4d3a2e}
+#fxp .r b{display:block;font-size:18px;font-weight:700;margin-bottom:6px}#fxp .r>div{display:flex;gap:8px}
+#fxp button{flex:1 1 0;min-width:0;min-height:54px;margin:0;padding:4px 6px;border:2px solid #8a745f;border-radius:12px;background:#fff;color:#22140c;font:600 17px/1.15 Outfit,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+#fxp button[aria-pressed=true]{background:#1f3347;border-color:#1f3347;color:#fff}#fxp button[aria-pressed=true]::before{content:'✓ ';font-weight:800}
+#fxp #fxpX{background:#22140c;border-color:#22140c;color:#fff;font-size:19px}
+#fxp button:focus-visible{outline:4px solid #d98200;outline-offset:2px}
+@media(max-width:699px) and (max-height:740px){#fxp .in{gap:9px;padding-block:14px}#fxp h2{font-size:23px}#fxp .r b{font-size:17px;margin-bottom:3px}#fxp button{min-height:47px;font-size:16px}#fxp p{font-size:15px;line-height:1.25}}
+@media(min-width:700px){#fxp{margin:auto;border-radius:20px;zoom:var(--zh,var(--z,1))}}
+@media(max-width:345px){#fxp .r>div{gap:6px}#fxp .r button{font-size:15px;padding:3px 2px}}
+@media(max-height:500px){#fxp{width:min(640px,100vw);margin:auto;border-radius:16px}#fxp .in{gap:6px 12px;padding:10px 16px;grid-template-columns:1fr auto;align-items:center}#fxp .in>*{grid-column:1/3}#fxp #fxpT{grid-area:1/1}#fxp #fxpX{grid-area:1/2;padding-inline:22px}#fxp h2{font-size:21px}#fxp .r{display:grid;grid-template-columns:150px 1fr;align-items:center}#fxp .r b{margin:0}#fxp button{min-height:46px}#fxp p{font-size:15px}}
+/* Tessera Classic and Remi: the players need the room, so the name of the game gives way on narrow screens */
+@media(max-width:600px){header:has(#players) #dispBtn,header:has(#players) #menuBtn{order:-1}header:has(#players) #dispBtn{margin-left:auto}}
+@media(max-width:345px),(min-width:601px) and (max-width:900px){header:has(#players) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header:has(#players) #dispBtn{margin-left:auto}}
+@media(min-width:601px) and (max-width:900px){header:has(#players){gap:7px}header:has(#players) #pool{max-width:78px;line-height:1.1;text-align:end}}
+fx-globe{display:block;width:min(230px,56vw,34dvh);aspect-ratio:1;margin:10px auto 14px}@media(max-height:600px){fx-globe{width:112px;margin:6px auto 8px}:has(>fx-globe)>h2{font-size:1.3em!important;margin:0 0 4px!important}:has(>fx-globe)>p{margin:6px 0!important}}@media(max-height:500px){fx-globe{width:80px;margin:2px auto}}fx-globe canvas{width:100%;height:100%;display:block}
+/* end Display & Audio */
+header #dispBtn{flex:none}@media(max-width:420px){header{gap:6px!important;padding-inline:8px!important}header h1{font-size:21px!important}}/* Themes: high contrast and light. The choice is made in Display & Audio and stands on <html data-theme>; without it every game keeps its own look */
+[data-theme=contrast] #fxp{background:#fff;color:#000;border:3px solid #000;box-shadow:0 0 0 3px #fff}[data-theme=contrast] #fxp p{color:#000}
+[data-theme=contrast] #fxp button{border:3px solid #000;color:#000}[data-theme=contrast] #fxp button[aria-pressed=true],[data-theme=contrast] #fxp #fxpX{background:#000;color:#fff}
+[data-theme=contrast] #fxp button:focus-visible{outline:4px solid #0037d6}
+html[data-theme=contrast] .kind{background:#000;color:#fff;box-shadow:0 0 0 2px #fff}html[data-theme=contrast] .kind.isman{background:#fff;color:#000;box-shadow:0 0 0 2px #000}html[data-theme=contrast] .kind.isoff{background:#ffe000;color:#000}
+html[data-theme=contrast] header .fxlang select,html[data-theme=contrast] header #dispBtn{background-color:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+html[data-theme=contrast] #card .fxlang select{background-color:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+html[data-theme=contrast] #card,html[data-theme=contrast] .card{background:#fff;color:#000;box-shadow:0 0 0 3px #fff,0 0 0 6px #000}
+html[data-theme=contrast] :is(#card,.card) :is(button,.homeBtn,.home,.seg button,.alt):not(.t){background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+html[data-theme=contrast] :is(#card,.card) :is(button[aria-pressed=true],button.on,button.primary,button.go):not(.t){background:#000;color:#fff}
+html[data-theme=contrast] :is(#card,.card) :is(button,.homeBtn,.home,a,input,select,summary):focus-visible{outline:4px solid #0037d6;outline-offset:2px}
+html[data-theme=contrast] :is(#card,.card) a:not(.homeBtn):not(.home){color:#0000c8;text-decoration:underline}
+html[data-theme=contrast] :is(#card,.card) :is(th,td){border-color:#000}html[data-theme=contrast] :is(#card,.card) input{border-color:#000;color:#000}html[data-theme=contrast] :is(#card,.card) .note{opacity:1}
+html[data-theme=contrast] #modal{background:rgba(0,0,0,.86)}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=light] header #dispBtn{background:rgba(40,25,10,.1);color:inherit}html[data-theme=light] #dispBtn:focus-visible{outline-color:#6a2fd0}
+html[data-theme=light] header .fxlang select{color:#2a160a;background-color:rgba(40,25,10,.1);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a160a%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a160a%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}
+html[data-theme=light] .kind{box-shadow:none}html[data-theme=light] .kind.isman{box-shadow:0 0 0 1.5px #14532d}
+/* card and board games: high contrast */
+html[data-theme=contrast]{--cloth:#000;--deep:#000;--cream:#fff;--gold:#ffe000;--ink:#000;--act:#000}
+html[data-theme=contrast] :is(body,#app,#table,footer){background:#000}html[data-theme=contrast] #table{border-color:#fff}html[data-theme=contrast] footer{border-top:2px solid #fff}html[data-theme=contrast] #table+footer{border-top:0}
+html[data-theme=contrast] .game-cruce #table{border-color:transparent}html[data-theme=contrast] .game-cruce #table::before,html[data-theme=contrast] .game-cruce #table::after{height:2px;background:#fff}html[data-theme=contrast] .lang{box-shadow:0 0 0 2px #fff}html[data-theme=contrast] #card .lang{box-shadow:none}
+html[data-theme=contrast] :is(.house,#helpBtn,#clock){background:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] #clock.low{background:#ffe000;color:#000}
+html[data-theme=contrast] :is(#menuBtn,#scoreBtn,#bar button:not(.gold)){background:#fff;color:#000}
+html[data-theme=contrast] #bar button:disabled{background:#000;color:#c4c4c4;opacity:1;box-shadow:inset 0 0 0 2px #8f8f8f}
+html[data-theme=contrast] .nm,html[data-theme=contrast] #me .nm,html[data-theme=contrast] .seat .nm{background:#000;color:#fff;border:3px solid #fff}
+html[data-theme=contrast] :is(.nm.on,.on>.nm),html[data-theme=contrast] #me .nm.on,html[data-theme=contrast] .seat.on .nm{background:#ffe000;color:#000;border-color:#ffe000}
+html[data-theme=contrast] .nm i{background:#fff;color:#000}html[data-theme=contrast] :is(.nm.on,.on>.nm) i{background:#000;color:#fff}
+html[data-theme=contrast] .sc{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .sc.on{border-color:transparent;box-shadow:inset 0 0 0 5px #ffe000}
+html[data-theme=contrast] .items{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .items li span+span{color:#fff}
+html[data-theme=contrast] :is(#bid,#ask){background:#fff;color:#000;box-shadow:0 0 0 3px #fff,0 0 0 6px #000}html[data-theme=contrast] :is(#bid,#ask) button{background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}html[data-theme=contrast] #ask .go{background:#000;color:#fff}
+html[data-theme=contrast] .err{background:#000;color:#fff}html[data-theme=contrast] .pairs>*{background:#fff;box-shadow:inset 0 0 0 2px #000}html[data-theme=contrast] .me td{background:#ededed}html[data-theme=contrast] .day{background:#fff;border-color:#000}
+html[data-theme=contrast] .fam,html[data-theme=contrast] .mini{filter:none}
+html[data-theme=contrast] [fill="#fffdf7"],html[data-theme=contrast] #table [fill="#fffaf0"]{fill:#fff}
+html[data-theme=contrast] #hand button.tip>svg,html[data-theme=contrast] .tl.tip>svg{outline-color:#00d5ff}html[data-theme=contrast] #hand button.got>svg{outline-color:#00d5ff}
+/* the pieces and boards: light pieces get a black edge, dark pieces a white one */
+html[data-theme=contrast] .game-dominoes #hand{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .game-dominoes .slot{background:#000;border:4px dashed #ffe000}
+html[data-theme=contrast] .game-backgammon #board [fill="#4a2310"]{fill:#555}html[data-theme=contrast] .game-backgammon #board [fill="#c98f55"]{fill:#c9c9c9}html[data-theme=contrast] .game-backgammon #board [fill="#2c1408"]{fill:#000}
+html[data-theme=contrast] .game-backgammon #board polygon{stroke:#000;stroke-width:2}html[data-theme=contrast] .game-backgammon #board [fill="#6b2417"]{fill:#303030}html[data-theme=contrast] .game-backgammon #board [fill="#f3dcb0"]{fill:#fff}html[data-theme=contrast] .game-backgammon #board path[fill=none]{display:none}
+html[data-theme=contrast] .game-backgammon circle[fill="#000"]{fill:#fff}html[data-theme=contrast] .game-backgammon circle[fill="#2b2725"]{fill:#000}html[data-theme=contrast] .game-backgammon circle[stroke="#8d8177"]{stroke:#fff}html[data-theme=contrast] .game-backgammon circle[fill="#6b4420"]{fill:#000}html[data-theme=contrast] .game-backgammon circle[stroke="#b98d57"]{stroke:#000}
+html[data-theme=contrast] .game-checkers #wood [fill="#f2dcb0"]{fill:#fff}html[data-theme=contrast] .game-checkers #wood [fill="#a4693a"]{fill:#757575}html[data-theme=contrast] .game-checkers #wood [fill="#4f2a12"]{fill:#fff}html[data-theme=contrast] .game-checkers #wood [fill="#2f1708"]{fill:#000}html[data-theme=contrast] .game-checkers #wood path{display:none}
+html[data-theme=contrast] .game-checkers :is([fill="#fff6df"],[fill="#e2c48d"]){fill:#fff}html[data-theme=contrast] .game-checkers [fill="#7a5423"]{fill:#000}html[data-theme=contrast] .game-checkers :is([stroke="#7a5423"],[stroke="#b98f4e"]){stroke:#000}
+html[data-theme=contrast] .game-checkers :is([fill="#4a4345"],[fill="#231f22"]){fill:#000}html[data-theme=contrast] .game-checkers [fill="#0e0b0d"]{fill:#fff}html[data-theme=contrast] .game-checkers :is([stroke="#0e0b0d"],[stroke="#766c6f"]){stroke:#fff}
+html[data-theme=contrast] .game-cribbage #board :is([fill="url(#wood)"],[fill="#7a4517"]){fill:#fff}html[data-theme=contrast] .game-cribbage #board [fill="#3a1d08"]{fill:#000}html[data-theme=contrast] .game-cribbage #board text{fill:#000}html[data-theme=contrast] .game-cribbage #board [stroke="#b67a38"]{display:none}html[data-theme=contrast] .game-cribbage #board .peg [stroke="#fff"]{stroke:#000}
+html[data-theme=contrast] .game-reversi #wood :is([fill="#3f8794"],[fill="#478f9b"]){fill:#707070}html[data-theme=contrast] .game-reversi #wood [fill="#6b4022"]{fill:#fff}html[data-theme=contrast] .game-reversi #wood [fill="#1f4c56"]{fill:#000}html[data-theme=contrast] .game-reversi :is([fill="#fff8e8"],[fill="#e9d3a6"]){fill:#fff}html[data-theme=contrast] .game-reversi [fill="#8a6230"]{fill:#000}html[data-theme=contrast] .game-reversi :is([stroke="#8a6230"],[stroke="#c19a5c"]){stroke:#000}html[data-theme=contrast] .game-reversi :is([fill="#3b3550"],[fill="#262138"]){fill:#000}html[data-theme=contrast] .game-reversi :is([fill="#100d1c"],[fill="#8f86b4"]){fill:#fff}html[data-theme=contrast] .game-reversi [stroke="#100d1c"]{stroke:#fff}
+html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#5a3216"]{fill:#fff}html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#dcb278"]{fill:#8c8c8c}html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#4a2812"]{fill:#000}html[data-theme=contrast] .game-nine-mens-morris #wood [stroke="#4a2812"]{stroke:#000}html[data-theme=contrast] .game-nine-mens-morris #wood [stroke="#c99b5e"]{display:none}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#fff7e6"],[fill="#ecd4a4"]){fill:#fff}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#7d5522"],[fill="#b0813f"]){fill:#000}html[data-theme=contrast] .game-nine-mens-morris [stroke="#7d5522"]{stroke:#000}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#7c2f26"],[fill="#571c17"]){fill:#000}html[data-theme=contrast] .game-nine-mens-morris [fill="#2a0a08"]{fill:#fff}html[data-theme=contrast] .game-nine-mens-morris :is([stroke="#2a0a08"],[stroke="#e3a48c"]){stroke:#fff}html[data-theme=contrast] .game-nine-mens-morris #stock{color:#000;background:#fff;border-radius:8px}
+html[data-theme=contrast] .game-rentz #kind{background:#000;color:#fff;border:2px solid #fff}html[data-theme=contrast] .game-rentz .slot{border-color:#fff;color:#fff}
+html[data-theme=light] .game-rentz #kind{background:#fff;color:#1b1d3a;border:2px solid #8b8f7a}html[data-theme=light] .game-rentz .slot{border-color:#4d5436;color:#2c3214}
+html[data-theme=contrast] .game-five-in-a-row #wood [fill="#8a5a2b"]{fill:#000}html[data-theme=contrast] .game-five-in-a-row #wood [fill="#e2b46a"]{fill:#c8c8c8}html[data-theme=contrast] .game-five-in-a-row #wood [stroke="#3b2410"]{stroke:#000}html[data-theme=contrast] .game-five-in-a-row #wood [fill="#3b2410"]{fill:#000}html[data-theme=contrast] .game-five-in-a-row [fill="#fffaf0"]{fill:#fff}html[data-theme=contrast] .game-five-in-a-row [stroke="#6e5a3c"]{stroke:#000}html[data-theme=contrast] .game-five-in-a-row [stroke="#e8dcc4"]{stroke:#fff}html[data-theme=contrast] .game-five-in-a-row [fill="#22252b"]{fill:#000}html[data-theme=contrast] .game-five-in-a-row [fill="#6d7380"]{fill:#fff}
+/* card and board games: light. #dce5e0 is the color of the game itself, mixed with white */
+html[data-theme=light]{--cloth:#dce5e0;--deep:#fff;--cream:#fffdf8}
+html[data-theme=light] body{color:var(--ink);background:var(--cloth)}html[data-theme=light] :is(#table,#app){border-color:rgba(40,25,10,.16)}html[data-theme=light] #table{background-color:var(--cloth);background-image:radial-gradient(ellipse at 50% 50%,#fffefb,transparent 76%)}
+html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris,.game-five-in-a-row) #app{background:radial-gradient(ellipse at 50% 45%,#fffefb,transparent 76%)}html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris,.game-five-in-a-row) #table{background:none}html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris,.game-five-in-a-row) footer{background:none}
+html[data-theme=light] :is(.house,#helpBtn,#clock){background:rgba(40,25,10,.1);color:var(--ink)}html[data-theme=light] #clock.low{background:var(--gold)}
+html[data-theme=light] :is(#menuBtn,#scoreBtn,#bar button:not(.gold)){background:#fff;box-shadow:inset 0 0 0 2px rgba(40,25,10,.4)}
+html[data-theme=light] footer{box-shadow:0 -1px 0 rgba(40,25,10,.16)}
+html[data-theme=light] :is(.nm,.sc,.items,#need),html[data-theme=light] #me .nm{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px rgba(40,25,10,.35)}
+html[data-theme=light] :is(.nm.on,.on>.nm),html[data-theme=light] #me .nm.on,html[data-theme=light] .seat.on .nm{background:var(--gold);border-color:#a85f00;box-shadow:none}html[data-theme=light] .sc.on{border-color:#a85f00}
+html[data-theme=light] .items li span+span{color:#1b4f8f}html[data-theme=light] :is(.items b,.count h2 b,.dots){color:#8a4b00}
+html[data-theme=light] :is(button,.house,.homeBtn,#hand button):focus-visible{outline-color:#6a2fd0}
+html[data-theme=light] .slot{border-color:#a85f00}html[data-theme=light] #bar .gold:disabled{background:#d9d4cb;color:#57504a}
+html[data-theme=light] :is(#hand button.up>svg,.pc.win>svg,.pc.new>svg,.pc.top>svg,.dm.last>svg){outline-color:#e08a00}html[data-theme=light] .five div:last-child>svg{outline-color:#e08a00}html[data-theme=light] #hand button.cut>svg{box-shadow:0 0 0 5px #e08a00}
+html[data-theme=light] #strip>div{color:var(--ink)}
+html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-theme=light] header .lang button{background:rgba(40,25,10,.1);color:var(--ink)}html[data-theme=light] header .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
+</style>
+<script>try{const t=JSON.parse(localStorage.getItem("fuxi-display")).theme;if(t==="contrast"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div id="app">
+  <header>
+    <a class="house" href="/" id="homeLink" aria-label="Back to all games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg></a>
+    <h1 id="title">Zen Garden Pairs</h1>
+    <button class="iconBtn" id="howBtn" aria-label="How to play">?</button>
+    <button id="dispBtn" type="button" data-panel aria-label="Display &amp; Audio" title="Display &amp; Audio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button><button class="iconBtn" id="menuBtn" aria-label="Menu">☰</button>
+  </header>
+  <p id="tagline"></p>
+  <div id="strip" aria-live="polite">
+    <span class="pill" id="pairsPill"></span>
+    <span class="pill" id="movesPill"></span>
+    <span class="pill" id="timePill"></span>
+    <span class="pill" id="streakPill" hidden></span>
+  </div>
+  <main id="table">
+    <div id="garden">
+      <div class="deco" id="decoBranch" aria-hidden="true"></div>
+      <div class="deco" id="decoPond" aria-hidden="true"></div>
+      <div class="deco" id="decoBamboo" aria-hidden="true"></div>
+      <div class="deco" id="decoStones" aria-hidden="true"></div>
+      <div class="deco" id="decoLantern" aria-hidden="true"></div>
+      <div id="boardWrap"><div id="board" role="grid"></div></div>
+    </div>
+  <style>
+#about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
+#about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
+#about h3{margin:14px 0 4px;font-size:18px}#about .facts{font-weight:700}
+#more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
+</style>
+<section id="about" translate="no"><div lang="en"><h2>About Zen Garden Pairs</h2><p class="facts">Players: 1 · Free · No account · New garden every day</p><p>Zen Garden Pairs on Fuxi Games is a small pause in the day. The tiles are large and clear, the garden is quiet, and nothing hurries you along. Settle in, breathe out, and let the pairs come to you one at a time.</p><p>It is a gentle memory game and a relaxing pastime, made to be easy on the eyes on a phone or a big screen. A few quiet minutes with a cup of tea is exactly the right way to play.</p><p>Every day brings one new garden, the same for everyone, and a fresh garden is always there when you want another. Share your result with family and friends, or simply enjoy the quiet.</p><p>Choose a small garden of six pairs, a medium garden of eight or a large garden of twelve. Gentle starts with a look at every tile and gives you the longest pause, Calm is the everyday garden, and Deep brings in look-alike leaves, stones and lanterns.</p><h2>Quick rules</h2><p>Tap a tile to turn it over, then tap another. If they match, they stay face up with a soft glow. If they do not match, they turn back over after a calm pause, so you have time to remember where they are.</p><p>There is no countdown and no score to lose. The Show me a pair button gently reveals one pair you have not found yet, as often as you like.</p><p>With a keyboard, move around the garden with the arrow keys and press Enter or Space to turn a tile over.</p><h2>Frequently asked questions</h2><h3>Is Zen Garden Pairs free?</h3><p>Yes. It is free in your browser, with no ads and nothing to buy.</p><h3>Do I need an account?</h3><p>No. Open the page and start. Your progress and today’s garden are kept on your own device.</p><h3>Is there a new garden every day?</h3><p>Yes. Today’s garden is the same for everyone at the same size and level, and it changes at midnight, your local time. New garden gives you a fresh one whenever you like.</p><h3>Can I choose the size of the garden?</h3><p>Yes. In the menu, choose a small garden of 3 by 4 tiles (six pairs), a medium garden of 4 by 4 (eight pairs) or a large garden of 4 by 6 (twelve pairs). The tiles stay large at every size.</p><h3>What do Gentle, Calm and Deep mean?</h3><p>Gentle uses very different symbols, shows the whole garden for a moment at the start and gives you the most time to remember. Calm is the everyday garden. Deep adds look-alike symbols, and tiles turn back sooner.</p><h2>More to play</h2><p><a href="/word-search/">Play Word Search</a><a href="/lantern-moon/">Play Lantern Moon</a><a href="/guides/zen-garden-pairs-rules/">How to play Zen Garden Pairs</a><a href="/large-print-card-games/">Large print games</a></p></div><div lang="ro"><h2>Despre Zen Garden Pairs</h2><p>Zen Garden Pairs este un joc de memorie liniștit, cu piese mari, într-o grădină japoneză desenată. Întorci câte două piese și cauți perechile.</p><p>Alegi o grădină mică (6 perechi), mijlocie (8 perechi) sau mare (12 perechi), și cât de asemănătoare să fie simbolurile: Blând, Calm sau Adânc.</p><p>Grădina zilei este aceeași pentru toți. Butonul Arată-mi o pereche dezvăluie o pereche, de câte ori vrei.</p><p></p></div></section>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/" data-en="/" data-ro="/ro/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Zen Garden Pairs</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/" data-en="/tessera/remi/" data-ro="/ro/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/" data-en="/backgammon/" data-ro="/ro/table/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/" data-en="/septica/" data-ro="/ro/septica/">Șeptică</a><a href="/checkers/" data-en="/checkers/" data-ro="/ro/dame/">Checkers</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/rentz/" data-en="/rentz/" data-ro="/ro/rentz/">Rentz</a><a href="/canasta/" data-en="/canasta/" data-ro="/ro/canasta/">Canasta</a><a href="/reversi/">Reversi</a><a href="/word-search/">Word Search</a><a href="/nu-te-supara/" data-en="/nu-te-supara/" data-ro="/ro/nu-te-supara-frate/">Nu te supăra, frate!</a><a href="/gin-rummy/">Gin Rummy</a><a href="/five-in-a-row/">Five in a Row</a><a href="/nine-mens-morris/">Nine Men’s Morris</a><a href="/macao/" data-en="/macao/" data-ro="/ro/macao/">Macao</a><a href="/tabinet/" data-en="/tabinet/" data-ro="/ro/tabinet/">Tabinet</a><a href="/bramble-walk/">Bramble Walk</a><a href="/paddle-duel/">Paddle Duel</a><a href="/lantern-moon/">Lantern Moon</a><a href="/firefly-lob/">Firefly Lob</a><a href="/solitaire/">Solitaire</a><a href="/#games">All games</a></p></nav>
+</main>
+  <footer>
+    <div id="winBanner" hidden>
+      <h2 id="winTitle"></h2>
+      <p id="winText"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <button id="winNewBtn" class="goldBtn"></button>
+        <button id="shareBtn"></button>
+      </div>
+    </div>
+    <p id="msg" aria-live="polite"></p>
+    <div id="controls">
+      <button id="hintBtn"></button>
+      <button id="dailyBtn"></button>
+      <button id="newBtn" class="goldBtn"></button>
+    </div>
+  </footer>
+</div>
+
+<div class="modalBack" id="howModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+    <h2 id="howTitle"></h2>
+    <div id="howBody"></div>
+<p class="foot also"><span>You might also like</span> <a href="/word-search/">Word Search</a> <a href="/lantern-moon/">Lantern Moon</a></p>
+<p class="foot"><a href="/guides/zen-garden-pairs-rules/">How to play Zen Garden Pairs</a> <a href="/">Fuxi Games</a> <a href="/privacy/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>
+    <div class="row"><button id="howClose" class="goldBtn"></button></div>
+  </div>
+</div>
+
+<div class="modalBack" id="menuModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <h2 id="menuTitle"></h2><div class="fxlang"></div>
+    <fieldset>
+      <legend id="sizeLegend"></legend>
+      <label><input type="radio" name="size" value="small"> <span id="smallLabel"></span></label>
+      <label><input type="radio" name="size" value="medium"> <span id="mediumLabel"></span></label>
+      <label><input type="radio" name="size" value="large"> <span id="largeLabel"></span></label>
+    </fieldset>
+    <fieldset>
+      <legend id="complexityLegend"></legend>
+      <label><input type="radio" name="complexity" value="gentle"> <span id="gentleLabel"></span></label>
+      <label><input type="radio" name="complexity" value="calm"> <span id="calmLabel"></span></label>
+      <label><input type="radio" name="complexity" value="deep"> <span id="deepLabel"></span></label>
+    </fieldset>
+    <label><input type="checkbox" id="leavesToggle"> <span id="leavesLabel"></span></label>
+    <div class="row">
+      <button id="menuNewBtn" class="goldBtn"></button>
+      <button id="menuDisp" type="button" data-panel>Display &amp; Audio</button>
+      <button id="menuClose"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+// the chosen language, and its dictionary before anything is drawn
+window.FXT={};
+const FXL={
+names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',tr:'Türkçe',pl:'Polski',tl:'Filipino',id:'Bahasa Indonesia',zh:'中文'},
+file:l=>'/lang/'+l+'.js?v='+({de:'4da20b5d',es:'f2babad8',fr:'9585c7b6',id:'e39d41e2',it:'8a0a96b7',pl:'bc050df4',pt:'d3b4b28b',ro:'45799e00',tl:'ec6b954c',tr:'50e23994',zh:'30ce02d3'})[l],
+saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
+first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const n=(navigator.language||'').toLowerCase(),l=/^(fil|tl)\b/.test(n)?'tl':n.slice(0,2);return this.names[l]?l:'en'}};
+if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
+</script>
+<script>
+/* Language choice for the Fuxi Games pages. The pages are written in English; this puts another language over them.
+   FXT holds the dictionaries (lang/ro.js and so on); only the one in use is loaded. boot.js lists the languages. In a dictionary
+     {#} is a number, {t} a tile such as "red 7", {} anything else (a player's name). They come back as $1, $2 …
+     «$1|one|few|many» or «$1|one|many» picks the right form for a number.
+   Cruce has its own texts but remembers the same choice ("fuxi-lang"). */
+(()=>{
+const NAMES=FXL.names,KEY='fuxi-lang';
+let lang=FXL.first();if(lang!=='en'&&!FXT[lang])lang='en'; // the dictionary did not arrive
+const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1,pl:n=>n===1?0:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?1:2},made={},miss=new Set();
+const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+function book(l){
+  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name,cards:d.cards};
+  for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1]),k.replace(/\{[#t]?\}/g,'').length]):b.x.set(k,d.text[k]);
+  b.p.sort((p,q)=>q[3]-p[3]);return made[l]=b;
+}
+function one(s,b){
+  const r=find(s,b);if(r!==null||!/[^.]\.$/.test(s))return r;
+  const q=find(s.slice(0,-1),b);return q===null?null:q+(lang==='zh'?'。':'.'); // the same message with a full stop
+}
+function find(s,b){
+  if(b.x.has(s))return b.x.get(s);
+  for(const[r,v,kind]of b.p){const m=r.exec(s);if(!m)continue;
+    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:window.FXCARDS?inner(x,b,v.startsWith('$'+(i+1))):b.name(x));
+    return v.replace(/\$(\d)/g,(_,i)=>a[i-1]).replace(/«(\d+)\|([^»]*)»/g,(_,n,f)=>f.split('|')[many[lang]?many[lang](+n):+n===1?0:1].replace(/#/g,n))}
+  return null;
+}
+// Canasta: what stands inside a sentence can be a card, a rank or a sentence of its own. "kings" and "Ace of Spades" get small letters there, where the language writes them so
+const CARD=/^(?:(?:two|three|four|five|six|seven|eight|nine|ten|jack|queen|king|ace) of [a-z]+|joker|fours|fives|sixes|sevens|eights|nines|tens|jacks|queens|kings|aces)$/i;
+function inner(x,b,first){
+  const up=x[0].toUpperCase()+x.slice(1),card=CARD.test(x),r=b.cards&&b.cards[x]||(card?find(up,b):one(x,b));
+  return r==null?b.name(x):card&&!first&&lang!=='de'&&lang!=='zh'?r.toLocaleLowerCase(lang):r;
+}
+// whole text first, then its parts (several messages are often joined in one line)
+function say(s){
+  if(lang==='en')return s;const b=book(lang),t=s.replace(/\s+/g,' ').trim();if(!/[A-Za-z]{2}|^\d+ s$/.test(t))return s;
+  const keep=x=>s.match(/^\s*/)[0]+(lang==='zh'?x.replace(/([。！？：，）]) /g,'$1').replace(/ （/g,'（'):x)+s.match(/\s*$/)[0];let r=one(t,b);if(r!==null)return keep(r);
+  return keep(t.split(/( · )/).map(x=>one(x,b)??sentences(x,b)).join(''));
+}
+const sentences=(x,b)=>x.split(/(?<=[.!?…])( )/).map(y=>{const z=one(y,b);if(z===null&&/[A-Za-z]{2}/.test(y))miss.add(y);return z??y}).join('');
+const done=new WeakMap(),ATTR=['aria-label','title','placeholder'];
+function text(n){
+  const d=done.get(n),src=d&&d.out===n.data?d.src:n.data,p=n.parentElement;if(p&&p.closest('script,style,textarea,[translate=no]'))return;
+  const out=say(src);done.set(n,{src,out});if(out!==n.data)n.data=out;
+}
+function attrs(e){
+  if(e.dataset.ro){const h=e.dataset[lang]||e.dataset.en;if(e.getAttribute('href')!==h)e.setAttribute('href',h)}
+  if(e.closest('[translate=no]'))return;let d=done.get(e);if(!d)done.set(e,d={});
+  for(const a of ATTR){const v=e.getAttribute(a);if(v===null)continue;const src=d[a]&&d[a].out===v?d[a].src:v,out=say(src);d[a]={src,out};if(out!==v)e.setAttribute(a,out)}
+}
+function walk(n){
+  if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;
+  if(n.matches('.fxlang')&&!n.firstChild||n.querySelector('.fxlang:empty'))buttons();
+  attrs(n);const w=document.createTreeWalker(n,5);let x;while(x=w.nextNode())x.nodeType===3?text(x):x.attributes.length&&attrs(x);
+}
+const LABEL={ro:'Limba',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua',pt:'Idioma',tr:'Dil',pl:'Język',tl:'Wika',id:'Bahasa',zh:'语言'};
+function buttons(){
+  for(const e of document.querySelectorAll('.fxlang')){e.setAttribute('translate','no');
+    if(!e.firstChild)e.innerHTML=`<select data-fxlang>${Object.keys(NAMES).map(k=>`<option lang="${k}" value="${k}">${NAMES[k]}</option>`).join('')}</select>`;
+    e.firstChild.value=lang;e.firstChild.setAttribute('aria-label',lang==='en'?'Language':LABEL[lang]+' / Language')}
+}
+const title=document.title;
+function apply(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.title=lang==='en'?title:one(title,book(lang))||title;buttons();walk(document.body)}
+const load=l=>l==='en'||FXT[l]?Promise.resolve():new Promise((yes,no)=>{const f=document.createElement('script');f.src=FXL.file(l);f.onload=()=>FXT[l]?yes():no();f.onerror=()=>{f.remove();no()};document.head.append(f)});
+let want=lang;
+async function change(l,save){
+  if(window.FXPAGE){if(l===lang)return;if(save)try{localStorage.setItem(KEY,l)}catch(e){}location.href=FXPAGE.all+location.search;return} // this address is only in one language
+  want=l;try{await load(l)}catch(e){if(want===l){want=lang;buttons()}return} // no connection: stay with the language there is
+  if(want!==l)return;lang=l;if(save)try{localStorage.setItem(KEY,l)}catch(e){}
+  apply();dispatchEvent(new Event('fxlang'));
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-fxlang]')){e.stopPropagation();change(e.target.value,true)}},true);
+window.FX={say,miss,get lang(){return lang}};
+apply();
+new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else if(!m.target.closest('[translate=no]'))attrs(m.target)})
+  .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+const follow=()=>{const l=FXL.saved();if(l&&l!==lang&&!window.FXPAGE)change(l)}; // chosen in another tab, or on a page the player comes back from
+addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+})();
+</script>
+<script>
+/* Display & Audio: one panel for every game. The build puts it into each page (see panel() in build-site.py).
+   A choice made here is kept in "fuxi-display" and then counts in all games. Nothing is written there before the
+   player chooses something, so until then every game keeps the settings it had. */
+function fxPanel(o){
+  // o.get(k), o.set(k,v,byPlayer) reach the game's own settings: mute, pace, and size where the game has its own sizes
+  const KEY='fuxi-display',ALL={size:[0,1,2],theme:['own','contrast','light'],pace:['slow','mid','fast'],mute:[false,true]},root=document.documentElement;
+  const w=o.words||{title:'Display & Audio',size:'Size',sizes:['Standard','Large','Extra large'],theme:'Theme',themes:['Original','High contrast','Light colors'],pace:'Computer speed',paces:['Relaxed','Normal','Quick'],mute:'Sound',mutes:['On','Off'],note:'These choices apply to all Fuxi Games on this device.',done:'Done'};
+  const read=()=>{let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}const r={};if(s&&typeof s==='object')for(const k in ALL)if(ALL[k].includes(s[k]))r[k]=s[k];return r};
+  const write=(k,v)=>{try{localStorage.setItem(KEY,JSON.stringify({...read(),[k]:v}))}catch(e){}};
+  // games without sizes of their own: texts, buttons and menus grow; the board already fills the screen
+  let size=0;
+  function grow(){
+    if(o.sizes)return;root.style.removeProperty('--z');root.style.removeProperty('--zh');
+    const z=parseFloat(getComputedStyle(root).getPropertyValue('--z'))||1;
+    if(size){root.style.setProperty('--z',String(z*(innerWidth>345?[1,1.12,1.25]:[1,1.04,1.08])[size]));root.style.setProperty('--zh',String(z))}
+  }
+  const get=k=>k==='size'&&!o.sizes?size:k==='theme'?root.dataset.theme||'own':o.get(k);
+  function set(k,v,by){
+    if(k==='size'&&!o.sizes){size=v;grow();dispatchEvent(new Event('resize'))}
+    else if(k==='theme'){if(v==='own')delete root.dataset.theme;else root.dataset.theme=v;dispatchEvent(new Event('resize'))}
+    else o.set(k,v,by);
+  }
+  const follow=()=>{const s=read();for(const k in s)if((k!=='pace'||o.pace)&&get(k)!==s[k])set(k,s[k],false);if(box.open)draw()};
+  const box=document.createElement('dialog');box.id='fxp';box.setAttribute('aria-labelledby','fxpT');
+  const row=(k,label,vals,names)=>`<div class="r" role="group" aria-label="${label}"><b>${label}</b><div>${vals.map((v,i)=>`<button type="button" data-p="${k}" data-v="${i}" aria-pressed="${get(k)===v}">${names[i]}</button>`).join('')}</div></div>`;
+  function draw(){
+    const a=document.activeElement,f=a&&box.contains(a)?a.id?'#'+a.id:`[data-p=${a.dataset.p}][data-v="${a.dataset.v}"]`:null,sz=o.sizes||ALL.size;
+    box.innerHTML=`<div class="in"><h2 id="fxpT">${w.title.replace('&','&amp;')}</h2>${row('size',w.size,sz,sz.map(i=>w.sizes[i]))}${row('theme',w.theme,ALL.theme,w.themes)}${o.pace&&o.pace()?row('pace',w.pace,ALL.pace,w.paces):''}${row('mute',w.mute,ALL.mute,w.mutes)}<p>${w.note}</p><button type="button" id="fxpX">${w.done}</button></div>`;
+    if(f){const e=box.querySelector(f);if(e)e.focus({preventScroll:true})}
+  }
+  box.addEventListener('click',e=>{
+    e.stopPropagation();const b=e.target.closest('button');
+    if(e.target===box||b&&b.id==='fxpX')return box.close();
+    if(!b)return;const k=b.dataset.p,v=(k==='size'&&o.sizes||ALL[k])[+b.dataset.v];
+    if(get(k)!==v)set(k,v,true);write(k,v);draw();
+  });
+  // the game under the panel must not take these for its own
+  for(const e of['pointerdown','pointerup','pointermove','keydown','keyup'])box.addEventListener(e,x=>x.stopPropagation());
+  document.body.append(box);
+  function open(){if(box.open)return;if(o.open)o.open();draw();box.showModal?box.showModal():box.setAttribute('open','');const e=box.querySelector('[aria-pressed=true]');if(e)e.focus({preventScroll:true})}
+  addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-panel]');if(b){e.preventDefault();e.stopPropagation();open()}},true);
+  // the computer speed can also be chosen when starting a game
+  addEventListener('click',e=>{if(o.pace&&e.target.closest&&e.target.closest('[data-k=pace],[data-g=pace]'))write('pace',get('pace'))});
+  addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+  let was='';addEventListener('resize',()=>{const n=innerWidth+'x'+innerHeight;if(n!==was){was=n;grow()}},true);
+  follow();
+}
+</script>
+<script>
+/* Zen Garden Pairs — pure memory-matching engine for fuxi.games.
+   Runs in the browser (window.ZenGardenPairs) and on the server / in
+   Node (module.exports). No DOM, no storage, no network in this file.
+   Original code and symbol set written for fuxi.games. The artwork for
+   each symbol lives in the page (inline SVG); this file only knows
+   symbol ids. Symbol display names live in strings-en.json
+   (keys sym<Id>), not here.
+
+   A calm game for a peaceful mind: no countdown, no punishment.
+   A mismatch simply turns back over after a calm pause (the page
+   waits COMPLEXITIES[x].pauseMs, then calls settle()). */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.ZenGardenPairs = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  /* 26 original garden symbols. The first 18 are very distinct from
+     each other by shape (used at every complexity). The last 8 are
+     deliberate look-alikes of a distinct symbol (a second leaf, a
+     second stone, ...) and are only dealt in Deep gardens, always
+     together with the symbol they resemble, so the challenge is
+     telling near-twins apart. kind: 'distinct' | 'lookalike'. */
+  var SYMBOLS = [
+    { id: 'stone',         kind: 'distinct' },
+    { id: 'bamboo',        kind: 'distinct' },
+    { id: 'mapleLeaf',     kind: 'distinct' },
+    { id: 'koi',           kind: 'distinct' },
+    { id: 'stoneLantern',  kind: 'distinct' },
+    { id: 'pineTree',      kind: 'distinct' },
+    { id: 'cherryBlossom', kind: 'distinct' },
+    { id: 'frog',          kind: 'distinct' },
+    { id: 'crane',         kind: 'distinct' },
+    { id: 'moon',          kind: 'distinct' },
+    { id: 'teacup',        kind: 'distinct' },
+    { id: 'bridge',        kind: 'distinct' },
+    { id: 'wave',          kind: 'distinct' },
+    { id: 'lotus',         kind: 'distinct' },
+    { id: 'butterfly',     kind: 'distinct' },
+    { id: 'turtle',        kind: 'distinct' },
+    { id: 'bell',          kind: 'distinct' },
+    { id: 'fan',           kind: 'distinct' },
+    { id: 'oakLeaf',       kind: 'lookalike' },
+    { id: 'roundLeaf',     kind: 'lookalike' },
+    { id: 'pebble',        kind: 'lookalike' },
+    { id: 'flatStone',     kind: 'lookalike' },
+    { id: 'plumBlossom',   kind: 'lookalike' },
+    { id: 'roundLantern',  kind: 'lookalike' },
+    { id: 'spottedKoi',    kind: 'lookalike' },
+    { id: 'pineBranch',    kind: 'lookalike' }
+  ];
+
+  /* Look-alike families: the distinct symbol first, then the
+     near-twins that resemble it. Deep gardens are dealt mostly from
+     whole families, so similar symbols always share a board. */
+  var FAMILIES = [
+    ['mapleLeaf', 'oakLeaf', 'roundLeaf'],
+    ['stone', 'pebble', 'flatStone'],
+    ['cherryBlossom', 'plumBlossom'],
+    ['stoneLantern', 'roundLantern'],
+    ['koi', 'spottedKoi'],
+    ['pineTree', 'pineBranch']
+  ];
+
+  /* Board sizes, columns x rows (portrait-friendly, so tiles stay
+     large on a phone at every size). */
+  var SIZES = {
+    small:  { cols: 3, rows: 4, pairs: 6 },
+    medium: { cols: 4, rows: 4, pairs: 8 },
+    large:  { cols: 4, rows: 6, pairs: 12 }
+  };
+
+  /* Complexity: which symbols are dealt, how long a mismatch stays
+     face up before the page settles it (pauseMs), and whether a
+     fresh garden begins with a gentle peek at every tile (peekMs,
+     0 = no peek). Gentle is the kindest: very distinct symbols, the
+     longest pause, and a peek to begin. Deep deals look-alike
+     families and settles sooner. */
+  var COMPLEXITIES = {
+    gentle: { lookalikes: false, pauseMs: 1800, peekMs: 3000 },
+    calm:   { lookalikes: false, pauseMs: 1200, peekMs: 0 },
+    deep:   { lookalikes: true,  pauseMs: 800,  peekMs: 0 }
+  };
+
+  /* --- deterministic RNG (mulberry32) + string seed hash (FNV-1a),
+         same approach as Word Search --- */
+  function hashSeed(str) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return h >>> 0;
+  }
+  function rngFromSeed(seed) {
+    var a = (typeof seed === 'number' ? seed : hashSeed(String(seed))) >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(list, rng) {
+    var out = list.slice();
+    for (var i = out.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+    }
+    return out;
+  }
+
+  function distinctIds() {
+    return SYMBOLS.filter(function (s) { return s.kind === 'distinct'; })
+      .map(function (s) { return s.id; });
+  }
+  function lookalikeIds() {
+    return SYMBOLS.filter(function (s) { return s.kind === 'lookalike'; })
+      .map(function (s) { return s.id; });
+  }
+  function symbolById(id) {
+    for (var i = 0; i < SYMBOLS.length; i++) {
+      if (SYMBOLS[i].id === id) return SYMBOLS[i];
+    }
+    return null;
+  }
+
+  /* Choose the `pairs` symbols for one garden.
+     Gentle/Calm: a shuffled draw from the 18 distinct symbols.
+     Deep: whole look-alike families first (shuffled order) until
+     most of the board is near-twins, then distinct symbols fill the
+     rest. A family is never split below two symbols, so a look-alike
+     always shares the board with something it resembles. */
+  function chooseSymbols(pairs, complexity, rng) {
+    var distinct = shuffle(distinctIds(), rng);
+    if (!COMPLEXITIES[complexity].lookalikes) {
+      return distinct.slice(0, pairs);
+    }
+    var quota = pairs <= 6 ? 4 : (pairs <= 8 ? 6 : 8);
+    var chosen = [];
+    var families = shuffle(FAMILIES, rng);
+    for (var f = 0; f < families.length && chosen.length < quota; f++) {
+      var family = shuffle(families[f], rng);
+      /* Keep at least two of the family together. */
+      var take = Math.min(family.length,
+        Math.max(2, quota - chosen.length));
+      for (var k = 0; k < take; k++) chosen.push(family[k]);
+    }
+    for (var d = 0; d < distinct.length && chosen.length < pairs; d++) {
+      if (chosen.indexOf(distinct[d]) === -1) chosen.push(distinct[d]);
+    }
+    return chosen.slice(0, pairs);
+  }
+
+  /* createGame({ size, complexity, seed })
+     size: 'small' | 'medium' (default) | 'large'
+     complexity: 'gentle' | 'calm' (default) | 'deep'
+     seed: string or number; omit for a random garden.
+     Returns a game object; tiles[i] = { symbol, state } where state
+     is 'down' | 'up' | 'matched'. */
+  function createGame(options) {
+    options = options || {};
+    var size = SIZES[options.size] ? options.size : 'medium';
+    var complexity = COMPLEXITIES[options.complexity]
+      ? options.complexity : 'calm';
+    var spec = SIZES[size];
+    var seed = options.seed != null ? String(options.seed)
+      : 'random-' + Math.floor(Math.random() * 1e9) + '-' + Date.now();
+    var rng = rngFromSeed(seed);
+
+    var symbols = chooseSymbols(spec.pairs, complexity, rng);
+    var deck = shuffle(symbols.concat(symbols), rng);
+    var tiles = deck.map(function (symbol) {
+      return { symbol: symbol, state: 'down' };
+    });
+
+    return {
+      size: size,
+      complexity: complexity,
+      cols: spec.cols,
+      rows: spec.rows,
+      pairs: spec.pairs,
+      tiles: tiles,
+      moves: 0,
+      matchedPairs: 0,
+      firstPick: null,   /* index of the first tile of a pair attempt */
+      pending: null,     /* [i, j] mismatch waiting for settle() */
+      complete: false,
+      seed: seed,
+      daily: false,
+      date: null
+    };
+  }
+
+  /* The daily garden: same seed for everyone on the same date, at
+     the same size and complexity. dateStr is 'YYYY-MM-DD' in the
+     player's local time. */
+  function dailySeed(dateStr, size, complexity) {
+    return 'fuxi-zen-garden-pairs-' + (size || 'medium') + '-' +
+      (complexity || 'calm') + '-' + dateStr;
+  }
+  function dailyGame(dateStr, size, complexity) {
+    var game = createGame({
+      size: size || 'medium',
+      complexity: complexity || 'calm',
+      seed: dailySeed(dateStr, size, complexity)
+    });
+    game.daily = true;
+    game.date = dateStr;
+    return game;
+  }
+
+  /* Turn one tile face up. Returns a result describing what happened:
+     { ok, outcome, tiles, symbol, reason }
+     outcome: 'first'   — first tile of an attempt, waiting for its pair
+              'match'   — pair found (both stay up, state 'matched')
+              'mismatch'— not a pair; both stay up in game.pending
+                          until the page calls settle() after the
+                          calm pause for this complexity
+              'win'     — that match completed the garden
+     reason (when ok is false): 'invalid' | 'already-up' |
+       'already-matched' | 'wait' (a mismatch is still settling) |
+       'complete'. Moves count pair attempts only — never a penalty. */
+  function flip(game, index) {
+    if (game.complete) {
+      return { ok: false, outcome: null, tiles: [], symbol: null, reason: 'complete' };
+    }
+    if (game.pending) {
+      return { ok: false, outcome: null, tiles: [], symbol: null, reason: 'wait' };
+    }
+    if (typeof index !== 'number' || index < 0 || index >= game.tiles.length ||
+        Math.floor(index) !== index) {
+      return { ok: false, outcome: null, tiles: [], symbol: null, reason: 'invalid' };
+    }
+    var tile = game.tiles[index];
+    if (tile.state === 'matched') {
+      return { ok: false, outcome: null, tiles: [index], symbol: tile.symbol, reason: 'already-matched' };
+    }
+    if (tile.state === 'up') {
+      return { ok: false, outcome: null, tiles: [index], symbol: tile.symbol, reason: 'already-up' };
+    }
+
+    tile.state = 'up';
+    if (game.firstPick == null) {
+      game.firstPick = index;
+      return { ok: true, outcome: 'first', tiles: [index], symbol: tile.symbol, reason: null };
+    }
+
+    var first = game.firstPick;
+    game.firstPick = null;
+    game.moves++;
+    if (game.tiles[first].symbol === tile.symbol) {
+      game.tiles[first].state = 'matched';
+      tile.state = 'matched';
+      game.matchedPairs++;
+      if (game.matchedPairs === game.pairs) {
+        game.complete = true;
+        return { ok: true, outcome: 'win', tiles: [first, index], symbol: tile.symbol, reason: null };
+      }
+      return { ok: true, outcome: 'match', tiles: [first, index], symbol: tile.symbol, reason: null };
+    }
+
+    game.pending = [first, index];
+    return { ok: true, outcome: 'mismatch', tiles: [first, index], symbol: tile.symbol, reason: null };
+  }
+
+  /* Turn a pending mismatch back face down. The page calls this
+     after COMPLEXITIES[game.complexity].pauseMs so the player has a
+     calm moment to remember both tiles. Returns the settled indices,
+     or [] when nothing was pending. */
+  function settle(game) {
+    if (!game.pending) return [];
+    var settled = game.pending;
+    settled.forEach(function (i) {
+      if (game.tiles[i].state === 'up') game.tiles[i].state = 'down';
+    });
+    game.pending = null;
+    return settled;
+  }
+
+  /* Hint: the two indices of one unmatched pair, or null when the
+     garden is complete. If a first tile is already face up, the hint
+     is that tile and its mate. Unlimited, no penalty — by design.
+     Does not change the game. */
+  function hint(game) {
+    if (game.complete) return null;
+    if (game.firstPick != null) {
+      var wanted = game.tiles[game.firstPick].symbol;
+      for (var i = 0; i < game.tiles.length; i++) {
+        if (i !== game.firstPick && game.tiles[i].symbol === wanted &&
+            game.tiles[i].state !== 'matched') {
+          return { symbol: wanted, tiles: [game.firstPick, i] };
+        }
+      }
+    }
+    var seen = {};
+    for (var j = 0; j < game.tiles.length; j++) {
+      var tile = game.tiles[j];
+      if (tile.state === 'matched') continue;
+      if (seen[tile.symbol] != null) {
+        return { symbol: tile.symbol, tiles: [seen[tile.symbol], j] };
+      }
+      seen[tile.symbol] = j;
+    }
+    return null;
+  }
+
+  function matchedCount(game) { return game.matchedPairs; }
+  function isComplete(game) { return game.complete; }
+
+  /* Restore saved progress (the daily garden across a reload):
+     matchedIndices must be whole pairs. Invalid or half pairs are
+     ignored rather than trusted. Returns how many pairs were
+     restored. */
+  function restoreProgress(game, progress) {
+    if (!progress || !Array.isArray(progress.matched)) return 0;
+    var bySymbol = {};
+    progress.matched.forEach(function (i) {
+      if (typeof i === 'number' && game.tiles[i]) {
+        var symbol = game.tiles[i].symbol;
+        bySymbol[symbol] = bySymbol[symbol] || [];
+        if (bySymbol[symbol].indexOf(i) === -1) bySymbol[symbol].push(i);
+      }
+    });
+    var restored = 0;
+    Object.keys(bySymbol).forEach(function (symbol) {
+      var indices = bySymbol[symbol];
+      if (indices.length !== 2) return;
+      indices.forEach(function (i) { game.tiles[i].state = 'matched'; });
+      restored++;
+    });
+    game.matchedPairs = restored;
+    game.firstPick = null;
+    game.pending = null;
+    game.complete = restored === game.pairs;
+    if (typeof progress.moves === 'number' && progress.moves >= restored) {
+      game.moves = Math.floor(progress.moves);
+    } else {
+      game.moves = restored;
+    }
+    return restored;
+  }
+
+  /* Snapshot for storage: matched tile indices + moves. */
+  function progressSnapshot(game) {
+    var matched = [];
+    game.tiles.forEach(function (tile, i) {
+      if (tile.state === 'matched') matched.push(i);
+    });
+    return { matched: matched, moves: game.moves };
+  }
+
+  return {
+    SYMBOLS: SYMBOLS,
+    FAMILIES: FAMILIES,
+    SIZES: SIZES,
+    COMPLEXITIES: COMPLEXITIES,
+    distinctIds: distinctIds,
+    lookalikeIds: lookalikeIds,
+    symbolById: symbolById,
+    createGame: createGame,
+    dailySeed: dailySeed,
+    dailyGame: dailyGame,
+    flip: flip,
+    settle: settle,
+    hint: hint,
+    matchedCount: matchedCount,
+    isComplete: isComplete,
+    restoreProgress: restoreProgress,
+    progressSnapshot: progressSnapshot,
+    hashSeed: hashSeed,
+    rngFromSeed: rngFromSeed
+  };
+});
+
+</script>
+<script>
+window.FXCARDS = true; // categories and symbol names inside a sentence are translated too
+(function () {
+  'use strict';
+  var R = window.ZenGardenPairs;
+  var STR = {
+  "aboutCalm": "Zen Garden Pairs on Fuxi Games is a small pause in the day. The tiles are large and clear, the garden is quiet, and nothing hurries you along. Settle in, breathe out, and let the pairs come to you one at a time.",
+  "aboutDaily": "Every day brings one new garden, the same for everyone, and a fresh garden is always there when you want another. Share your result with family and friends, or simply enjoy the quiet.",
+  "aboutGentle": "It is a gentle memory game and a relaxing pastime, made to be easy on the eyes on a phone or a big screen. A few quiet minutes with a cup of tea is exactly the right way to play.",
+  "aboutTitle": "About this garden",
+  "alreadyMatchedMessage": "That pair is already found. Well remembered. Let your eyes wander on.",
+  "backToAllGames": "Back to all games",
+  "boardLabel": "Zen Garden Pairs board, {cols} across and {rows} down",
+  "calm": "Calm",
+  "calmHelp": "Calm: clear, different symbols and a gentle pause. A good place to begin.",
+  "close": "Close",
+  "complexityLabel": "How alike should the symbols be?",
+  "dailyGarden": "Today's garden",
+  "dailyStartMessage": "This is today's garden, a few calm minutes just for you. A new one arrives tomorrow.",
+  "dailyWinMessage": "You found all {total} pairs in today's garden in {moves} moves. A peaceful few minutes. Come back tomorrow for a new one, if you like.",
+  "deep": "Deep",
+  "deepHelp": "Deep: similar leaves, stones and lanterns share the garden, and tiles turn back sooner.",
+  "firstMessage": "Good. Now find its pair, whenever you are ready.",
+  "gentle": "Gentle",
+  "gentleHelp": "Gentle: very different symbols, a long look at the start, and plenty of time to remember.",
+  "hint": "Show me a pair",
+  "hintMessage": "A gentle hint: these two tiles are the {symbol} pair.",
+  "hintNoneMessage": "Every pair is found. There is nothing left to hint.",
+  "howToPlay": "How to play",
+  "large": "Large garden",
+  "largeHelp": "Large garden: twelve pairs to find, for a longer quiet sit.",
+  "leavesLabel": "Gentle falling leaves",
+  "matchMessage": "Lovely, you found the {symbol} pair.",
+  "medium": "Medium garden",
+  "mediumHelp": "Medium garden: eight pairs to find.",
+  "menu": "Menu",
+  "mismatchMessage": "Not a pair. No harm done at all, just remember them gently and keep looking.",
+  "movesLine": "{moves} moves",
+  "newGarden": "New garden",
+  "pairsLine": "Found {found} of {total} pairs",
+  "peekMessage": "Take a quiet look at the whole garden. The tiles will turn over in a moment.",
+  "rulesComplexity": "Gentle uses very different symbols, begins with a look at the whole garden, and leaves tiles face up the longest. Calm is the everyday garden. Deep lets similar leaves, stones and lanterns share the garden, and tiles turn back sooner.",
+  "rulesDaily": "Today's garden is the same for everyone, and a new one arrives every day. New garden gives you a fresh garden any time, in the size and complexity you choose.",
+  "rulesHint": "There is no countdown and no score to lose. The Show me a pair button gently reveals one pair you have not found yet, as often as you like.",
+  "rulesIntro": "A quiet garden for a peaceful mind. Pairs of garden symbols lie face down on the raked sand. Turn over two tiles at a time and find the matching pairs. There is nothing to beat and no clock to race, just a few calm minutes in the garden.",
+  "rulesKeyboard": "With a keyboard, move around the garden with the arrow keys and press Enter or Space to turn a tile over.",
+  "rulesPlay": "Tap a tile to turn it over, then tap another. If they match, they stay face up with a soft glow. If they do not match, they turn back over after a calm pause, so you have time to remember where they are.",
+  "rulesSize": "Choose a small garden of six pairs for a quiet minute, a medium garden of eight pairs, or a large garden of twelve pairs for a longer sit. The tiles stay large at every size.",
+  "shareCopied": "Your result is copied. You can paste it into a message to family or friends.",
+  "shareResult": "Share my result",
+  "shareText": "I enjoyed a quiet few minutes and found all {total} pairs in today's Fuxi Games Zen Garden. Fancy a peaceful puzzle?",
+  "shareTextPlain": "I enjoyed a quiet few minutes and found all {total} pairs in a Fuxi Games Zen Garden. Fancy a peaceful puzzle?",
+  "sizeLabel": "How big should the garden be?",
+  "small": "Small garden",
+  "smallHelp": "Small garden: six pairs to find, for a quiet minute.",
+  "startMessage": "Take a quiet moment. Turn over two tiles and find the pairs, one by one, at your own pace.",
+  "streakLine": "You have enjoyed {count} daily gardens in a row",
+  "symBamboo": "bamboo",
+  "symBell": "temple bell",
+  "symBridge": "garden bridge",
+  "symButterfly": "butterfly",
+  "symCherryBlossom": "cherry blossom",
+  "symCrane": "crane",
+  "symFan": "folding fan",
+  "symFlatStone": "flat stone",
+  "symFrog": "frog",
+  "symKoi": "koi fish",
+  "symLotus": "lotus flower",
+  "symMapleLeaf": "maple leaf",
+  "symMoon": "crescent moon",
+  "symOakLeaf": "oak leaf",
+  "symPebble": "smooth pebble",
+  "symPineBranch": "pine branch",
+  "symPineTree": "pine tree",
+  "symPlumBlossom": "plum blossom",
+  "symRoundLantern": "round lantern",
+  "symRoundLeaf": "round leaf",
+  "symSpottedKoi": "spotted koi fish",
+  "symStone": "garden stone",
+  "symStoneLantern": "stone lantern",
+  "symTeacup": "cup of tea",
+  "symTurtle": "turtle",
+  "symWave": "wave",
+  "tagline": "A quiet garden for a peaceful mind.",
+  "tileDownLabel": "Row {row}, column {column}, tile face down",
+  "tileMatchedLabel": "Row {row}, column {column}, {symbol}, pair found",
+  "tileUpLabel": "Row {row}, column {column}, {symbol}",
+  "timeLine": "Time so far: {time}",
+  "title": "Zen Garden Pairs",
+  "winMessage": "You found all {total} pairs in {moves} moves. Sit with that small calm a moment, then enjoy a new garden whenever you like. Tomorrow brings a fresh daily garden.",
+  "winTitle": "All pairs found. A quiet moment, well spent."
+};
+  var STORE_KEY = 'fuxi-zen-garden-pairs-v1';
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(template, values) {
+    return template.replace(/\{(\w+)\}/g, function (m, key) {
+      return values && values[key] != null ? String(values[key]) : m;
+    });
+  }
+  function symbolName(id) {
+    var key = 'sym' + id.charAt(0).toUpperCase() + id.slice(1);
+    return STR[key] || id;
+  }
+  function dateStr(offsetDays) {
+    var d = new Date();
+    d.setDate(d.getDate() + (offsetDays || 0));
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  /* --- original SVG artwork, drawn for this game. Every symbol is
+         distinct by shape, never by colour alone. --- */
+  var INK = '#274435';
+  function svg(inner) {
+    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+      inner + '</svg>';
+  }
+  function shape(attrs) {
+    return ' stroke="' + INK + '" stroke-width="3" stroke-linejoin="round" ' +
+      'stroke-linecap="round"' + (attrs || '');
+  }
+  var ART = {
+    stone: svg('<path d="M18 72 Q14 44 38 32 Q62 20 80 38 Q90 52 84 72 Q50 82 18 72Z" fill="#9aa5a0"' + shape() + '/><path d="M32 46 Q48 36 66 42" fill="none"' + shape() + '/>'),
+    bamboo: svg('<rect x="42" y="10" width="15" height="80" rx="7" fill="#4d9a5f"' + shape() + '/><path d="M42 34h15M42 58h15" fill="none"' + shape() + '/><path d="M57 24 Q78 12 86 22 Q72 34 57 30Z" fill="#6fbf7f"' + shape() + '/><path d="M42 46 Q24 36 16 44 Q28 56 42 52Z" fill="#6fbf7f"' + shape() + '/>'),
+    mapleLeaf: svg('<path d="M50 8 L58 30 L78 18 L70 40 L90 40 L72 54 L84 70 L62 64 L58 84 L50 70 L42 84 L38 64 L16 70 L28 54 L10 40 L30 40 L22 18 L42 30Z" fill="#d9573b"' + shape() + '/><path d="M50 70 L50 92" fill="none"' + shape() + '/>'),
+    koi: svg('<path d="M16 62 Q30 34 58 30 Q84 28 88 44 Q80 66 54 72 Q30 76 16 62Z" fill="#f08a3c"' + shape() + '/><path d="M18 62 L6 46 M18 62 L8 78" fill="none"' + shape() + '/><path d="M44 36 Q52 50 44 66" fill="none"' + shape() + '/><circle cx="74" cy="44" r="4" fill="' + INK + '"/>'),
+    stoneLantern: svg('<path d="M50 8 L78 30 L22 30Z" fill="#8b968f"' + shape() + '/><rect x="34" y="34" width="32" height="24" rx="4" fill="#a7b2aa"' + shape() + '/><rect x="43" y="40" width="14" height="13" fill="#ffc94a"' + shape() + '/><rect x="45" y="60" width="10" height="18" fill="#8b968f"' + shape() + '/><path d="M30 90 L38 78 L62 78 L70 90Z" fill="#8b968f"' + shape() + '/>'),
+    pineTree: svg('<path d="M50 88 L50 58" fill="none"' + shape(' stroke-width="7"') + '/><path d="M18 58 Q34 40 50 52 Q66 40 82 58 Q66 68 50 62 Q34 68 18 58Z" fill="#2e7d4f"' + shape() + '/><path d="M26 40 Q40 24 50 34 Q60 24 74 40 Q60 50 50 44 Q40 50 26 40Z" fill="#35945e"' + shape() + '/><path d="M38 22 Q50 8 62 22 Q50 30 38 22Z" fill="#3fae6d"' + shape() + '/>'),
+    cherryBlossom: svg('<g fill="#f6b8c8"' + shape() + '><path d="M50 14 Q62 28 54 42 Q46 28 50 14Z"/><path d="M82 38 Q70 52 56 46 Q68 34 82 38Z"/><path d="M70 78 Q54 74 54 58 Q70 62 70 78Z"/><path d="M30 78 Q30 62 46 58 Q46 74 30 78Z"/><path d="M18 38 Q32 34 44 46 Q30 52 18 38Z"/></g><circle cx="50" cy="50" r="7" fill="#ffc94a"' + shape() + '/>'),
+    frog: svg('<circle cx="34" cy="30" r="11" fill="#5cb85c"' + shape() + '/><circle cx="66" cy="30" r="11" fill="#5cb85c"' + shape() + '/><ellipse cx="50" cy="60" rx="34" ry="27" fill="#6fca6f"' + shape() + '/><circle cx="34" cy="30" r="4" fill="' + INK + '"/><circle cx="66" cy="30" r="4" fill="' + INK + '"/><path d="M34 64 Q50 76 66 64" fill="none"' + shape() + '/><circle cx="28" cy="56" r="5" fill="#f6b8c8"/><circle cx="72" cy="56" r="5" fill="#f6b8c8"/>'),
+    crane: svg('<path d="M22 70 Q40 52 62 58 Q78 62 76 74 Q58 84 36 80 Q22 78 22 70Z" fill="#ffffff"' + shape() + '/><path d="M70 62 Q78 40 70 24" fill="none"' + shape(' stroke-width="6"') + '/><circle cx="70" cy="20" r="8" fill="#ffffff"' + shape() + '/><path d="M77 18 L92 22 L77 27Z" fill="#f0a13c"' + shape() + '/><circle cx="68" cy="14" r="4" fill="#d9573b"/><path d="M36 66 Q50 58 64 66" fill="none"' + shape() + '/><path d="M44 82 L42 94 M58 82 L60 94" fill="none"' + shape() + '/>'),
+    moon: svg('<path d="M66 12 Q34 26 34 52 Q34 80 68 90 Q46 92 30 76 Q14 58 22 36 Q30 14 66 12Z" fill="#ffc94a"' + shape() + '/><path d="M78 24 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z" fill="#f0e2c6"' + shape() + '/>'),
+    teacup: svg('<path d="M22 44 L78 44 L72 74 Q50 84 28 74Z" fill="#7fb3c8"' + shape() + '/><path d="M78 50 Q92 52 88 62 Q84 70 74 68" fill="none"' + shape() + '/><ellipse cx="50" cy="88" rx="32" ry="6" fill="#a8cddd"' + shape() + '/><path d="M40 34 Q34 26 40 18 M56 34 Q50 26 56 18" fill="none"' + shape() + '/>'),
+    bridge: svg('<path d="M8 74 Q50 40 92 74" fill="none"' + shape(' stroke="#b3402e" stroke-width="8"') + '/><path d="M14 60 Q50 30 86 60" fill="none"' + shape(' stroke="#b3402e" stroke-width="5"') + '/><path d="M26 58 L26 72 M42 50 L42 64 M58 50 L58 64 M74 58 L74 72" fill="none"' + shape(' stroke="#b3402e"') + '/><path d="M6 86 Q20 80 34 86 Q48 92 62 86 Q78 80 94 86" fill="none"' + shape(' stroke="#4d8fb8"') + '/>'),
+    wave: svg('<path d="M14 82 Q10 44 42 28 Q74 14 86 38 Q92 56 76 62 Q62 66 58 52 Q56 40 68 38" fill="#5ea8c9"' + shape() + '/><circle cx="30" cy="26" r="6" fill="#bfe0ef"' + shape() + '/><circle cx="52" cy="16" r="5" fill="#bfe0ef"' + shape() + '/><path d="M10 90 Q26 84 42 90 Q58 96 74 90 Q86 86 94 90" fill="none"' + shape(' stroke="#4d8fb8"') + '/>'),
+    lotus: svg('<path d="M50 22 Q64 42 56 62 Q50 70 44 62 Q36 42 50 22Z" fill="#f28bb4"' + shape() + '/><path d="M20 44 Q40 46 46 64 Q30 68 20 44Z" fill="#f6b8c8"' + shape() + '/><path d="M80 44 Q70 68 54 64 Q60 46 80 44Z" fill="#f6b8c8"' + shape() + '/><path d="M16 76 Q50 90 84 76 Q76 92 50 92 Q24 92 16 76Z" fill="#4d9a5f"' + shape() + '/>'),
+    butterfly: svg('<ellipse cx="30" cy="36" rx="20" ry="15" fill="#9a7fc9"' + shape() + '/><ellipse cx="70" cy="36" rx="20" ry="15" fill="#9a7fc9"' + shape() + '/><ellipse cx="32" cy="66" rx="16" ry="13" fill="#f0a13c"' + shape() + '/><ellipse cx="68" cy="66" rx="16" ry="13" fill="#f0a13c"' + shape() + '/><rect x="45" y="26" width="10" height="52" rx="5" fill="' + INK + '"/><path d="M47 26 Q38 12 28 12 M53 26 Q62 12 72 12" fill="none"' + shape() + '/><circle cx="30" cy="36" r="5" fill="#fbf4e2"/><circle cx="70" cy="36" r="5" fill="#fbf4e2"/>'),
+    turtle: svg('<ellipse cx="46" cy="56" rx="34" ry="26" fill="#5c9a6d"' + shape() + '/><path d="M46 32 L62 46 L56 68 L36 68 L30 46Z" fill="#7fbf8f"' + shape() + '/><circle cx="86" cy="50" r="10" fill="#8fce9f"' + shape() + '/><path d="M24 78 L16 88 M64 80 L70 90" fill="none"' + shape(' stroke-width="6"') + '/><circle cx="89" cy="47" r="3" fill="' + INK + '"/>'),
+    bell: svg('<circle cx="50" cy="14" r="7" fill="#c9a24a"' + shape() + '/><path d="M30 82 Q26 44 38 26 Q50 18 62 26 Q74 44 70 82Z" fill="#d9b45c"' + shape() + '/><path d="M28 66 L72 66 M34 40 L66 40" fill="none"' + shape() + '/><rect x="24" y="82" width="52" height="8" rx="4" fill="#b98f35"' + shape() + '/>'),
+    fan: svg('<path d="M50 86 L14 40 Q50 12 86 40Z" fill="#f6d8a8"' + shape() + '/><path d="M50 86 L28 30 M50 86 L50 22 M50 86 L72 30" fill="none"' + shape() + '/><circle cx="50" cy="46" r="9" fill="#d9573b"' + shape() + '/><path d="M50 86 L50 94" fill="none"' + shape(' stroke-width="6"') + '/>'),
+    oakLeaf: svg('<path d="M50 10 Q64 16 60 28 Q76 30 70 44 Q84 50 72 60 Q80 74 62 74 Q60 88 50 82 Q40 88 38 74 Q20 74 28 60 Q16 50 30 44 Q24 30 40 28 Q36 16 50 10Z" fill="#8a9a3b"' + shape() + '/><path d="M50 18 L50 92" fill="none"' + shape() + '/>'),
+    roundLeaf: svg('<circle cx="50" cy="44" r="32" fill="#4d9a5f"' + shape() + '/><path d="M50 44 L50 92 M50 44 L30 28 M50 44 L70 28 M50 44 L26 52 M50 44 L74 52" fill="none"' + shape() + '/>'),
+    pebble: svg('<ellipse cx="50" cy="58" rx="36" ry="24" fill="#b7beb8"' + shape() + '/><circle cx="38" cy="50" r="4" fill="#8b968f"/><circle cx="58" cy="62" r="5" fill="#8b968f"/><circle cx="66" cy="46" r="3" fill="#8b968f"/>'),
+    flatStone: svg('<path d="M14 44 Q50 32 86 44 Q88 56 78 60 L22 60 Q12 56 14 44Z" fill="#9aa5a0"' + shape() + '/><path d="M20 68 Q50 58 80 68 Q82 80 72 84 L28 84 Q18 80 20 68Z" fill="#7e8a83"' + shape() + '/>'),
+    plumBlossom: svg('<g fill="#fdf3f5"' + shape() + '><circle cx="50" cy="28" r="15"/><circle cx="72" cy="44" r="15"/><circle cx="64" cy="70" r="15"/><circle cx="36" cy="70" r="15"/><circle cx="28" cy="44" r="15"/></g><circle cx="50" cy="50" r="6" fill="#d9573b"/><circle cx="42" cy="42" r="3" fill="#c9a24a"/><circle cx="58" cy="42" r="3" fill="#c9a24a"/><circle cx="50" cy="60" r="3" fill="#c9a24a"/>'),
+    roundLantern: svg('<ellipse cx="50" cy="48" rx="30" ry="36" fill="#d9573b"' + shape() + '/><path d="M50 12 Q34 48 50 84 M50 12 Q66 48 50 84 M22 34 Q50 44 78 34 M22 62 Q50 72 78 62" fill="none"' + shape() + '/><rect x="40" y="6" width="20" height="8" rx="3" fill="' + INK + '"/><rect x="40" y="84" width="20" height="8" rx="3" fill="' + INK + '"/>'),
+    spottedKoi: svg('<path d="M84 62 Q70 34 42 30 Q16 28 12 44 Q20 66 46 72 Q70 76 84 62Z" fill="#fdf8ea"' + shape() + '/><path d="M82 62 L94 46 M82 62 L92 78" fill="none"' + shape() + '/><circle cx="44" cy="46" r="9" fill="#d9573b"/><circle cx="62" cy="60" r="7" fill="#d9573b"/><circle cx="26" cy="44" r="4" fill="' + INK + '"/>'),
+    pineBranch: svg('<path d="M14 84 Q44 56 84 26" fill="none"' + shape(' stroke="#6b4a2f" stroke-width="6"') + '/><path d="M34 66 L20 48 M34 66 L48 50 M52 52 L40 34 M52 52 L68 40 M68 38 L60 20 M68 38 L84 30" fill="none"' + shape(' stroke="#2e7d4f" stroke-width="4"') + '/><ellipse cx="30" cy="78" rx="10" ry="14" fill="#a06a3b"' + shape() + '/><path d="M22 70 Q30 76 38 70 M22 80 Q30 86 38 80" fill="none"' + shape() + '/>')
+  };
+  var FACE_DOWN = svg(
+    '<circle cx="50" cy="50" r="34" fill="none" stroke="#d9b96a" stroke-width="3"/>' +
+    '<circle cx="50" cy="50" r="24" fill="none" stroke="#d9b96a" stroke-width="2.5"/>' +
+    '<circle cx="50" cy="50" r="14" fill="none" stroke="#d9b96a" stroke-width="2.5"/>' +
+    '<circle cx="50" cy="50" r="5" fill="#ffc94a"/>');
+
+  /* Garden decoration, drawn in SVG. Quiet, at the edges only. */
+  $('decoBranch').innerHTML = svg(
+    '<path d="M4 6 Q60 22 96 58" fill="none" stroke="#6b4a2f" stroke-width="6" stroke-linecap="round"/>' +
+    '<path d="M40 14 L30 34 M66 28 L58 50" stroke="#6b4a2f" stroke-width="4" stroke-linecap="round"/>' +
+    '<g fill="#d9573b" stroke="' + INK + '" stroke-width="2"><path d="M30 34 l5 12 12-4 -8 10 10 6 -13 2 -2 12 -6-10 -12 4 6-11 -10-7 13-1z"/><path d="M62 52 l4 10 10-3 -7 8 8 5 -11 2 -2 10 -5-8 -10 3 5-9 -8-6 11-1z"/><path d="M88 62 l4 9 9-3 -6 7 7 5 -10 1 -1 9 -5-7 -9 3 4-8 -7-5 10-1z"/></g>');
+  $('decoPond').innerHTML = svg(
+    '<path d="M22 8 Q78 -6 96 30 Q104 70 66 88 Q26 100 10 66 Q0 30 22 8Z" fill="#7fb8cc" stroke="#4d8fb8" stroke-width="3"/>' +
+    '<path d="M24 40 Q44 30 64 40 M20 62 Q44 52 70 62" fill="none" stroke="#bfe0ef" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M38 54 Q50 42 66 46 Q58 60 42 60Z" fill="#f08a3c" stroke="' + INK + '" stroke-width="2.5"/>');
+  $('decoBamboo').innerHTML = svg(
+    '<g stroke="' + INK + '" stroke-width="2.5"><rect x="14" y="4" width="11" height="94" rx="5" fill="#4d9a5f"/><rect x="38" y="16" width="10" height="82" rx="5" fill="#3d8a4f"/><rect x="60" y="0" width="11" height="98" rx="5" fill="#5cab6d"/></g>' +
+    '<path d="M14 34h11M14 64h11M38 46h10M38 74h10M60 30h11M60 60h11" stroke="' + INK + '" stroke-width="2.5"/>' +
+    '<path d="M25 20 Q44 8 52 16 Q40 28 25 26Z M71 44 Q88 34 94 42 Q82 52 71 50Z" fill="#6fbf7f" stroke="' + INK + '" stroke-width="2"/>');
+  $('decoStones').innerHTML = svg(
+    '<path d="M12 76 Q10 52 32 44 Q54 38 62 56 Q66 70 58 78 Q34 86 12 76Z" fill="#9aa5a0" stroke="' + INK + '" stroke-width="3"/>' +
+    '<path d="M58 82 Q60 66 76 62 Q92 64 92 78 Q78 88 58 82Z" fill="#7e8a83" stroke="' + INK + '" stroke-width="3"/>');
+  $('decoLantern').innerHTML = ART.stoneLantern;
+
+  /* A few very slow falling maple leaves; off with reduced motion
+     (CSS) and switchable in the menu. */
+  ['l1', 'l2', 'l3'].forEach(function (cls, i) {
+    var leaf = document.createElement('div');
+    leaf.className = 'leaf ' + cls;
+    leaf.setAttribute('aria-hidden', 'true');
+    leaf.style.left = (12 + i * 34) + 'vw';
+    leaf.innerHTML = ART.mapleLeaf;
+    document.body.appendChild(leaf);
+  });
+
+  var store = {
+    size: 'medium', complexity: 'calm', leaves: true,
+    daily: null, streak: 0, lastDailyDone: null
+  };
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (saved && typeof saved === 'object') store = Object.assign(store, saved);
+  } catch (e) { /* private mode etc. — play without saving */ }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+  function applyLeaves() {
+    document.body.classList.toggle('leaves-on', !!store.leaves);
+  }
+
+  var game = null;
+  var busy = false;          /* peek / hint reveal / mismatch settling */
+  var peekAll = false;
+  var hintTiles = null;
+  var timers = [];
+  var startedAt = null, elapsedTimer = null, finished = false;
+  var focusIndex = 0;
+
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function clearTimers() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+
+  /* --- static text --- */
+  $('title').textContent = STR.title;
+  $('tagline').textContent = STR.tagline;
+  $('homeLink').setAttribute('aria-label', STR.backToAllGames);
+  $('howBtn').setAttribute('aria-label', STR.howToPlay);
+  $('menuBtn').setAttribute('aria-label', STR.menu);
+  $('hintBtn').textContent = STR.hint;
+  $('dailyBtn').textContent = STR.dailyGarden;
+  $('newBtn').textContent = STR.newGarden;
+  $('winNewBtn').textContent = STR.newGarden;
+  $('shareBtn').textContent = STR.shareResult;
+  $('howTitle').textContent = STR.howToPlay;
+  $('howClose').textContent = STR.close;
+  $('menuTitle').textContent = STR.menu;
+  $('menuClose').textContent = STR.close;
+  $('menuNewBtn').textContent = STR.newGarden;
+  $('sizeLegend').textContent = STR.sizeLabel;
+  $('complexityLegend').textContent = STR.complexityLabel;
+  $('smallLabel').textContent = STR.smallHelp;
+  $('mediumLabel').textContent = STR.mediumHelp;
+  $('largeLabel').textContent = STR.largeHelp;
+  $('gentleLabel').textContent = STR.gentleHelp;
+  $('calmLabel').textContent = STR.calmHelp;
+  $('deepLabel').textContent = STR.deepHelp;
+  $('leavesLabel').textContent = STR.leavesLabel;
+  [STR.rulesIntro, STR.rulesPlay, STR.rulesSize, STR.rulesComplexity,
+   STR.rulesDaily, STR.rulesHint, STR.rulesKeyboard].forEach(function (text) {
+    var p = document.createElement('p');
+    p.textContent = text;
+    $('howBody').appendChild(p);
+  });
+  var aboutHeading = document.createElement('h2');
+  aboutHeading.textContent = STR.aboutTitle;
+  $('howBody').appendChild(aboutHeading);
+  [STR.aboutCalm, STR.aboutGentle, STR.aboutDaily].forEach(function (text) {
+    var p = document.createElement('p');
+    p.textContent = text;
+    $('howBody').appendChild(p);
+  });
+
+  function setMessage(text) { $('msg').textContent = text; }
+
+  function tileVisible(tile, index) {
+    if (tile.state !== 'down') return true;
+    if (peekAll) return true;
+    if (hintTiles && hintTiles.indexOf(index) !== -1) return true;
+    return false;
+  }
+
+  function render(keepFocus) {
+    var board = $('board');
+    board.setAttribute('aria-label',
+      fmt(STR.boardLabel, { cols: game.cols, rows: game.rows }));
+    board.style.gridTemplateColumns = 'repeat(' + game.cols + ', 1fr)';
+    $('boardWrap').style.width =
+      'min(92vw, ' + (game.cols === 3 ? 420 : 540) + 'px)';
+    var hadFocus = board.contains(document.activeElement);
+    board.innerHTML = '';
+    game.tiles.forEach(function (tile, index) {
+      var row = Math.floor(index / game.cols) + 1;
+      var col = (index % game.cols) + 1;
+      var visible = tileVisible(tile, index);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tile' + (visible ? '' : ' down') +
+        (tile.state === 'up' ? ' up' : '') +
+        (tile.state === 'matched' ? ' matched' : '') +
+        (hintTiles && hintTiles.indexOf(index) !== -1 ? ' hinted' : '');
+      btn.innerHTML = visible ? ART[tile.symbol] : FACE_DOWN;
+      btn.dataset.index = index;
+      btn.setAttribute('role', 'gridcell');
+      btn.setAttribute('aria-label', fmt(
+        tile.state === 'matched' ? STR.tileMatchedLabel
+          : (visible ? STR.tileUpLabel : STR.tileDownLabel),
+        { row: row, column: col, symbol: symbolName(tile.symbol) }));
+      btn.tabIndex = index === focusIndex ? 0 : -1;
+      board.appendChild(btn);
+    });
+    if (keepFocus && hadFocus) {
+      var el = board.querySelector('[data-index="' + focusIndex + '"]');
+      if (el) el.focus();
+    }
+    $('pairsPill').textContent = fmt(STR.pairsLine,
+      { found: R.matchedCount(game), total: game.pairs });
+    $('movesPill').textContent = fmt(STR.movesLine, { moves: game.moves });
+    if (store.streak > 1) {
+      $('streakPill').hidden = false;
+      $('streakPill').textContent = fmt(STR.streakLine, { count: store.streak });
+    } else {
+      $('streakPill').hidden = true;
+    }
+  }
+
+  function renderTime() {
+    var secs = startedAt ? Math.floor((Date.now() - startedAt) / 1000) : 0;
+    var m = Math.floor(secs / 60), s = secs % 60;
+    $('timePill').textContent = fmt(STR.timeLine,
+      { time: m + ':' + (s < 10 ? '0' : '') + s });
+  }
+  function startTimer() {
+    startedAt = Date.now(); finished = false;
+    if (elapsedTimer) clearInterval(elapsedTimer);
+    renderTime();
+    elapsedTimer = setInterval(function () { if (!finished) renderTime(); }, 1000);
+  }
+
+  function persistDaily() {
+    if (!game.daily) return;
+    var snap = R.progressSnapshot(game);
+    store.daily = {
+      date: game.date, size: game.size, complexity: game.complexity,
+      matched: snap.matched, moves: snap.moves
+    };
+    save();
+  }
+
+  function startGame(next, message, restoredPairs) {
+    clearTimers();
+    game = next;
+    busy = false; peekAll = false; hintTiles = null; focusIndex = 0;
+    $('winBanner').hidden = true;
+    render(false);
+    startTimer();
+    if (R.isComplete(game)) {
+      showWin(false);
+      setMessage(message);
+      return;
+    }
+    var peekMs = R.COMPLEXITIES[game.complexity].peekMs;
+    if (peekMs > 0 && !restoredPairs) {
+      peekAll = true; busy = true;
+      render(false);
+      setMessage(STR.peekMessage);
+      later(function () {
+        peekAll = false; busy = false;
+        render(false);
+        setMessage(message);
+      }, peekMs);
+    } else {
+      setMessage(message);
+    }
+  }
+
+  function newRandomGame() {
+    startGame(
+      R.createGame({ size: store.size, complexity: store.complexity }),
+      STR.startMessage, 0);
+  }
+  function todaysGame() {
+    var date = dateStr(0);
+    var g = R.dailyGame(date, store.size, store.complexity);
+    var restored = 0;
+    if (store.daily && store.daily.date === date &&
+        store.daily.size === store.size &&
+        store.daily.complexity === store.complexity) {
+      restored = R.restoreProgress(g, store.daily);
+    }
+    startGame(g, STR.dailyStartMessage, restored);
+  }
+
+  function showWin(announce) {
+    finished = true;
+    renderTime();
+    $('winTitle').textContent = STR.winTitle;
+    $('winText').textContent = fmt(
+      game.daily ? STR.dailyWinMessage : STR.winMessage,
+      { total: game.pairs, moves: game.moves });
+    $('winBanner').hidden = false;
+    if (announce) setMessage(STR.winTitle);
+    if (game.daily && store.lastDailyDone !== game.date) {
+      store.streak = (store.lastDailyDone === dateStr(-1)) ? store.streak + 1 : 1;
+      store.lastDailyDone = game.date;
+      save();
+      render(false);
+    }
+  }
+
+  function tapTile(index) {
+    if (busy || finished) return;
+    focusIndex = index;
+    var result = R.flip(game, index);
+    if (!result.ok) {
+      if (result.reason === 'already-matched') {
+        setMessage(STR.alreadyMatchedMessage);
+      }
+      render(true);
+      return;
+    }
+    if (result.outcome === 'first') {
+      render(true);
+      setMessage(STR.firstMessage);
+    } else if (result.outcome === 'match') {
+      persistDaily();
+      render(true);
+      setMessage(fmt(STR.matchMessage, { symbol: symbolName(result.symbol) }));
+    } else if (result.outcome === 'win') {
+      persistDaily();
+      render(true);
+      showWin(true);
+    } else if (result.outcome === 'mismatch') {
+      busy = true;
+      render(true);
+      setMessage(STR.mismatchMessage);
+      later(function () {
+        R.settle(game);
+        busy = false;
+        render(true);
+      }, R.COMPLEXITIES[game.complexity].pauseMs);
+    }
+  }
+
+  $('board').addEventListener('click', function (event) {
+    var el = event.target.closest ? event.target.closest('.tile') : null;
+    if (el) tapTile(Number(el.dataset.index));
+  });
+  $('board').addEventListener('focusin', function (event) {
+    var el = event.target.closest ? event.target.closest('.tile') : null;
+    if (el) focusIndex = Number(el.dataset.index);
+  });
+  $('board').addEventListener('keydown', function (event) {
+    var el = document.activeElement;
+    if (!el || !el.classList.contains('tile')) return;
+    var index = Number(el.dataset.index);
+    var next = index;
+    if (event.key === 'ArrowLeft') next = Math.max(0, index - 1);
+    else if (event.key === 'ArrowRight') {
+      next = Math.min(game.tiles.length - 1, index + 1);
+    } else if (event.key === 'ArrowUp') next = Math.max(0, index - game.cols);
+    else if (event.key === 'ArrowDown') {
+      next = Math.min(game.tiles.length - 1, index + game.cols);
+    } else return;
+    event.preventDefault();
+    focusIndex = next;
+    render(true);
+  });
+
+  $('hintBtn').addEventListener('click', function () {
+    if (busy || finished) return;
+    var h = R.hint(game);
+    if (!h) { setMessage(STR.hintNoneMessage); return; }
+    hintTiles = h.tiles;
+    busy = true;
+    render(false);
+    setMessage(fmt(STR.hintMessage, { symbol: symbolName(h.symbol) }));
+    later(function () {
+      hintTiles = null;
+      busy = false;
+      render(false);
+    }, 1800);
+  });
+  $('newBtn').addEventListener('click', newRandomGame);
+  $('winNewBtn').addEventListener('click', newRandomGame);
+  $('dailyBtn').addEventListener('click', todaysGame);
+  $('shareBtn').addEventListener('click', function () {
+    var text = fmt(game.daily ? STR.shareText : STR.shareTextPlain,
+      { total: game.pairs });
+    text = (window.FX ? FX.say(text) : text) + '\n' + location.origin + location.pathname;
+    if (navigator.share) {
+      navigator.share({ text: text }).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        setMessage(STR.shareCopied);
+      }, function () { setMessage(text); });
+    } else {
+      setMessage(text);
+    }
+  });
+
+  function openModal(id) { $(id).hidden = false; }
+  function closeModal(id) { $(id).hidden = true; }
+  $('howBtn').addEventListener('click', function () { openModal('howModal'); });
+  $('howClose').addEventListener('click', function () { closeModal('howModal'); });
+  $('menuBtn').addEventListener('click', function () {
+    document.querySelectorAll('input[name="size"]').forEach(function (radio) {
+      radio.checked = radio.value === store.size;
+    });
+    document.querySelectorAll('input[name="complexity"]').forEach(function (radio) {
+      radio.checked = radio.value === store.complexity;
+    });
+    $('leavesToggle').checked = !!store.leaves;
+    openModal('menuModal');
+  });
+  $('leavesToggle').addEventListener('change', function () {
+    store.leaves = $('leavesToggle').checked;
+    save();
+    applyLeaves();
+  });
+  $('menuClose').addEventListener('click', function () { closeModal('menuModal'); });
+  $('menuNewBtn').addEventListener('click', function () {
+    var size = document.querySelector('input[name="size"]:checked');
+    var complexity = document.querySelector('input[name="complexity"]:checked');
+    if (size) store.size = size.value;
+    if (complexity) store.complexity = complexity.value;
+    save();
+    closeModal('menuModal');
+    newRandomGame();
+  });
+  ['howModal', 'menuModal'].forEach(function (id) {
+    $(id).addEventListener('click', function (event) {
+      if (event.target === $(id)) closeModal(id);
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') { closeModal('howModal'); closeModal('menuModal'); }
+  });
+
+  applyLeaves();
+  /* Start with today's garden so the daily habit is front and centre. */
+  todaysGame();
+})();
+</script>
+<script>
+let MUTE=true;fxPanel({get:k=>k==='mute'?MUTE:undefined,set(k,v){if(k==='mute')MUTE=v}});
+</script>
+</body>
+</html>
