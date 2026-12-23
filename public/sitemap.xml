@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fuxi.games/large-print-card-games/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://fuxi.games/large-print-card-games/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/todays-puzzles/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/start-here/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/</loc><lastmod>2026-12-23</lastmod></url>
@@ -29,6 +29,7 @@
   <url><loc>https://fuxi.games/checkers/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/solitaire/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/firefly-lob/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://fuxi.games/word-search/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/lantern-moon/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/paddle-duel/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/bramble-walk/</loc><lastmod>2026-12-23</lastmod></url>
@@ -129,9 +130,9 @@
   <url><loc>https://fuxi.games/ro/ghiduri/paddle-duel-reguli/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/guides/paddle-duel-strategy/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://fuxi.games/ro/ghiduri/paddle-duel-strategie/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://fuxi.games/guides/lantern-moon-rules/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://fuxi.games/guides/lantern-moon-rules/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/ro/ghiduri/lantern-moon-reguli/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://fuxi.games/guides/lantern-moon-strategy/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://fuxi.games/guides/lantern-moon-strategy/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/ro/ghiduri/lantern-moon-strategie/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/guides/firefly-lob-rules/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://fuxi.games/ro/ghiduri/firefly-lob-reguli/</loc><lastmod>2026-12-23</lastmod></url>
@@ -157,4 +158,5 @@
   <url><loc>https://fuxi.games/ro/ghiduri/joaca-online-cu-prietenii/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/privacy/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://fuxi.games/ro/confidentialitate/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://fuxi.games/guides/word-search-rules/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
