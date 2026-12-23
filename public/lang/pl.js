@@ -1929,5 +1929,13 @@ text:{"Theme":"Motyw",
 "Line up five stones to win. Large board, free.":"Ułóż pięć kamieni w rzędzie, by wygrać. Duża plansza, za darmo.",
 "Place stones in turn and be the first with five in a row.":"Kładźcie kamienie na zmianę i ułóż pierwszy pięć w rzędzie.",
 "Spider Solitaire":"Pasjans Pająk",
-"Mancala":"Mancala"
+"Mancala":"Mancala",
+// ----- home page buttons -----
+"Shortcuts":"Skróty",
+"No unfinished games on this device right now.":"Na tym urządzeniu nie ma teraz niedokończonych gier.",
+"← All games":"← Wszystkie gry",
+"New here?":"Pierwszy raz tutaj?",
+"These four are a good place to begin.":"Od tych czterech dobrze zacząć.",
+"A new puzzle in each of these every day.":"W każdej z tych gier codziennie nowa łamigłówka.",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Five in a Row, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"W Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Tryktraka, Warcaby, Reversi, Młynka, Pięć w rzędzie, Mahjong Solitaire i Bramble Walk można grać też klawiaturą."
 }};

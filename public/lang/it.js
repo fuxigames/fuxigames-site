@@ -1938,5 +1938,13 @@ text:{"Theme":"Tema","Original":"Originale","High contrast":"Alto contrasto","Li
 "Line up five stones to win. Large board, free.":"Metti cinque pietre in fila per vincere. Tavoliere grande, gratis.",
 "Place stones in turn and be the first with five in a row.":"Mettete pietre a turno e fate per primi cinque in fila.",
 "Spider Solitaire":"Spider Solitaire",
-"Mancala":"Mancala"
+"Mancala":"Mancala",
+// ----- home page buttons -----
+"Shortcuts":"Scorciatoie",
+"No unfinished games on this device right now.":"Al momento non ci sono partite in sospeso su questo dispositivo.",
+"← All games":"← Tutti i giochi",
+"New here?":"Sei nuovo qui?",
+"These four are a good place to begin.":"Questi quattro sono un buon punto di partenza.",
+"A new puzzle in each of these every day.":"Ogni giorno un nuovo rompicapo in ciascuno di questi.",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Five in a Row, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dama, Reversi, Mulino, Cinque in fila, Mahjong Solitaire e Bramble Walk si giocano anche con la tastiera."
 }};

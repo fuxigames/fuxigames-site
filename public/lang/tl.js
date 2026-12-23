@@ -1929,5 +1929,13 @@ text:{"Theme":"Tema",
 "Line up five stones to win. Large board, free.":"Ihanay ang limang bato para manalo. Malaking board, libre.",
 "Place stones in turn and be the first with five in a row.":"Salitang maglagay ng bato at mauna sa limang magkakahanay.",
 "Spider Solitaire":"Spider Solitaire",
-"Mancala":"Sungka"
+"Mancala":"Sungka",
+// ----- home page buttons -----
+"Shortcuts":"Mga shortcut",
+"No unfinished games on this device right now.":"Walang hindi tapos na laro sa device na ito ngayon.",
+"← All games":"← Lahat ng laro",
+"New here?":"Bago ka rito?",
+"These four are a good place to begin.":"Magandang simulan ang apat na ito.",
+"A new puzzle in each of these every day.":"May bagong puzzle araw-araw sa bawat isa sa mga ito.",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Five in a Row, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Puwede ring laruin gamit ang keyboard ang Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dama, Reversi, Nine Men’s Morris, Lima sa isang hanay, Mahjong Solitaire at Bramble Walk."
 }};

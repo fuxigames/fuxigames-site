@@ -1929,5 +1929,13 @@ text:{"Theme":"Tema",
 "Line up five stones to win. Large board, free.":"Kazanmak için beş taşı sıraya diz. Büyük tahta, ücretsiz.",
 "Place stones in turn and be the first with five in a row.":"Sırayla taş koyun, beşli sırayı ilk siz yapın.",
 "Spider Solitaire":"Örümcek Solitaire",
-"Mancala":"Mangala"
+"Mancala":"Mangala",
+// ----- home page buttons -----
+"Shortcuts":"Kısayollar",
+"No unfinished games on this device right now.":"Şu anda bu cihazda yarım kalmış oyun yok.",
+"← All games":"← Tüm oyunlar",
+"New here?":"Burada yeni misiniz?",
+"These four are a good place to begin.":"Başlamak için bu dördü iyi bir seçim.",
+"A new puzzle in each of these every day.":"Bunların her birinde her gün yeni bir bulmaca var.",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Five in a Row, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Tavla, Dama, Reversi, Değirmen, Beşli sıra, Mahjong Solitaire ve Bramble Walk klavyeyle de oynanır."
 }};

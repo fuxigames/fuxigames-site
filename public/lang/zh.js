@@ -1926,5 +1926,13 @@ text:{"Theme":"主题","Original":"原版","High contrast":"高对比度","Light
 "Line up five stones to win. Large board, free.":"连成五子即获胜。大棋盘，免费。",
 "Place stones in turn and be the first with five in a row.":"轮流落子，率先连成五子。",
 "Spider Solitaire":"蜘蛛纸牌",
-"Mancala":"Mancala"
+"Mancala":"Mancala",
+// ----- home page buttons -----
+"Shortcuts":"快捷入口",
+"No unfinished games on this device right now.":"此设备上目前没有未完成的游戏。",
+"← All games":"← 全部游戏",
+"New here?":"第一次来？",
+"These four are a good place to begin.":"从这四个游戏开始很合适。",
+"A new puzzle in each of these every day.":"这些游戏每天都有新谜题。",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Five in a Row, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce、Șeptică、红心大战、黑桃王、惠斯特、Canasta、Macao、Tabinet、Rentz、Paddle Duel、Lantern Moon、Firefly Lob、克里比奇、多米诺骨牌、双陆棋、西洋跳棋、黑白棋、九子棋、五子棋、麻将接龙和 Bramble Walk 也可以用键盘操作。"
 }};

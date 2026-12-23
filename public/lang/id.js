@@ -1926,5 +1926,13 @@ text:{"Theme":"Tema","Original":"Asli","High contrast":"Kontras tinggi","Light c
 "Line up five stones to win. Large board, free.":"Jajarkan lima batu untuk menang. Papan besar, gratis.",
 "Place stones in turn and be the first with five in a row.":"Taruh batu bergantian dan jadilah yang pertama punya lima sebaris.",
 "Spider Solitaire":"Spider Solitaire",
-"Mancala":"Congklak"
+"Mancala":"Congklak",
+// ----- home page buttons -----
+"Shortcuts":"Pintasan",
+"No unfinished games on this device right now.":"Saat ini tidak ada permainan yang belum selesai di perangkat ini.",
+"← All games":"← Semua permainan",
+"New here?":"Baru di sini?",
+"These four are a good place to begin.":"Empat permainan ini cocok untuk memulai.",
+"A new puzzle in each of these every day.":"Teka-teki baru setiap hari di masing-masing permainan ini.",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Five in a Row, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Backgammon, Dam, Reversi, Nine Men’s Morris, Lima Sebaris, Mahjong Solitaire, dan Bramble Walk juga bisa dimainkan dengan keyboard."
 }};

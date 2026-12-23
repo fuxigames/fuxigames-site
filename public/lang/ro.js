@@ -1585,5 +1585,13 @@ text:{"Theme":"Temă","Original":"Original","High contrast":"Contrast mare","Lig
 "Line up five stones to win. Large board, free.":"Pune cinci pietre în linie ca să câștigi. Tablă mare, gratuit.",
 "Place stones in turn and be the first with five in a row.":"Puneți pietre pe rând; câștigă primul care are cinci în linie.",
 "Spider Solitaire":"Spider Solitaire",
-"Mancala":"Mancala"
+"Mancala":"Mancala",
+// ----- home page buttons -----
+"Shortcuts":"Scurtături",
+"No unfinished games on this device right now.":"Nu ai jocuri neterminate pe acest dispozitiv acum.",
+"← All games":"← Toate jocurile",
+"New here?":"Ești nou aici?",
+"These four are a good place to begin.":"Cu acestea patru e bine să începi.",
+"A new puzzle in each of these every day.":"Un puzzle nou în fiecare dintre acestea, în fiecare zi.",
+"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Dominoes, Backgammon, Checkers, Reversi, Nine Men’s Morris, Five in a Row, Mahjong Solitaire and Bramble Walk work with the keyboard too.":"Cruce, Șeptică, Hearts, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Paddle Duel, Lantern Moon, Firefly Lob, Cribbage, Domino, Table, Dame, Reversi, Țintar, Cinci în linie, Mahjong Solitaire și Bramble Walk merg și de la tastatură."
 }};
