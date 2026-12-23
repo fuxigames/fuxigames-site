@@ -963,7 +963,7 @@ ${N.hostMe?`${ps.length===4?btn('swap',t.swap):''}<div class="lbl">${t.players}<
     return `<h2>${r.win>=0?(r.win===0&&duo&&lang==='ro'?'Ai câștigat jocul':esc(t.winGame(side(r.win),duo&&r.win===1,r.win===0))):made?t.made:t.missed}</h2>
 <p>${esc(t.endBid(side(b),S.high,tot[b],made))}</p>
 <table><tr><th></th><th>${duo?t.you:t.we}</th><th>${duo?esc(nm[1]):t.they}</th></tr>${tr(R[0],...S.pts)}${tr(R[1],...S.ann)}${tr(R[2],...tot)}${tr(R[3],...r.got.map(sg))}${tr(R[4](S.target),...S.score.map(n))}</table>
-<div class="row">${r.win<0?btn('next',t.next,'go'):N?btn('next',t.rematch,'go'):btn('menu',t.newGame,'go')}${N?btn('leave',t.leave):r.win<0?btn('menu',t.newGame):''}${homeBtn()}</div>${r.win>=0&&canOnline?`<p class="foot also"><span>${t.also}</span> <a href="/septica/">Șeptică</a> <a href="/hearts/">Hearts</a></p>`:''}`;
+<div class="row">${r.win<0?btn('next',t.next,'go'):N?btn('next',t.rematch,'go'):btn('menu',t.newGame,'go')}${N?btn('leave',t.leave):r.win<0?btn('menu',t.newGame):''}${homeBtn()}</div>${r.win>=0&&canOnline?`<p class="foot also"><span>${t.also}</span> <a href="/septica/" data-en="/septica/" data-ro="/ro/septica/">Șeptică</a> <a href="/hearts/">Hearts</a></p>`:''}`;
   }
 };
 function showView(v){
