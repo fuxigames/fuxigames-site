@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dame online gratuit, cu piese mari și clare | Fuxi</title>
+<script>window.FXPAGE={lang:'ro',all:'/checkers/'}</script>
+<meta name="description" content="Joacă dame online gratuit, cu piese mari și clare: cu calculatorul, cu prietenii prin link sau online. Fără cont, fără instalare, reguli în română.">
+<link rel="canonical" href="https://fuxi.games/ro/dame/">
+<link rel="apple-touch-icon" href="/checkers.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fuxi Games">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="Dame online gratuit, cu piese mari și clare | Fuxi">
+<meta property="og:description" content="Joacă dame online gratuit, cu piese mari și clare: cu calculatorul, cu prietenii prin link sau online. Fără cont, fără instalare, reguli în română.">
+<meta property="og:url" content="https://fuxi.games/ro/dame/">
+<meta property="og:image" content="https://fuxi.games/share/checkers.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dame, with checkers and kings on a board">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://fuxi.games/checkers/">
+<link rel="alternate" hreflang="ro" href="https://fuxi.games/ro/dame/">
+<link rel="alternate" hreflang="x-default" href="https://fuxi.games/checkers/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Dame", "url": "https://fuxi.games/ro/dame/", "description": "Joacă dame online gratuit, cu piese mari și clare: cu calculatorul, cu prietenii prin link sau online. Fără cont, fără instalare, reguli în română.", "image": "https://fuxi.games/share/checkers.jpg", "inLanguage": ["ro"], "gamePlatform": "Web browser", "operatingSystem": "Any", "applicationCategory": "GameApplication", "playMode": ["https://schema.org/SinglePlayer", "https://schema.org/MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Fuxi Games", "url": "https://fuxi.games/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuxi Games", "item": "https://fuxi.games/ro/"}, {"@type": "ListItem", "position": 2, "name": "Dame", "item": "https://fuxi.games/ro/dame/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pot juca dame singur?", "acceptedAnswer": {"@type": "Answer", "text": "Da, împotriva calculatorului, fără cont."}}, {"@type": "Question", "name": "Cum joc cu un prieten?", "acceptedAnswer": {"@type": "Answer", "text": "Îi trimiți linkul de invitație și jucați imediat, fiecare de pe dispozitivul lui."}}, {"@type": "Question", "name": "Piesele se văd bine pe telefon?", "acceptedAnswer": {"@type": "Answer", "text": "Da, sunt mari și clare, iar mărimea se poate regla din setări."}}]}</script>
+<link rel="icon" href="/checkers.svg" type="image/svg+xml">
+<style>
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@media(min-width:1000px) and (min-height:900px){:root{--z:1.12}}@media(min-width:1700px) and (min-height:850px){:root{--z:1.25}}@media(min-width:2200px) and (min-height:1100px){:root{--z:1.55}}@media(min-width:3000px) and (min-height:1600px){:root{--z:2.1}}
+
+@font-face{font-family:Outfit;src:url(/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--cloth:#39465a;--deep:#212a38;--cream:#fbf1dd;--gold:#ffc94a;--ink:#2a130b;--act:#2c4a7a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cloth);color:var(--cream);font:18px/1.4 Outfit,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;min-height:48px;padding:0 16px;background:#f0e2c6;color:var(--ink)}
+button:focus-visible,.house:focus-visible,.homeBtn:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* whatever is stacked inside the game stays below the menu */
+#app{isolation:isolate;height:100dvh;background:radial-gradient(ellipse at 50% 45%,#4e5f7a,transparent 75%);display:grid;grid-template-rows:auto 1fr auto;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px}
+h1{margin:0;font-size:27px;font-weight:800;line-height:1}
+.house{display:grid;place-items:center;flex:none;width:46px;height:48px;border-radius:10px;background:rgba(255,255,255,.14);color:var(--cream)}.house svg{width:27px}
+#helpBtn{width:48px;padding:0;font-size:24px;background:rgba(255,255,255,.14);color:var(--cream);flex:none}
+#scores{display:flex;gap:8px;margin-left:auto}
+.sc{background:var(--deep);border:3px solid transparent;border-radius:12px;padding:3px 13px;font-size:16px;line-height:1.2;text-align:center;max-width:150px}.sc span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc b{font-size:23px;font-weight:800;display:block;font-variant-numeric:tabular-nums}.sc.on{border-color:var(--gold)}
+.sc{display:grid;grid-template-columns:auto minmax(0,auto) auto;justify-content:start;align-items:center;column-gap:8px;max-width:210px;text-align:left}.sc svg{width:24px;display:block}.sc span{font-weight:700}.sc small{grid-column:1/4;font-size:15px;font-weight:500;white-space:nowrap}.sc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc b{display:inline;font-size:20px;overflow:visible}
+#table{position:relative;isolation:isolate;min-height:0;overflow:hidden;margin:0 8px}
+#wood{position:absolute;left:0;top:0;width:calc(var(--u)*8.56);height:calc(var(--u)*8.56);translate:var(--wx) var(--wy);filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}#wood svg{display:block;width:100%;height:100%}
+#field{position:absolute;left:0;top:0;width:calc(var(--u)*8);height:calc(var(--u)*8);translate:var(--bx) var(--by)}
+.ck{position:absolute;left:0;top:0;width:var(--u);height:var(--u);padding:calc(var(--u)*.06);pointer-events:none;transition:translate .34s ease-in-out,opacity .3s,scale .3s;filter:drop-shadow(0 3px 2px rgba(20,8,0,.45));z-index:2}.ck svg{display:block;width:100%;height:100%}.ck.fly{z-index:6}.ck.off{opacity:0;scale:.6}
+.sq{position:absolute;width:var(--u);height:var(--u);min-height:0;padding:0;border-radius:0;background:none;z-index:8;cursor:default;touch-action:none}.sq.on{cursor:pointer}
+.mk{position:absolute;left:0;top:0;width:var(--u);height:var(--u);pointer-events:none;z-index:1}.mk.last{background:rgba(255,214,92,.42)}.mk.can{z-index:1;box-shadow:inset 0 0 0 calc(var(--u)*.055) var(--gold)}.mk.sel{box-shadow:inset 0 0 0 calc(var(--u)*.08) #7b3fe4,inset 0 0 0 calc(var(--u)*.115) #fff}
+.mk.to{z-index:7}.mk.to:before{content:'';position:absolute;inset:24%;border-radius:50%;background:rgba(255,201,74,.75);border:calc(var(--u)*.055) solid #7b3fe4;box-shadow:0 0 0 3px #fff;animation:glow 1.8s ease-in-out infinite}.mk.mid:before{opacity:.8;inset:31%}
+@keyframes glow{50%{background:rgba(255,224,140,1)}}
+#say{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--gold);color:var(--ink);font-weight:800;font-size:22px;line-height:1.25;padding:10px 18px;border-radius:14px;text-align:center;z-index:40;pointer-events:none;width:max-content;max-width:88%;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+footer{padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+#bar{display:flex;align-items:center;gap:10px 12px;min-height:58px;max-width:1100px;margin:0 auto}
+header,#bar,#card{zoom:var(--z,1)}#say{font-size:clamp(22px,3dvh,44px)}
+#msg{flex:1;margin:0;font-weight:600;line-height:1.25}
+#acts{display:flex;gap:8px;flex:none}#acts button{min-height:54px}#bar .gold{background:var(--gold);padding:0 26px}
+#clock{flex:none;min-width:62px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px}#clock.low{background:var(--gold);color:var(--ink)}
+#modal{position:fixed;inset:0;background:rgba(12,18,28,.78);display:grid;place-items:center;padding:12px;z-index:10}
+#card{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;width:min(580px,100%);max-height:calc((100dvh - 24px)/var(--z,1));overflow:auto}
+#card:focus{outline:none}
+#card h2{margin:0 0 8px;font-size:32px;line-height:1.1}#card h3{margin:22px 0 4px;font-size:21px}#card p{margin:0 0 10px}#card li{margin:7px 0}#card ul{padding-left:22px;margin:6px 0}
+.lbl{font-weight:700;margin:14px 0 6px}
+.seg,.row{display:flex;flex-wrap:wrap;gap:8px}.row{margin-top:16px}
+.seg button,#card .alt{background:#ecdcbc}.seg button[aria-pressed=true]{background:var(--act);color:#fff}
+.row .go{background:var(--act);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:18px;margin:12px 0}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #d9c7a2;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}td:last-child{font-weight:800}
+.homeBtn{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;background:#ecdcbc;color:var(--ink);font-weight:700;text-decoration:none}
+.foot a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:#7a2d10}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.top .homeBtn{flex:none}
+
+input{font:inherit;font-weight:700;min-height:50px;width:100%;max-width:280px;padding:0 14px;border:2px solid #b99a66;border-radius:10px;background:#fff;color:var(--ink)}#codeIn{width:130px;text-transform:uppercase;letter-spacing:4px}input:focus-visible{outline:4px solid #7b3fe4;outline-offset:1px}
+.err{background:#9c1226;color:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pairs div{background:#efe0c0;border-radius:12px;padding:10px 14px}
+.pick{display:grid;gap:10px}.pick button{display:grid;gap:3px;text-align:left;padding:13px 16px;background:#ecdcbc;font-weight:500;line-height:1.3}.pick b{font-size:20px}.pick button[aria-pressed=true]{background:var(--act);color:#fff}
+#card .foot a{color:#234a80}
+@media(max-width:860px){.wide{display:none}}
+@media(max-width:700px),(orientation:portrait){#bar{flex-wrap:wrap}#msg{flex:1 1 100px;min-height:46px;display:flex;align-items:center}#acts{flex:1 0 100%;min-height:54px}#acts button{flex:1}}
+@media(max-width:600px){header{padding:6px 8px;gap:7px}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#scores{margin:0 auto;gap:6px}.sc{padding:2px 8px;max-width:142px;column-gap:6px;font-size:15px}.sc svg{width:18px}.sc b{font-size:18px}.house{width:40px}#helpBtn{display:none}#menuBtn{padding:0 10px}#table{margin:0 4px}#card{padding:18px}footer{padding:6px 10px calc(8px + env(safe-area-inset-bottom))}#msg{font-size:16px;line-height:1.2;min-height:60px}}
+@media(max-height:560px) and (orientation:landscape){h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#scores{margin:0 auto}#app{grid-template:auto 1fr/1fr clamp(170px,25vw,250px);column-gap:4px}header{grid-column:1/3;padding:4px 10px}button{min-height:44px}.sc{display:flex;max-width:none;padding:3px 10px}.sc small{order:3}footer{padding:4px 10px 6px}#bar{flex-direction:column;align-items:stretch;flex-wrap:nowrap;height:100%;gap:6px;min-height:0}#msg{flex:1;min-height:0;font-size:16px;overflow:auto}#acts{flex:none;flex-wrap:wrap;min-height:0}#acts button{min-height:46px;padding:0 10px}#acts .gold{flex:1 0 100%}#clock{position:absolute;right:12px}#table{margin:2px 0 6px 8px}}
+@media(prefers-reduced-motion:reduce){.ck{transition:none}.mk.to:before{animation:none}}
+.figs{display:flex;flex-wrap:wrap;gap:10px}.figs svg{width:58px;display:block}
+.sc{grid-template-columns:auto minmax(0,auto) auto}#bar button:disabled{opacity:.45;cursor:default}
+/* seat labels */
+.kind{position:relative;display:inline-flex!important;align-items:center;gap:.3em;flex:none;padding:.12em .55em .12em .4em;border-radius:12px;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;vertical-align:middle;background:#24364a;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+.kind.isman{background:#fff;color:#14532d;box-shadow:0 0 0 1px rgba(20,83,45,.5)}
+.kind svg{width:1.15em!important;height:1.15em;flex:none;display:block;margin:0!important}.kind span{display:inline!important;font:inherit!important;white-space:nowrap!important;overflow:visible!important}
+.kind.isoff{background:#ffd98a;color:#3b2500}.pl:has(.kind) .av{display:none}.pl:has(.kind){padding-inline-start:12px}
+@media(max-width:400px){.seat .kind{font-size:13px;padding-inline:.3em .4em;gap:.2em}}
+@media(max-width:700px){.sc .isoff,#opp .isoff,#strip .isoff,.seat .isoff{padding:.2em}.sc .isoff>span,#opp .isoff>span,#strip .isoff>span,.seat .isoff>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}}
+@media(max-width:345px){.seat .kind,.sc .kind{padding:.2em}.seat .kind>span,.sc .kind>span{position:absolute;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}}
+/* Display & Audio */
+header{zoom:var(--zh,var(--z,1))}
+header #dispBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;width:44px;min-width:0;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:inherit;font:600 16px/1 Outfit,system-ui,sans-serif;cursor:pointer}
+#dispBtn svg,[data-panel] svg{width:24px;height:24px;flex:none;display:block}#dispBtn span{display:none}
+.panelBtn{display:inline-flex!important;align-items:center;justify-content:center;gap:9px}
+@media(min-width:1300px){header #dispBtn{width:auto;padding:0 14px}#dispBtn span{display:inline}}
+#dispBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#fxp{position:fixed;inset:0;margin:auto auto 0;width:min(460px,100vw);max-width:none;max-height:100dvh;padding:0;border:0;border-radius:20px 20px 0 0;background:#fff8ec;color:#22140c;box-shadow:0 10px 50px rgba(0,0,0,.6);overflow:auto;overscroll-behavior:contain;font:500 18px/1.4 Outfit,system-ui,sans-serif}
+#fxp::backdrop{background:rgba(0,0,0,.35)}
+#fxp .in{padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px}
+#fxp h2{margin:0;font-size:25px;line-height:1.15;font-weight:800;color:inherit}#fxp p{margin:0;font-size:16px;color:#4d3a2e}
+#fxp .r b{display:block;font-size:18px;font-weight:700;margin-bottom:6px}#fxp .r>div{display:flex;gap:8px}
+#fxp button{flex:1 1 0;min-width:0;min-height:54px;margin:0;padding:4px 6px;border:2px solid #8a745f;border-radius:12px;background:#fff;color:#22140c;font:600 17px/1.15 Outfit,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+#fxp button[aria-pressed=true]{background:#1f3347;border-color:#1f3347;color:#fff}#fxp button[aria-pressed=true]::before{content:'✓ ';font-weight:800}
+#fxp #fxpX{background:#22140c;border-color:#22140c;color:#fff;font-size:19px}
+#fxp button:focus-visible{outline:4px solid #d98200;outline-offset:2px}
+@media(max-width:699px) and (max-height:740px){#fxp .in{gap:9px;padding-block:14px}#fxp h2{font-size:23px}#fxp .r b{font-size:17px;margin-bottom:3px}#fxp button{min-height:47px;font-size:16px}#fxp p{font-size:15px;line-height:1.25}}
+@media(min-width:700px){#fxp{margin:auto;border-radius:20px;zoom:var(--zh,var(--z,1))}}
+@media(max-width:345px){#fxp .r>div{gap:6px}#fxp .r button{font-size:15px;padding:3px 2px}}
+@media(max-height:500px){#fxp{width:min(640px,100vw);margin:auto;border-radius:16px}#fxp .in{gap:6px 12px;padding:10px 16px;grid-template-columns:1fr auto;align-items:center}#fxp .in>*{grid-column:1/3}#fxp #fxpT{grid-area:1/1}#fxp #fxpX{grid-area:1/2;padding-inline:22px}#fxp h2{font-size:21px}#fxp .r{display:grid;grid-template-columns:150px 1fr;align-items:center}#fxp .r b{margin:0}#fxp button{min-height:46px}#fxp p{font-size:15px}}
+/* Tessera Classic and Remi: the players need the room, so the name of the game gives way on narrow screens */
+@media(max-width:600px){header:has(#players) #dispBtn,header:has(#players) #menuBtn{order:-1}header:has(#players) #dispBtn{margin-left:auto}}
+@media(max-width:345px),(min-width:601px) and (max-width:900px){header:has(#players) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header:has(#players) #dispBtn{margin-left:auto}}
+@media(min-width:601px) and (max-width:900px){header:has(#players){gap:7px}header:has(#players) #pool{max-width:78px;line-height:1.1;text-align:end}}
+fx-globe{display:block;width:min(230px,56vw,34dvh);aspect-ratio:1;margin:10px auto 14px}@media(max-height:600px){fx-globe{width:112px;margin:6px auto 8px}:has(>fx-globe)>h2{font-size:1.3em!important;margin:0 0 4px!important}:has(>fx-globe)>p{margin:6px 0!important}}@media(max-height:500px){fx-globe{width:80px;margin:2px auto}}fx-globe canvas{width:100%;height:100%;display:block}
+/* end Display & Audio */
+@media(max-width:400px){header{gap:4px!important}header #scores{gap:4px}header .sc{column-gap:4px;padding-inline:6px}header #menuBtn{padding:0 8px}}@media(max-width:345px){header{padding-inline:6px!important}header .sc{font-size:13px;padding-inline:4px;column-gap:3px}header .sc b{font-size:16px}header .sc svg{width:13px}html[lang=id] header{gap:3px!important;padding-inline:3px!important}html[lang=id] header #scores{gap:2px}html[lang=id] header .sc .pips{white-space:normal;line-height:1;min-width:0}header .sc small{font-size:11px}header #dispBtn{width:40px}header #menuBtn{padding:0 4px}}@media(max-width:1000px){header .sc .kind{padding:.2em}header .sc .kind>span{position:absolute!important;width:1px;height:1px;overflow:hidden!important;clip-path:inset(50%)}}@media(max-width:400px){html[lang=id] header .sc>span{font-size:13px}}@media(max-width:345px){html[lang=id] header .sc>span{font-size:12px}}/* Themes: high contrast and light. The choice is made in Display & Audio and stands on <html data-theme>; without it every game keeps its own look */
+[data-theme=contrast] #fxp{background:#fff;color:#000;border:3px solid #000;box-shadow:0 0 0 3px #fff}[data-theme=contrast] #fxp p{color:#000}
+[data-theme=contrast] #fxp button{border:3px solid #000;color:#000}[data-theme=contrast] #fxp button[aria-pressed=true],[data-theme=contrast] #fxp #fxpX{background:#000;color:#fff}
+[data-theme=contrast] #fxp button:focus-visible{outline:4px solid #0037d6}
+html[data-theme=contrast] .kind{background:#000;color:#fff;box-shadow:0 0 0 2px #fff}html[data-theme=contrast] .kind.isman{background:#fff;color:#000;box-shadow:0 0 0 2px #000}html[data-theme=contrast] .kind.isoff{background:#ffe000;color:#000}
+html[data-theme=contrast] header .fxlang select,html[data-theme=contrast] header #dispBtn{background-color:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+html[data-theme=contrast] #card .fxlang select{background-color:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+html[data-theme=contrast] #card,html[data-theme=contrast] .card{background:#fff;color:#000;box-shadow:0 0 0 3px #fff,0 0 0 6px #000}
+html[data-theme=contrast] :is(#card,.card) :is(button,.homeBtn,.home,.seg button,.alt):not(.t){background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}
+html[data-theme=contrast] :is(#card,.card) :is(button[aria-pressed=true],button.on,button.primary,button.go):not(.t){background:#000;color:#fff}
+html[data-theme=contrast] :is(#card,.card) :is(button,.homeBtn,.home,a,input,select,summary):focus-visible{outline:4px solid #0037d6;outline-offset:2px}
+html[data-theme=contrast] :is(#card,.card) a:not(.homeBtn):not(.home){color:#0000c8;text-decoration:underline}
+html[data-theme=contrast] :is(#card,.card) :is(th,td){border-color:#000}html[data-theme=contrast] :is(#card,.card) input{border-color:#000;color:#000}html[data-theme=contrast] :is(#card,.card) .note{opacity:1}
+html[data-theme=contrast] #modal{background:rgba(0,0,0,.86)}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=light] header #dispBtn{background:rgba(40,25,10,.1);color:inherit}html[data-theme=light] #dispBtn:focus-visible{outline-color:#6a2fd0}
+html[data-theme=light] header .fxlang select{color:#2a160a;background-color:rgba(40,25,10,.1);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a160a%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a160a%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}
+html[data-theme=light] .kind{box-shadow:none}html[data-theme=light] .kind.isman{box-shadow:0 0 0 1.5px #14532d}
+/* card and board games: high contrast */
+html[data-theme=contrast]{--cloth:#000;--deep:#000;--cream:#fff;--gold:#ffe000;--ink:#000;--act:#000}
+html[data-theme=contrast] :is(body,#app,#table,footer){background:#000}html[data-theme=contrast] #table{border-color:#fff}html[data-theme=contrast] footer{border-top:2px solid #fff}html[data-theme=contrast] #table+footer{border-top:0}
+html[data-theme=contrast] .game-cruce #table{border-color:transparent}html[data-theme=contrast] .game-cruce #table::before,html[data-theme=contrast] .game-cruce #table::after{height:2px;background:#fff}html[data-theme=contrast] .lang{box-shadow:0 0 0 2px #fff}html[data-theme=contrast] #card .lang{box-shadow:none}
+html[data-theme=contrast] :is(.house,#helpBtn,#clock){background:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] #clock.low{background:#ffe000;color:#000}
+html[data-theme=contrast] :is(#menuBtn,#scoreBtn,#bar button:not(.gold)){background:#fff;color:#000}
+html[data-theme=contrast] #bar button:disabled{background:#000;color:#c4c4c4;opacity:1;box-shadow:inset 0 0 0 2px #8f8f8f}
+html[data-theme=contrast] .nm,html[data-theme=contrast] #me .nm,html[data-theme=contrast] .seat .nm{background:#000;color:#fff;border:3px solid #fff}
+html[data-theme=contrast] :is(.nm.on,.on>.nm),html[data-theme=contrast] #me .nm.on,html[data-theme=contrast] .seat.on .nm{background:#ffe000;color:#000;border-color:#ffe000}
+html[data-theme=contrast] .nm i{background:#fff;color:#000}html[data-theme=contrast] :is(.nm.on,.on>.nm) i{background:#000;color:#fff}
+html[data-theme=contrast] .sc{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .sc.on{border-color:transparent;box-shadow:inset 0 0 0 5px #ffe000}
+html[data-theme=contrast] .items{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .items li span+span{color:#fff}
+html[data-theme=contrast] :is(#bid,#ask){background:#fff;color:#000;box-shadow:0 0 0 3px #fff,0 0 0 6px #000}html[data-theme=contrast] :is(#bid,#ask) button{background:#fff;color:#000;box-shadow:inset 0 0 0 2px #000}html[data-theme=contrast] #ask .go{background:#000;color:#fff}
+html[data-theme=contrast] .err{background:#000;color:#fff}html[data-theme=contrast] .pairs>*{background:#fff;box-shadow:inset 0 0 0 2px #000}html[data-theme=contrast] .me td{background:#ededed}html[data-theme=contrast] .day{background:#fff;border-color:#000}
+html[data-theme=contrast] .fam,html[data-theme=contrast] .mini{filter:none}
+html[data-theme=contrast] [fill="#fffdf7"],html[data-theme=contrast] #table [fill="#fffaf0"]{fill:#fff}
+html[data-theme=contrast] #hand button.tip>svg,html[data-theme=contrast] .tl.tip>svg{outline-color:#00d5ff}html[data-theme=contrast] #hand button.got>svg{outline-color:#00d5ff}
+/* the pieces and boards: light pieces get a black edge, dark pieces a white one */
+html[data-theme=contrast] .game-dominoes #hand{background:#000;box-shadow:inset 0 0 0 2px #fff}html[data-theme=contrast] .game-dominoes .slot{background:#000;border:4px dashed #ffe000}
+html[data-theme=contrast] .game-backgammon #board [fill="#4a2310"]{fill:#555}html[data-theme=contrast] .game-backgammon #board [fill="#c98f55"]{fill:#c9c9c9}html[data-theme=contrast] .game-backgammon #board [fill="#2c1408"]{fill:#000}
+html[data-theme=contrast] .game-backgammon #board polygon{stroke:#000;stroke-width:2}html[data-theme=contrast] .game-backgammon #board [fill="#6b2417"]{fill:#303030}html[data-theme=contrast] .game-backgammon #board [fill="#f3dcb0"]{fill:#fff}html[data-theme=contrast] .game-backgammon #board path[fill=none]{display:none}
+html[data-theme=contrast] .game-backgammon circle[fill="#000"]{fill:#fff}html[data-theme=contrast] .game-backgammon circle[fill="#2b2725"]{fill:#000}html[data-theme=contrast] .game-backgammon circle[stroke="#8d8177"]{stroke:#fff}html[data-theme=contrast] .game-backgammon circle[fill="#6b4420"]{fill:#000}html[data-theme=contrast] .game-backgammon circle[stroke="#b98d57"]{stroke:#000}
+html[data-theme=contrast] .game-checkers #wood [fill="#f2dcb0"]{fill:#fff}html[data-theme=contrast] .game-checkers #wood [fill="#a4693a"]{fill:#757575}html[data-theme=contrast] .game-checkers #wood [fill="#4f2a12"]{fill:#fff}html[data-theme=contrast] .game-checkers #wood [fill="#2f1708"]{fill:#000}html[data-theme=contrast] .game-checkers #wood path{display:none}
+html[data-theme=contrast] .game-checkers :is([fill="#fff6df"],[fill="#e2c48d"]){fill:#fff}html[data-theme=contrast] .game-checkers [fill="#7a5423"]{fill:#000}html[data-theme=contrast] .game-checkers :is([stroke="#7a5423"],[stroke="#b98f4e"]){stroke:#000}
+html[data-theme=contrast] .game-checkers :is([fill="#4a4345"],[fill="#231f22"]){fill:#000}html[data-theme=contrast] .game-checkers [fill="#0e0b0d"]{fill:#fff}html[data-theme=contrast] .game-checkers :is([stroke="#0e0b0d"],[stroke="#766c6f"]){stroke:#fff}
+html[data-theme=contrast] .game-cribbage #board :is([fill="url(#wood)"],[fill="#7a4517"]){fill:#fff}html[data-theme=contrast] .game-cribbage #board [fill="#3a1d08"]{fill:#000}html[data-theme=contrast] .game-cribbage #board text{fill:#000}html[data-theme=contrast] .game-cribbage #board [stroke="#b67a38"]{display:none}html[data-theme=contrast] .game-cribbage #board .peg [stroke="#fff"]{stroke:#000}
+html[data-theme=contrast] .game-reversi #wood :is([fill="#3f8794"],[fill="#478f9b"]){fill:#707070}html[data-theme=contrast] .game-reversi #wood [fill="#6b4022"]{fill:#fff}html[data-theme=contrast] .game-reversi #wood [fill="#1f4c56"]{fill:#000}html[data-theme=contrast] .game-reversi :is([fill="#fff8e8"],[fill="#e9d3a6"]){fill:#fff}html[data-theme=contrast] .game-reversi [fill="#8a6230"]{fill:#000}html[data-theme=contrast] .game-reversi :is([stroke="#8a6230"],[stroke="#c19a5c"]){stroke:#000}html[data-theme=contrast] .game-reversi :is([fill="#3b3550"],[fill="#262138"]){fill:#000}html[data-theme=contrast] .game-reversi :is([fill="#100d1c"],[fill="#8f86b4"]){fill:#fff}html[data-theme=contrast] .game-reversi [stroke="#100d1c"]{stroke:#fff}
+html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#5a3216"]{fill:#fff}html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#dcb278"]{fill:#8c8c8c}html[data-theme=contrast] .game-nine-mens-morris #wood [fill="#4a2812"]{fill:#000}html[data-theme=contrast] .game-nine-mens-morris #wood [stroke="#4a2812"]{stroke:#000}html[data-theme=contrast] .game-nine-mens-morris #wood [stroke="#c99b5e"]{display:none}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#fff7e6"],[fill="#ecd4a4"]){fill:#fff}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#7d5522"],[fill="#b0813f"]){fill:#000}html[data-theme=contrast] .game-nine-mens-morris [stroke="#7d5522"]{stroke:#000}html[data-theme=contrast] .game-nine-mens-morris :is([fill="#7c2f26"],[fill="#571c17"]){fill:#000}html[data-theme=contrast] .game-nine-mens-morris [fill="#2a0a08"]{fill:#fff}html[data-theme=contrast] .game-nine-mens-morris :is([stroke="#2a0a08"],[stroke="#e3a48c"]){stroke:#fff}html[data-theme=contrast] .game-nine-mens-morris #stock{color:#000;background:#fff;border-radius:8px}
+html[data-theme=contrast] .game-rentz #kind{background:#000;color:#fff;border:2px solid #fff}html[data-theme=contrast] .game-rentz .slot{border-color:#fff;color:#fff}
+html[data-theme=light] .game-rentz #kind{background:#fff;color:#1b1d3a;border:2px solid #8b8f7a}html[data-theme=light] .game-rentz .slot{border-color:#4d5436;color:#2c3214}
+html[data-theme=contrast] .game-five-in-a-row #wood [fill="#8a5a2b"]{fill:#000}html[data-theme=contrast] .game-five-in-a-row #wood [fill="#e2b46a"]{fill:#c8c8c8}html[data-theme=contrast] .game-five-in-a-row #wood [stroke="#3b2410"]{stroke:#000}html[data-theme=contrast] .game-five-in-a-row #wood [fill="#3b2410"]{fill:#000}html[data-theme=contrast] .game-five-in-a-row [fill="#fffaf0"]{fill:#fff}html[data-theme=contrast] .game-five-in-a-row [stroke="#6e5a3c"]{stroke:#000}html[data-theme=contrast] .game-five-in-a-row [stroke="#e8dcc4"]{stroke:#fff}html[data-theme=contrast] .game-five-in-a-row [fill="#22252b"]{fill:#000}html[data-theme=contrast] .game-five-in-a-row [fill="#6d7380"]{fill:#fff}
+/* card and board games: light. #e1e3e6 is the color of the game itself, mixed with white */
+html[data-theme=light]{--cloth:#e1e3e6;--deep:#fff;--cream:#fffdf8}
+html[data-theme=light] body{color:var(--ink);background:var(--cloth)}html[data-theme=light] :is(#table,#app){border-color:rgba(40,25,10,.16)}html[data-theme=light] #table{background-color:var(--cloth);background-image:radial-gradient(ellipse at 50% 50%,#fffefb,transparent 76%)}
+html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris,.game-five-in-a-row) #app{background:radial-gradient(ellipse at 50% 45%,#fffefb,transparent 76%)}html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris,.game-five-in-a-row) #table{background:none}html[data-theme=light] :is(.game-backgammon,.game-checkers,.game-reversi,.game-nine-mens-morris,.game-five-in-a-row) footer{background:none}
+html[data-theme=light] :is(.house,#helpBtn,#clock){background:rgba(40,25,10,.1);color:var(--ink)}html[data-theme=light] #clock.low{background:var(--gold)}
+html[data-theme=light] :is(#menuBtn,#scoreBtn,#bar button:not(.gold)){background:#fff;box-shadow:inset 0 0 0 2px rgba(40,25,10,.4)}
+html[data-theme=light] footer{box-shadow:0 -1px 0 rgba(40,25,10,.16)}
+html[data-theme=light] :is(.nm,.sc,.items,#need),html[data-theme=light] #me .nm{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px rgba(40,25,10,.35)}
+html[data-theme=light] :is(.nm.on,.on>.nm),html[data-theme=light] #me .nm.on,html[data-theme=light] .seat.on .nm{background:var(--gold);border-color:#a85f00;box-shadow:none}html[data-theme=light] .sc.on{border-color:#a85f00}
+html[data-theme=light] .items li span+span{color:#1b4f8f}html[data-theme=light] :is(.items b,.count h2 b,.dots){color:#8a4b00}
+html[data-theme=light] :is(button,.house,.homeBtn,#hand button):focus-visible{outline-color:#6a2fd0}
+html[data-theme=light] .slot{border-color:#a85f00}html[data-theme=light] #bar .gold:disabled{background:#d9d4cb;color:#57504a}
+html[data-theme=light] :is(#hand button.up>svg,.pc.win>svg,.pc.new>svg,.pc.top>svg,.dm.last>svg){outline-color:#e08a00}html[data-theme=light] .five div:last-child>svg{outline-color:#e08a00}html[data-theme=light] #hand button.cut>svg{box-shadow:0 0 0 5px #e08a00}
+html[data-theme=light] #strip>div{color:var(--ink)}
+html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-theme=light] header .lang button{background:rgba(40,25,10,.1);color:var(--ink)}html[data-theme=light] header .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.fxlang{display:inline-flex;flex:none;max-width:100%;vertical-align:middle;border-radius:10px;overflow:hidden}.fxlang select{font:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;margin:0;padding:0 34px 0 40px;border:0;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content;color:#2a0f18;background:#e6d3b3 no-repeat;background-position:11px 50%,right 12px top 50%;background-size:20px,13px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%232a0f18%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}#card .fxlang{margin:0 0 14px}.fxlang select:focus-visible{outline:3px solid #7b3fe4;outline-offset:-3px}header .fxlang select{color:#fff6e8;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22 fill=%22none%22 stroke=%22%23fff6e8%22 stroke-width=%222%22%3E%3Cpath d=%22m2 4 4 4 4-4%22/%3E%3C/svg%3E");}header .fxlang select:focus-visible{outline-color:#fff}.fxlang option{background:#fff8ec;color:#2a0f18}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:16px 0 0}.also a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-weight:600}
+#backBtn small{display:block;font-size:14px;font-weight:600;line-height:1.15}#backBtn{line-height:1.15;flex-wrap:wrap;align-content:center}
+@media(max-width:700px){.h1x{display:none}}
+</style>
+<script>try{const t=JSON.parse(localStorage.getItem("fuxi-display")).theme;if(t==="contrast"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="game-checkers">
+<div id="app">
+<header><a class="house" id="house" href="/ro/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200 2.800 11h2.700v9.300h4.900v-6h3.200v6h4.900V11h2.700z" fill="currentColor"/></svg></a><h1>Dame<span class="h1x"> online</span></h1><div id="scores"></div><span class="wide"><div class="fxlang"></div></span><button type="button" id="helpBtn" aria-label="How to play" title="How to play"><span translate="no">?</span></button><button id="dispBtn" type="button" data-panel aria-label="Display &amp; Audio" title="Display &amp; Audio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button><button type="button" id="menuBtn">Menu</button></header>
+<main id="table"><div id="wood"></div><div id="field"><div id="marks"></div><div id="men"></div><div id="pts" role="group" aria-label="Board"></div></div><div id="say" role="status" hidden></div></main>
+<footer><div id="bar"><p id="msg" role="status" aria-live="polite"></p><span id="clock" hidden></span><div id="acts"><button type="button" id="backBtn" class="gold" hidden>I'm back<small>Take over from the computer</small></button><button type="button" id="undoBtn" hidden>Undo</button><button type="button" id="hintBtn" hidden>Hint</button></div></div></footer>
+</div>
+<div id="modal" hidden><div id="card" role="dialog" aria-modal="true" aria-label="Checkers" tabindex="-1"></div></div>
+<script>
+// the chosen language, and its dictionary before anything is drawn
+window.FXT={};
+const FXL={
+names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',tr:'Türkçe',pl:'Polski',tl:'Filipino',id:'Bahasa Indonesia',zh:'中文'},
+file:l=>'/lang/'+l+'.js?v='+({de:'5ba7ad6a',es:'f61d6773',fr:'90e8955e',id:'cb9e4d4e',it:'432243be',pl:'47302f5d',pt:'9fab5503',ro:'a907d760',tl:'06ebc72a',tr:'49503309',zh:'4d5efd33'})[l],
+saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
+first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const n=(navigator.language||'').toLowerCase(),l=/^(fil|tl)\b/.test(n)?'tl':n.slice(0,2);return this.names[l]?l:'en'}};
+if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
+</script>
+<script>
+/* Language choice for the Fuxi Games pages. The pages are written in English; this puts another language over them.
+   FXT holds the dictionaries (lang/ro.js and so on); only the one in use is loaded. boot.js lists the languages. In a dictionary
+     {#} is a number, {t} a tile such as "red 7", {} anything else (a player's name). They come back as $1, $2 …
+     «$1|one|few|many» or «$1|one|many» picks the right form for a number.
+   Cruce has its own texts but remembers the same choice ("fuxi-lang"). */
+(()=>{
+const NAMES=FXL.names,KEY='fuxi-lang';
+let lang=FXL.first();if(lang!=='en'&&!FXT[lang])lang='en'; // the dictionary did not arrive
+const many={ro:n=>n===1?0:n===0||n%100>0&&n%100<20?1:2,fr:n=>n<2?0:1,pl:n=>n===1?0:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?1:2},made={},miss=new Set();
+const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+function book(l){
+  if(made[l])return made[l];const d=FXT[l],b={x:new Map(),p:[],tile:d.tile,name:d.name,cards:d.cards};
+  for(const k in d.text)/\{[#t]?\}/.test(k)?b.p.push([new RegExp('^'+esc(k).replace(/\{#\}/g,'([-−+]?\\d+)').replace(/\{t\}/g,'((?:red|blue|amber|teal) \\d+|star)').replace(/\{\}/g,'((?:(?![.!?…] | · ).)+?)')+'$'),d.text[k],[...k.matchAll(/\{([#t]?)\}/g)].map(m=>m[1]),k.replace(/\{[#t]?\}/g,'').length]):b.x.set(k,d.text[k]);
+  b.p.sort((p,q)=>q[3]-p[3]);return made[l]=b;
+}
+function one(s,b){
+  const r=find(s,b);if(r!==null||!/[^.]\.$/.test(s))return r;
+  const q=find(s.slice(0,-1),b);return q===null?null:q+(lang==='zh'?'。':'.'); // the same message with a full stop
+}
+function find(s,b){
+  if(b.x.has(s))return b.x.get(s);
+  for(const[r,v,kind]of b.p){const m=r.exec(s);if(!m)continue;
+    const a=m.slice(1).map((x,i)=>kind[i]==='t'?b.tile(x):kind[i]?x:window.FXCARDS?inner(x,b,v.startsWith('$'+(i+1))):b.name(x));
+    return v.replace(/\$(\d)/g,(_,i)=>a[i-1]).replace(/«(\d+)\|([^»]*)»/g,(_,n,f)=>f.split('|')[many[lang]?many[lang](+n):+n===1?0:1].replace(/#/g,n))}
+  return null;
+}
+// Canasta: what stands inside a sentence can be a card, a rank or a sentence of its own. "kings" and "Ace of Spades" get small letters there, where the language writes them so
+const CARD=/^(?:(?:two|three|four|five|six|seven|eight|nine|ten|jack|queen|king|ace) of [a-z]+|joker|fours|fives|sixes|sevens|eights|nines|tens|jacks|queens|kings|aces)$/i;
+function inner(x,b,first){
+  const up=x[0].toUpperCase()+x.slice(1),card=CARD.test(x),r=b.cards&&b.cards[x]||(card?find(up,b):one(x,b));
+  return r==null?b.name(x):card&&!first&&lang!=='de'&&lang!=='zh'?r.toLocaleLowerCase(lang):r;
+}
+// whole text first, then its parts (several messages are often joined in one line)
+function say(s){
+  if(lang==='en')return s;const b=book(lang),t=s.replace(/\s+/g,' ').trim();if(!/[A-Za-z]{2}|^\d+ s$/.test(t))return s;
+  const keep=x=>s.match(/^\s*/)[0]+(lang==='zh'?x.replace(/([。！？：，）]) /g,'$1').replace(/ （/g,'（'):x)+s.match(/\s*$/)[0];let r=one(t,b);if(r!==null)return keep(r);
+  return keep(t.split(/( · )/).map(x=>one(x,b)??sentences(x,b)).join(''));
+}
+const sentences=(x,b)=>x.split(/(?<=[.!?…])( )/).map(y=>{const z=one(y,b);if(z===null&&/[A-Za-z]{2}/.test(y))miss.add(y);return z??y}).join('');
+const done=new WeakMap(),ATTR=['aria-label','title','placeholder'];
+function text(n){
+  const d=done.get(n),src=d&&d.out===n.data?d.src:n.data,p=n.parentElement;if(p&&p.closest('script,style,textarea,[translate=no]'))return;
+  const out=say(src);done.set(n,{src,out});if(out!==n.data)n.data=out;
+}
+function attrs(e){
+  if(e.dataset.ro){const h=e.dataset[lang]||e.dataset.en;if(e.getAttribute('href')!==h)e.setAttribute('href',h)}
+  if(e.closest('[translate=no]'))return;let d=done.get(e);if(!d)done.set(e,d={});
+  for(const a of ATTR){const v=e.getAttribute(a);if(v===null)continue;const src=d[a]&&d[a].out===v?d[a].src:v,out=say(src);d[a]={src,out};if(out!==v)e.setAttribute(a,out)}
+}
+function walk(n){
+  if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;
+  if(n.matches('.fxlang')&&!n.firstChild||n.querySelector('.fxlang:empty'))buttons();
+  attrs(n);const w=document.createTreeWalker(n,5);let x;while(x=w.nextNode())x.nodeType===3?text(x):x.attributes.length&&attrs(x);
+}
+const LABEL={ro:'Limba',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua',pt:'Idioma',tr:'Dil',pl:'Język',tl:'Wika',id:'Bahasa',zh:'语言'};
+function buttons(){
+  for(const e of document.querySelectorAll('.fxlang')){e.setAttribute('translate','no');
+    if(!e.firstChild)e.innerHTML=`<select data-fxlang>${Object.keys(NAMES).map(k=>`<option lang="${k}" value="${k}">${NAMES[k]}</option>`).join('')}</select>`;
+    e.firstChild.value=lang;e.firstChild.setAttribute('aria-label',lang==='en'?'Language':LABEL[lang]+' / Language')}
+}
+const title=document.title;
+function apply(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.title=lang==='en'?title:one(title,book(lang))||title;buttons();walk(document.body)}
+const load=l=>l==='en'||FXT[l]?Promise.resolve():new Promise((yes,no)=>{const f=document.createElement('script');f.src=FXL.file(l);f.onload=()=>FXT[l]?yes():no();f.onerror=()=>{f.remove();no()};document.head.append(f)});
+let want=lang;
+async function change(l,save){
+  if(window.FXPAGE){if(l===lang)return;if(save)try{localStorage.setItem(KEY,l)}catch(e){}location.href=FXPAGE.all+location.search;return} // this address is only in one language
+  want=l;try{await load(l)}catch(e){if(want===l){want=lang;buttons()}return} // no connection: stay with the language there is
+  if(want!==l)return;lang=l;if(save)try{localStorage.setItem(KEY,l)}catch(e){}
+  apply();dispatchEvent(new Event('fxlang'));
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-fxlang]')){e.stopPropagation();change(e.target.value,true)}},true);
+window.FX={say,miss,get lang(){return lang}};
+apply();
+new MutationObserver(list=>{for(const m of list)if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else if(!m.target.closest('[translate=no]'))attrs(m.target)})
+  .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+const follow=()=>{const l=FXL.saved();if(l&&l!==lang&&!window.FXPAGE)change(l)}; // chosen in another tab, or on a page the player comes back from
+addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+})();
+</script>
+<script>
+/* Display & Audio: one panel for every game. The build puts it into each page (see panel() in build-site.py).
+   A choice made here is kept in "fuxi-display" and then counts in all games. Nothing is written there before the
+   player chooses something, so until then every game keeps the settings it had. */
+function fxPanel(o){
+  // o.get(k), o.set(k,v,byPlayer) reach the game's own settings: mute, pace, and size where the game has its own sizes
+  const KEY='fuxi-display',ALL={size:[0,1,2],theme:['own','contrast','light'],pace:['slow','mid','fast'],mute:[false,true]},root=document.documentElement;
+  const w=o.words||{title:'Display & Audio',size:'Size',sizes:['Standard','Large','Extra large'],theme:'Theme',themes:['Original','High contrast','Light colors'],pace:'Computer speed',paces:['Relaxed','Normal','Quick'],mute:'Sound',mutes:['On','Off'],note:'These choices apply to all Fuxi Games on this device.',done:'Done'};
+  const read=()=>{let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}const r={};if(s&&typeof s==='object')for(const k in ALL)if(ALL[k].includes(s[k]))r[k]=s[k];return r};
+  const write=(k,v)=>{try{localStorage.setItem(KEY,JSON.stringify({...read(),[k]:v}))}catch(e){}};
+  // games without sizes of their own: texts, buttons and menus grow; the board already fills the screen
+  let size=0;
+  function grow(){
+    if(o.sizes)return;root.style.removeProperty('--z');root.style.removeProperty('--zh');
+    const z=parseFloat(getComputedStyle(root).getPropertyValue('--z'))||1;
+    if(size){root.style.setProperty('--z',String(z*(innerWidth>345?[1,1.12,1.25]:[1,1.04,1.08])[size]));root.style.setProperty('--zh',String(z))}
+  }
+  const get=k=>k==='size'&&!o.sizes?size:k==='theme'?root.dataset.theme||'own':o.get(k);
+  function set(k,v,by){
+    if(k==='size'&&!o.sizes){size=v;grow();dispatchEvent(new Event('resize'))}
+    else if(k==='theme'){if(v==='own')delete root.dataset.theme;else root.dataset.theme=v;dispatchEvent(new Event('resize'))}
+    else o.set(k,v,by);
+  }
+  const follow=()=>{const s=read();for(const k in s)if((k!=='pace'||o.pace)&&get(k)!==s[k])set(k,s[k],false);if(box.open)draw()};
+  const box=document.createElement('dialog');box.id='fxp';box.setAttribute('aria-labelledby','fxpT');
+  const row=(k,label,vals,names)=>`<div class="r" role="group" aria-label="${label}"><b>${label}</b><div>${vals.map((v,i)=>`<button type="button" data-p="${k}" data-v="${i}" aria-pressed="${get(k)===v}">${names[i]}</button>`).join('')}</div></div>`;
+  function draw(){
+    const a=document.activeElement,f=a&&box.contains(a)?a.id?'#'+a.id:`[data-p=${a.dataset.p}][data-v="${a.dataset.v}"]`:null,sz=o.sizes||ALL.size;
+    box.innerHTML=`<div class="in"><h2 id="fxpT">${w.title.replace('&','&amp;')}</h2>${row('size',w.size,sz,sz.map(i=>w.sizes[i]))}${row('theme',w.theme,ALL.theme,w.themes)}${o.pace&&o.pace()?row('pace',w.pace,ALL.pace,w.paces):''}${row('mute',w.mute,ALL.mute,w.mutes)}<p>${w.note}</p><button type="button" id="fxpX">${w.done}</button></div>`;
+    if(f){const e=box.querySelector(f);if(e)e.focus({preventScroll:true})}
+  }
+  box.addEventListener('click',e=>{
+    e.stopPropagation();const b=e.target.closest('button');
+    if(e.target===box||b&&b.id==='fxpX')return box.close();
+    if(!b)return;const k=b.dataset.p,v=(k==='size'&&o.sizes||ALL[k])[+b.dataset.v];
+    if(get(k)!==v)set(k,v,true);write(k,v);draw();
+  });
+  // the game under the panel must not take these for its own
+  for(const e of['pointerdown','pointerup','pointermove','keydown','keyup'])box.addEventListener(e,x=>x.stopPropagation());
+  document.body.append(box);
+  function open(){if(box.open)return;if(o.open)o.open();draw();box.showModal?box.showModal():box.setAttribute('open','');const e=box.querySelector('[aria-pressed=true]');if(e)e.focus({preventScroll:true})}
+  addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-panel]');if(b){e.preventDefault();e.stopPropagation();open()}},true);
+  // the computer speed can also be chosen when starting a game
+  addEventListener('click',e=>{if(o.pace&&e.target.closest&&e.target.closest('[data-k=pace],[data-g=pace]'))write('pace',get('pace'))});
+  addEventListener('storage',e=>{if(e.key===KEY)follow()});addEventListener('pageshow',e=>{if(e.persisted)follow()});
+  let was='';addEventListener('resize',()=>{const n=innerWidth+'x'+innerHeight;if(n!==was){was=n;grow()}},true);
+  follow();
+}
+</script>
+<script>
+/* Looking for players: a turning globe inside a ring that runs down. Used by every game with online play as <fx-globe></fx-globe>.
+   The land is a rough outline drawn for this site: a list of longitude, latitude pairs for each piece. */
+{
+const LAND=['-168 66 -156 71 -125 70 -95 72 -82 68 -94 60 -82 55 -78 62 -65 60 -56 52 -66 45 -70 42 -76 35 -81 31 -80 25 -84 30 -97 27 -97 20 -88 21 -87 16 -83 10 -78 8 -85 11 -95 16 -105 20 -113 30 -118 34 -124 41 -124 48 -135 58 -152 59 -165 55 -158 60','-72 78 -60 82 -30 83 -20 75 -25 69 -42 60 -52 65 -56 73','-78 8 -72 12 -60 9 -50 1 -35 -6 -39 -16 -48 -27 -57 -36 -65 -42 -68 -53 -74 -50 -72 -35 -70 -19 -80 -5 -80 1','-6 35 10 37 20 32 32 31 37 21 43 12 51 11 40 -4 40 -15 33 -26 26 -34 18 -34 12 -17 13 -5 9 4 -5 5 -13 9 -17 15 -13 26','-9 37 -1 37 3 42 9 44 16 39 13 45 20 41 23 37 27 41 36 36 34 31 43 13 52 16 59 23 51 28 57 26 67 25 73 17 77 8 80 14 88 22 94 17 98 8 103 2 101 13 106 10 109 13 106 20 117 24 122 31 119 37 126 38 128 35 129 41 140 49 142 59 155 60 156 51 163 58 178 63 179 69 140 73 105 77 70 73 45 68 30 70 15 68 5 61 8 57 12 56 18 60 22 65 24 60 20 55 9 54 -1 49 -2 44 -9 43','-5 50 1 52 -3 58 -6 57','131 32 140 36 142 44 139 38','44 -24 50 -16 47 -25','96 5 105 -5 103 -4','109 1 117 6 116 -3 111 -3','132 -2 147 -6 150 -10 138 -8','114 -22 122 -17 131 -12 136 -12 140 -17 143 -11 150 -23 153 -30 149 -38 140 -37 131 -31 118 -35 115 -33','173 -35 178 -38 168 -46','-24 65 -14 65 -19 63','-180 -74 -120 -74 -60 -66 0 -70 60 -67 120 -67 180 -74 180 -89 -180 -89'].map(s=>{
+  const a=s.split(' ').map(Number),p=[],q=[];for(let i=0;i<a.length;i+=2)p.push([a[i],a[i+1]]);
+  p.forEach((u,i)=>{const v=p[(i+1)%p.length],n=Math.max(1,Math.ceil(Math.hypot(v[0]-u[0],v[1]-u[1])/6));for(let k=0;k<n;k++)q.push([(u[0]+(v[0]-u[0])*k/n)*Math.PI/180,(u[1]+(v[1]-u[1])*k/n)*Math.PI/180])});return q});
+const SECS=25,TILT=.35;
+customElements.define('fx-globe',class extends HTMLElement{
+  connectedCallback(){
+    this.setAttribute('aria-hidden','true');this.innerHTML='<canvas></canvas>';const t0=performance.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const step=t=>{if(!this.isConnected)return;this.draw(Math.max(0,t-t0)/1000,still);this.f=requestAnimationFrame(step)};step(t0);
+  }
+  disconnectedCallback(){cancelAnimationFrame(this.f)}
+  draw(t,still){
+    const c=this.firstChild,w=this.clientWidth,d=Math.min(3,devicePixelRatio||1);if(!w)return;if(c.width!==Math.round(w*d))c.width=c.height=Math.round(w*d);
+    const g=c.getContext('2d'),m=w/2,R=m*.8,turn=still?.3:t*.55,TAU=Math.PI*2;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,w);
+    g.lineWidth=m*.07;g.lineCap='round';g.strokeStyle='rgba(60,40,20,.18)';g.beginPath();g.arc(m,m,m*.94,0,TAU);g.stroke();
+    const left=Math.max(0,1-t/SECS);if(left){g.strokeStyle='#d98200';g.beginPath();g.arc(m,m,m*.94,-Math.PI/2,-Math.PI/2+TAU*left);g.stroke()}
+    const sea=g.createRadialGradient(m-R*.35,m-R*.4,R*.1,m,m,R);sea.addColorStop(0,'#7cc4e8');sea.addColorStop(.6,'#2f7fb8');sea.addColorStop(1,'#134a78');
+    g.fillStyle=sea;g.beginPath();g.arc(m,m,R,0,TAU);g.fill();g.save();g.clip();
+    const at=(lo,la)=>{const l=lo+turn,y=Math.sin(la),q=Math.cos(la),z=q*Math.cos(l);return[q*Math.sin(l),y*Math.cos(TILT)-z*Math.sin(TILT),y*Math.sin(TILT)+z*Math.cos(TILT)]};
+    g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.22)';
+    for(let k=0;k<12;k++){g.beginPath();let on=0;for(let a=-80;a<=80;a+=8){const[x,y,z]=at(k*TAU/12,a*Math.PI/180);if(z<0){on=0;continue}g[on?'lineTo':'moveTo'](m+x*R,m-y*R);on=1}g.stroke()}
+    for(let a=-60;a<=60;a+=30){g.beginPath();let on=0;for(let k=0;k<=48;k++){const[x,y,z]=at(k*TAU/48,a*Math.PI/180);if(z<0){on=0;continue}g[on?'lineTo':'moveTo'](m+x*R,m-y*R);on=1}g.stroke()}
+    g.fillStyle='#69a84f';g.strokeStyle='#e9f5d0';g.lineWidth=Math.max(1,m*.012);
+    for(const p of LAND){let seen=0;g.beginPath();p.forEach(([lo,la],i)=>{let[x,y,z]=at(lo,la);if(z<0){const h=Math.hypot(x,y)||1;x/=h;y/=h}else seen=1;g[i?'lineTo':'moveTo'](m+x*R,m-y*R)});if(seen){g.closePath();g.fill();g.stroke()}}
+    const sh=g.createRadialGradient(m-R*.4,m-R*.45,R*.2,m,m,R*1.05);sh.addColorStop(0,'rgba(255,255,255,.28)');sh.addColorStop(.5,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(0,15,40,.5)');g.fillStyle=sh;g.fillRect(0,0,w,w);g.restore();
+  }
+});
+}
+// who stops looking leaves the waiting line at once, so that nobody is matched with someone who is gone
+const fxTag=()=>Math.random().toString(36).slice(2,12);
+function fxLeave(key,tag){const b=new Blob([JSON.stringify({key,leave:tag})],{type:'application/json'});try{if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/match',b)))throw 0}catch(e){fetch('/api/match',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key,leave:tag}),keepalive:true}).catch(()=>{})}}
+</script>
+<script>
+/* seat labels: who sits there, a person or the computer? A sign and a word, so that color alone never tells. The build copies this into every game */
+const SEAT_PC='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11 2h2v3h5a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h5zM8.500 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 15v2h8v-2z" fill-rule="evenodd"/></svg>';
+const SEAT_MAN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="7" r="5"/><path d="M2.500 22c0-5.500 4-8.500 9.500-8.500s9.500 3 9.500 8.500z"/></svg>';
+function seatTag(q,w=['Computer','Player','away, computer playing','reconnecting']){
+  const pc=!q||q.bot||q.away;
+  // someone who is away keeps the place: the sign says who is playing now, the hint says the rest
+  return `<span class="kind ${pc?'isbot':'isman'}${!pc&&q.off?' isoff':''}"${q&&!q.bot&&q.away?` title="${w[2]}"`:''}>${pc?SEAT_PC:SEAT_MAN}<span>${w[pc?0:q.off?3:1]}</span></span>`;
+}
+</script>
+<script>
+/* Checkers: the rules and the computer player, without any drawing. The page, the server and the tests use the same file.
+   The board has 64 squares, row by row from the top. Player 0 sits at the bottom and moves up.
+   1 is a checker and 2 a king of player 0, -1 and -2 are those of player 1. A move is {path:[from, every square it lands on], caps:[captured squares]} */
+const BOTS=['Alma','Bruno','Clara','Emil','Frida','Hugo'];
+let rnd=Math.random;
+const own=(v,p)=>p?v<0:v>0,STEP=[-9,-7,7,9],colOf=q=>q&7;
+const next=(q,d)=>{const t=q+d;return t<0||t>63||Math.abs(colOf(t)-colOf(q))!==1?-1:t};
+const dirs=(v,p)=>Math.abs(v)===2?STEP:p?[7,9]:[-9,-7];
+const startBoard=()=>Array.from({length:64},(_,q)=>((q>>3)+colOf(q))%2===0?0:q<24?-1:q>39?1:0);
+// all moves of a player. When something can be captured, only captures are allowed, and each has to be played to its end
+function legal(b,p,fly){
+  const out=[];
+  for(let q=0;q<64;q++)if(own(b[q],p)){
+    const v=b[q],D=dirs(v,p),far=fly&&Math.abs(v)===2;b[q]=0;
+    (function jump(at,path,caps){
+      let more=false;
+      for(const d of D){
+        let o=next(at,d);if(far)while(o>=0&&!b[o])o=next(o,d);
+        if(o<0||!own(b[o],1-p)||caps.includes(o))continue; // a captured checker stays on the board until the move is over
+        for(let t=next(o,d);t>=0&&!b[t];t=far?next(t,d):-1){more=true;const c=[...caps,o],w=[...path,t];
+          if(Math.abs(v)===1&&(t>>3)===(p?7:0))out.push({path:w,caps:c});else jump(t,w,c)}
+      }
+      if(!more&&caps.length)out.push({path,caps});
+    })(q,[q],[]);
+    b[q]=v;
+  }
+  if(out.length)return out;
+  for(let q=0;q<64;q++)if(own(b[q],p)){const v=b[q],far=fly&&Math.abs(v)===2;for(const d of dirs(v,p))for(let t=next(q,d);t>=0&&!b[t];t=far?next(t,d):-1)out.push({path:[q,t],caps:[]})}
+  return out;
+}
+// plays a move on a board and tells whether a checker became a king
+function put(b,m){const a=m.path[0],z=m.path[m.path.length-1];let v=b[a];b[a]=0;for(const c of m.caps)b[c]=0;const up=Math.abs(v)===1&&(z>>3)===(v>0?0:7);b[z]=up?v*2:v;return up}
+const count=(b,p)=>b.reduce((n,v)=>n+(own(v,p)?1:0),0);
+
+/* ---------- a game ---------- */
+const keyOf=S=>S.b.join('')+S.turn;
+function newGame({fly=false,first=-1}={}){const f=first<0?rnd()*2|0:first;return setUp({fly:!!fly,hand:1},f)}
+function setUp(S,first){Object.assign(S,{b:startBoard(),first,turn:first,phase:'play',moves:0,quiet:0,seen:{},last:null,result:null});S.seen[keyOf(S)]=1;return S}
+function nextHand(S){S.hand++;return setUp(S,1-S.first)}
+const moves=S=>S.phase==='play'?legal(S.b,S.turn,S.fly):[];
+const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+function play(S,path){
+  if(!Array.isArray(path)||S.phase!=='play')return false;const m=moves(S).find(x=>same(x.path,path));if(!m)return false;
+  const p=S.turn,man=Math.abs(S.b[path[0]])===1,up=put(S.b,m);S.last={p,path:m.path,caps:m.caps,up};S.moves++;S.turn=1-p;
+  if(man||m.caps.length){S.quiet=0;S.seen={}}else S.quiet++;
+  const k=keyOf(S);S.seen[k]=(S.seen[k]||0)+1;
+  if(!legal(S.b,S.turn,S.fly).length)finish(S,p,count(S.b,1-p)?'stuck':'all');
+  else if(S.seen[k]>=3)finish(S,-1,'again');else if(S.quiet>=80)finish(S,-1,'quiet');
+  return true;
+}
+function finish(S,win,why){S.phase='over';S.result={win,why}}
+
+/* ---------- the computer: looks ahead, further on Hard. The number of positions is limited, so that it never takes long ---------- */
+function value(b,p,fly){ // for player p
+  let s=0,n=0,k=0,men=[0,0];const K=fly?290:165;
+  for(let q=0;q<64;q++){const v=b[q];if(!v)continue;const a=v<0,r=a?q>>3:7-(q>>3),c=colOf(q);men[+a]++;n++;
+    const w=Math.abs(v)===2?K+(c>1&&c<6&&r>1&&r<6?8:0):100+r*r*.9+(r===0?9:0)+(c>1&&c<6?3:0);s+=a?-w:w;if(Math.abs(v)===2)k++}
+  if(men[0]!==men[1]){ // who is ahead likes to swap and, with kings, to come closer
+    const g=men[0]>men[1]?1:-1;s+=g*(24-n)*3;
+    if(k&&n<9){let d=0,m=0;for(let q=0;q<64;q++)if(b[q]>0)for(let t=0;t<64;t++)if(b[t]<0){d+=Math.max(Math.abs((q>>3)-(t>>3)),Math.abs(colOf(q)-colOf(t)));m++}s-=g*d/m*4}
+  }
+  return p?-s:s;
+}
+let left=0;
+function look(b,p,fly,deep,lo,hi,ply){
+  if(--left<0)return value(b,p,fly);
+  const ms=legal(b,p,fly);if(!ms.length)return-9000+ply;
+  if(deep<=0&&!ms[0].caps.length||ply>24)return value(b,p,fly);
+  if(ms.length>1)ms.sort((x,y)=>y.caps.length-x.caps.length);
+  for(const m of ms){const c=b.slice();put(c,m);const v=-look(c,1-p,fly,deep-1,-hi,-lo,ply+1);if(v>lo){lo=v;if(lo>=hi)break}}
+  return lo;
+}
+const SKILL={easy:[1,60,4e3],normal:[3,14,8e3],hard:[12,1.5,3e4]}; // how many moves ahead, how much chance is in it, how many positions
+function choose(S,level='normal'){
+  const ms=moves(S);if(ms.length<2)return ms[0]||null;
+  const[deep,noise,most]=SKILL[level]||SKILL.normal,p=S.turn;left=most;
+  let list=ms.map(m=>({m,v:0,r:(rnd()-.5)*2*noise})),best=list;
+  for(let d=1;d<=deep;d++){
+    const now=[];let lo=-1e5;
+    for(const x of list){const c=S.b.slice();put(c,x.m);const man=Math.abs(S.b[x.m.path[0]])===1||x.m.caps.length;
+      let v=-look(c,1-p,S.fly,d-1,-1e5,-(lo-2*noise),1);if(left<0)break;
+      if(!man&&(S.seen[c.join('')+(1-p)]||0)>=1)v=v*.5; // a position seen before leads to a draw
+      now.push({...x,v:v+x.r});if(v>lo)lo=v}
+    if(left<0&&now.length<list.length)break;
+    list=best=now.sort((a,b)=>b.v-a.v);if(best[0].v>8000||best[0].v<-8000)break;
+  }
+  return best[0].m;
+}
+function autoMove(S,level){const m=choose(S,level);return!!m&&play(S,m.path)}
+</script>
+<script>
+/* Draws the board and the checkers. A king wears a crown, so that it is not told apart by color alone */
+const CROWN='M28 64l-5-30 15 12 12-20 12 20 15-12-5 30z';
+function manSVG(c,king){
+  const[a,b,r,s]=c==='light'?['#fff6df','#e2c48d','#b98f4e','#7a5423']:['#4a4345','#231f22','#766c6f','#0e0b0d'];
+  return`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="54" r="45" fill="${s}"/><circle cx="50" cy="48" r="45" fill="${b}" stroke="${s}" stroke-width="3"/><circle cx="50" cy="46" r="38" fill="${a}"/><circle cx="50" cy="46" r="30" fill="none" stroke="${r}" stroke-width="3"/>${king?`<g transform="translate(0 1)"><path d="${CROWN}" fill="#ffc21f" stroke="${c==='light'?'#7a3d00':'#fff0c0'}" stroke-width="4" stroke-linejoin="round"/><path d="M28 70h44" stroke="${c==='light'?'#7a3d00':'#ffc21f'}" stroke-width="6" stroke-linecap="round"/></g>`:`<circle cx="50" cy="46" r="17" fill="none" stroke="${r}" stroke-width="3"/>`}</svg>`;
+}
+const COLORS=['#f2dcb0','#a4693a'];
+// the squares alone, 100 units each, with a wooden frame around them
+function boardSVG(){let t='';for(let q=0;q<64;q++){const r=q>>3,c=q&7,d=(r+c)%2;t+=`<rect x="${c*100}" y="${r*100}" width="100" height="100" fill="${COLORS[d]}"/>`;if(d)t+=`<path d="M${c*100+8} ${r*100+30}q40-9 84 2M${c*100+8} ${r*100+66}q46 10 84-3" fill="none" stroke="#8d5528" stroke-width="3" opacity=".55"/>`}return`<svg viewBox="-28 -28 856 856" aria-hidden="true"><rect x="-28" y="-28" width="856" height="856" rx="18" fill="#4f2a12"/><rect x="-8" y="-8" width="816" height="816" rx="4" fill="#2f1708"/>${t}</svg>`}
+</script>
+<script>
+/* Online play for Checkers. The server checks every move.
+   N is the online game, seats turned so that this player is number 0. N is null when playing the computer. */
+let N=null,ws=null,wsTry=0,wsBeat=0,wsSeen=0,finding=null,netErr='',codeIn='';
+const canOnline=location.protocol!=='file:',ROOM='fuxi-checkers-room';
+const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function myKey(){let k=mem.get('tessera-key');if(!/^[a-z0-9]{32}$/.test(k||'')){k=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>'abcdefghijklmnopqrstuvwxyz012345'[b&31]).join('');mem.set('tessera-key',k)}return k}
+const post=(p,b,signal)=>fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{}),signal}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const tell=o=>ws&&ws.readyState===1?(ws.send(JSON.stringify(o)),true):false;
+async function quickMatch(){
+  const stop=new AbortController(),tag=fxTag();stop.signal.addEventListener('abort',()=>fxLeave(myKey(),tag));stop.tag=tag;if(finding)finding.abort();finding=stop;netErr='';showView('search');
+  let code=null;const late=setTimeout(()=>stop.abort(),30000);
+  try{code=(await post('/api/match',{key:myKey(),tag,seats:2,game:'checkers',mode:cfg.kings},stop.signal)).code}catch(e){}
+  clearTimeout(late);if(finding!==stop)return;finding=null;
+  if(code)return enterRoom(code);
+  startLocal();note=stop.now?'':'Nobody else was free just now, so you are playing the computer.';render();
+}
+function skipFind(){if(finding){finding.now=true;finding.abort()}}
+addEventListener('pagehide',()=>{if(finding)fxLeave(myKey(),finding.tag)});
+function stopFinding(){const f=finding;finding=null;if(f)f.abort();showView('online')}
+async function createRoom(){
+  netErr='';let code=null;try{code=(await post('/api/room',{game:'checkers',mode:cfg.kings})).code}catch(e){}
+  if(code)return enterRoom(code);netErr='Could not create a room. Check your connection and try again.';showView('online');
+}
+function enterRoom(code,quiet){
+  hangUp();if(!N)held={S,counted};
+  N={code,players:[],lobby:true,quiet:!!quiet,seen:false};S=null;note='';netErr='';wsTry=0;run++;mem.set(ROOM,code);
+  quiet?render():showView('room');connect();
+}
+function connect(){
+  const n=N;if(!n)return;const w=ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/api/room/'+n.code);
+  w.onopen=()=>{wsSeen=Date.now();w.send(JSON.stringify({t:'hi',key:myKey(),name:cfg.nick||'',game:'checkers'}))};
+  w.onmessage=e=>{
+    if(w!==ws)return;wsSeen=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
+    if(m.t==='st'){wsTry=0;n.seen=true;take(m)}
+    else if(m.t==='other'){const c=n.code;dropRoom();location.href=(['cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades','whist','canasta','macao','tabinet','rentz','reversi','nine-mens-morris','five-in-a-row','gin-rummy','nu-te-supara'].includes(m.game)?'/'+m.game+'/':'/tessera/'+m.game+'/')+'?room='+c}
+    else if(m.t==='gone'){const q=n.quiet&&!n.seen;dropRoom();netErr=q?'':m.why||'That room no longer exists.';showView(q?'menu':'online')}
+  };
+  w.onclose=e=>{
+    if(w!==ws||N!==n)return;
+    if(e.code===4001){dropRoom();netErr='This game is now open in another tab.';return showView('online')}
+    n.lost=true;render();if(view==='room'&&!$('modal').hidden)showView('room');
+    setTimeout(()=>{if(w===ws&&N===n)connect()},Math.min(8000,400*2**wsTry++));
+  };
+  clearInterval(wsBeat);wsBeat=setInterval(()=>{if(w===ws&&w.readyState===1){if(Date.now()-wsSeen>40e3)w.close();else w.send('ping')}},15e3);
+}
+function hangUp(){clearInterval(wsBeat);const w=ws;ws=null;if(w)try{w.close()}catch(e){}}
+function dropRoom(){hangUp();N=null;mem.set(ROOM,'');run++;S=held.S;counted=held.counted;calm()}
+function leaveRoom(){tell({t:'leave'});dropRoom();showView('menu')}
+// turns the board around so that the player who received this is number 0 and sits at the bottom
+function turned(c,me){
+  if(!me)return{...c};const at=i=>i<0?i:1-i,sq=q=>63-q,l=c.last;
+  return{...c,b:c.b.slice().reverse().map(v=>v?-v:0),turn:at(c.turn),first:at(c.first),last:l&&{...l,p:at(l.p),path:l.path.map(sq),caps:l.caps.map(sq)},result:c.result&&{...c.result,win:at(c.result.win)}};
+}
+async function take(m){
+  const d=m.s,old=S,wasLobby=N.lobby,k=d.players.length;
+  Object.assign(N,{...d,ck:null,quick:m.quick,me:m.you,lost:false,skew:Date.now()-m.now,players:d.players.map((_,i)=>({...d.players[(i+m.you)%k],seat:(i+m.you)%k})),hostMe:d.host===m.you});
+  if(N.lobby){S=null;return view==='menu'&&!$('modal').hidden?0:showView('room')}
+  if(!d.ck)return;
+  const s=turned(d.ck,m.you),fresh=wasLobby||!old||old.hand!==s.hand||old.phase==='over'&&s.phase!=='over',moved=fresh||old.moves!==s.moves||old.phase!==s.phase;
+  const gone=()=>{if(m.say)note=`${m.say.left||'Player '+(m.say.seat+1)} left, so the computer takes over as ${m.say.as}.`};
+  if(!moved&&!m.no&&!m.late){gone();render();return}
+  const base=old&&old.b,mineDone=sent;sent=false;S=s;calm();
+  if(fresh){if(S.phase!=='over')SFX.set();counted=S.phase==='over'&&!old;if(!$('modal').hidden&&view!=='menu')hide();if(S.phase!=='over'&&!S.moves)openingText()}
+  if(m.late)note=N.players[0].away?'Time ran out twice, so the computer is playing for you. Press I\'m back to take over again.':'Time ran out, so the computer made this move for you. If it happens twice in a row, the computer plays for you.';
+  if(m.no)note=m.no==='late'?'Your time ran out before the move arrived.':'That move was not possible.';
+  gone();
+  const me=++run,l=S.last;
+  if(moved&&!fresh&&l&&base&&S.moves===old.moves+1){if(l.p===0&&mineDone)after(l);else await playback(base,l,()=>me!==run||N===null)}
+  if(me!==run||!N)return;
+  if(moved&&S.phase!=='over'&&S.turn===0&&!N.players[0].away)SFX.turn();
+  render();
+  if(S.phase==='over'&&(!old||old.phase!=='over')){const h=S.hand;setTimeout(()=>{if(N&&S&&S.phase==='over'&&S.hand===h&&(view!=='menu'||$('modal').hidden))endHand()},old?1300:0)}
+}
+function initOnline(){
+  if(!canOnline)return false;
+  const q=new URLSearchParams(location.search).get('room');if(q!=null)history.replaceState(null,'',location.pathname);
+  const invited=/^[A-Za-z]{4}$/.test(q||''),code=invited?q.toUpperCase():mem.get(ROOM);
+  if(code)enterRoom(code,!invited);return !!code;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&N&&ws&&(ws.readyState>1||Date.now()-wsSeen>40e3)){ws.onclose=null;connect()}});
+// browsers may keep a page that was left, together with its connection. Hang up, so that the others do not wait for nothing; connect again on return
+addEventListener('pagehide',()=>{if(ws){ws.onclose=null;ws.close()}});addEventListener('pageshow',e=>{if(e.persisted&&N&&ws)connect()});
+// the clock of whoever has to move
+setInterval(()=>{
+  const c=$('clock');if(!N||!S||N.lost||S.phase==='over'||N.players[S.turn].bot||N.players[S.turn].away){c.hidden=true;return}
+  const s=Math.max(0,Math.ceil(N.timer-(Date.now()-N.skew-N.turnStart)/1000));c.hidden=false;c.textContent=s+' s';c.classList.toggle('low',S.turn===0&&s<=10);
+},250);
+
+</script>
+<script>
+const $=i=>document.getElementById(i),SAVE='fuxi-checkers';
+const cfg={kings:'short',level:'normal',pace:'slow',side:'turns',mute:false,wins:0,draws:0,games:0,nick:'',next:0};
+// path: the squares the chosen checker has been moved over so far; show: a board in the middle of a move
+let S=null,held={S:null,counted:false},view='menu',run=0,sel=-1,path=[],tip=null,note='',counted=false,drag=null,sent=false,show=null,unit=0,back=[];
+const NAMES=()=>N&&N.players.length>1?['You',N.players[1].name||'Player '+(N.players[1].seat+1)]:['You','Alma'];
+const away=()=>!!N&&N.players[0]&&N.players[0].away;
+const myMove=()=>!!S&&S.phase==='play'&&S.turn===0&&!away()&&!sent&&!show&&!(N&&N.lost);
+const color=p=>S&&p!==S.first?'light':'dark'; // whoever starts has the dark checkers
+const calm=()=>{note='';sel=-1;path=[];tip=null;show=null;sent=false};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+function keep(){const h=N?held:{S,counted};mem.set(SAVE,JSON.stringify({cfg,S:h.S,counted:h.counted,back:back.slice(-30)}))}
+function load(){try{const d=JSON.parse(mem.get(SAVE));if(d){Object.assign(cfg,d.cfg);S=d.S;counted=!!d.counted;back=d.back||[]}}catch(e){S=null}}
+
+/* ---------- sound: wooden checkers on a wooden board ---------- */
+let AC=null,NB=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AC=new C()}catch(e){return}}if(AC.state==='suspended')AC.resume().catch(()=>{})}
+for(const e of['pointerdown','keydown'])document.addEventListener(e,ac,true);
+const live=()=>AC&&!cfg.mute&&AC.state==='running';
+function tone(f,d,v,at=0,type='sine'){if(!live())return;const t0=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.002);g.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d+.03)}
+function hiss(type,f,d,v,at=0,q=1){if(!live())return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.4|0,AC.sampleRate);const b=NB.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}
+  const t0=AC.currentTime+at,s=AC.createBufferSource(),w=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;w.type=type;w.frequency.value=f;w.Q.value=q;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+d);s.connect(w).connect(g).connect(AC.destination);s.start(t0,Math.random()*.1);s.stop(t0+d+.02)}
+function clack(v=1,at=0){const k=.94+Math.random()*.12;hiss('bandpass',2500*k,.028,.55*v,at,1.4);hiss('lowpass',520,.07,.6*v,at);tone(1480*k,.045,.07*v,at,'triangle');tone(2310*k,.03,.04*v,at);tone(168*k,.1,.2*v,at)}
+const SFX={put(){clack(.9);hiss('lowpass',340,.1,.35,.01)},hit(){clack(1);clack(.7,.08)},set(){for(let i=0;i<6;i++)clack(.2+Math.random()*.3,i*.07+Math.random()*.03)},king(){clack(1);clack(.8,.09);tone(587,.25,.05,.12);tone(784,.35,.05,.24)},none(){hiss('lowpass',260,.09,.5);tone(130,.12,.14)},
+  win(){[523,659,784].forEach((f,i)=>tone(f,.4,.08,i*.12))},lose(){[392,330].forEach((f,i)=>tone(f,.4,.07,i*.16))},turn(){tone(660,.16,.04)}};
+
+/* ---------- drawing ---------- */
+let men=[]; // every checker keeps its element, so that it can slide: {e,q,v}
+const xy=q=>`${colOf(q)*unit}px ${(q>>3)*unit}px`;
+function place(b){
+  const old=men,now=[],free=new Set(old),want=[];
+  for(let q=0;q<64;q++)if(b[q]){const m=old.find(m=>m.q===q&&(m.v>0)===(b[q]>0));if(m){free.delete(m);now.push(m);m.n=b[q]}else want.push(q)}
+  for(const q of want){ // the one that moved here, if there is one
+    let m=[...free].find(m=>(m.v>0)===(b[q]>0)&&!m.e.classList.contains('off'));
+    if(m){free.delete(m);m.e.classList.add('fly');clearTimeout(m.t);m.t=setTimeout(()=>m.e.classList.remove('fly'),380)}else{const e=document.createElement('div');e.className='ck';$('men').append(e);m={e,v:0,c:''}}
+    m.q=q;m.n=b[q];now.push(m)}
+  for(const m of free){m.e.classList.add('off');setTimeout(()=>m.e.remove(),330)}
+  for(const m of now){const c=color(m.n>0?0:1)+Math.abs(m.n);m.v=m.n;if(m.c!==c){m.c=c;m.e.innerHTML=manSVG(c.slice(0,-1),c.endsWith('2'))}m.e.style.translate=xy(m.q)}
+  men=now;
+}
+// the moves that are still possible with the squares chosen so far
+const open=()=>myMove()?moves(S).filter(m=>!path.length||path.every((q,i)=>m.path[i]===q)):[];
+// squares to tap now: {square:'next' or 'end'}. The end of a longer capture can be tapped at once when only one way leads there
+function goals(){
+  const out={};if(!path.length)return out;const o=open(),n=path.length;
+  for(const m of o){const e=m.path[m.path.length-1];if(m.path.length>n+1&&o.filter(x=>x.path[x.path.length-1]===e).length===1)out[e]='end'}
+  for(const m of o)if(m.path.length>n)out[m.path[n]]='next';
+  return out;
+}
+// the board with the started capture on it
+function half(){if(path.length<2)return S.b;const b=S.b.slice(),m=open()[0];b[path[path.length-1]]=b[path[0]];b[path[0]]=path[path.length-1]===path[0]?b[path[0]]:0;if(m)for(const c of m.caps.slice(0,path.length-1))b[c]=0;return b}
+function drawBoard(){
+  const T=$('table'),W=T.clientWidth,H=T.clientHeight;if(W<50||H<50)return;
+  const u=Math.floor(Math.min(W,H-4)/8.56*10)/10,w=u*8.56,x=(W-w)/2,y=(H-w)/2;
+  if(u!==unit||T.dataset.x!==x+'|'+y){unit=u;T.dataset.x=x+'|'+y;for(const[k,v]of[['--u',u],['--wx',x],['--wy',y],['--bx',x+u*.28],['--by',y+u*.28]])T.style.setProperty(k,v+'px');
+    if(!$('wood').firstChild){$('wood').innerHTML=boardSVG();$('pts').innerHTML=Array.from({length:64},(_,q)=>((q>>3)+colOf(q))%2?`<button type="button" class="sq" data-i="${q}" style="left:${colOf(q)*12.5}%;top:${(q>>3)*12.5}%"></button>`:'').join('')}}
+  const b=show||(S?half():startBoard()),mine=myMove(),can=new Set(mine?moves(S).map(m=>m.path[0]):[]),to=mine?goals():{},mk=(q,c)=>`<div class="mk ${c}" style="translate:${xy(q)}"></div>`;place(b);
+  let h='';if(S&&S.last&&!show)for(const q of new Set(S.last.path))h+=mk(q,'last');
+  if(path.length<2)for(const q of can)if(q!==sel)h+=mk(q,'can');
+  if(sel>=0)h+=mk(path.length?path[path.length-1]:sel,'sel');
+  for(const q in to)if(!tip||tip.path.includes(+q))h+=mk(+q,'to'+(to[q]==='next'&&open().some(m=>m.path.length>path.length+1&&m.path[path.length]===+q)?' mid':''));
+  $('marks').innerHTML=h;
+  for(const e of $('pts').children){const q=+e.dataset.i,v=b[q],on=q in to||can.has(q)&&path.length<2;e.classList.toggle('on',on);e.tabIndex=on?0:-1;
+    e.setAttribute('aria-label',`Row ${8-(q>>3)}, column ${colOf(q)+1}`+(v?`. ${v>0?Math.abs(v)===2?'Your king':'Your checker':Math.abs(v)===2?'Other king':'Other checker'}`:'')+(q in to?'. You can move here':''))}
+  for(const m of men)m.e.style.visibility=drag&&drag.on&&m.q===drag.q?'hidden':'';
+}
+function render(){
+  const nm=NAMES(),mine=myMove();$('house').hidden=!canOnline;
+  $('backBtn').hidden=!(S&&away()&&S.phase!=='over');
+  if(!S){$('scores').innerHTML='';$('undoBtn').hidden=$('hintBtn').hidden=true;$('msg').textContent=N?'Connecting…':'';drawBoard();return}
+  const b=show||S.b,live=S.phase!=='over';if(!mine&&!sent){sel=-1;path=[];tip=null}
+  $('undoBtn').hidden=!!N||!live||!(back.length||path.length>1);$('undoBtn').disabled=!mine;$('hintBtn').hidden=!live||!!N&&!mine;$('hintBtn').disabled=!mine;
+  $('scores').innerHTML=nm.map((x,i)=>`<div class="sc${live&&S.turn===i?' on':''}">${manSVG(color(i))}<span${i?' translate="no"':''}>${esc(i?FX.say(x):x)}</span><b aria-label="Checkers left">${count(b,i)}</b>${i?`<small>${seatTag(N&&N.players[i])}</small>`:''}</div>`).join('');
+  $('msg').textContent=N&&N.lost?'Connection lost. Reconnecting…':[note,nowText()].filter(Boolean).join(' ');
+  drawBoard();
+}
+function nowText(){
+  if(S.phase==='over')return'Game over.';const nm=NAMES();
+  if(away())return note?'':'The computer is playing your turn…';
+  if(S.turn)return N&&!N.players[1].bot&&!N.players[1].away?`Waiting for ${nm[1]}…`:`${nm[1]} is thinking…`;
+  if(sent||show)return'';
+  if(path.length>1)return'Keep capturing with the same checker.';
+  if(sel>=0)return'Tap a glowing place.';
+  return moves(S)[0].caps.length?'You have to capture.':'Choose a checker.';
+}
+let sayT=0;
+function say(x,ms=1500){const e=$('say');e.textContent=x;e.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>{e.hidden=true},ms)}
+function openingText(){const n=NAMES();say(S.turn?`${n[1]} starts`:'You start',1700)}
+// sound and words for a finished move
+function after(l){if(l.up){SFX.king();say(l.p?'A new king for the other side':'You have a king!',1500)}else l.caps.length?SFX.hit():SFX.put()}
+
+/* ---------- playing ---------- */
+// how long the computer thinks and finished tricks stay. A tap on the table moves on sooner
+const SLOW={slow:3,mid:1.7,fast:1};let hurry=null;
+const nap=(ms,own=SLOW)=>new Promise(r=>{const t0=Date.now(),id=setTimeout(r,ms*(own[cfg.pace]||own.slow));hurry=()=>{if(Date.now()-t0>250){clearTimeout(id);r()}}});
+$('table').addEventListener('click',()=>hurry&&hurry());
+// shows a whole move, square by square; each captured checker goes as soon as it has been jumped
+async function playback(base,l,stop){
+  const b=base.slice(),v=b[l.path[0]],own2={slow:1.9,mid:1.4,fast:1};show=b;render();
+  for(let i=1;i<l.path.length;i++){await nap(i===1?330:430,own2);if(stop()){show=null;return}show=show.slice();show[l.path[i-1]]=0;show[l.path[i]]=v;if(l.caps[i-1]!=null)show[l.caps[i-1]]=0;if(i<l.path.length-1)SFX.hit();else after(l);render()}
+  await nap(420,own2);if(!stop())show=null;
+}
+// against the computer: moves the game on until the player has to decide. A new run stops the older one
+async function go(){
+  const me=++run,stop=()=>me!==run||!$('modal').hidden;show=null;
+  if(N||!S){render();return}
+  for(;;){
+    render();keep();if(stop())return;
+    if(S.phase==='over'){await nap(900,{slow:1.5});if(stop())return;return endHand()}
+    if(S.turn===0)return;
+    await nap(750);if(stop())return;const base=S.b.slice();autoMove(S,cfg.level);note='';keep();
+    await playback(base,S.last,stop);if(stop()){show=null;return}if(S.phase!=='over')SFX.turn();
+  }
+}
+const lost=()=>{note='No connection right now. Trying again…';render()};
+function send(m){ // a whole move of this player
+  if(!myMove())return;const p=m.path.slice();
+  if(N){if(!tell({t:'move',m:N.me?p.map(q=>63-q):p,turnId:N.turnId})){path=[];sel=-1;return lost()}sent=true;note='';path=p;sel=p[0];tip=null;render();return}
+  back.push(JSON.stringify(S));const jumped=path.length;play(S,p);calm();after(S.last);if(p.length>jumped+1&&jumped<p.length-1)keep();go();
+}
+$('undoBtn').onclick=()=>{if(N||!S||!myMove())return;if(path.length>1){calm();SFX.put();return render()}if(!back.length)return;S=JSON.parse(back.pop());calm();note='The last move was taken back.';SFX.put();keep();render()};
+$('hintBtn').onclick=()=>{if(!myMove())return;path=[];const m=choose(S,'hard');if(!m)return;sel=m.path[0];path=[sel];tip=m;note='The marked move is a good choice.';render()};
+function tap(q){
+  if(!myMove())return false;const to=goals();
+  if(path.length&&q in to&&(q!==sel||path.length>1)){
+    const o=open(),n=path.length,whole=o.filter(m=>m.path[m.path.length-1]===q),step=o.filter(m=>m.path[n]===q);
+    if(step.length){const m=step.find(m=>m.path.length===n+1);if(m){send(m);return true}path.push(q);tip=null;note='';SFX.hit();render();return true}
+    send(whole[0]);return true;
+  }
+  if(path.length>1){note='';render();return false} // a capture that has begun has to be finished or taken back
+  const own0=S.b[q]>0,can=moves(S).some(m=>m.path[0]===q);tip=null;
+  if(can&&q!==sel){sel=q;path=[q];note='';render();return true}
+  if(own0&&!can){note=moves(S)[0].caps.length?'':'That checker cannot move now.';SFX.none()}else note='';
+  sel=-1;path=[];render();return false;
+}
+const P0=$('pts');
+P0.addEventListener('click',e=>{const b=e.target.closest('.sq');if(b&&!(drag&&drag.was))tap(+b.dataset.i);drag=null});
+P0.addEventListener('pointerdown',e=>{const b=e.target.closest('.sq'),q=b?+b.dataset.i:-1;drag=b&&e.button===0&&myMove()&&(path.length>1?q===path[path.length-1]:moves(S).some(m=>m.path[0]===q))?{q,x:e.clientX,y:e.clientY,id:e.pointerId,on:false}:null});
+addEventListener('pointermove',e=>{
+  if(!drag||drag.was||e.pointerId!==drag.id)return;
+  if(!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9){if(!myMove()){drag=null;return}drag.on=true;if(path.length<2){sel=drag.q;path=[sel];tip=null;note=''}const g=drag.g=document.createElement('div');g.style.cssText=`position:fixed;left:0;top:0;width:${unit*1.05}px;pointer-events:none;z-index:60;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))`;g.innerHTML=manSVG(color(0),Math.abs(S.b[path[0]])===2);document.body.append(g);render()}
+  if(drag.on)drag.g.style.translate=`calc(${e.clientX}px - 50%) calc(${e.clientY}px - 55%)`;
+});
+function drop(e,ok){
+  if(!drag||e.pointerId!==drag.id||!drag.on)return;const d=drag;drag={was:true};d.g.remove();setTimeout(()=>{if(drag&&drag.was)drag=null},0);
+  // a drop beside the right square still counts when it is close
+  const r=$('field').getBoundingClientRect(),x=(e.clientX-r.x)/unit,y=(e.clientY-r.y)/unit,w=ok&&myMove()?Object.keys(goals()).map(Number):[];let best=1.05,to=-1;
+  for(const q of w){const f=Math.hypot(colOf(q)+.5-x,(q>>3)+.5-y);if(f<best){best=f;to=q}}
+  if(to>=0)tap(to);else render();
+}
+addEventListener('pointerup',e=>drop(e,true));addEventListener('pointercancel',e=>drop(e,false));
+$('backBtn').onclick=()=>{if(tell({t:'back'})){N.players[0].away=false;note='Welcome back.';render()}else lost()};
+
+/* ---------- menu, rooms, end of a game ---------- */
+const seg=(k,o,v0=cfg[k],q='k')=>`<div class="seg">${o.map(([v,x])=>`<button type="button" data-${q}="${k}" data-v="${v}" aria-pressed="${String(v0)===String(v)}">${x}</button>`).join('')}</div>`;
+const btn=(a,x,c='alt')=>`<button type="button" data-a="${a}" class="${c}">${x}</button>`;
+const homeBtn=()=>canOnline?'<a class="homeBtn" href="/ro/">Home</a>':'';
+const errBox=()=>netErr?`<p class="err" role="alert">${esc(netErr)}</p>`:'';
+const LEVELS=[['easy','Easy'],['normal','Normal'],['hard','Hard']];
+const modes=(v0=cfg.kings,q='k')=>`<div class="pick">${[['short','Classic kings','Kings move one square at a time.'],['fly','Flying kings','Kings move as far as they like.']].map(([v,h,x])=>`<button type="button" data-${q}="${q==='k'?'kings':'mode'}" data-v="${v}" aria-pressed="${v0===v}"><b>${h}</b><span>${x}</span></button>`).join('')}</div>`;
+const LANGS='<div class="fxlang"></div>';
+const VIEWS={
+  menu(){
+    const act=S&&S.phase!=='over';
+    return `<div class="top"><h2>Checkers</h2>${homeBtn()}</div>${LANGS}<p>Capture all checkers of the other player, or leave them no move.</p>`+(N?`<h3>Online game</h3><p>You are still connected to the others.</p><div class="row">${btn('back','Back to the game','go')}${btn('leave','Leave the game')}</div>`
+:`${act?`<div class="row">${btn('back','Resume game','go')}</div>`:''}
+<h3>Choose a game</h3>${modes()}
+<h3>Play the computer</h3><div class="lbl">Computer skill</div>${seg('level',LEVELS)}
+<div class="lbl">Computer speed</div>${seg('pace',[['slow','Relaxed'],['mid','Normal'],['fast','Quick']])}<p>Tap the table whenever you want to move on sooner.</p>
+<div class="lbl">Who starts</div>${seg('side',[['turns','Take turns'],['me','You'],['other','Computer']])}<p>Whoever starts plays the dark checkers.</p>
+<div class="row">${btn('new',act?'New game':'Start game',act?'alt':'go')}</div>
+${canOnline?`<h3>Play other people</h3><p>Find a game in seconds, or invite a friend.</p><div class="row">${btn('online','Play online','go')}</div>`:''}`)+`
+<h3>Settings</h3><div class="row"><button type="button" class="panelBtn" data-panel><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.800"/><circle cx="9" cy="17" r="2.800"/></svg><span>Display &amp; Audio</span></button></div>
+<div class="row">${btn('help','How to play')}</div>${cfg.games?`<p style="margin-top:16px">Games won: ${cfg.wins} of ${cfg.games}</p>`:''}
+<p class="foot"><a href="/ro/ghiduri/dame-reguli/" data-en="/guides/checkers-rules/" data-ro="/ro/ghiduri/dame-reguli/">Regulile jocului de dame</a> <a href="/ro/">Fuxi Games</a> <a href="/ro/confidentialitate/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`;
+  },
+  help:()=>`<div class="top"><h2>How to play</h2></div><ul>
+<li>Your checkers start at the bottom and move one square diagonally forward, always on the brown squares.</li>
+<li>Capture by jumping over a checker of the other player onto the free square behind it. If you can jump again from there, go on with the same checker.</li>
+<li>If you can capture, you have to. With several captures to choose from, you decide.</li>
+<li>A checker that reaches the last row becomes a king and wears a crown. If it gets there by a capture, its move ends there.</li>
+<li>Kings move and capture forward and backward.</li>
+<li>You win when the other player has no checkers left or cannot move.</li>
+<li>It is a draw when the same position comes up three times, or after 40 moves each without a capture or a move of an ordinary checker.</li></ul>
+<div class="figs" aria-hidden="true">${manSVG('dark')}${manSVG('light')}${manSVG('dark',1)}${manSVG('light',1)}</div>
+<h3>Flying kings</h3><p>With this option, kings move any number of free squares along a diagonal. They also capture from a distance and land on any free square behind the captured checker.</p>
+<p>To move, tap a checker and then a glowing place, or drag it.</p>
+<div class="row">${btn('shut',S||N?'Back to the game':'Back','go')}</div>
+<p class="foot"><a href="/ro/ghiduri/dame-reguli/" data-en="/guides/checkers-rules/" data-ro="/ro/ghiduri/dame-reguli/">Regulile jocului de dame</a> <a href="/ro/">Fuxi Games</a> <a href="/ro/confidentialitate/" data-en="/privacy/" data-ro="/ro/confidentialitate/">Privacy</a></p>`,
+  online:()=>`<div class="top"><h2>Play online</h2>${homeBtn()}</div>${errBox()}${modes()}<h3>Quick match</h3><p>We look for another player for 25 seconds. If nobody is free, you play the computer.</p>
+<div class="row">${btn('quick','Find a game','go')}</div><h3>Play with a friend</h3><p>Create a room and send the link to a friend, or join with a 4-letter code.</p><div class="row">${btn('create','Create a room')}</div>
+<div class="lbl"><label for="codeIn">Room code</label></div><div class="row" style="margin-top:0"><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(codeIn)}" placeholder="ABCD" translate="no">${btn('join','Join')}</div>
+<div class="row">${btn('menu','Back')}</div>`,
+  search:()=>`<h2>Looking for players around the world…</h2><fx-globe></fx-globe><p>If nobody joins within 25 seconds, you play the computer.</p><div class="row">${btn('skipfind','Play the computer now')}${btn('stop','Cancel')}</div>`,
+  room(){
+    if(!N)return VIEWS.online();
+    if(!N.seen||N.lost)return `<h2>Room ${N.code}</h2><p>${N.lost?'Connection lost. Reconnecting…':'Connecting…'}</p><div class="row">${btn('leave','Cancel')}</div>`;
+    if(N.quick)return '<h2>Players found</h2><p>Setting up the board…</p>';
+    const ps=[...N.players].sort((a,b)=>a.seat-b.seat),kind=p=>p.seat===N.host?'host':p.bot?'computer':p.off?'not connected':'';
+    return `<h2>Room ${N.code}</h2><p>Send the link to your friend, or tell them the code. They join from Play online in Checkers.</p><div class="row">${btn('copy','Copy link')}</div><div id="linkOut"></div>
+<div class="lbl"><label for="nickIn">Your name (friends in this room see it)</label></div><input id="nickIn" maxlength="16" autocomplete="off" spellcheck="false" value="${esc(cfg.nick||'')}" placeholder="Player ${N.me+1}">
+<div class="pairs">${ps.map(p=>`<div>${p.seat!==N.me&&p.name?`<b translate="no">${esc(p.name)}</b>`:`<b>${p.seat===N.me?'You':'Player '+(p.seat+1)}</b>`}${kind(p)?`<br><span>${kind(p)}</span>`:''}</div>`).join('')}</div>
+${N.hostMe?`${modes(N.mode,'o')}<div class="lbl">Turn timer</div>${seg('timer',[30,45,60].map(x=>[x,x===60?'1 min':x+' s']),N.timer,'o')}
+<div class="lbl">Computer skill</div>${seg('diff',LEVELS,N.diff,'o')}`:`<p><b>${N.mode==='fly'?'Flying kings':'Classic kings'}</b></p><p>Waiting for the host to start the game.</p>`}
+<div class="row">${N.hostMe?btn('start','Start game','go'):''}${btn('leave','Leave room')}</div>`;
+  },
+  end(){
+    const r=S.result,nm=NAMES(),w=r.win;
+    const why=r.why==='all'?(w?`${nm[1]} captured your last checker.`:'You captured the last checker.'):r.why==='stuck'?(w?'You cannot move any more.':`${nm[1]} cannot move any more.`):r.why==='again'?'The same position came up three times.':'There were 40 moves each without a capture.';
+    return `<h2>${w<0?'It is a draw':w?esc(`${nm[1]} wins the game`):'You won the game!'}</h2><p>${esc(why)}</p>
+<table><tr><th>Player</th><th>Checkers left</th></tr>${[0,1].map(i=>`<tr><td${i?' translate="no"':''}>${esc(i?FX.say(nm[i]):nm[i])}</td><td>${count(S.b,i)}</td></tr>`).join('')}</table>
+<div class="row">${btn(N?'next':'new','New game','go')}${N?btn('leave','Leave game'):btn('menu','Menu')}${btn('look','See the board')}${homeBtn()}</div>${canOnline?`<p class="foot also"><span>You might also like</span> <a href="/ro/table/" data-en="/backgammon/" data-ro="/ro/table/">Backgammon</a> <a href="/dominoes/">Dominoes</a></p>`:''}`;
+  }
+};
+let fromView='';
+function showView(v){
+  const top=view===v&&!$('modal').hidden?$('card').scrollTop:0,f=document.activeElement,id=f&&['codeIn','nickIn'].includes(f.id)&&{id:f.id,at:f.selectionStart};
+  view=v;$('card').innerHTML=VIEWS[v]();render();$('modal').hidden=false;$('app').inert=true;$('card').scrollTop=top;
+  if(id&&$(id.id)){$(id.id).focus();$(id.id).setSelectionRange(id.at,id.at)}else if(!$('card').contains(document.activeElement))$('card').focus({preventScroll:true});
+}
+function hide(){$('modal').hidden=true;$('app').inert=false;view=''}
+function closeModal(){hide();go()}
+function endHand(){
+  const r=S.result;if(!counted){counted=true;cfg.games++;if(r.win===0)cfg.wins++;if(r.win<0)cfg.draws++;keep()}
+  r.win===0?SFX.win():r.win?SFX[r.win<0?'turn':'lose']():0;showView('end');
+}
+function startLocal(){const first=cfg.side==='me'?0:cfg.side==='other'?1:cfg.next;cfg.next=1-first;S=newGame({fly:cfg.kings==='fly',first});back=[];counted=false;calm();SFX.set();openingText();closeModal()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const{k,v,a,o}=b.dataset,val=v==='true'?true:v==='false'?false:isNaN(v)?v:+v,again=q=>{const x=$('card').querySelector(q);x&&x.focus({preventScroll:true})};
+  if(k){cfg[k]=val;keep();if(k==='mute'&&!val)SFX.put();showView(view);again(`[data-k=${k}][data-v="${v}"]`);return}
+  if(o){tell({t:'opt',[o]:val});return}
+  if(a==='back')N&&N.lobby?showView('room'):S&&S.phase==='over'?showView('end'):closeModal();
+  else if(a==='menu')showView('menu');
+  else if(a==='help')openHelp();
+  else if(a==='shut')fromView==='menu'||!S?showView(N&&N.lobby?'room':'menu'):S.phase==='over'?showView('end'):closeModal();
+  else if(a==='look'){hide();render();$('msg').textContent='Game over.';$('hintBtn').hidden=true;const n=document.createElement('button');n.type='button';n.className='gold';n.textContent='Result';n.id='resBtn';n.onclick=()=>{n.remove();showView('end')};$('resBtn')||$('acts').append(n)}
+  else if(a==='online'){netErr='';showView('online')}
+  else if(a==='quick')quickMatch();
+  else if(a==='stop')stopFinding();
+  else if(a==='skipfind')skipFind();
+  else if(a==='create')createRoom();
+  else if(a==='join'){const c=codeIn.toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4){netErr='Enter the 4-letter room code.';showView('online')}else enterRoom(c)}
+  else if(a==='copy'){const u=`${location.origin}${location.pathname}?room=${N.code}`;Promise.resolve().then(()=>navigator.clipboard.writeText(u)).then(()=>{b.textContent='Link copied'},()=>{$('linkOut').innerHTML=`<p translate="no">${esc(u)}</p>`})}
+  else if(a==='start')tell({t:a});
+  else if(a==='leave')leaveRoom();
+  else if(a==='next')tell({t:'next',round:S.hand});
+  else if(a==='new')startLocal();
+  if(a&&a!=='look'&&$('resBtn'))$('resBtn').remove();
+});
+function openHelp(){fromView=$('modal').hidden?'':view;showView('help')}
+$('card').addEventListener('input',e=>{if(e.target.id==='codeIn')codeIn=e.target.value;else if(e.target.id==='nickIn')cfg.nick=e.target.value});
+$('card').addEventListener('change',e=>{if(e.target.id==='nickIn'){keep();tell({t:'name',name:e.target.value})}});
+$('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='codeIn')$('card').querySelector('[data-a=join]').click()});
+$('menuBtn').onclick=()=>showView('menu');$('helpBtn').onclick=openHelp;
+$('house').onclick=e=>{if(N&&S&&S.phase!=='over'){e.preventDefault();showView('menu')}}; // the menu explains what going away means
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('modal').hidden){if((view==='menu'||view==='help')&&S&&S.phase!=='over')closeModal()}else if(sel>=0){sel=-1;path=[];tip=null;note='';render()}});
+addEventListener('fxlang',()=>{render()});
+let sizeT=0;new ResizeObserver(()=>{cancelAnimationFrame(sizeT);sizeT=requestAnimationFrame(()=>S&&render())}).observe($('table'));addEventListener('resize',()=>S&&render());
+load();render();if(!initOnline()||!N){if(S&&S.phase==='over')showView('end');else showView('menu')}else if(N.quiet){hide();render()}
+</script>
+<script>
+fxPanel({pace:()=>!N,get:k=>cfg[k],set(k,v,by){cfg[k]=v;keep();if(k==='mute'&&!v&&by)SFX.put();if(!$('modal').hidden&&view==='menu')showView(view)}});
+</script>
+<script>
+/* invites: beside "Copy link", the phone's own share menu (where there is one) and WhatsApp. The link is the one "Copy link" makes */
+(()=>{const c=navigator.clipboard;let last='';
+if(c&&c.writeText){const w=c.writeText.bind(c);try{c.writeText=t=>{if(/[?&]room=/.test(t))last=t;return w(t)}}catch(e){}}
+const say=x=>window.FX&&FX.say?FX.say(x):x;
+function link(b,go){last='';b.click();setTimeout(()=>{const o=document.getElementById('linkOut'),m=last||((o&&o.textContent.match(/https?:\S*room=\S+/))||[])[0];if(m)go(m)},0)}
+function add(b){b.dataset.more=1;const text=say('Join my game on Fuxi Games:');
+  const mk=(t,f)=>{const x=document.createElement('button');x.type='button';x.className=b.className;x.textContent=t;x.dataset.more=1;x.addEventListener('click',e=>{e.stopPropagation();link(b,f)});b.after(x)};
+  mk('WhatsApp',u=>{const a='https://wa.me/?text='+encodeURIComponent(text+' '+u);if(!window.open(a,'_blank','noopener'))location.href=a});
+  if(navigator.share)mk(say('Share'),u=>navigator.share({title:document.title,text,url:u}).catch(()=>{}))}
+new MutationObserver(()=>{for(const b of document.querySelectorAll('[data-a=copy]:not([data-more]),[data-act=copy]:not([data-more])'))add(b)}).observe(document.body,{childList:true,subtree:true})})();
+</script>
+<script>
+/* the start menu: "Play other people" first, with a room for friends and WhatsApp right next to "Play online" */
+(()=>{const say=x=>window.FX&&FX.say?FX.say(x):x,sel=a=>document.querySelector(`#card [data-a=${a}],#card [data-act=${a}]`);
+const wait=(f,ms=4000)=>new Promise(r=>{const t0=Date.now(),k=()=>{const v=f();if(v||Date.now()-t0>ms)r(v);else setTimeout(k,80)};k()});
+async function room(){const o=sel('online');if(!o)return;o.click();const fr=await wait(()=>sel('friends')||sel('create'),3000);if(fr&&fr.dataset.a!=='create'&&fr.dataset.act!=='create'){fr.click();(await wait(()=>sel('create'),3000)||{click(){}}).click()}else if(fr)fr.click()}
+function fix(){const o=document.querySelector('#card [data-a=online],#card [data-act=online]');if(!o||o.dataset.top)return;
+  const row=o.parentElement,c=row.parentElement;let h=row.previousElementSibling;const note=h&&h.tagName==='P'?h:null;if(note)h=note.previousElementSibling;
+  if(!h||h.tagName!=='H3')return;o.dataset.top=1;
+  const first=[...c.children].find(e=>e.tagName==='H3');if(first&&first!==h){c.insertBefore(h,first);if(note)c.insertBefore(note,first);c.insertBefore(row,first)}
+  const other=c.querySelector('.row button:not(.go):not(.primary):not([data-top])'),cls=other?other.className:'';
+  const mk=(t,f)=>{const x=document.createElement('button');x.type='button';x.className=cls;x.textContent=t;x.dataset.top=1;x.addEventListener('click',e=>{e.stopPropagation();f()});row.appendChild(x)};
+  mk(say('Play with friends'),room);
+  mk('WhatsApp',async()=>{let w=null;try{w=window.open('about:blank','_blank')}catch(e){}await room();const cp=await wait(()=>sel('copy'),5000);if(!cp){if(w)w.close();return}
+    const wa=[...cp.parentElement.querySelectorAll('button')].find(x=>x.textContent==='WhatsApp');
+    if(w&&wa){const op=window.open;window.open=u=>{w.location=u;return w};try{wa.click()}finally{setTimeout(()=>{window.open=op},50)}}else if(w)w.close()})}
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix()})();
+</script>
+<script>
+/* invites: beside "Copy link", the phone's own share menu (where there is one) and WhatsApp. The link is the one "Copy link" makes */
+(()=>{const c=navigator.clipboard;let last='';
+if(c&&c.writeText){const w=c.writeText.bind(c);try{c.writeText=t=>{if(/[?&]room=/.test(t))last=t;return w(t)}}catch(e){}}
+const say=x=>window.FX&&FX.say?FX.say(x):x;
+function link(b,go){last='';b.click();setTimeout(()=>{const o=document.getElementById('linkOut'),m=last||((o&&o.textContent.match(/https?:\S*room=\S+/))||[])[0];if(m)go(m)},0)}
+function add(b){b.dataset.more=1;const text=say('Join my game on Fuxi Games:');
+  const mk=(t,f)=>{const x=document.createElement('button');x.type='button';x.className=b.className;x.textContent=t;x.dataset.more=1;x.addEventListener('click',e=>{e.stopPropagation();link(b,f)});b.after(x)};
+  mk('WhatsApp',u=>{const a='https://wa.me/?text='+encodeURIComponent(text+' '+u);if(!window.open(a,'_blank','noopener'))location.href=a});
+  if(navigator.share)mk(say('Share'),u=>navigator.share({title:document.title,text,url:u}).catch(()=>{}))}
+new MutationObserver(()=>{for(const b of document.querySelectorAll('[data-a=copy]:not([data-more]),[data-act=copy]:not([data-more])'))add(b)}).observe(document.body,{childList:true,subtree:true})})();
+</script>
+<script>
+/* the start menu: "Play other people" first, with a room for friends and WhatsApp right next to "Play online" */
+(()=>{const say=x=>window.FX&&FX.say?FX.say(x):x,sel=a=>document.querySelector(`#card [data-a=${a}],#card [data-act=${a}]`);
+const wait=(f,ms=4000)=>new Promise(r=>{const t0=Date.now(),k=()=>{const v=f();if(v||Date.now()-t0>ms)r(v);else setTimeout(k,80)};k()});
+async function room(){const o=sel('online');if(!o)return;o.click();const fr=await wait(()=>sel('friends')||sel('create'),3000);if(fr&&fr.dataset.a!=='create'&&fr.dataset.act!=='create'){fr.click();(await wait(()=>sel('create'),3000)||{click(){}}).click()}else if(fr)fr.click()}
+function fix(){const o=document.querySelector('#card [data-a=online],#card [data-act=online]');if(!o||o.dataset.top)return;
+  const row=o.parentElement,c=row.parentElement;let h=row.previousElementSibling;const note=h&&h.tagName==='P'?h:null;if(note)h=note.previousElementSibling;
+  if(!h||h.tagName!=='H3')return;o.dataset.top=1;
+  const first=[...c.children].find(e=>e.tagName==='H3');if(first&&first!==h){c.insertBefore(h,first);if(note)c.insertBefore(note,first);c.insertBefore(row,first)}
+  const other=c.querySelector('.row button:not(.go):not(.primary):not([data-top])'),cls=other?other.className:'';
+  const mk=(t,f)=>{const x=document.createElement('button');x.type='button';x.className=cls;x.textContent=t;x.dataset.top=1;x.addEventListener('click',e=>{e.stopPropagation();f()});row.appendChild(x)};
+  mk(say('Play with friends'),room);
+  mk('WhatsApp',async()=>{let w=null;try{w=window.open('about:blank','_blank')}catch(e){}await room();const cp=await wait(()=>sel('copy'),5000);if(!cp){if(w)w.close();return}
+    const wa=[...cp.parentElement.querySelectorAll('button')].find(x=>x.textContent==='WhatsApp');
+    if(w&&wa){const op=window.open;window.open=u=>{w.location=u;return w};try{wa.click()}finally{setTimeout(()=>{window.open=op},50)}}else if(w)w.close()})}
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix()})();
+</script>
+<style>
+#about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
+#about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
+#about h3{margin:14px 0 4px;font-size:18px}#about .facts{font-weight:700}
+#more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
+</style>
+<section id="about" translate="no"><div lang="ro"><h2>Despre Dame</h2><p class="facts">Jucători: 2 · Gratuit · Fără cont</p><p>Damele sunt jocul de tablă pe care îl înveți în cinci minute și îl joci o viață: muți piesele pe diagonală, sari peste piesele adversarului ca să le iei și încerci să ajungi la capătul tablei, unde piesa devine damă și poate merge și înapoi. Frumusețea jocului stă în capcanele simple — o piesă oferită la timp poate deschide o săritură dublă, iar o mutare grăbită poate pierde partida. Este liniștit, clar și surprinzător de adânc.</p><p>Aici joci dame în doi, cu piese mari, bine deosebite prin culoare, ușor de urmărit și pe telefon. Poți juca împotriva calculatorului, poți invita un prieten cu un link sau poți căuta un adversar online; dacă nu vine nimeni, după o scurtă așteptare cu globul învârtindu-se, calculatorul ia locul liber și partida începe. Fără cont, fără instalare, direct în browser.</p><p>Masa este calmă: fără reclame, fără grabă, cu sunet care se poate opri și mărime care se reglează. Regulile complete și sfaturile de strategie sunt în română, pentru începători și pentru cei care vor să joace mai isteț. Gratuit, pe telefon sau pe ecran mare, oricând ai zece minute libere.</p><p>Damele sunt și o bună primă tablă pentru copii și bunici deopotrivă: reguli puține, piese mari, mutări clare. O partidă cu calculatorul durează câteva minute și învață răbdarea; una cu un prieten, prin linkul de invitație, aduce revanșa și glumele de la masa adevărată. Iar când devii bun, sfaturile de strategie în română îți arată cum se construiește o capcană și cum se apără o damă.</p><h2>Regulile pe scurt</h2><p>Muți un pătrat în față, pe diagonală, și capturezi sărind peste piesele celuilalt. Dacă poți captura, ești obligat. O piesă ajunsă pe ultimul rând devine damă și poate merge și înapoi. Câștigi când celălalt nu mai are piese sau mutări.</p><h2>Întrebări frecvente</h2><h3>Pot juca dame singur?</h3><p>Da, împotriva calculatorului, fără cont.</p><h3>Cum joc cu un prieten?</h3><p>Îi trimiți linkul de invitație și jucați imediat, fiecare de pe dispozitivul lui.</p><h3>Piesele se văd bine pe telefon?</h3><p>Da, sunt mari și clare, iar mărimea se poate regla din setări.</p><h2>Mai departe</h2><p><a href="/ro/table/">Joacă table online</a><a href="/reversi/">Joacă reversi online</a><a href="/nine-mens-morris/">Joacă țintar online</a><a href="/ro/ghiduri/dame-reguli/">Regulile jocului de dame</a><a href="/ro/ghiduri/dame-strategie/">Sfaturi de strategie la dame</a><a lang="en" href="/checkers/" hreflang="en">English</a></p></div></section>
+<nav translate="no" id="more" aria-label="Mai multe jocuri"><p class="crumb"><a href="/ro/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Tessera</span></p><h2>Alte jocuri gratuite pe Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/ro/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/ro/cruce/">Cruce</a><a href="/dominoes/">Domino</a><a href="/ro/table/">Table</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/ro/septica/">Șeptică</a><a href="/ro/dame/">Dame</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/rentz/">Rentz</a><a href="/ro/canasta/">Canasta</a><a href="/reversi/">Reversi</a><a href="/ro/nu-te-supara-frate/">Nu te supăra, frate!</a><a href="/gin-rummy/">Gin Rummy</a><a href="/five-in-a-row/">Cinci în linie</a><a href="/nine-mens-morris/">Țintar</a><a href="/macao/">Macao</a><a href="/tabinet/">Tabinet</a><a href="/bramble-walk/">Bramble Walk</a><a href="/paddle-duel/">Paddle Duel</a><a href="/lantern-moon/">Lantern Moon</a><a href="/firefly-lob/">Firefly Lob</a><a href="/solitaire/">Solitaire</a><a href="/#games">Toate jocurile</a></p></nav>
+<script>{const a=['about','more'].map(i=>document.getElementById(i)),c=document.getElementById('card'),f=()=>{const m=c.querySelector('[data-k=kings]');for(const e of a){e.hidden=!m;if(m&&e.parentNode!==c)c.append(e)}};f();new MutationObserver(f).observe(c,{childList:true})}</script>
+<script>
+/* invites: beside "Copy link", the phone's own share menu (where there is one) and WhatsApp. The link is the one "Copy link" makes */
+(()=>{const c=navigator.clipboard;let last='';
+if(c&&c.writeText){const w=c.writeText.bind(c);try{c.writeText=t=>{if(/[?&]room=/.test(t))last=t;return w(t)}}catch(e){}}
+const say=x=>window.FX&&FX.say?FX.say(x):x;
+function link(b,go){last='';b.click();setTimeout(()=>{const o=document.getElementById('linkOut'),m=last||((o&&o.textContent.match(/https?:\S*room=\S+/))||[])[0];if(m)go(m)},0)}
+function add(b){b.dataset.more=1;const text=say('Join my game on Fuxi Games:');
+  const mk=(t,f)=>{const x=document.createElement('button');x.type='button';x.className=b.className;x.textContent=t;x.dataset.more=1;x.addEventListener('click',e=>{e.stopPropagation();link(b,f)});b.after(x)};
+  mk('WhatsApp',u=>{const a='https://wa.me/?text='+encodeURIComponent(text+' '+u);if(!window.open(a,'_blank','noopener'))location.href=a});
+  if(navigator.share)mk(say('Share'),u=>navigator.share({title:document.title,text,url:u}).catch(()=>{}))}
+new MutationObserver(()=>{for(const b of document.querySelectorAll('[data-a=copy]:not([data-more]),[data-act=copy]:not([data-more])'))add(b)}).observe(document.body,{childList:true,subtree:true})})();
+</script>
+<script>
+/* the start menu: "Play other people" first, with a room for friends and WhatsApp right next to "Play online" */
+(()=>{const say=x=>window.FX&&FX.say?FX.say(x):x,sel=a=>document.querySelector(`#card [data-a=${a}],#card [data-act=${a}]`);
+const wait=(f,ms=4000)=>new Promise(r=>{const t0=Date.now(),k=()=>{const v=f();if(v||Date.now()-t0>ms)r(v);else setTimeout(k,80)};k()});
+async function room(){const o=sel('online');if(!o)return;o.click();const fr=await wait(()=>sel('friends')||sel('create'),3000);if(fr&&fr.dataset.a!=='create'&&fr.dataset.act!=='create'){fr.click();(await wait(()=>sel('create'),3000)||{click(){}}).click()}else if(fr)fr.click()}
+function fix(){const o=document.querySelector('#card [data-a=online],#card [data-act=online]');if(!o||o.dataset.top)return;
+  const row=o.parentElement,c=row.parentElement;let h=row.previousElementSibling;const note=h&&h.tagName==='P'?h:null;if(note)h=note.previousElementSibling;
+  if(!h||h.tagName!=='H3')return;o.dataset.top=1;
+  const first=[...c.children].find(e=>e.tagName==='H3');if(first&&first!==h){c.insertBefore(h,first);if(note)c.insertBefore(note,first);c.insertBefore(row,first)}
+  const other=c.querySelector('.row button:not(.go):not(.primary):not([data-top])'),cls=other?other.className:'';
+  const mk=(t,f)=>{const x=document.createElement('button');x.type='button';x.className=cls;x.textContent=t;x.dataset.top=1;x.addEventListener('click',e=>{e.stopPropagation();f()});row.appendChild(x)};
+  mk(say('Play with friends'),room);
+  mk('WhatsApp',async()=>{let w=null;try{w=window.open('about:blank','_blank')}catch(e){}await room();const cp=await wait(()=>sel('copy'),5000);if(!cp){if(w)w.close();return}
+    const wa=[...cp.parentElement.querySelectorAll('button')].find(x=>x.textContent==='WhatsApp');
+    if(w&&wa){const op=window.open;window.open=u=>{w.location=u;return w};try{wa.click()}finally{setTimeout(()=>{window.open=op},50)}}else if(w)w.close()})}
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix()})();
+</script>
+</body>
+</html>
