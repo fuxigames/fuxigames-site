@@ -1,5 +1,5 @@
-// Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera, Cruce, Dominoes, Backgammon, Hearts, Cribbage, Șeptică, Checkers, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Reversi, Nine Men's Morris, Five in a Row and Gin Rummy.
-// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce), dominoes/rules.js (Dominoes), backgammon/rules.js (Backgammon), hearts/rules.js (Hearts), cribbage/rules.js (Cribbage), septica/rules.js (Șeptică), checkers/rules.js (Checkers), spades/rules.js (Spades), whist/rules.js (Whist), canasta/rules.js (Canasta), macao/rules.js (Macao), tabinet/rules.js (Tabinet), rentz/rules.js (Rentz), reversi/rules.js (Reversi), morris/rules.js (Nine Men's Morris) five-in-a-row/rules.js with fiverow/game.js (Five in a Row) and gin-rummy/rules.js with ginrummy/game.js (Gin Rummy). Edit those, not the built copy.
+// Fuxi Games server for Cloudflare: serves the website and runs online games of Tessera, Cruce, Dominoes, Backgammon, Hearts, Cribbage, Șeptică, Checkers, Spades, Whist, Canasta, Macao, Tabinet, Rentz, Reversi, Nine Men's Morris, Five in a Row, Gin Rummy and Nu te supăra, frate!
+// Made by build-site.py from online/server.js and the rules in index.html (Classic), remi/rules.js (Remi), cruce/rules.js (Cruce), dominoes/rules.js (Dominoes), backgammon/rules.js (Backgammon), hearts/rules.js (Hearts), cribbage/rules.js (Cribbage), septica/rules.js (Șeptică), checkers/rules.js (Checkers), spades/rules.js (Spades), whist/rules.js (Whist), canasta/rules.js (Canasta), macao/rules.js (Macao), tabinet/rules.js (Tabinet), rentz/rules.js (Rentz), reversi/rules.js (Reversi), morris/rules.js (Nine Men's Morris) five-in-a-row/rules.js with fiverow/game.js (Five in a Row) gin-rummy/rules.js with ginrummy/game.js (Gin Rummy) and nu-te-supara/rules.js with ntsgame/game.js (Nu te supăra, frate!). Edit those, not the built copy.
 import {DurableObject} from 'cloudflare:workers';
 
 const WAIT=25000;           // quick match: the longest anyone waits for other players (4 seconds in the tests)
@@ -3710,21 +3710,324 @@ function autoMove(S,level){
 }
 return{use:f=>{rnd=f},NAMES:BOTS,newGame,nextHand,draw,discard,autoMove};
 })();
+/* ---------- Nu te supăra, frate!: Milo's rules, unchanged. Nothing is hidden; the server rolls the die ---------- */
+const NTS=(()=>{
+const module={exports:{}};
+/* Nu te supăra, frate! — pure rules engine + computer player.
+   Runs in the browser (window.NuTeSuparaRules) and on the server
+   (module.exports). No DOM, no timers, no storage.
+   Dice randomness is injected: pass an rng() returning [0,1) to
+   rollDice/chooseMove, or use makeRng(seed) for a seeded stream.
+   The server must supply its own authoritative rng for online play.
+
+   Board model
+   - 4 colours, 4 pawns each. Pawn progress: -1 yard, 0 start square,
+     0..51 around the 52-square track, 52..56 home column, 57 finished.
+   - Exact roll needed to finish (57); overshoot cannot move that pawn.
+   - Rolling a six gives another roll (no three-six penalty: calm
+     family rules). Entering a pawn from the yard needs a six.
+   - Landing on a single opponent pawn on a non-safe square captures
+     it back to its yard. Start squares and star squares are safe.
+   - Two or more pawns of one colour on a square cannot be captured
+     (a friendly stack is safe) and never block passing, so the game
+     keeps flowing. Documented casual variant; easy to change here.
+*/
+(function (global) {
+  'use strict';
+
+  var TRACK_LENGTH = 52;
+  var HOME_START = 52;      // first home-column progress
+  var FINISH = 57;          // exact progress to finish a pawn
+  var PAWNS_PER_PLAYER = 4;
+  var START_INDEX = [0, 13, 26, 39];           // track index per colour
+  var SAFE_INDEX = [0, 8, 13, 21, 26, 34, 39, 47]; // starts + stars
+  var COLOURS = ['red', 'green', 'yellow', 'blue'];
+  var SYMBOLS = ['●', '▲', '■', '◆']; // shape per colour, not colour alone
+  var DEFAULT_NAMES = ['You', 'Mira', 'Otto', 'Nora'];
+  var DEFAULT_TYPES = ['human', 'computer', 'computer', 'computer'];
+
+  function makeRng(seed) {
+    var a = (seed >>> 0) || 1;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function clone(state) { return JSON.parse(JSON.stringify(state)); }
+
+  /* seats: array of 4 entries, each 'human' | 'computer' | 'off'
+     (or {type, name}). At least two active seats. */
+  function createGame(seats) {
+    var players = [];
+    for (var i = 0; i < 4; i++) {
+      var s = seats && seats[i];
+      var type = !s ? DEFAULT_TYPES[i] : (typeof s === 'string' ? s : s.type || DEFAULT_TYPES[i]);
+      var name = (s && typeof s === 'object' && s.name) || DEFAULT_NAMES[i];
+      players.push({
+        colour: COLOURS[i], symbol: SYMBOLS[i], name: name, type: type,
+        active: type !== 'off',
+        pawns: [-1, -1, -1, -1]
+      });
+    }
+    var active = players.filter(function (p) { return p.active; }).length;
+    if (active < 2) throw new Error('At least two players are needed.');
+    var first = players.findIndex(function (p) { return p.active; });
+    return {
+      players: players, turn: first, phase: 'roll', dice: null,
+      winner: null, rankings: null, rollCount: 0, lastEvent: null
+    };
+  }
+
+  function trackIndex(colourIdx, progress) {
+    if (progress < 0 || progress > 51) return null;
+    return (START_INDEX[colourIdx] + progress) % TRACK_LENGTH;
+  }
+  function isSafeTrack(idx) { return SAFE_INDEX.indexOf(idx) !== -1; }
+
+  /* Pawns of other active players sharing a track square. */
+  function occupants(state, idx, exceptColour) {
+    var out = [];
+    state.players.forEach(function (p, ci) {
+      if (!p.active || ci === exceptColour) return;
+      p.pawns.forEach(function (prog, pi) {
+        if (trackIndex(ci, prog) === idx) out.push({ colour: ci, pawn: pi });
+      });
+    });
+    return out;
+  }
+
+  /* Legal pawn indexes for the player to move with the given roll. */
+  function legalMoves(state, roll) {
+    if (state.phase === 'over') return [];
+    var p = state.players[state.turn];
+    var moves = [];
+    p.pawns.forEach(function (prog, pi) {
+      if (prog === FINISH) return;
+      if (prog === -1) { if (roll === 6) moves.push(pi); return; }
+      if (prog + roll <= FINISH) moves.push(pi);
+    });
+    return moves;
+  }
+
+  function nextTurn(state) {
+    do { state.turn = (state.turn + 1) % 4; }
+    while (!state.players[state.turn].active);
+  }
+
+  function progressScore(player) {
+    return player.pawns.reduce(function (sum, prog) {
+      return sum + (prog === -1 ? 0 : prog + 1);
+    }, 0);
+  }
+  function pawnsHome(player) {
+    return player.pawns.filter(function (p) { return p === FINISH; }).length;
+  }
+  function computeRankings(state) {
+    return state.players.map(function (p, i) { return i; })
+      .filter(function (i) { return state.players[i].active; })
+      .sort(function (a, b) {
+        var pa = state.players[a], pb = state.players[b];
+        return (pawnsHome(pb) - pawnsHome(pa)) ||
+               (progressScore(pb) - progressScore(pa));
+      });
+  }
+
+  /* Roll the die for the player to move. rng: () => [0,1).
+     Returns {state, roll, moves, events}. If no pawn can move the
+     turn passes (a six still grants another roll). */
+  function rollDice(stateIn, rng) {
+    if (stateIn.phase !== 'roll') throw new Error('It is not time to roll.');
+    var state = clone(stateIn);
+    var roll = 1 + Math.floor((rng || Math.random)() * 6);
+    state.dice = roll; state.rollCount++;
+    var moves = legalMoves(state, roll);
+    var events = [{ type: 'roll', colour: state.turn, roll: roll }];
+    if (moves.length === 0) {
+      events.push({ type: 'no-move', colour: state.turn, roll: roll });
+      state.dice = null;
+      if (roll !== 6) nextTurn(state);
+      state.phase = 'roll';
+    } else {
+      state.phase = 'move';
+    }
+    state.lastEvent = events[events.length - 1];
+    return { state: state, roll: roll, moves: moves, events: events };
+  }
+
+  /* Move one pawn of the player to move by state.dice.
+     Returns {state, events}; events describe enter/move/capture/
+     finish-pawn/win/extra-roll so the UI can animate and announce. */
+  function applyMove(stateIn, pawnIdx) {
+    if (stateIn.phase !== 'move') throw new Error('It is not time to move.');
+    var roll = stateIn.dice;
+    if (legalMoves(stateIn, roll).indexOf(pawnIdx) === -1) {
+      throw new Error('That pawn cannot move.');
+    }
+    var state = clone(stateIn);
+    var colour = state.turn;
+    var player = state.players[colour];
+    var from = player.pawns[pawnIdx];
+    var to = from === -1 ? 0 : from + roll;
+    player.pawns[pawnIdx] = to;
+    var events = [{
+      type: from === -1 ? 'enter' : 'move',
+      colour: colour, pawn: pawnIdx, from: from, to: to, roll: roll
+    }];
+
+    var idx = trackIndex(colour, to);
+    if (idx !== null && !isSafeTrack(idx)) {
+      var byColour = {};
+      occupants(state, idx, colour).forEach(function (o) {
+        (byColour[o.colour] = byColour[o.colour] || []).push(o.pawn);
+      });
+      Object.keys(byColour).forEach(function (c) {
+        if (byColour[c].length === 1) { // a stack of 2+ is safe
+          var victim = byColour[c][0];
+          state.players[c].pawns[victim] = -1;
+          events.push({ type: 'capture', colour: colour, pawn: pawnIdx,
+                        victimColour: Number(c), victimPawn: victim });
+        }
+      });
+    }
+    if (to === FINISH) {
+      events.push({ type: 'finish-pawn', colour: colour, pawn: pawnIdx,
+                    home: pawnsHome(player) });
+    }
+    state.dice = null;
+    if (pawnsHome(player) === PAWNS_PER_PLAYER) {
+      state.phase = 'over'; state.winner = colour;
+      state.rankings = computeRankings(state);
+      events.push({ type: 'win', colour: colour });
+    } else if (roll === 6) {
+      state.phase = 'roll';
+      events.push({ type: 'extra-roll', colour: colour });
+    } else {
+      nextTurn(state);
+      state.phase = 'roll';
+    }
+    state.lastEvent = events[events.length - 1];
+    return { state: state, events: events };
+  }
+
+  /* ---- computer player ------------------------------------------- */
+  function dangerAt(state, colour, idx) {
+    // An opponent 1..6 squares behind on the track could capture.
+    if (idx === null || isSafeTrack(idx)) return false;
+    for (var d = 1; d <= 6; d++) {
+      var behind = (idx - d + TRACK_LENGTH) % TRACK_LENGTH;
+      var occ = occupants(state, behind, colour);
+      if (occ.length) return true;
+    }
+    return false;
+  }
+
+  function scoreMove(state, pawnIdx, roll, rand) {
+    var colour = state.turn;
+    var player = state.players[colour];
+    var from = player.pawns[pawnIdx];
+    var to = from === -1 ? 0 : from + roll;
+    var score = (rand || Math.random)() * 4; // vary games a little
+    if (from === -1) score += 60;                    // enter a pawn
+    if (to === FINISH) score += 90;                  // finish a pawn
+    else if (to >= HOME_START) score += 45;          // reach home column
+    score += to * 0.35;                              // general progress
+    var idx = trackIndex(colour, to);
+    if (idx !== null) {
+      if (isSafeTrack(idx)) score += 25;             // land on safety
+      if (!isSafeTrack(idx)) {
+        var byColour = {};
+        occupants(state, idx, colour).forEach(function (o) {
+          byColour[o.colour] = (byColour[o.colour] || 0) + 1;
+        });
+        Object.keys(byColour).forEach(function (c) {
+          if (byColour[c] === 1) {
+            score += 40 + state.players[c].pawns.reduce(function (m, p) {
+              return Math.max(m, p);
+            }, 0) * 0.2;                            // capture, prefer advanced victims
+          }
+        });
+      }
+      // Stacking with a friend makes both safe.
+      var friends = player.pawns.filter(function (p, i) {
+        return i !== pawnIdx && trackIndex(colour, p) === idx;
+      }).length;
+      if (friends) score += 18;
+      if (dangerAt(state, colour, idx)) score -= 22; // avoid landing in danger
+    }
+    var fromIdx = trackIndex(colour, from);
+    if (fromIdx !== null && dangerAt(state, colour, fromIdx)) score += 26; // escape
+    return score;
+  }
+
+  /* Choose a pawn index for the player to move (phase 'move').
+     rng optional, used only for tie-breaking jitter. */
+  function chooseMove(state, rng) {
+    var moves = legalMoves(state, state.dice);
+    if (!moves.length) return null;
+    var rand = rng || Math.random;
+    var best = moves[0], bestScore = -Infinity;
+    moves.forEach(function (pi) {
+      var s = scoreMove(state, pi, state.dice, rand) + rand() * 2;
+      if (s > bestScore) { bestScore = s; best = pi; }
+    });
+    return best;
+  }
+
+  var api = {
+    TRACK_LENGTH: TRACK_LENGTH, HOME_START: HOME_START, FINISH: FINISH,
+    PAWNS_PER_PLAYER: PAWNS_PER_PLAYER, START_INDEX: START_INDEX,
+    SAFE_INDEX: SAFE_INDEX, COLOURS: COLOURS, SYMBOLS: SYMBOLS,
+    DEFAULT_NAMES: DEFAULT_NAMES,
+    makeRng: makeRng, createGame: createGame, legalMoves: legalMoves,
+    rollDice: rollDice, applyMove: applyMove, chooseMove: chooseMove,
+    trackIndex: trackIndex, isSafeTrack: isSafeTrack,
+    pawnsHome: pawnsHome, progressScore: progressScore,
+    computeRankings: computeRankings
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.NuTeSuparaRules = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+const NuTeSuparaRules=module.exports;
+/* Nu te supăra, frate! for fuxi.games: the rules and the computer player are Milo's, in nu-te-supara/rules.js, used without changes.
+   This file keeps one game in an object that can be changed in place, as the server and the page expect:
+   S.g is Milo's state, S.die the last roll, S.ev what the last step did, S.step counts the steps. Seats 0 to 3 are red, green, yellow and blue */
+const NTS_PAGE=typeof NuTeSuparaRules!=='undefined',NR=NTS_PAGE?NuTeSuparaRules:module.require('../nu-te-supara/rules.js'); // not a plain require, so that the server bundle does not look for the file
+const BOTS=['Mira','Otto','Nora','Leo'];
+let rnd=Math.random;
+// seats: four of 'human', 'computer' or 'off'
+function newGame({seats=['human','human','human','human'],hand=1}={}){const g=NR.createGame(seats);return{g,phase:g.phase,hand,step:0,die:0,by:-1,ev:[],seats:seats.slice()}}
+function nextHand(S){const n=newGame({seats:S.seats,hand:S.hand+1});return Object.assign(S,n)}
+const sync=S=>{S.phase=S.g.phase;S.step++;return true};
+function roll(S){if(S.g.phase!=='roll')return false;const by=S.g.turn,r=NR.rollDice(S.g,rnd);S.g=r.state;S.die=r.roll;S.by=by;S.ev=r.events;return sync(S)}
+function move(S,p){if(S.g.phase!=='move'||!Number.isInteger(p)||!NR.legalMoves(S.g,S.g.dice).includes(p))return false;const r=NR.applyMove(S.g,p);S.g=r.state;S.ev=r.events;return sync(S)}
+const choose=S=>S.g.phase==='move'?NR.chooseMove(S.g,rnd):-1;
+// one step for the computer. Out of time (no level): the roll and the move together
+function autoMove(S,level){if(S.g.phase==='over')return false;const t=S.g.turn;
+  if(S.g.phase==='roll'){roll(S);if(level||S.g.phase!=='move'||S.g.turn!==t)return true}
+  return S.g.phase==='move'&&move(S,choose(S))}
+const legal=S=>S.g.phase==='move'?NR.legalMoves(S.g,S.g.dice):[];
+const done=S=>S.g.phase==='over';
+return{use:f=>{rnd=f},NAMES:BOTS,newGame,roll,move,autoMove};
+})();
 const COUNTING=9000;        // Cribbage: how long each counted hand stays on the table, unless everybody is ready sooner
 const HOLD=3200;            // how long a finished trick (Cruce) or a roll that cannot be played (Backgammon) stays on the table
 shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 REMI.use(shuffle);CRUCE.use(shuffle);DOMI.use(shuffle);HEARTS.use(shuffle);CRIBB.use(shuffle);SEPT.use(shuffle);SPADE.use(shuffle);WHIST.use(shuffle);MACAO.use(shuffle);TABI.use(shuffle);RENTZ.use(shuffle);
-for(const g of[CHECK,REVE,MORR,FIVE,GIN])g.use(()=>crypto.getRandomValues(new Uint32Array(1))[0]/2**32);
+for(const g of[CHECK,REVE,MORR,FIVE,GIN,NTS])g.use(()=>crypto.getRandomValues(new Uint32Array(1))[0]/2**32);
 // fair dice: numbers that would make some sides more likely are thrown away
 BACK.use(()=>{for(;;){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<252)return 1+x%6}});
 
 const okKey=k=>typeof k==='string'&&/^[a-z0-9]{16,40}$/.test(k);
-const okGame=g=>['remi','cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades','whist','canasta','macao','tabinet','rentz','reversi','nine-mens-morris','five-in-a-row','gin-rummy'].includes(g)?g:'classic';
+const okGame=g=>['remi','cruce','dominoes','backgammon','hearts','cribbage','septica','checkers','spades','whist','canasta','macao','tabinet','rentz','reversi','nine-mens-morris','five-in-a-row','gin-rummy','nu-te-supara'].includes(g)?g:'classic';
 const okMode=m=>m==='block'?m:'draw';
 // Dominoes: the version; Backgammon: the points a match goes to; Checkers: how far kings move
 const kindFor=(g,m)=>g==='backgammon'?([3,5].includes(m)?m:1):g==='checkers'?(m==='fly'?m:'short'):g==='nine-mens-morris'?(m==='short'?m:'fly'):g==='reversi'||g==='five-in-a-row'?'short':okMode(m);
 const pair=g=>['dominoes','backgammon','cribbage','checkers','reversi','nine-mens-morris','five-in-a-row','gin-rummy'].includes(g); // always two players
-const own=g=>g==='cruce'||g==='hearts'||g==='septica'||g==='spades'||g==='whist'||g==='rentz'||g==='canasta'||g==='macao'||g==='tabinet'||pair(g); // games with fixed seats, where free seats belong to the computer
+const own=g=>g==='nu-te-supara'||g==='cruce'||g==='hearts'||g==='septica'||g==='spades'||g==='whist'||g==='rentz'||g==='canasta'||g==='macao'||g==='tabinet'||pair(g); // games with fixed seats, where free seats belong to the computer
 const okTimer=t=>[30,45,60].includes(t)?t:30;
 // seconds for the move that is due. After a missed turn nobody has to wait longer than 30 seconds for the same person
 const limit=st=>{const p=st.players[st.cur],c=st.cr;return!st.lobby&&p&&p.strikes&&!(c&&(c.phase==='pass'||c.phase==='discard'))?Math.min(st.timer,30):st.timer};
@@ -3734,7 +4037,7 @@ const okTiles=a=>Array.isArray(a)&&a.length<=106&&a.every(x=>Number.isInteger(x)
 const isAuto=p=>p.bot||p.away;
 const person=(key,name='')=>({key,name,bot:false,score:0,rack:[],melded:false});
 function addBot(players,game){
-  const name=(game==='cruce'?CRUCE.NAMES:game==='dominoes'?DOMI.NAMES:game==='backgammon'?BACK.NAMES:game==='hearts'?HEARTS.NAMES:game==='cribbage'?CRIBB.NAMES:game==='septica'?SEPT.NAMES:game==='checkers'?CHECK.NAMES:game==='spades'?SPADE.NAMES:game==='whist'?WHIST.NAMES:game==='rentz'?RENTZ.NAMES:game==='canasta'?CANA.NAMES:game==='macao'?MACAO.NAMES:game==='tabinet'?TABI.NAMES:game==='reversi'?REVE.NAMES:game==='five-in-a-row'?FIVE.NAMES:game==='gin-rummy'?GIN.NAMES:game==='nine-mens-morris'?MORR.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
+  const name=(game==='cruce'?CRUCE.NAMES:game==='dominoes'?DOMI.NAMES:game==='backgammon'?BACK.NAMES:game==='hearts'?HEARTS.NAMES:game==='cribbage'?CRIBB.NAMES:game==='septica'?SEPT.NAMES:game==='checkers'?CHECK.NAMES:game==='spades'?SPADE.NAMES:game==='whist'?WHIST.NAMES:game==='rentz'?RENTZ.NAMES:game==='canasta'?CANA.NAMES:game==='macao'?MACAO.NAMES:game==='tabinet'?TABI.NAMES:game==='reversi'?REVE.NAMES:game==='five-in-a-row'?FIVE.NAMES:game==='gin-rummy'?GIN.NAMES:game==='nu-te-supara'?NTS.NAMES:game==='nine-mens-morris'?MORR.NAMES:game==='remi'?REMI.NAMES:BOTS).find(n=>!players.some(p=>p.bot&&p.name===n))||'Computer';
   return{key:null,name,bot:true,score:0,rack:[],melded:false};
 }
 const newRoom=o=>({lobby:true,round:0,turnId:0,table:[],pool:[],cur:0,over:null,recent:[],log:[],timer:30,diff:'normal',emptyAt:Date.now(),...o});
@@ -3818,10 +4121,10 @@ export class Room extends DurableObject{
         off:!p.bot&&!here.has(p.key),rack:i===seat?p.rack:p.rack.length}))}};
   }
   cardView(seat,here){ // only your own cards or tiles, and only the number of all others. Backgammon and Checkers hide nothing
-    const st=this.st,c=st.cr,key=st.game==='dominoes'?'dm':st.game==='backgammon'?'bg':st.game==='hearts'?'ht':st.game==='cribbage'?'cb':st.game==='checkers'?'ck':st.game==='spades'?'sd':st.game==='whist'?'wh':st.game==='rentz'?'rz':st.game==='canasta'?'cn':st.game==='macao'?'mc':st.game==='tabinet'?'tb':st.game==='reversi'?'rv':st.game==='nine-mens-morris'?'ms':st.game==='five-in-a-row'?'fv':st.game==='gin-rummy'?'gn':'cr';
+    const st=this.st,c=st.cr,key=st.game==='dominoes'?'dm':st.game==='backgammon'?'bg':st.game==='hearts'?'ht':st.game==='cribbage'?'cb':st.game==='checkers'?'ck':st.game==='spades'?'sd':st.game==='whist'?'wh':st.game==='rentz'?'rz':st.game==='canasta'?'cn':st.game==='macao'?'mc':st.game==='tabinet'?'tb':st.game==='reversi'?'rv':st.game==='nine-mens-morris'?'ms':st.game==='five-in-a-row'?'fv':st.game==='gin-rummy'?'gn':st.game==='nu-te-supara'?'nt':'cr';
     return{t:'st',you:seat,now:Date.now(),quick:st.quick,s:{lobby:st.lobby,turnId:st.turnId,turnStart:st.turnStart,timer:limit(st),diff:st.diff,seats:st.seats,target:st.target,beat:!!st.beat,mode:st.mode,ready:st.ready||[],
       host:st.players.findIndex(p=>!p.bot),players:st.players.map(p=>({name:p.name,bot:p.bot,away:!!p.away,off:!p.bot&&!here.has(p.key)})),
-      [key]:c?key==='bg'||key==='ck'||key==='rv'||key==='ms'||key==='fv'?c:key==='sd'||key==='wh'||key==='rz'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length)}:key==='cb'?this.cribView(c,seat):key==='mc'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),deck:c.deck.length,pile:{n:c.pile.length,top:c.pile[c.pile.length-1]},drew:c.turn===seat?c.drew:-1}:key==='gn'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length,drawnCard:c.turn===seat||c.drawnFrom==='discard'?c.drawnCard:null}:key==='tb'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),deck:c.deck.length,won:c.won.map(w=>w.length)}:key==='cn'?{...c,back:null,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length,pile:{n:c.pile.length,top:c.pile[c.pile.length-1]??null}}:key==='ht'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),sent:c.sent.map((x,i)=>i===seat?x:x&&true),gave:c.gave.map((x,i)=>i===seat?x:null),got:c.got.map((x,i)=>i===seat?x:null)}:{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
+      [key]:c?key==='bg'||key==='ck'||key==='rv'||key==='ms'||key==='fv'||key==='nt'?c:key==='sd'||key==='wh'||key==='rz'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length)}:key==='cb'?this.cribView(c,seat):key==='mc'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),deck:c.deck.length,pile:{n:c.pile.length,top:c.pile[c.pile.length-1]},drew:c.turn===seat?c.drew:-1}:key==='gn'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length,drawnCard:c.turn===seat||c.drawnFrom==='discard'?c.drawnCard:null}:key==='tb'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),deck:c.deck.length,won:c.won.map(w=>w.length)}:key==='cn'?{...c,back:null,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length,pile:{n:c.pile.length,top:c.pile[c.pile.length-1]??null}}:key==='ht'?{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),sent:c.sent.map((x,i)=>i===seat?x:x&&true),gave:c.gave.map((x,i)=>i===seat?x:null),got:c.got.map((x,i)=>i===seat?x:null)}:{...c,hands:c.hands.map((h,i)=>i===seat?h:h.length),stock:c.stock.length}:null}};
   }
   // Cribbage: the crib and the other hand stay hidden until they are counted
   cribView(c,seat){const at=c.show?c.show.at:-1;return{...c,stock:c.stock.length,hands:c.hands.map((h,i)=>i===seat?h:h.length),crib:at>1?c.crib:c.crib.length,kept:c.kept.map((h,i)=>i===seat||!h||at>=(i===c.dealer?1:0)?h:h.length)}}
@@ -3829,7 +4132,7 @@ export class Room extends DurableObject{
   passAll(all){const st=this.st,c=st.cr;
     if(st.game==='cribbage'){if(c.phase!=='discard')return false;st.players.forEach((p,i)=>{if(c.phase==='discard'&&!c.sent[i]&&(all||isAuto(p)))CRIBB.discard(c,i,CRIBB.chooseDiscard(c,i,p.bot?st.diff:'normal'))});st.cur=c.turn;return c.phase!=='discard'}
     if(st.game!=='hearts'||c.phase!=='pass')return false;st.players.forEach((p,i)=>{if(c.phase==='pass'&&!c.sent[i]&&(all||isAuto(p)))HEARTS.pass(c,i,HEARTS.choosePass(c,i,p.bot?st.diff:'normal'))});st.cur=c.turn;return c.phase!=='pass'}
-  cardStep(){const st=this.st,c=st.cr;if(st.game==='canasta'){st.cur=c.turn;st.over=/Over$/.test(c.phase);st.holdAt=0;st.turnId++;if(c.ev&&c.ev.k==='undo')st.undone=true;else if(!c.ev||!st.undone||c.phase!=='play'){st.turnStart=Date.now();if(c.phase!=='play')st.undone=false}return}if(st.game==='gin-rummy'){st.cur=c.turn;st.over=c.phase==='handOver'||c.phase==='matchOver';st.holdAt=0;st.ready=[];st.turnId++;st.turnStart=Date.now();return}if(st.game==='macao'||st.game==='tabinet'){st.cur=c.turn;st.over=c.phase==='over';st.holdAt=0;st.ready=[];st.turnId++;st.turnStart=Date.now();return}this.passAll();st.ready=[];st.turnId++;st.turnStart=Date.now();const bg=st.game==='backgammon';st.cur=bg?BACK.actor(c):c.turn;st.over=c.phase==='over';if(st.game==='cribbage'){st.holdAt=c.phase==='show'?Date.now()+(this.env.FAST?1200:COUNTING):c.pause?Date.now()+(this.env.FAST?500:HOLD):0;return}st.holdAt=(bg?c.phase==='move'&&!BACK.steps(c).length:c.won>=0||c.phase==='passed')?Date.now()+HOLD:0}
+  cardStep(){const st=this.st,c=st.cr;if(st.game==='canasta'){st.cur=c.turn;st.over=/Over$/.test(c.phase);st.holdAt=0;st.turnId++;if(c.ev&&c.ev.k==='undo')st.undone=true;else if(!c.ev||!st.undone||c.phase!=='play'){st.turnStart=Date.now();if(c.phase!=='play')st.undone=false}return}if(st.game==='nu-te-supara'){st.cur=c.g.turn;st.over=c.g.phase==='over';st.holdAt=0;st.ready=[];st.turnId++;st.turnStart=Date.now();return}if(st.game==='gin-rummy'){st.cur=c.turn;st.over=c.phase==='handOver'||c.phase==='matchOver';st.holdAt=0;st.ready=[];st.turnId++;st.turnStart=Date.now();return}if(st.game==='macao'||st.game==='tabinet'){st.cur=c.turn;st.over=c.phase==='over';st.holdAt=0;st.ready=[];st.turnId++;st.turnStart=Date.now();return}this.passAll();st.ready=[];st.turnId++;st.turnStart=Date.now();const bg=st.game==='backgammon';st.cur=bg?BACK.actor(c):c.turn;st.over=c.phase==='over';if(st.game==='cribbage'){st.holdAt=c.phase==='show'?Date.now()+(this.env.FAST?1200:COUNTING):c.pause?Date.now()+(this.env.FAST?500:HOLD):0;return}st.holdAt=(bg?c.phase==='move'&&!BACK.steps(c).length:c.won>=0||c.phase==='passed')?Date.now()+HOLD:0}
   cardMove(p,level){const c=this.st.cr;
     if(this.st.game==='backgammon'){const i=BACK.actor(c);BACK.botAct(c,level);if(!level&&c.phase==='move'&&c.turn===i)BACK.botAct(c,'');return} // out of time: roll and move in one go
     if(this.st.game==='dominoes'){const i=c.turn;DOMI.autoMove(c,level||'normal');if(!level&&c.phase==='play'&&c.turn===i)DOMI.autoMove(c,'normal');return} // out of time: draw and play in one go
@@ -3839,6 +4142,7 @@ export class Room extends DurableObject{
     if(this.st.game==='reversi')return REVE.autoMove(c,level||'normal');
     if(this.st.game==='nine-mens-morris')return MORR.autoMove(c,level||'normal');
     if(this.st.game==='five-in-a-row')return FIVE.autoMove(c,level||'normal');
+    if(this.st.game==='nu-te-supara')return NTS.autoMove(c,level); // out of time: no level, so the roll and the move at once
     if(this.st.game==='gin-rummy')return GIN.autoMove(c,level); // out of time: no level, so the whole turn at once
     if(this.st.game==='septica')return SEPT.autoMove(c,level||'normal');
     if(this.st.game==='spades')return SPADE.autoMove(c,level||'normal');
@@ -3879,6 +4183,7 @@ export class Room extends DurableObject{
     else if(st.game==='macao'){if(!c||c.result&&c.result.win>=0)st.cr=MACAO.newGame({players:st.seats,target:st.target});else MACAO.nextHand(c)}
     else if(st.game==='tabinet'){if(!c||c.result&&c.result.win>=0)st.cr=TABI.newGame({players:st.seats,target:st.target});else TABI.nextHand(c)}
     else if(st.game==='reversi'){if(!c)st.cr=REVE.newGame();else REVE.nextHand(c)}
+    else if(st.game==='nu-te-supara')st.cr=NTS.newGame({hand:c?c.hand+1:1});
     else if(st.game==='gin-rummy'){if(!c||c.phase==='matchOver')st.cr=GIN.newGame({target:st.target});else GIN.nextHand(c)}
     else if(st.game==='five-in-a-row'){if(!c)st.cr=FIVE.newGame();else FIVE.nextHand(c)}
     else if(st.game==='nine-mens-morris'){if(!c)st.cr=MORR.newGame({fly:st.mode!=='short'});else MORR.nextHand(c)}
@@ -3912,6 +4217,7 @@ export class Room extends DurableObject{
   think(){
     const st=this.st,p=st.players[st.cur],now=Date.now();
     if(this.env.FAST||st.hurry===st.turnId)return now+500+Math.random()*300;
+    if(st.game==='nu-te-supara')return now+1100+Math.random()*500;
     if(own(st.game)||!p.bot)return now+2000+Math.random()*1000;
     return Math.max(now+500,st.turnStart+20e3+st.turnId*7919%1e4);
   }
@@ -3959,7 +4265,7 @@ export class Room extends DurableObject{
     const p=st.players[i],host=i===st.players.findIndex(p=>!p.bot),mine=!st.lobby&&!st.over&&st.cur===i&&m.turnId===st.turnId&&!p.away;
     if(m.t==='leave')return this.leave(ws,i);
     if(own(st.game)){
-      const dom=st.game==='dominoes',bg=st.game==='backgammon',ht=st.game==='hearts',cb=st.game==='cribbage',sp=st.game==='septica',ck=st.game==='checkers',rv=st.game==='reversi',ms=st.game==='nine-mens-morris',fv=st.game==='five-in-a-row',gn=st.game==='gin-rummy',mc=st.game==='macao',tb=st.game==='tabinet',cn=st.game==='canasta',wh=st.game==='whist',rz=st.game==='rentz',sd=st.game==='spades'||wh,c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
+      const dom=st.game==='dominoes',bg=st.game==='backgammon',ht=st.game==='hearts',cb=st.game==='cribbage',sp=st.game==='septica',ck=st.game==='checkers',rv=st.game==='reversi',ms=st.game==='nine-mens-morris',fv=st.game==='five-in-a-row',gn=st.game==='gin-rummy',nt=st.game==='nu-te-supara',mc=st.game==='macao',tb=st.game==='tabinet',cn=st.game==='canasta',wh=st.game==='whist',rz=st.game==='rentz',sd=st.game==='spades'||wh,c=st.cr,no=why=>this.send(ws,{...this.view(i,this.present()),no:why});
       if(dom&&(m.t==='tile'||m.t==='draw'||m.t==='pass')){
         if(!mine)return no('late');
         if(m.t==='tile'?!Number.isInteger(m.c)||!DOMI.play(c,m.c,m.end):m.t==='draw'?!DOMI.draw(c):!DOMI.pass(c))return no('bad');
@@ -3994,6 +4300,11 @@ export class Room extends DurableObject{
         }
         if(!mine||st.holdAt)return no('late');
         if(m.t==='card'?!Number.isInteger(m.c)||!CRIBB.play(c,m.c):!CRIBB.go(c))return no('bad');
+        p.strikes=0;this.cardStep();return this.save();
+      }
+      if(nt&&(m.t==='roll'||m.t==='move')){
+        if(!mine)return no('late');
+        if(!(m.t==='roll'?NTS.roll(c):NTS.move(c,m.p)))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
       }
       if(gn&&(m.t==='draw'||m.t==='discard')){
@@ -4048,7 +4359,7 @@ export class Room extends DurableObject{
         if(!Number.isInteger(m.c)||!Array.isArray(m.x)||m.x.length>48||!m.x.every(Number.isInteger)||!TABI.play(c,m.c,m.x))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
       }
-      if(!dom&&!bg&&!ht&&!cb&&!sp&&!ck&&!sd&&!cn&&!rz&&!mc&&!tb&&!rv&&!ms&&!fv&&!gn&&(m.t==='bid'||m.t==='card')){
+      if(!dom&&!bg&&!ht&&!cb&&!sp&&!ck&&!sd&&!cn&&!rz&&!mc&&!tb&&!rv&&!ms&&!fv&&!gn&&!nt&&(m.t==='bid'||m.t==='card')){
         if(!mine||st.holdAt)return no('late');
         if(m.t==='bid'?!Number.isInteger(m.b)||!CRUCE.bid(c,m.b):!Number.isInteger(m.c)||!CRUCE.play(c,m.c))return no('bad');
         p.strikes=0;this.cardStep();return this.save();
@@ -4059,7 +4370,7 @@ export class Room extends DurableObject{
       if(m.t==='name'){p.name=cleanName(m.name);return this.save()}
       if(!host)return;
       if(m.t==='opt'){
-        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if(ck||rv||ms||fv){if(m.mode!=null)st.mode=kindFor(st.game,m.mode);return this.save()}if((bg?[1,3,5]:dom?[50,100,150]:ht?[50,100]:cb?[61,121]:sp?[2,3,5]:gn?[100,200]:mc?[50,100,200]:tb?[11,21,51]:cn?[CANA.TARGET]:wh?[8,24]:rz?[7,28]:sd?[250,500]:[6,11,21]).includes(m.target))st.target=m.target;if(bg||ht||cb||sd||cn||rz||gn)return this.save();if(dom){if(m.mode!=null)st.mode=okMode(m.mode);return this.save()}
+        st.timer=okTimer(m.timer??st.timer);st.diff=okDiff(m.diff??st.diff);if(nt)return this.save();if(ck||rv||ms||fv){if(m.mode!=null)st.mode=kindFor(st.game,m.mode);return this.save()}if((bg?[1,3,5]:dom?[50,100,150]:ht?[50,100]:cb?[61,121]:sp?[2,3,5]:gn?[100,200]:mc?[50,100,200]:tb?[11,21,51]:cn?[CANA.TARGET]:wh?[8,24]:rz?[7,28]:sd?[250,500]:[6,11,21]).includes(m.target))st.target=m.target;if(bg||ht||cb||sd||cn||rz||gn)return this.save();if(dom){if(m.mode!=null)st.mode=okMode(m.mode);return this.save()}
         if(m.beat!=null)st.beat=!!m.beat;
         const folk=st.players.filter(p=>!p.bot);
         if((m.seats===2||m.seats===4)&&m.seats!==st.seats&&folk.length<=m.seats){
@@ -4068,7 +4379,7 @@ export class Room extends DurableObject{
         }
         return this.save();
       }
-      if(m.t==='swap'&&!mc&&!dom&&!bg&&!ht&&!cb&&!ck&&!rv&&!ms&&!fv&&!gn&&st.seats===4){st.players.splice(1,0,st.players.pop());return this.save()} // the other three move one seat on
+      if(m.t==='swap'&&!mc&&!dom&&!bg&&!ht&&!cb&&!ck&&!rv&&!ms&&!fv&&!gn&&!nt&&st.seats===4){st.players.splice(1,0,st.players.pop());return this.save()} // the other three move one seat on
       if(m.t==='start')return this.deal();
       return;
     }
@@ -4208,7 +4519,7 @@ export default{
     if(req.method==='POST'&&url.pathname==='/api/match'){
       let b={};try{b=await req.json()}catch(e){}
       if(okKey(b.key)&&typeof b.leave==='string'){await env.LOBBY.get(env.LOBBY.idFromName('main')).leave(b.key,b.leave);return say({ok:true})}
-      if(!okKey(b.key)||![2,3,4].includes(b.seats)||['cruce','septica','macao','tabinet'].includes(okGame(b.game))&&b.seats===3||['hearts','spades','whist','rentz','canasta'].includes(okGame(b.game))&&b.seats!==4||pair(okGame(b.game))&&b.seats!==2)return say({error:'bad request'},400);
+      if(!okKey(b.key)||![2,3,4].includes(b.seats)||['cruce','septica','macao','tabinet'].includes(okGame(b.game))&&b.seats===3||['hearts','spades','whist','rentz','canasta','nu-te-supara'].includes(okGame(b.game))&&b.seats!==4||pair(okGame(b.game))&&b.seats!==2)return say({error:'bad request'},400);
       return say({code:await env.LOBBY.get(env.LOBBY.idFromName('main'))
         .find(b.key,b.seats,b.game,b.mode,typeof b.tag==='string'?b.tag.slice(0,16):'')});
     }
