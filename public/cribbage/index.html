@@ -1003,7 +1003,7 @@ new MutationObserver(()=>{for(const b of document.querySelectorAll('[data-a=copy
 </script>
 <script>
 /* the start menu: "Play other people" first, with a room for friends and WhatsApp right next to "Play online" */
-(()=>{const say=x=>window.FX&&FX.say?FX.say(x):x,sel=a=>document.querySelector(`#card [data-a=${a}],#card [data-act=${a}]`);
+(()=>{const say=x=>window.FX&&FX.say?FX.say(x):document.documentElement.lang=='ro'&&x=='Play with friends'?'Joacă cu prietenii':x,sel=a=>document.querySelector(`#card [data-a=${a}],#card [data-act=${a}]`);
 const wait=(f,ms=4000)=>new Promise(r=>{const t0=Date.now(),k=()=>{const v=f();if(v||Date.now()-t0>ms)r(v);else setTimeout(k,80)};k()});
 async function room(){const o=sel('online');if(!o)return;o.click();const fr=await wait(()=>sel('friends')||sel('create'),3000);if(fr&&fr.dataset.a!=='create'&&fr.dataset.act!=='create'){fr.click();(await wait(()=>sel('create'),3000)||{click(){}}).click()}else if(fr)fr.click()}
 function fix(){const o=document.querySelector('#card [data-a=online],#card [data-act=online]');if(!o||o.dataset.top)return;
@@ -1042,7 +1042,7 @@ new MutationObserver(()=>{for(const b of document.querySelectorAll('[data-a=copy
 </script>
 <script>
 /* the start menu: "Play other people" first, with a room for friends and WhatsApp right next to "Play online" */
-(()=>{const say=x=>window.FX&&FX.say?FX.say(x):x,sel=a=>document.querySelector(`#card [data-a=${a}],#card [data-act=${a}]`);
+(()=>{const say=x=>window.FX&&FX.say?FX.say(x):document.documentElement.lang=='ro'&&x=='Play with friends'?'Joacă cu prietenii':x,sel=a=>document.querySelector(`#card [data-a=${a}],#card [data-act=${a}]`);
 const wait=(f,ms=4000)=>new Promise(r=>{const t0=Date.now(),k=()=>{const v=f();if(v||Date.now()-t0>ms)r(v);else setTimeout(k,80)};k()});
 async function room(){const o=sel('online');if(!o)return;o.click();const fr=await wait(()=>sel('friends')||sel('create'),3000);if(fr&&fr.dataset.a!=='create'&&fr.dataset.act!=='create'){fr.click();(await wait(()=>sel('create'),3000)||{click(){}}).click()}else if(fr)fr.click()}
 function fix(){const o=document.querySelector('#card [data-a=online],#card [data-act=online]');if(!o||o.dataset.top)return;
