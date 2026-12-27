@@ -87,6 +87,10 @@ fieldset{border:2px solid var(--line);border-radius:12px;margin:0 0 14px;padding
 legend{font-weight:800;padding:0 6px}
 .leaf{position:fixed;top:-40px;z-index:0;pointer-events:none;opacity:0;width:26px}
 @media (max-width:560px){h1{font-size:23px}#garden{padding:18px 10px;border-width:7px}#board{gap:7px}.tile{padding:5px;border-radius:11px}#decoBranch{width:110px}#decoPond{width:100px}}
+#screenProbe{position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
+#board.fit .tile{aspect-ratio:auto;min-height:0;height:100%}
+@media (max-width:560px) and (orientation:portrait){header{padding-block:6px}#table{padding:6px}#garden{padding:8px 6px}#strip{gap:5px 8px;padding:0 8px 6px;font-size:17px}#strip .pill{padding:3px 12px}#tagline{font-size:17px;padding-bottom:5px}}
+@media (max-width:560px) and (orientation:portrait) and (max-height:720px){#tagline{display:none}}
 @media (prefers-reduced-motion:no-preference){
   .tile{transition:transform .25s ease,box-shadow .25s ease}
   .tile.up,.tile.matched{transform:scale(1.03)}
@@ -201,6 +205,7 @@ html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-the
 <script>try{const t=JSON.parse(localStorage.getItem("fuxi-display")).theme;if(t==="contrast"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
+<div id="screenProbe" aria-hidden="true"></div>
 <div id="app">
   <header>
     <a class="house" href="/" id="homeLink" aria-label="Back to all games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg></a>
@@ -224,16 +229,7 @@ html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-the
       <div class="deco" id="decoLantern" aria-hidden="true"></div>
       <div id="boardWrap"><div id="board" role="grid"></div></div>
     </div>
-  <style>
-#about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
-#about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-#about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
-#about h3{margin:14px 0 4px;font-size:18px}#about .facts{font-weight:700}
-#more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
-</style>
-<section id="about" translate="no"><div lang="en"><h2>About Zen Garden Pairs</h2><p class="facts">Players: 1 · Free · No account · New garden every day</p><p>Zen Garden Pairs on Fuxi Games is a small pause in the day. The tiles are large and clear, the garden is quiet, and nothing hurries you along. Settle in, breathe out, and let the pairs come to you one at a time.</p><p>It is a gentle memory game and a relaxing pastime, made to be easy on the eyes on a phone or a big screen. A few quiet minutes with a cup of tea is exactly the right way to play.</p><p>Every day brings one new garden, the same for everyone, and a fresh garden is always there when you want another. Share your result with family and friends, or simply enjoy the quiet.</p><p>Choose a small garden of six pairs, a medium garden of eight or a large garden of twelve. Gentle starts with a look at every tile and gives you the longest pause, Calm is the everyday garden, and Deep brings in look-alike leaves, stones and lanterns.</p><h2>Quick rules</h2><p>Tap a tile to turn it over, then tap another. If they match, they stay face up with a soft glow. If they do not match, they turn back over after a calm pause, so you have time to remember where they are.</p><p>There is no countdown and no score to lose. The Show me a pair button gently reveals one pair you have not found yet, as often as you like.</p><p>With a keyboard, move around the garden with the arrow keys and press Enter or Space to turn a tile over.</p><h2>Frequently asked questions</h2><h3>Is Zen Garden Pairs free?</h3><p>Yes. It is free in your browser, with no ads and nothing to buy.</p><h3>Do I need an account?</h3><p>No. Open the page and start. Your progress and today’s garden are kept on your own device.</p><h3>Is there a new garden every day?</h3><p>Yes. Today’s garden is the same for everyone at the same size and level, and it changes at midnight, your local time. New garden gives you a fresh one whenever you like.</p><h3>Can I choose the size of the garden?</h3><p>Yes. In the menu, choose a small garden of 3 by 4 tiles (six pairs), a medium garden of 4 by 4 (eight pairs) or a large garden of 4 by 6 (twelve pairs). The tiles stay large at every size.</p><h3>What do Gentle, Calm and Deep mean?</h3><p>Gentle uses very different symbols, shows the whole garden for a moment at the start and gives you the most time to remember. Calm is the everyday garden. Deep adds look-alike symbols, and tiles turn back sooner.</p><h2>More to play</h2><p><a href="/word-search/">Play Word Search</a><a href="/lantern-moon/">Play Lantern Moon</a><a href="/guides/zen-garden-pairs-rules/">How to play Zen Garden Pairs</a><a href="/large-print-card-games/">Large print games</a></p></div><div lang="ro"><h2>Despre Zen Garden Pairs</h2><p>Zen Garden Pairs este un joc de memorie liniștit, cu piese mari, într-o grădină japoneză desenată. Întorci câte două piese și cauți perechile.</p><p>Alegi o grădină mică (6 perechi), mijlocie (8 perechi) sau mare (12 perechi), și cât de asemănătoare să fie simbolurile: Blând, Calm sau Adânc.</p><p>Grădina zilei este aceeași pentru toți. Butonul Arată-mi o pereche dezvăluie o pereche, de câte ori vrei.</p><p></p></div></section>
-<nav id="more" aria-label="More games"><p class="crumb"><a href="/" data-en="/" data-ro="/ro/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Zen Garden Pairs</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/" data-en="/tessera/remi/" data-ro="/ro/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/" data-en="/backgammon/" data-ro="/ro/table/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/" data-en="/septica/" data-ro="/ro/septica/">Șeptică</a><a href="/checkers/" data-en="/checkers/" data-ro="/ro/dame/">Checkers</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/rentz/" data-en="/rentz/" data-ro="/ro/rentz/">Rentz</a><a href="/canasta/" data-en="/canasta/" data-ro="/ro/canasta/">Canasta</a><a href="/reversi/">Reversi</a><a href="/word-search/">Word Search</a><a href="/nu-te-supara/" data-en="/nu-te-supara/" data-ro="/ro/nu-te-supara-frate/">Nu te supăra, frate!</a><a href="/gin-rummy/">Gin Rummy</a><a href="/five-in-a-row/">Five in a Row</a><a href="/nine-mens-morris/">Nine Men’s Morris</a><a href="/macao/" data-en="/macao/" data-ro="/ro/macao/">Macao</a><a href="/tabinet/" data-en="/tabinet/" data-ro="/ro/tabinet/">Tabinet</a><a href="/bramble-walk/">Bramble Walk</a><a href="/paddle-duel/">Paddle Duel</a><a href="/lantern-moon/">Lantern Moon</a><a href="/firefly-lob/">Firefly Lob</a><a href="/solitaire/">Solitaire</a><a href="/#games">All games</a></p></nav>
-</main>
+  </main>
   <footer>
     <div id="winBanner" hidden>
       <h2 id="winTitle"></h2>
@@ -251,6 +247,16 @@ html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-the
     </div>
   </footer>
 </div>
+<style>
+#about,#more{margin:26px 0 0;padding-top:18px;border-top:2px solid rgba(128,90,50,.35);text-align:left}#about h2,#more h2{margin:0 0 8px;font-size:21px;line-height:1.25}#about p,#more p{margin:0 0 10px}
+#about a,#more a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#about div{display:none}html[lang=en] #about div[lang=en],html[lang=ro] #about div[lang=ro]{display:block}html:not([lang=en]):not([lang=ro]) #about{display:none}
+#about h3{margin:14px 0 4px;font-size:18px}#about .facts{font-weight:700}
+#more .crumb span{font-weight:600}#more .crumb a{margin-right:8px}#about .vals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}#about .vals b{padding:3px 12px;border-radius:99px;background:rgba(128,90,50,.16);font-weight:600}#about .vals i{font-style:normal;font-weight:800;margin-left:5px}
+</style>
+<section id="about" translate="no"><div lang="en"><h2>About Zen Garden Pairs</h2><p class="facts">Players: 1 · Free · No account · New garden every day</p><p>Zen Garden Pairs on Fuxi Games is a small pause in the day. The tiles are large and clear, the garden is quiet, and nothing hurries you along. Settle in, breathe out, and let the pairs come to you one at a time.</p><p>It is a gentle memory game and a relaxing pastime, made to be easy on the eyes on a phone or a big screen. A few quiet minutes with a cup of tea is exactly the right way to play.</p><p>Every day brings one new garden, the same for everyone, and a fresh garden is always there when you want another. Share your result with family and friends, or simply enjoy the quiet.</p><p>Choose a small garden of six pairs, a medium garden of eight or a large garden of twelve. Gentle starts with a look at every tile and gives you the longest pause, Calm is the everyday garden, and Deep brings in look-alike leaves, stones and lanterns.</p><h2>Quick rules</h2><p>Tap a tile to turn it over, then tap another. If they match, they stay face up with a soft glow. If they do not match, they turn back over after a calm pause, so you have time to remember where they are.</p><p>There is no countdown and no score to lose. The Show me a pair button gently reveals one pair you have not found yet, as often as you like.</p><p>With a keyboard, move around the garden with the arrow keys and press Enter or Space to turn a tile over.</p><h2>Frequently asked questions</h2><h3>Is Zen Garden Pairs free?</h3><p>Yes. It is free in your browser, with no ads and nothing to buy.</p><h3>Do I need an account?</h3><p>No. Open the page and start. Your progress and today’s garden are kept on your own device.</p><h3>Is there a new garden every day?</h3><p>Yes. Today’s garden is the same for everyone at the same size and level, and it changes at midnight, your local time. New garden gives you a fresh one whenever you like.</p><h3>Can I choose the size of the garden?</h3><p>Yes. In the menu, choose a small garden of 3 by 4 tiles (six pairs), a medium garden of 4 by 4 (eight pairs) or a large garden of 4 by 6 (twelve pairs). The tiles stay large at every size.</p><h3>What do Gentle, Calm and Deep mean?</h3><p>Gentle uses very different symbols, shows the whole garden for a moment at the start and gives you the most time to remember. Calm is the everyday garden. Deep adds look-alike symbols, and tiles turn back sooner.</p><h2>More to play</h2><p><a href="/word-search/">Play Word Search</a><a href="/lantern-moon/">Play Lantern Moon</a><a href="/guides/zen-garden-pairs-rules/">How to play Zen Garden Pairs</a><a href="/large-print-card-games/">Large print games</a></p></div><div lang="ro"><h2>Despre Zen Garden Pairs</h2><p>Zen Garden Pairs este un joc de memorie liniștit, cu piese mari, într-o grădină japoneză desenată. Întorci câte două piese și cauți perechile.</p><p>Alegi o grădină mică (6 perechi), mijlocie (8 perechi) sau mare (12 perechi), și cât de asemănătoare să fie simbolurile: Blând, Calm sau Adânc.</p><p>Grădina zilei este aceeași pentru toți. Butonul Arată-mi o pereche dezvăluie o pereche, de câte ori vrei.</p><p></p></div></section>
+<nav id="more" aria-label="More games"><p class="crumb"><a href="/" data-en="/" data-ro="/ro/">Fuxi Games</a> <span aria-hidden="true">›</span> <span aria-current="page">Zen Garden Pairs</span></p><h2>More free games on Fuxi Games</h2><p><a href="/tessera/classic/">Tessera Classic</a><a href="/tessera/remi/" data-en="/tessera/remi/" data-ro="/ro/remi/">Tessera Remi</a><a href="/tessera/daily/">Tessera Daily</a><a href="/cruce/" data-en="/cruce/" data-ro="/ro/cruce/">Cruce</a><a href="/dominoes/">Dominoes</a><a href="/backgammon/" data-en="/backgammon/" data-ro="/ro/table/">Backgammon</a><a href="/hearts/">Hearts</a><a href="/mahjong-solitaire/">Mahjong Solitaire</a><a href="/cribbage/">Cribbage</a><a href="/septica/" data-en="/septica/" data-ro="/ro/septica/">Șeptică</a><a href="/checkers/" data-en="/checkers/" data-ro="/ro/dame/">Checkers</a><a href="/spades/">Spades</a><a href="/whist/">Whist</a><a href="/rentz/" data-en="/rentz/" data-ro="/ro/rentz/">Rentz</a><a href="/canasta/" data-en="/canasta/" data-ro="/ro/canasta/">Canasta</a><a href="/reversi/">Reversi</a><a href="/word-search/">Word Search</a><a href="/nu-te-supara/" data-en="/nu-te-supara/" data-ro="/ro/nu-te-supara-frate/">Nu te supăra, frate!</a><a href="/gin-rummy/">Gin Rummy</a><a href="/five-in-a-row/">Five in a Row</a><a href="/nine-mens-morris/">Nine Men’s Morris</a><a href="/macao/" data-en="/macao/" data-ro="/ro/macao/">Macao</a><a href="/tabinet/" data-en="/tabinet/" data-ro="/ro/tabinet/">Tabinet</a><a href="/bramble-walk/">Bramble Walk</a><a href="/paddle-duel/">Paddle Duel</a><a href="/lantern-moon/">Lantern Moon</a><a href="/firefly-lob/">Firefly Lob</a><a href="/solitaire/">Solitaire</a><a href="/#games">All games</a></p></nav>
+
 
 <div class="modalBack" id="howModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="howTitle">
@@ -291,7 +297,7 @@ html[data-theme=light] .game-cruce #table{border-color:transparent}html[data-the
 window.FXT={};
 const FXL={
 names:{en:'English',ro:'Română',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',tr:'Türkçe',pl:'Polski',tl:'Filipino',id:'Bahasa Indonesia',zh:'中文'},
-file:l=>'/lang/'+l+'.js?v='+({de:'4da20b5d',es:'f2babad8',fr:'9585c7b6',id:'e39d41e2',it:'8a0a96b7',pl:'bc050df4',pt:'d3b4b28b',ro:'45799e00',tl:'ec6b954c',tr:'50e23994',zh:'30ce02d3'})[l],
+file:l=>'/lang/'+l+'.js?v='+({de:'63620f10',es:'38749937',fr:'133ccd66',id:'23617931',it:'f9c09d79',pl:'7c3d07ac',pt:'13eaa866',ro:'e0714b41',tl:'629db2fa',tr:'301831f6',zh:'1d35a233'})[l],
 saved(){try{const l=localStorage.getItem('fuxi-lang');return this.names[l]?l:null}catch(e){return null}},
 first(){if(window.FXPAGE)return FXPAGE.lang;if(this.saved())return this.saved();const n=(navigator.language||'').toLowerCase(),l=/^(fil|tl)\b/.test(n)?'tl':n.slice(0,2);return this.names[l]?l:'en'}};
 if(FXL.first()!=='en')document.write('<script src="'+FXL.file(FXL.first())+'"><\/script>');
@@ -854,8 +860,8 @@ window.FXCARDS = true; // categories and symbol names inside a sentence are tran
   "rulesSize": "Choose a small garden of six pairs for a quiet minute, a medium garden of eight pairs, or a large garden of twelve pairs for a longer sit. The tiles stay large at every size.",
   "shareCopied": "Your result is copied. You can paste it into a message to family or friends.",
   "shareResult": "Share my result",
-  "shareText": "I enjoyed a quiet few minutes and found all {total} pairs in today's Fuxi Games Zen Garden. Fancy a peaceful puzzle?",
-  "shareTextPlain": "I enjoyed a quiet few minutes and found all {total} pairs in a Fuxi Games Zen Garden. Fancy a peaceful puzzle?",
+  "shareText": "I enjoyed a quiet few minutes and found all {total} pairs in today's Fuxi Games Zen Garden. Want a peaceful puzzle?",
+  "shareTextPlain": "I enjoyed a quiet few minutes and found all {total} pairs in a Fuxi Games Zen Garden. Want a peaceful puzzle?",
   "sizeLabel": "How big should the garden be?",
   "small": "Small garden",
   "smallHelp": "Small garden: six pairs to find, for a quiet minute.",
@@ -904,6 +910,7 @@ window.FXCARDS = true; // categories and symbol names inside a sentence are tran
       return values && values[key] != null ? String(values[key]) : m;
     });
   }
+  function oneMove(text) { return text.replace(/\b1 moves\b/, '1 move'); }
   function symbolName(id) {
     var key = 'sym' + id.charAt(0).toUpperCase() + id.slice(1);
     return STR[key] || id;
@@ -1067,13 +1074,38 @@ window.FXCARDS = true; // categories and symbol names inside a sentence are tran
     return false;
   }
 
+  /* On a phone the whole garden fits the screen: the tiles take the height that is left under the
+     header, and may be wider than tall so they stay easy to tap. The message and the buttons below
+     fit too when the tiles stay large enough. Larger screens keep their large tiles. */
+  function fitBoard() {
+    if (!game) return;
+    var board = $('board'), wrap = $('boardWrap');
+    wrap.style.width = 'min(100%, ' + (game.cols === 3 ? 420 : 540) + 'px)';
+    board.classList.remove('fit');
+    board.style.gridAutoRows = '';
+    if (!matchMedia('(max-width:560px) and (orientation:portrait)').matches) return;
+    var gap = 7;
+    var colW = (wrap.clientWidth - gap * (game.cols - 1)) / game.cols;
+    var screenH = $('screenProbe').offsetHeight || innerHeight;
+    var g = getComputedStyle($('garden'));
+    var top = wrap.getBoundingClientRect().top + scrollY;
+    var room = screenH - top - parseFloat(g.paddingBottom) - parseFloat(g.borderBottomWidth) - 4;
+    function rowFor(space) { return Math.floor((space - gap * (game.rows - 1)) / game.rows); }
+    var tall = colW * 4 / 3;
+    var withButtons = rowFor(room - $('controls').offsetHeight - 90);
+    var h = withButtons >= tall * 0.7 ? withButtons : rowFor(room);
+    h = Math.max(48, Math.min(h, Math.floor(tall)));
+    var w = Math.min(colW, h * 1.3);
+    wrap.style.width = Math.floor(w * game.cols + gap * (game.cols - 1)) + 'px';
+    board.style.gridAutoRows = h + 'px';
+    board.classList.add('fit');
+  }
+
   function render(keepFocus) {
     var board = $('board');
     board.setAttribute('aria-label',
       fmt(STR.boardLabel, { cols: game.cols, rows: game.rows }));
     board.style.gridTemplateColumns = 'repeat(' + game.cols + ', 1fr)';
-    $('boardWrap').style.width =
-      'min(92vw, ' + (game.cols === 3 ? 420 : 540) + 'px)';
     var hadFocus = board.contains(document.activeElement);
     board.innerHTML = '';
     game.tiles.forEach(function (tile, index) {
@@ -1096,13 +1128,14 @@ window.FXCARDS = true; // categories and symbol names inside a sentence are tran
       btn.tabIndex = index === focusIndex ? 0 : -1;
       board.appendChild(btn);
     });
+    fitBoard();
     if (keepFocus && hadFocus) {
       var el = board.querySelector('[data-index="' + focusIndex + '"]');
       if (el) el.focus();
     }
     $('pairsPill').textContent = fmt(STR.pairsLine,
       { found: R.matchedCount(game), total: game.pairs });
-    $('movesPill').textContent = fmt(STR.movesLine, { moves: game.moves });
+    $('movesPill').textContent = oneMove(fmt(STR.movesLine, { moves: game.moves }));
     if (store.streak > 1) {
       $('streakPill').hidden = false;
       $('streakPill').textContent = fmt(STR.streakLine, { count: store.streak });
@@ -1182,9 +1215,9 @@ window.FXCARDS = true; // categories and symbol names inside a sentence are tran
     finished = true;
     renderTime();
     $('winTitle').textContent = STR.winTitle;
-    $('winText').textContent = fmt(
+    $('winText').textContent = oneMove(fmt(
       game.daily ? STR.dailyWinMessage : STR.winMessage,
-      { total: game.pairs, moves: game.moves });
+      { total: game.pairs, moves: game.moves }));
     $('winBanner').hidden = false;
     if (announce) setMessage(STR.winTitle);
     if (game.daily && store.lastDailyDone !== game.date) {
@@ -1324,6 +1357,11 @@ window.FXCARDS = true; // categories and symbol names inside a sentence are tran
     if (event.key === 'Escape') { closeModal('howModal'); closeModal('menuModal'); }
   });
 
+  addEventListener('resize', fitBoard);
+  if (window.ResizeObserver) { /* longer texts, other languages and larger text move the board down */
+    var above = new ResizeObserver(fitBoard);
+    above.observe(document.querySelector('header')); above.observe($('strip')); above.observe($('tagline'));
+  }
   applyLeaves();
   /* Start with today's garden so the daily habit is front and centre. */
   todaysGame();
